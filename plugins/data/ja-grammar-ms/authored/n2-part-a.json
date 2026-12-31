@@ -1,0 +1,3397 @@
+{
+	"level": {
+		"id": "n2"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "あげく (after much …, in the end)",
+			"lesson": {
+				"id": "n2-ageku",
+				"level": "n2",
+				"title": "あげく: setelah sekian lama, akhirnya",
+				"summary": "V-た / Nの + あげく menyatakan bahawa suatu proses yang panjang dan meletihkan akhirnya membawa kepada suatu hasil, biasanya hasil yang buruk atau mengecewakan.",
+				"pattern": [
+					"V-た + あげく(に)",
+					"N の + あげく(に)"
+				],
+				"body": [
+					"あげく disambungkan pada bentuk た kata kerja (迷ったあげく) atau pada kata nama dengan の (口論のあげく). Klausa pertama menggambarkan sesuatu yang berlarutan, dan sering ditegaskan dengan 散々, さんざん, 何度も atau kata kerja yang diulang (悩みに悩んだ); klausa kedua menyatakan kesudahannya. Penutur biasanya merasakan kesudahan itu buruk, sia-sia atau menjengkelkan: setelah segala usaha atau kesusahan itu, inilah yang terjadi.",
+					"Contoh perbandingan menggunakan 末に, yang juga bermaksud “setelah proses yang panjang” tetapi bersifat neutral dan sesuai dengan hasil yang baik seperti lulus peperiksaan (努力した末に、ついに合格した). あげく tidak sesuai dengan kesudahan gembira seperti itu. Perkataan “akhirnya” dalam bahasa Melayu boleh dipakai untuk kedua-duanya, jadi perhatikan sama ada hasilnya baik atau buruk. Kesilapan biasa ialah menyambungkan あげく pada bentuk kamus (迷うあげく): proses itu mesti sudah selesai, jadi gunakan bentuk た."
+				],
+				"examples": [
+					{
+						"id": "n2-ageku-1",
+						"text": "三時間も迷ったあげく、何も買わなかった。",
+						"reading": "さんじかんもまよったあげく、なにもかわなかった。",
+						"translation": "Setelah teragak-agak selama tiga jam, akhirnya saya tidak membeli apa-apa pun.",
+						"focus": "あげく",
+						"distractors": [
+							"うちに",
+							"ついでに",
+							"とたん"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ageku-2",
+						"text": "彼は散々文句を言ったあげく、会社を辞めた。",
+						"reading": "かれはさんざんもんくをいったあげく、かいしゃをやめた。",
+						"translation": "Setelah puas merungut macam-macam, akhirnya dia berhenti kerja.",
+						"focus": "言ったあげく",
+						"distractors": [
+							"言うあげく",
+							"言ってあげく",
+							"言いあげく"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ageku-3",
+						"text": "口論のあげく、二人は別れてしまった。",
+						"reading": "こうろんのあげく、ふたりはわかれてしまった。",
+						"translation": "Setelah asyik bertengkar, akhirnya mereka berdua berpisah.",
+						"focus": "口論のあげく",
+						"distractors": [
+							"口論するあげく",
+							"口論なあげく",
+							"口論のとたん"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ageku-4",
+						"text": "悩みに悩んだあげく、留学をやめることにした。",
+						"reading": "なやみになやんだあげく、りゅうがくをやめることにした。",
+						"translation": "Setelah puas berfikir dengan hati yang berat, akhirnya saya membatalkan niat untuk belajar di luar negara.",
+						"focus": "あげく",
+						"distractors": [
+							"くせに",
+							"ばかりか",
+							"とおりに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ageku-5",
+						"text": "何度も修理に出したあげく、結局新しいのを買った。",
+						"reading": "なんどもしゅうりにだしたあげく、けっきょくあたらしいのをかった。",
+						"translation": "Setelah berkali-kali menghantarnya untuk dibaiki, akhirnya saya terpaksa juga membeli yang baharu.",
+						"focus": "出した",
+						"distractors": [
+							"出す",
+							"出して",
+							"出そう"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ageku-6",
+						"text": "努力した末に、ついに合格した。",
+						"reading": "どりょくしたすえに、ついにごうかくした。",
+						"translation": "Setelah lama berusaha, akhirnya saya lulus juga.",
+						"focus": "末に",
+						"distractors": [
+							"あげく",
+							"うちに",
+							"ところに"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "以上(は) / からには (now that, since)",
+			"lesson": {
+				"id": "n2-ijou-karaniwa",
+				"level": "n2",
+				"title": "以上(は) dan からには: memandangkan sudah begitu, alang-alang sudah",
+				"summary": "Bentuk biasa + 以上(は) / からには: “memandangkan keadaannya sudah begini, maka sewajarnya …”; bahagian kedua menyatakan tekad, kewajipan atau penilaian yang tegas.",
+				"pattern": [
+					"bentuk biasa + 以上(は)",
+					"bentuk biasa + からには",
+					"N + である + 以上(は) / からには"
+				],
+				"body": [
+					"Kedua-dua pola ini disambungkan pada bentuk biasa kata kerja dan kata adjektif (引き受けた以上, 約束したからには). Dengan kata nama dan kata adjektif な, gunakan である (学生である以上, 日本人であるからには); sebelum からには, だ juga lazim dalam pertuturan (プロだからには). Bahagian pertama menyatakan fakta atau komitmen yang diterima oleh penutur; bahagian kedua menyatakan apa yang mesti menyusul daripadanya: tekad (最後までやる), kewajipan (従うべきだ, なければならない) atau kesimpulan yang tegas (もう取り消せない).",
+					"以上(は) kedengaran sedikit lebih formal dan lebih bersifat bahasa tulisan; からには lazim juga dalam pertuturan. Kedua-duanya hampir sama maksud, jadi latihan tidak pernah memberikan yang satu sebagai jawapan salah bagi yang lain. Contoh perbandingan menggunakan から biasa untuk sebab harian (雨が降っているから、傘を持っていこう): からには terlalu berat di situ kerana tiada komitmen yang dibuat. Kesilapan biasa ialah mengakhiri ayat dengan pernyataan fakta yang neutral; selepas 以上 atau からには, penutur sentiasa menyatakan pendiriannya."
+				],
+				"examples": [
+					{
+						"id": "n2-ijou-karaniwa-1",
+						"text": "引き受けた以上、最後までやるつもりだ。",
+						"reading": "ひきうけたいじょう、さいごまでやるつもりだ。",
+						"translation": "Memandangkan saya sudah menerima tugas ini, saya berniat melakukannya hingga selesai.",
+						"focus": "以上",
+						"distractors": [
+							"ところで",
+							"くせに",
+							"とたん"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ijou-karaniwa-2",
+						"text": "約束したからには、必ず守ります。",
+						"reading": "やくそくしたからには、かならずまもります。",
+						"translation": "Oleh sebab saya sudah berjanji, saya pasti akan menepatinya.",
+						"focus": "からには",
+						"distractors": [
+							"わりには",
+							"ところで",
+							"ばかりに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ijou-karaniwa-3",
+						"text": "学生である以上、校則には従うべきだ。",
+						"reading": "がくせいであるいじょう、こうそくにはしたがうべきだ。",
+						"translation": "Selagi bergelar pelajar, kita patut mematuhi peraturan sekolah.",
+						"focus": "である",
+						"distractors": [
+							"な",
+							"の",
+							"に"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ijou-karaniwa-4",
+						"text": "日本に来たからには、日本語を話せるようになりたい。",
+						"reading": "にほんにきたからには、にほんごをはなせるようになりたい。",
+						"translation": "Alang-alang sudah datang ke Jepun, saya mahu sampai boleh bertutur dalam bahasa Jepun.",
+						"focus": "からには",
+						"distractors": [
+							"かわりに",
+							"うちに",
+							"とたんに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ijou-karaniwa-5",
+						"text": "契約書にサインした以上は、もう取り消せない。",
+						"reading": "けいやくしょにサインしたいじょうは、もうとりけせない。",
+						"translation": "Memandangkan kontrak sudah ditandatangani, ia tidak boleh dibatalkan lagi.",
+						"focus": "以上は",
+						"distractors": [
+							"以上に",
+							"以外は",
+							"以下は"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ijou-karaniwa-6",
+						"text": "雨が降っているから、傘を持っていこう。",
+						"reading": "あめがふっているから、かさをもっていこう。",
+						"translation": "Hujan sedang turun, jadi mari kita bawa payung.",
+						"focus": "から",
+						"distractors": [
+							"のに",
+							"ても",
+							"ば"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"以上",
+					"からには"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "うえ(に) (on top of, besides)",
+			"lesson": {
+				"id": "n2-ueni",
+				"level": "n2",
+				"title": "うえ(に): di samping itu, bukan sahaja … malah",
+				"summary": "Bentuk biasa + うえ(に) menambahkan fakta kedua yang sejenis kepada fakta pertama: “bukan sahaja A, malah B”, kedua-duanya baik atau kedua-duanya buruk.",
+				"pattern": [
+					"V / い-A bentuk biasa + うえ(に)",
+					"な-A + な + うえ(に)",
+					"N + の + うえ(に)"
+				],
+				"body": [
+					"うえに disambungkan pada bentuk biasa kata kerja dan kata adjektif い (安いうえに, 迷ったうえに), pada kata adjektif な dengan な (静かなうえに), dan pada kata nama dengan の (寝不足のうえ). に boleh digugurkan dalam tulisan (遅刻したうえ). Klausa kedua biasanya mengandungi も: 安いうえに、味もいい. Kedua-dua fakta menuju ke arah yang sama, sama-sama kelebihan atau sama-sama kekurangan; untuk pertentangan (murah tetapi tidak bagus), gunakan のに atau が.",
+					"Contoh perbandingan menggunakan だけでなく, cara harian yang neutral untuk menyatakan “bukan sahaja … malah”; ia disambungkan terus pada kata nama (英語だけでなく) tanpa の. Kesilapan biasa ialah menulis 静かだうえに atau 静かうえに: kata adjektif な memerlukan な sebelum うえに. Jangan kelirukan pola ini dengan V-たうえで, yang bermaksud “selepas melakukan” dan diajarkan dalam pelajaran yang lain."
+				],
+				"examples": [
+					{
+						"id": "n2-ueni-1",
+						"text": "この店は安いうえに、味もいい。",
+						"reading": "このみせはやすいうえに、あじもいい。",
+						"translation": "Restoran ini bukan sahaja murah, malah makanannya sedap juga.",
+						"focus": "うえに",
+						"distractors": [
+							"くせに",
+							"ものの",
+							"とたんに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ueni-2",
+						"text": "この町は静かなうえに、空気もきれいだ。",
+						"reading": "このまちはしずかなうえに、くうきもきれいだ。",
+						"translation": "Pekan ini bukan sahaja tenang, malah udaranya bersih juga.",
+						"focus": "静かな",
+						"distractors": [
+							"静かの",
+							"静か",
+							"静かだ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ueni-3",
+						"text": "道に迷ったうえに、雨にも降られた。",
+						"reading": "みちにまよったうえに、あめにもふられた。",
+						"translation": "Sudahlah sesat jalan, saya ditimpa hujan pula.",
+						"focus": "うえに",
+						"distractors": [
+							"うえで",
+							"ほどに",
+							"ように"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ueni-4",
+						"text": "寝不足のうえ、朝ご飯も食べていない。",
+						"reading": "ねぶそくのうえ、あさごはんもたべていない。",
+						"translation": "Sudahlah kurang tidur, saya belum makan sarapan pula.",
+						"focus": "寝不足の",
+						"distractors": [
+							"寝不足が",
+							"寝不足を",
+							"寝不足で"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ueni-5",
+						"text": "彼は遅刻したうえ、宿題も忘れてきた。",
+						"reading": "かれはちこくしたうえ、しゅくだいもわすれてきた。",
+						"translation": "Sudahlah datang lewat, dia terlupa membawa kerja rumahnya pula.",
+						"focus": "うえ",
+						"distractors": [
+							"まま",
+							"ほど",
+							"すえ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ueni-6",
+						"text": "彼は英語だけでなく、中国語も話せる。",
+						"reading": "かれはえいごだけでなく、ちゅうごくごもはなせる。",
+						"translation": "Dia bukan sahaja boleh bertutur dalam bahasa Inggeris, malah dalam bahasa Cina juga.",
+						"focus": "だけでなく",
+						"distractors": [
+							"だけで",
+							"しかなく",
+							"ばかりで"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "うえで (when doing, after doing)",
+			"lesson": {
+				"id": "n2-uede",
+				"level": "n2",
+				"title": "うえで: selepas melakukan (dahulu), dalam melakukan",
+				"summary": "V-たうえで bermaksud “selepas melakukan A dahulu (dengan teliti), barulah B”; V-kamus / Nの + うえで bermaksud “dalam melakukan A, untuk tujuan A”.",
+				"pattern": [
+					"V-た + うえで (selepas melakukan dahulu)",
+					"V-kamus + うえで (dalam melakukan)",
+					"N + の + うえで"
+				],
+				"body": [
+					"Dengan bentuk た, うえで menandakan langkah pertama yang perlu: lakukan A dengan betul, barulah B (相談したうえで決めます, 確認したうえでサインしてください). Pola ini formal dan lazim dalam urusan perniagaan, arahan dan penerangan rasmi. Dengan bentuk kamus atau kata nama dengan の, maksudnya ialah “dalam bidang, dalam hal melakukan”: 外国語を学ぶうえで大切なのは…, 仕事のうえで困ったこと.",
+					"Contoh perbandingan menggunakan てから, cara biasa untuk menyatakan urutan perbuatan (手を洗ってから食べてください). たうえで menambahkan maksud bahawa langkah pertama ialah prasyarat yang dibuat dengan teliti, jadi ia kedengaran kaku untuk rutin harian. Kesilapan biasa ialah mengelirukan うえで dengan うえに: うえに bermaksud “di samping itu”, jadi 相談したうえに決めます adalah salah."
+				],
+				"examples": [
+					{
+						"id": "n2-uede-1",
+						"text": "両親と相談したうえで、決めます。",
+						"reading": "りょうしんとそうだんしたうえで、きめます。",
+						"translation": "Saya akan membuat keputusan selepas berbincang dengan ibu bapa saya dahulu.",
+						"focus": "うえで",
+						"distractors": [
+							"うえに",
+							"あげく",
+							"くせに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-uede-2",
+						"text": "内容を確認したうえで、サインしてください。",
+						"reading": "ないようをかくにんしたうえで、サインしてください。",
+						"translation": "Sila tandatangan selepas menyemak kandungannya dahulu.",
+						"focus": "確認した",
+						"distractors": [
+							"確認する",
+							"確認して",
+							"確認しない"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-uede-3",
+						"text": "外国語を学ぶうえで、大切なのは毎日続けることだ。",
+						"reading": "がいこくごをまなぶうえで、たいせつなのはまいにちつづけることだ。",
+						"translation": "Dalam mempelajari bahasa asing, yang penting ialah meneruskannya setiap hari.",
+						"focus": "学ぶ",
+						"distractors": [
+							"学ぼう",
+							"学べ",
+							"学んで"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-uede-4",
+						"text": "仕事のうえで、困ったことはありませんか。",
+						"reading": "しごとのうえで、こまったことはありませんか。",
+						"translation": "Adakah anda menghadapi apa-apa masalah dalam kerja?",
+						"focus": "仕事のうえで",
+						"distractors": [
+							"仕事のうえに",
+							"仕事なうえで",
+							"仕事うえで"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-uede-5",
+						"text": "よく考えたうえでの決断なら、反対しない。",
+						"reading": "よくかんがえたうえでのけつだんなら、はんたいしない。",
+						"translation": "Kalau itu keputusan yang dibuat selepas berfikir masak-masak, saya tidak akan membantah.",
+						"focus": "うえでの",
+						"distractors": [
+							"うえにの",
+							"うえでな",
+							"うえだの"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-uede-6",
+						"text": "手を洗ってから、食べてください。",
+						"reading": "てをあらってから、たべてください。",
+						"translation": "Sila basuh tangan dahulu, kemudian baru makan.",
+						"focus": "てから",
+						"distractors": [
+							"てまで",
+							"ても",
+							"ては"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "おそれがある (there is a risk that)",
+			"lesson": {
+				"id": "n2-osoregaaru",
+				"level": "n2",
+				"title": "おそれがある: ada risiko bahawa, dikhuatiri",
+				"summary": "V-kamus / Nの + おそれがある memberikan amaran bahawa sesuatu yang buruk mungkin berlaku; pola ini formal dan lazim dalam berita, ramalan dan notis rasmi.",
+				"pattern": [
+					"V-kamus + おそれがある",
+					"N + の + おそれがある"
+				],
+				"body": [
+					"おそれがある disambungkan pada bentuk kamus kata kerja (上陸するおそれがある) atau pada kata nama dengan の (絶滅のおそれがある). Perkara yang mungkin berlaku itu sentiasa tidak diingini: bencana, kesan sampingan, kerosakan, kepupusan. Nadanya objektif dan formal, seperti dalam amaran cuaca, label ubat dan laporan. おそれ ditulis 恐れ atau 虞 dalam sesetengah teks; tulisan kana lazim digunakan.",
+					"Contoh perbandingan menggunakan かもしれない, iaitu “mungkin” yang neutral dalam bahasa harian (明日は晴れるかもしれないね). Oleh sebab hasilnya di situ baik dan nadanya santai, おそれがある adalah salah. Amaran tentang masa depan menggunakan bentuk kamus; bentuk た hanya muncul untuk sesuatu yang mungkin sudah berlaku, seperti dalam laporan berita (情報が流出したおそれがある). Kesilapan biasa ialah menggunakannya untuk sesuatu yang menyenangkan: おそれがある sentiasa merujuk kepada kejadian buruk, sama seperti “dikhuatiri” dalam berita bahasa Melayu."
+				],
+				"examples": [
+					{
+						"id": "n2-osoregaaru-1",
+						"text": "台風が上陸するおそれがあります。",
+						"reading": "たいふうがじょうりくするおそれがあります。",
+						"translation": "Taufan itu dikhuatiri akan melanda daratan.",
+						"focus": "おそれ",
+						"distractors": [
+							"つもり",
+							"ところ",
+							"ため"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-osoregaaru-2",
+						"text": "この薬は眠くなるおそれがあるので、運転しないでください。",
+						"reading": "このくすりはねむくなるおそれがあるので、うんてんしないでください。",
+						"translation": "Ubat ini berisiko menyebabkan rasa mengantuk, jadi jangan memandu.",
+						"focus": "おそれがある",
+						"distractors": [
+							"わけがない",
+							"はずがない",
+							"ものがある"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-osoregaaru-3",
+						"text": "このままでは、絶滅のおそれがある動物もいる。",
+						"reading": "このままでは、ぜつめつのおそれがあるどうぶつもいる。",
+						"translation": "Jika keadaan ini berterusan, ada haiwan yang berisiko pupus.",
+						"focus": "絶滅の",
+						"distractors": [
+							"絶滅な",
+							"絶滅が",
+							"絶滅で"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-osoregaaru-4",
+						"text": "大雨で川があふれるおそれがある。",
+						"reading": "おおあめでかわがあふれるおそれがある。",
+						"translation": "Sungai dikhuatiri akan melimpah akibat hujan lebat.",
+						"focus": "あふれる",
+						"distractors": [
+							"あふれ",
+							"あふれて",
+							"あふれよう"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-osoregaaru-5",
+						"text": "個人情報が外部に漏れるおそれはありません。",
+						"reading": "こじんじょうほうががいぶにもれるおそれはありません。",
+						"translation": "Tiada risiko maklumat peribadi akan bocor kepada pihak luar.",
+						"focus": "おそれは",
+						"distractors": [
+							"おそれを",
+							"おそれで",
+							"おそれに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-osoregaaru-6",
+						"text": "明日は晴れるかもしれないね。",
+						"reading": "あしたははれるかもしれないね。",
+						"translation": "Esok mungkin cerah, kan?",
+						"focus": "かもしれない",
+						"distractors": [
+							"おそれがある",
+							"かねない",
+							"はずがある"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "かぎり (as long as, as far as)",
+			"lesson": {
+				"id": "n2-kagiri",
+				"level": "n2",
+				"title": "かぎり: selagi, setakat, seberapa … yang boleh",
+				"summary": "V-kamus / V-ている / V-ない + かぎり menetapkan syarat atau batas: “selagi A benar”, “setakat A”, “melainkan A”.",
+				"pattern": [
+					"V-kamus / V-ている + かぎり",
+					"V-ない + かぎり (selagi tidak, melainkan)",
+					"N + である + かぎり"
+				],
+				"body": [
+					"かぎり (限り) menandakan batas yang di dalamnya klausa utama adalah benar. Dengan keadaan yang berterusan, maksudnya “selagi”: 生きているかぎり, 社員である限り. Dengan bentuk negatif, maksudnya “selagi tidak, melainkan”: 雨が降らないかぎり、試合は行われます. Dengan kata kerja yang bermaksud tahu atau lihat, maksudnya “setakat”: 私の知るかぎり (perhatikan の yang menggantikan が dalam frasa tetap ini). できるかぎり bermaksud “seberapa yang boleh, sedaya upaya”.",
+					"Contoh perbandingan menggunakan うちに, “sementara masih begitu, sebelum keadaan berubah” (若いうちに). うちに menggesa supaya bertindak dalam tempoh yang akan berakhir; かぎり menyatakan syarat yang mengekalkan kebenaran klausa utama. Kata kerja yang bermaksud tahu menggunakan bentuk kamus (知るかぎり), manakala kata kerja melihat dan mendengar sering menggunakan bentuk た (私が見たかぎり). Kesilapan biasa ialah menggunakan うちに untuk syarat yang tidak dilihat sebagai akan berakhir: 生きているうちに bermaksud “sebelum saya mati”, bukan “selagi saya hidup”."
+				],
+				"examples": [
+					{
+						"id": "n2-kagiri-1",
+						"text": "私の知るかぎり、彼はうそをつく人ではない。",
+						"reading": "わたしのしるかぎり、かれはうそをつくひとではない。",
+						"translation": "Setakat yang saya tahu, dia bukan jenis orang yang suka berbohong.",
+						"focus": "知る",
+						"distractors": [
+							"知って",
+							"知ろう",
+							"知れ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kagiri-2",
+						"text": "雨が降らないかぎり、試合は行われます。",
+						"reading": "あめがふらないかぎり、しあいはおこなわれます。",
+						"translation": "Selagi hujan tidak turun, perlawanan akan diadakan.",
+						"focus": "かぎり",
+						"distractors": [
+							"あまり",
+							"ばかりに",
+							"くせに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kagiri-3",
+						"text": "生きているかぎり、このご恩は忘れません。",
+						"reading": "いきているかぎり、このごおんはわすれません。",
+						"translation": "Selagi saya hidup, saya tidak akan melupakan jasa baik ini.",
+						"focus": "ている",
+						"distractors": [
+							"てある",
+							"ておく",
+							"てしまう"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kagiri-4",
+						"text": "できるかぎり早くお返事します。",
+						"reading": "できるかぎりはやくおへんじします。",
+						"translation": "Saya akan membalas secepat yang boleh.",
+						"focus": "かぎり",
+						"distractors": [
+							"までに",
+							"うえ",
+							"すえ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kagiri-5",
+						"text": "社員である限り、規則は守らなければならない。",
+						"reading": "しゃいんであるかぎり、きそくはまもらなければならない。",
+						"translation": "Selagi anda pekerja syarikat, anda mesti mematuhi peraturan.",
+						"focus": "である",
+						"distractors": [
+							"な",
+							"の",
+							"に"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kagiri-6",
+						"text": "明るいうちに、家に帰りましょう。",
+						"reading": "あかるいうちに、いえにかえりましょう。",
+						"translation": "Mari kita pulang sementara hari masih cerah.",
+						"focus": "うちに",
+						"distractors": [
+							"までに",
+							"ところに",
+							"とたんに"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "かねない (could well, might)",
+			"lesson": {
+				"id": "n2-kanenai",
+				"level": "n2",
+				"title": "かねない: boleh jadi, tidak mustahil (sesuatu yang buruk)",
+				"summary": "Pangkal V-ます + かねない menyatakan bahawa hasil yang buruk mudah sahaja berlaku; ia menyampaikan kebimbangan atau amaran penutur.",
+				"pattern": [
+					"pangkal V-ます + かねない"
+				],
+				"body": [
+					"かねない disambungkan pada pangkal ます (起こしかねない, 招きかねない, なりかねない). Walaupun akhirannya berbentuk negatif, maksudnya positif: “besar kemungkinan, tidak mustahil”. Hasilnya sentiasa buruk, dan ayatnya sering menyebut punca: そんな運転をしたら, 無理をすると, このままでは. Pola ini digunakan dalam pertuturan dan tulisan.",
+					"Contoh perbandingan menggunakan おそれがある, yang disambungkan pada bentuk kamus atau Nの (津波のおそれがあります) dan kedengaran objektif seperti amaran rasmi; かねない lebih menyerupai penilaian peribadi tentang tindakan yang berisiko. Jangan kelirukan かねない dengan かねる (“tidak dapat, tidak sanggup”), iaitu pelajaran seterusnya: 誤解を招きかねる adalah salah. Kesilapan biasa ialah menyambungkan かねない pada bentuk kamus (起こすかねない)."
+				],
+				"examples": [
+					{
+						"id": "n2-kanenai-1",
+						"text": "そんな運転をしたら、事故を起こしかねない。",
+						"reading": "そんなうんてんをしたら、じこをおこしかねない。",
+						"translation": "Kalau memandu begitu, tidak mustahil akan berlaku kemalangan.",
+						"focus": "かねない",
+						"distractors": [
+							"かねる",
+							"っこない",
+							"ようがない"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kanenai-2",
+						"text": "彼の一言が誤解を招きかねない。",
+						"reading": "かれのひとことがごかいをまねきかねない。",
+						"translation": "Kata-katanya itu boleh sahaja menimbulkan salah faham.",
+						"focus": "招き",
+						"distractors": [
+							"招く",
+							"招いて",
+							"招か"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kanenai-3",
+						"text": "無理をすると、体を壊しかねないよ。",
+						"reading": "むりをすると、からだをこわしかねないよ。",
+						"translation": "Kalau terlalu memaksa diri, nanti boleh rosak kesihatan.",
+						"focus": "壊しかねない",
+						"distractors": [
+							"壊すかねない",
+							"壊しかねる",
+							"壊れっこない"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kanenai-4",
+						"text": "小さなミスが大きな問題になりかねない。",
+						"reading": "ちいさなミスがおおきなもんだいになりかねない。",
+						"translation": "Kesilapan kecil boleh sahaja menjadi masalah besar.",
+						"focus": "なりかねない",
+						"distractors": [
+							"なるおそれだ",
+							"なりかねる",
+							"なるかねない"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kanenai-5",
+						"text": "このままでは、会社が倒産しかねない。",
+						"reading": "このままでは、かいしゃがとうさんしかねない。",
+						"translation": "Kalau keadaan ini berterusan, tidak mustahil syarikat akan muflis.",
+						"focus": "倒産し",
+						"distractors": [
+							"倒産する",
+							"倒産して",
+							"倒産しよう"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kanenai-6",
+						"text": "地震による津波のおそれがあります。",
+						"reading": "じしんによるつなみのおそれがあります。",
+						"translation": "Ada risiko tsunami akibat gempa bumi.",
+						"focus": "おそれ",
+						"distractors": [
+							"かね",
+							"はず",
+							"つもり"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"かねない"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "かねる (cannot, find it hard to)",
+			"lesson": {
+				"id": "n2-kaneru",
+				"level": "n2",
+				"title": "かねる: tidak dapat, tidak sanggup, menolak dengan sopan",
+				"summary": "Pangkal V-ます + かねる menyatakan bahawa seseorang tidak dapat melakukan sesuatu atas sebab kedudukan, perasaan atau prinsip; かねます ialah penolakan sopan dalam bahasa perkhidmatan.",
+				"pattern": [
+					"pangkal V-ます + かねる / かねます",
+					"見るに見かねて (tidak sanggup melihat sahaja)"
+				],
+				"body": [
+					"かねる disambungkan pada pangkal ます: お答えしかねます, 納得しかねる, 決めかねている. Maksudnya bukan tiada kebolehan, tetapi keberatan atau kesukaran: penutur mahu melakukannya tetapi tidak dapat, kerana peraturan, perasaan atau pilihan yang sukar. Di kedai dan pejabat, お〜しかねます ialah cara yang lembut dan sopan untuk menolak permintaan pelanggan. Frasa tetap 見るに見かねて bermaksud “tidak sanggup berdiam diri dan melihat sahaja”.",
+					"Contoh perbandingan menggunakan かねない, yang rupanya serupa tetapi maksudnya jauh berbeza: “boleh jadi berlaku” (病気につながりかねない). かねる ialah “tidak dapat”, かねない ialah “boleh jadi”. Bentuk ini mengelirukan kerana かねる yang tiada ない diterjemahkan dengan “tidak”, manakala かねない diterjemahkan tanpa “tidak”. Kesilapan biasa ialah menggunakan かねる untuk ketidakmampuan fizikal, seperti 重くて持ちかねる; untuk maksud itu gunakan 持てない."
+				],
+				"examples": [
+					{
+						"id": "n2-kaneru-1",
+						"text": "申し訳ありませんが、そのご要望にはお応えしかねます。",
+						"reading": "もうしわけありませんが、そのごようぼうにはおこたえしかねます。",
+						"translation": "Kami memohon maaf, tetapi kami tidak dapat memenuhi permintaan tersebut.",
+						"focus": "かねます",
+						"distractors": [
+							"かねません",
+							"がちです",
+							"っこないです"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kaneru-2",
+						"text": "個人情報なので、電話ではお教えしかねます。",
+						"reading": "こじんじょうほうなので、でんわではおおしえしかねます。",
+						"translation": "Oleh sebab ini maklumat peribadi, kami tidak dapat memberitahunya melalui telefon.",
+						"focus": "お教えし",
+						"distractors": [
+							"お教え",
+							"お教えて",
+							"お教えする"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kaneru-3",
+						"text": "彼の態度には、納得しかねる点がある。",
+						"reading": "かれのたいどには、なっとくしかねるてんがある。",
+						"translation": "Ada perkara tentang sikapnya yang sukar saya terima.",
+						"focus": "かねる",
+						"distractors": [
+							"かねない",
+							"っこない",
+							"ようとする"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kaneru-4",
+						"text": "見るに見かねて、手を貸した。",
+						"reading": "みるにみかねて、てをかした。",
+						"translation": "Kerana tidak sanggup melihat sahaja, saya menghulurkan bantuan.",
+						"focus": "見かねて",
+						"distractors": [
+							"見かねなくて",
+							"見かねずに",
+							"見かけて"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kaneru-5",
+						"text": "決めかねているなら、もう少し待ちましょう。",
+						"reading": "きめかねているなら、もうすこしまちましょう。",
+						"translation": "Kalau masih sukar membuat keputusan, mari kita tunggu sebentar lagi.",
+						"focus": "決めかねて",
+						"distractors": [
+							"決めかねなくて",
+							"決めかねないで",
+							"決めっこなくて"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kaneru-6",
+						"text": "甘いものの食べすぎは、病気につながりかねない。",
+						"reading": "あまいもののたべすぎは、びょうきにつながりかねない。",
+						"translation": "Terlalu banyak makan makanan manis boleh sahaja membawa kepada penyakit.",
+						"focus": "かねない",
+						"distractors": [
+							"かねる",
+							"かねます",
+							"がたい"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"かねる"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "からこそ (precisely because)",
+			"lesson": {
+				"id": "n2-karakoso",
+				"level": "n2",
+				"title": "からこそ: justeru kerana",
+				"summary": "Bentuk biasa + からこそ menegaskan bahawa sebab inilah, dan bukan sebab lain, yang menjadikan sesuatu begitu; ia sering bertentangan dengan jangkaan orang.",
+				"pattern": [
+					"bentuk biasa + からこそ",
+					"N / な-A + だ + からこそ"
+				],
+				"body": [
+					"からこそ ialah から (kerana) dengan こそ (inilah, bukan yang lain). Ia disambungkan pada bentuk biasa; kata nama dan kata adjektif な memerlukan だ (健康だからこそ). Ayatnya sering berakhir dengan のだ atau んだ, dan sebabnya sering mengejutkan: seseorang bertegas kerana mengambil berat, kegagalan mengajar kita banyak perkara. Dalam gaya biasa, からこそ tidak digunakan selepas bentuk sopan ます; kekalkan bahagian pertama dalam bentuk biasa.",
+					"Contoh perbandingan menggunakan こそ sahaja selepas kata nama (忙しいときこそ): ia menonjolkan satu masa atau perkara, “waktu inilah”, hampir seperti -lah pada “inilah” dalam bahasa Melayu. Kesilapan biasa ialah menggunakan からこそ untuk sebab biasa tanpa penegasan, seperti 雨だからこそ傘を持っていく; から sahaja sudah memadai di situ. Jangan kelirukan からこそ dengan からには, yang memerlukan tekad atau kewajipan dalam klausa utama."
+				],
+				"examples": [
+					{
+						"id": "n2-karakoso-1",
+						"text": "君のことを思うからこそ、厳しく言うんだ。",
+						"reading": "きみのことをおもうからこそ、きびしくいうんだ。",
+						"translation": "Justeru kerana saya mengambil berat tentang kamu, saya bercakap dengan tegas.",
+						"focus": "からこそ",
+						"distractors": [
+							"くせに",
+							"ものの",
+							"わりに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-karakoso-2",
+						"text": "失敗したからこそ、学べたことも多い。",
+						"reading": "しっぱいしたからこそ、まなべたこともおおい。",
+						"translation": "Justeru kerana pernah gagal, banyak perkara yang dapat saya pelajari.",
+						"focus": "こそ",
+						"distractors": [
+							"さえ",
+							"しか",
+							"まで"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-karakoso-3",
+						"text": "健康だからこそ、毎日働ける。",
+						"reading": "けんこうだからこそ、まいにちはたらける。",
+						"translation": "Justeru kerana sihat, saya dapat bekerja setiap hari.",
+						"focus": "健康だからこそ",
+						"distractors": [
+							"健康なからこそ",
+							"健康のからこそ",
+							"健康でからこそ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-karakoso-4",
+						"text": "苦しい時期があったからこそ、今の幸せがある。",
+						"reading": "くるしいじきがあったからこそ、いまのしあわせがある。",
+						"translation": "Justeru kerana pernah melalui masa yang sukar, wujudlah kebahagiaan hari ini.",
+						"focus": "からこそ",
+						"distractors": [
+							"からには",
+							"からといって",
+							"からして"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-karakoso-5",
+						"text": "信じているからこそ、彼に任せたのです。",
+						"reading": "しんじているからこそ、かれにまかせたのです。",
+						"translation": "Justeru kerana saya mempercayainya, saya menyerahkan hal itu kepadanya.",
+						"focus": "信じている",
+						"distractors": [
+							"信じて",
+							"信じよう",
+							"信じれば"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-karakoso-6",
+						"text": "忙しいときこそ、休みが必要だ。",
+						"reading": "いそがしいときこそ、やすみがひつようだ。",
+						"translation": "Waktu sibuklah kita memerlukan rehat.",
+						"focus": "こそ",
+						"distractors": [
+							"しか",
+							"を",
+							"まで"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"からこそ"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "からといって (just because … does not mean)",
+			"lesson": {
+				"id": "n2-karatoitte",
+				"level": "n2",
+				"title": "からといって: hanya kerana … tidak bermakna",
+				"summary": "Bentuk biasa + からといって, diikuti bentuk negatif, menyatakan bahawa suatu sebab tidak mewajarkan kesimpulan yang mungkin dibuat daripadanya.",
+				"pattern": [
+					"bentuk biasa + からといって + bentuk negatif",
+					"bentuk biasa + からって (santai)"
+				],
+				"body": [
+					"からといって disambungkan pada bentuk biasa; kata nama dan kata adjektif な memerlukan だ (日本人だからといって). Bahagian kedua menafikan kesimpulan yang dijangka, selalunya dengan とは限らない, わけではない, ことはない atau larangan (てはいけない, のはよくない). Dalam pertuturan santai, ia dipendekkan menjadi からって.",
+					"Contoh perbandingan menggunakan ても, yang mengakui suatu syarat (安くても、要らないものは買わない: walaupun murah). からといって pula berkenaan dengan sebab yang dijadikan sandaran oleh seseorang, dan menyatakan bahawa sebab itu tidak mencukupi. Kesilapan biasa ialah mengakhiri ayat dengan kesimpulan positif (高いからといって品質がいい): からといって memerlukan penafian dalam klausa utama. Dalam bahasa Melayu penafian itu sering dinyatakan dengan “tidak bermakna” atau “tidak semestinya”."
+				],
+				"examples": [
+					{
+						"id": "n2-karatoitte-1",
+						"text": "高いからといって、品質がいいとは限らない。",
+						"reading": "たかいからといって、ひんしつがいいとはかぎらない。",
+						"translation": "Hanya kerana sesuatu itu mahal, mutunya tidak semestinya baik.",
+						"focus": "からといって",
+						"distractors": [
+							"からこそ",
+							"からには",
+							"ことから"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-karatoitte-2",
+						"text": "日本人だからといって、敬語が完璧なわけではない。",
+						"reading": "にほんじんだからといって、けいごがかんぺきなわけではない。",
+						"translation": "Hanya kerana seseorang itu orang Jepun, tidak bermakna bahasa hormatnya sempurna.",
+						"focus": "わけではない",
+						"distractors": [
+							"わけだ",
+							"はずだ",
+							"ことだ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-karatoitte-3",
+						"text": "一度失敗したからといって、あきらめることはない。",
+						"reading": "いちどしっぱいしたからといって、あきらめることはない。",
+						"translation": "Tidak perlu berputus asa hanya kerana gagal sekali.",
+						"focus": "ことはない",
+						"distractors": [
+							"ことにする",
+							"ことになる",
+							"ことがある"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-karatoitte-4",
+						"text": "好きだからって、毎日食べるのはよくないよ。",
+						"reading": "すきだからって、まいにちたべるのはよくないよ。",
+						"translation": "Hanya kerana suka, tak elok makan benda itu setiap hari.",
+						"focus": "からって",
+						"distractors": [
+							"からで",
+							"からには",
+							"からも"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-karatoitte-5",
+						"text": "暇だからといって、遊んでばかりいてはいけない。",
+						"reading": "ひまだからといって、あそんでばかりいてはいけない。",
+						"translation": "Hanya kerana ada masa lapang, tidak boleh asyik bermain sahaja.",
+						"focus": "といって",
+						"distractors": [
+							"とって",
+							"でも",
+							"として"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-karatoitte-6",
+						"text": "安くても、要らないものは買わない。",
+						"reading": "やすくても、いらないものはかわない。",
+						"translation": "Walaupun murah, saya tidak membeli barang yang tidak diperlukan.",
+						"focus": "ても",
+						"distractors": [
+							"ので",
+							"から",
+							"たら"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"からといって"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "気味 / がち (slightly, tending to)",
+			"lesson": {
+				"id": "n2-gimi-gachi",
+				"level": "n2",
+				"title": "気味 dan がち: rasa sedikit, cenderung untuk",
+				"summary": "N / pangkal V-ます + 気味 menyatakan bahawa suatu keadaan terasa sedikit pada masa ini; N / pangkal V-ます + がち menyatakan bahawa sesuatu cenderung kerap berlaku, biasanya yang tidak baik.",
+				"pattern": [
+					"N / pangkal V-ます + 気味(だ / の / な)",
+					"N / pangkal V-ます + がち(だ / の / な)"
+				],
+				"body": [
+					"気味 (ぎみ) bermaksud “ada sedikit tanda” suatu keadaan yang disedari oleh penutur sekarang: 風邪気味, 疲れ気味, 太り気味. Ia berfungsi seperti kata nama: 気味だ, 気味の人, 風邪気味なので. がち bermaksud “mudah, cenderung”: sesuatu berlaku dengan kerap atau mudah, dan biasanya tidak diingini: 休みがち, 忘れがち, 運動不足になりがち, 曇りがちの天気. がちな / がちの kedua-duanya boleh hadir di hadapan kata nama, dan がちに berfungsi sebagai adverba (遠慮がちに).",
+					"Perbezaannya: 気味 berkenaan dengan tahap keadaan sekarang, がち berkenaan dengan kekerapan atau kecenderungan. Contoh perbandingan menggunakan っぽい (忘れっぽい性格), yang menggambarkan sifat khas seseorang dan disambungkan pada beberapa pangkal kata kerja dan kata nama; 忘れがち menyatakan bahawa hal itu kerap berlaku, 忘れっぽい menyatakan bahawa memang begitulah sifat orang itu. Kesilapan biasa ialah menyambungkan がち pada bentuk kamus (なるがち): gunakan pangkal ます."
+				],
+				"examples": [
+					{
+						"id": "n2-gimi-gachi-1",
+						"text": "最近、少し疲れ気味だ。",
+						"reading": "さいきん、すこしつかれぎみだ。",
+						"translation": "Kebelakangan ini saya rasa letih sedikit.",
+						"focus": "気味",
+						"distractors": [
+							"っぽさ",
+							"ぶり",
+							"ほど"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-gimi-gachi-2",
+						"text": "風邪気味なので、今日は早く寝ます。",
+						"reading": "かぜぎみなので、きょうははやくねます。",
+						"translation": "Saya rasa macam hendak selesema, jadi hari ini saya akan tidur awal.",
+						"focus": "気味な",
+						"distractors": [
+							"気味の",
+							"っぽいな",
+							"気味だ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-gimi-gachi-3",
+						"text": "彼は学校を休みがちだ。",
+						"reading": "かれはがっこうをやすみがちだ。",
+						"translation": "Dia kerap tidak hadir ke sekolah.",
+						"focus": "がち",
+						"distractors": [
+							"きり",
+							"っぽい",
+							"次第"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-gimi-gachi-4",
+						"text": "冬は運動不足になりがちです。",
+						"reading": "ふゆはうんどうぶそくになりがちです。",
+						"translation": "Pada musim sejuk, kita cenderung kurang bersenam.",
+						"focus": "なりがち",
+						"distractors": [
+							"なるがち",
+							"なってがち",
+							"なりきり"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-gimi-gachi-5",
+						"text": "曇りがちの天気が続いている。",
+						"reading": "くもりがちのてんきがつづいている。",
+						"translation": "Cuaca yang kerap mendung masih berterusan.",
+						"focus": "がちの",
+						"distractors": [
+							"がちだ",
+							"っぽいの",
+							"がちで"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-gimi-gachi-6",
+						"text": "あの子は遠慮がちに話した。",
+						"reading": "あのこはえんりょがちにはなした。",
+						"translation": "Budak itu bercakap dengan agak segan.",
+						"focus": "がちに",
+						"distractors": [
+							"がちな",
+							"気味だ",
+							"がちの"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-gimi-gachi-7",
+						"text": "彼は忘れっぽい性格だ。",
+						"reading": "かれはわすれっぽいせいかくだ。",
+						"translation": "Dia memang jenis yang pelupa.",
+						"focus": "っぽい",
+						"distractors": [
+							"気味な",
+							"らしい",
+							"ような"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"気味",
+					"がち"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "きり / っきり (only, since, all alone)",
+			"lesson": {
+				"id": "n2-kiri",
+				"level": "n2",
+				"title": "きり dan っきり: hanya, sejak itu terus, tiada lagi selepas itu",
+				"summary": "V-たきり menyatakan bahawa selepas suatu perbuatan, tiada apa-apa lagi yang berlaku; N + きり / っきり bermaksud “hanya, sahaja” (二人きり, 一度っきり).",
+				"pattern": [
+					"V-た + きり (sejak itu, dan tiada apa-apa lagi)",
+					"N + きり / っきり (hanya)"
+				],
+				"body": [
+					"Selepas bentuk た, きり bermaksud perbuatan itu berlaku dan kemudian keadaannya tidak berubah lagi: 会ったきり連絡を取っていない (saya berjumpa dengannya dan setakat itu sahaja), 出かけたきりまだ帰ってこない. Klausa kedua biasanya negatif atau menggambarkan keadaan yang tidak berubah. 寝たきり ialah perkataan tetap untuk “terlantar di katil”. Selepas bilangan dan beberapa kata nama, きり bermaksud “hanya”: 二人きり, 一度きり; っきり ialah bentuk pertuturan yang lebih tegas (一度っきり).",
+					"Contoh perbandingan menggunakan まま, yang menyatakan bahawa suatu keadaan dibiarkan begitu semasa perkara lain berlaku (窓を開けたまま寝てしまった). まま menumpukan keadaan yang tidak berubah semasa perbuatan lain; たきり menegaskan bahawa tiada apa-apa yang menyusul. Kesilapan biasa ialah menggunakan きり dengan bentuk kamus (出かけるきり): dalam maksud “sejak”, ia sentiasa memerlukan bentuk た."
+				],
+				"examples": [
+					{
+						"id": "n2-kiri-1",
+						"text": "彼とは去年会ったきり、連絡を取っていない。",
+						"reading": "かれとはきょねんあったきり、れんらくをとっていない。",
+						"translation": "Kali terakhir saya berjumpa dengannya ialah tahun lepas, dan sejak itu kami tidak berhubung lagi.",
+						"focus": "きり",
+						"distractors": [
+							"ばかり",
+							"うちに",
+							"ほど"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kiri-2",
+						"text": "父は朝出かけたきり、まだ帰ってこない。",
+						"reading": "ちちはあさでかけたきり、まだかえってこない。",
+						"translation": "Ayah keluar pagi tadi dan sampai sekarang belum pulang.",
+						"focus": "出かけた",
+						"distractors": [
+							"出かける",
+							"出かけて",
+							"出かけない"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kiri-3",
+						"text": "部屋で二人きりになった。",
+						"reading": "へやでふたりきりになった。",
+						"translation": "Kami tinggal berdua sahaja di dalam bilik.",
+						"focus": "きり",
+						"distractors": [
+							"しか",
+							"さえ",
+							"こそ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kiri-4",
+						"text": "一度っきりの人生だから、楽しもう。",
+						"reading": "いちどっきりのじんせいだから、たのしもう。",
+						"translation": "Hidup ini hanya sekali, jadi mari kita nikmatinya.",
+						"focus": "っきり",
+						"distractors": [
+							"っぽい",
+							"しか",
+							"ばかり"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kiri-5",
+						"text": "祖母は寝たきりの生活を送っている。",
+						"reading": "そぼはねたきりのせいかつをおくっている。",
+						"translation": "Nenek saya hidup terlantar di katil.",
+						"focus": "寝たきり",
+						"distractors": [
+							"寝るきり",
+							"寝てきり",
+							"寝ないきり"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kiri-6",
+						"text": "窓を開けたまま、寝てしまった。",
+						"reading": "まどをあけたまま、ねてしまった。",
+						"translation": "Saya tertidur dengan tingkap terbuka.",
+						"focus": "まま",
+						"distractors": [
+							"ほど",
+							"うえ",
+							"すえ"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"きり",
+					"っきり"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "ことから (from the fact that)",
+			"lesson": {
+				"id": "n2-kotokara",
+				"level": "n2",
+				"title": "ことから: berdasarkan fakta bahawa, oleh sebab itulah",
+				"summary": "Bentuk biasa + ことから memberikan fakta sebagai asas bagi suatu kesimpulan, penilaian atau asal usul nama.",
+				"pattern": [
+					"bentuk biasa + ことから",
+					"な-A + な / である + ことから",
+					"N + である + ことから"
+				],
+				"body": [
+					"ことから disambungkan pada bentuk biasa; kata adjektif な memerlukan な atau である, kata nama memerlukan である. Pola ini bersifat bahasa tulisan dan penerangan, dengan tiga kegunaan yang lazim: petunjuk yang membawa kepada kesimpulan (道路がぬれていることから、雨が降ったとわかる), asal usul nama (〜ことから、〜と呼ばれている / その名がついた), dan punca dalam laporan (目撃者が多かったことから、事件はすぐに解決した).",
+					"Contoh perbandingan menggunakan ことだから selepas orang (真面目な彼のことだから): “memandangkan memang begitulah orangnya”. Ia disambungkan pada N + の, bukan pada klausa, dan meramalkan tingkah laku berdasarkan sifat seseorang. Kesilapan biasa ialah menggunakan ことから untuk sebab peribadi dalam kehidupan harian (お腹がすいたことから、ご飯を食べた); gunakan から atau ので untuk itu."
+				],
+				"examples": [
+					{
+						"id": "n2-kotokara-1",
+						"text": "道路がぬれていることから、夜中に雨が降ったとわかる。",
+						"reading": "どうろがぬれていることから、よなかにあめがふったとわかる。",
+						"translation": "Berdasarkan jalan yang basah, kita tahu bahawa hujan turun pada waktu malam.",
+						"focus": "ことから",
+						"distractors": [
+							"ことには",
+							"ものから",
+							"ことに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kotokara-2",
+						"text": "富士山が見えることから、この坂は富士見坂と呼ばれている。",
+						"reading": "ふじさんがみえることから、このさかはふじみざかとよばれている。",
+						"translation": "Oleh sebab Gunung Fuji dapat dilihat dari situ, cerun ini dipanggil Fujimi-zaka.",
+						"focus": "見えることから",
+						"distractors": [
+							"見えることに",
+							"見えるところに",
+							"見えることなく"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kotokara-3",
+						"text": "形が星に似ていることから、その名がついた。",
+						"reading": "かたちがほしににていることから、そのながついた。",
+						"translation": "Nama itu diberikan kerana bentuknya menyerupai bintang.",
+						"focus": "似ている",
+						"distractors": [
+							"似ていて",
+							"似ようと",
+							"似させ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kotokara-4",
+						"text": "目撃者が多かったことから、事件はすぐに解決した。",
+						"reading": "もくげきしゃがおおかったことから、じけんはすぐにかいけつした。",
+						"translation": "Oleh sebab terdapat ramai saksi, kes itu selesai dengan cepat.",
+						"focus": "多かった",
+						"distractors": [
+							"多くて",
+							"多かろう",
+							"多く"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kotokara-5",
+						"text": "漢字が読めないことから、誤解が生まれた。",
+						"reading": "かんじがよめないことから、ごかいがうまれた。",
+						"translation": "Salah faham itu timbul daripada ketidakmampuan membaca kanji.",
+						"focus": "ことから",
+						"distractors": [
+							"ことなく",
+							"ことだから",
+							"ことに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kotokara-6",
+						"text": "真面目な彼のことだから、遅れずに来るだろう。",
+						"reading": "まじめなかれのことだから、おくれずにくるだろう。",
+						"translation": "Dia memang orang yang bersungguh-sungguh, jadi tentu dia akan datang tepat pada waktunya.",
+						"focus": "ことだから",
+						"distractors": [
+							"ことから",
+							"ことに",
+							"ことなく"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ことから"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "ことだ (you should, the best thing is)",
+			"lesson": {
+				"id": "n2-kotoda",
+				"level": "n2",
+				"title": "ことだ: sebaiknya, yang patut dilakukan ialah",
+				"summary": "V-kamus / V-ない + ことだ memberikan nasihat secara langsung: “yang patut dilakukan ialah”, “sebaiknya (jangan)”. Ia ditujukan kepada orang yang setara atau lebih rendah kedudukannya.",
+				"pattern": [
+					"V-kamus + ことだ",
+					"V-ない + ことだ"
+				],
+				"body": [
+					"ことだ disambungkan pada bentuk kamus (練習することだ) atau bentuk ない (無理をしないことだ). Berdasarkan pengalaman atau kewibawaan, ia menyatakan apa yang patut dilakukan oleh pendengar untuk mencapai matlamat atau mengelakkan masalah. Syarat sering disebut dahulu: 上手になりたければ, 合格したいなら, 風邪のときは. ことです ialah bentuk sopan, dan ことだね / ことだよ melembutkannya dalam perbualan. Oleh sebab bunyinya seperti orang yang lebih senior memberikan nasihat, jangan gunakannya kepada guru atau ketua.",
+					"Contoh perbandingan menggunakan ことにした, yang melaporkan keputusan yang dibuat oleh penutur (来年から自炊することにした). Kedua-duanya bermula dengan こと, tetapi ことだ ialah nasihat kepada orang lain, manakala ことにする ialah pilihan sendiri. Kesilapan biasa ialah menggunakan bentuk た (固めたことです): nasihat memandang ke hadapan, jadi gunakan bentuk kamus atau bentuk ない."
+				],
+				"examples": [
+					{
+						"id": "n2-kotoda-1",
+						"text": "上手になりたければ、毎日練習することだ。",
+						"reading": "じょうずになりたければ、まいにちれんしゅうすることだ。",
+						"translation": "Kalau mahu jadi mahir, sebaiknya berlatihlah setiap hari.",
+						"focus": "ことだ",
+						"distractors": [
+							"ことか",
+							"ものか",
+							"ことから"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kotoda-2",
+						"text": "風邪のときは、無理をしないことだ。",
+						"reading": "かぜのときは、むりをしないことだ。",
+						"translation": "Semasa selesema, sebaiknya jangan memaksa diri.",
+						"focus": "しない",
+						"distractors": [
+							"しなく",
+							"しないで",
+							"しよう"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kotoda-3",
+						"text": "合格したいなら、まず基礎を固めることです。",
+						"reading": "ごうかくしたいなら、まずきそをかためることです。",
+						"translation": "Kalau mahu lulus, sebaiknya kukuhkan asas dahulu.",
+						"focus": "固める",
+						"distractors": [
+							"固めた",
+							"固めて",
+							"固めろ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kotoda-4",
+						"text": "他人と比べず、自分のペースで進むことだね。",
+						"reading": "たにんとくらべず、じぶんのペースですすむことだね。",
+						"translation": "Sebaiknya jangan bandingkan diri dengan orang lain, dan majulah mengikut rentak sendiri.",
+						"focus": "ことだ",
+						"distractors": [
+							"ことか",
+							"ことに",
+							"ことから"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kotoda-5",
+						"text": "迷ったら、専門家に聞いてみることだ。",
+						"reading": "まよったら、せんもんかにきいてみることだ。",
+						"translation": "Kalau ragu-ragu, sebaiknya cuba tanya pakar.",
+						"focus": "みる",
+						"distractors": [
+							"みた",
+							"みて",
+							"み"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kotoda-6",
+						"text": "来年から自炊することにした。",
+						"reading": "らいねんからじすいすることにした。",
+						"translation": "Saya telah memutuskan untuk memasak sendiri mulai tahun depan.",
+						"focus": "ことにした",
+						"distractors": [
+							"ことがした",
+							"ことをした",
+							"ことにいた"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "ことなく (without)",
+			"lesson": {
+				"id": "n2-kotonaku",
+				"level": "n2",
+				"title": "ことなく: tanpa (sekali pun) melakukan",
+				"summary": "V-kamus + ことなく bermaksud “tanpa melakukan”; ia cara formal dalam bahasa tulisan untuk menyatakan bahawa sesuatu tidak pernah berlaku sepanjang tempoh itu.",
+				"pattern": [
+					"V-kamus + ことなく"
+				],
+				"body": [
+					"ことなく disambungkan pada bentuk kamus: 休むことなく, 相談することなく, 恐れることなく. Maksudnya sama dengan ずに atau ないで tetapi lebih formal dan sering menegaskan ketekunan: perbuatan itu tidak berlaku walaupun sekali dalam tempoh yang lama (一日も休むことなく働き続けた, 途絶えることなく受け継がれている). Ia lazim dalam tulisan, ucapan dan penceritaan.",
+					"Contoh perbandingan menggunakan ずに (傘を持たずに出かけた), iaitu “tanpa” dalam bahasa harian yang disambungkan pada pangkal ない. Untuk satu perbuatan kecil seperti terlupa payung, ことなく kedengaran berlebihan. Kesilapan biasa ialah meletakkan bentuk negatif sebelum ことなく (相談しないことなく): ことなく sudah mengandungi penafian, sama seperti “tanpa” dalam bahasa Melayu."
+				],
+				"examples": [
+					{
+						"id": "n2-kotonaku-1",
+						"text": "彼は一日も休むことなく、働き続けた。",
+						"reading": "かれはいちにちもやすむことなく、はたらきつづけた。",
+						"translation": "Dia terus bekerja tanpa berehat walau sehari pun.",
+						"focus": "ことなく",
+						"distractors": [
+							"ことから",
+							"ことに",
+							"ことだ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kotonaku-2",
+						"text": "彼女は誰にも相談することなく、会社を辞めた。",
+						"reading": "かのじょはだれにもそうだんすることなく、かいしゃをやめた。",
+						"translation": "Dia berhenti kerja tanpa berbincang dengan sesiapa pun.",
+						"focus": "相談する",
+						"distractors": [
+							"相談した",
+							"相談して",
+							"相談しない"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kotonaku-3",
+						"text": "失敗を恐れることなく、挑戦してほしい。",
+						"reading": "しっぱいをおそれることなく、ちょうせんしてほしい。",
+						"translation": "Saya mahu anda menyahut cabaran tanpa takut akan kegagalan.",
+						"focus": "なく",
+						"distractors": [
+							"ないで",
+							"ずに",
+							"なくて"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kotonaku-4",
+						"text": "列車は止まることなく、終点まで走った。",
+						"reading": "れっしゃはとまることなく、しゅうてんまではしった。",
+						"translation": "Kereta api itu bergerak hingga ke stesen terakhir tanpa berhenti.",
+						"focus": "止まる",
+						"distractors": [
+							"止まって",
+							"止まり",
+							"止まろう"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kotonaku-5",
+						"text": "この伝統は途絶えることなく、今も受け継がれている。",
+						"reading": "このでんとうはとだえることなく、いまもうけつがれている。",
+						"translation": "Tradisi ini masih diwarisi hingga kini tanpa pernah terputus.",
+						"focus": "ことなく",
+						"distractors": [
+							"ことから",
+							"ことにより",
+							"うえで"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kotonaku-6",
+						"text": "傘を持たずに出かけた。",
+						"reading": "かさをもたずにでかけた。",
+						"translation": "Saya keluar tanpa membawa payung.",
+						"focus": "ずに",
+						"distractors": [
+							"ないに",
+							"なくに",
+							"ずで"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ことなく"
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "ことに (emotion: to my regret, surprise)",
+			"lesson": {
+				"id": "n2-kotoni",
+				"level": "n2",
+				"title": "ことに: yang mengecewakan, mengejutkan, menggembirakan ialah",
+				"summary": "Kata perasaan + ことに membuka ayat dengan menyatakan perasaan penutur terhadap fakta yang menyusul: 残念なことに, うれしいことに, 驚いたことに.",
+				"pattern": [
+					"い-A + ことに",
+					"な-A + な + ことに",
+					"V-た + ことに"
+				],
+				"body": [
+					"ことに hadir selepas kata yang menyatakan perasaan: kata adjektif い dalam bentuk biasa (うれしいことに), kata adjektif な dengan な (残念なことに, 不思議なことに), dan kata kerja perasaan dalam bentuk た (驚いたことに, 困ったことに). Seluruh frasa itu terletak di awal ayat dan mewarnai fakta yang menyusul: “Malangnya, perlawanan itu dibatalkan.” Nadanya sedikit bersifat bahasa tulisan, tetapi lazim dalam penceritaan dan ucapan.",
+					"Contoh perbandingan menggunakan ことにしている, yang tiada kaitan dengan perasaan: selepas kata kerja dalam bentuk kamus, ia bermaksud tabiat yang diputuskan sendiri (毎朝走ることにしている). Kesilapan biasa ialah menggunakan ことに dengan kata kerja yang bukan kata perasaan (読んだことに) atau menggugurkan な selepas kata adjektif な (残念ことに)."
+				],
+				"examples": [
+					{
+						"id": "n2-kotoni-1",
+						"text": "残念なことに、試合は中止になった。",
+						"reading": "ざんねんなことに、しあいはちゅうしになった。",
+						"translation": "Malangnya, perlawanan itu dibatalkan.",
+						"focus": "残念な",
+						"distractors": [
+							"残念の",
+							"残念だ",
+							"残念"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kotoni-2",
+						"text": "うれしいことに、全員が合格した。",
+						"reading": "うれしいことに、ぜんいんがごうかくした。",
+						"translation": "Yang menggembirakan, semua orang lulus.",
+						"focus": "ことに",
+						"distractors": [
+							"ことから",
+							"ことなく",
+							"ことを"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kotoni-3",
+						"text": "驚いたことに、彼はもう結婚していた。",
+						"reading": "おどろいたことに、かれはもうけっこんしていた。",
+						"translation": "Yang mengejutkan, dia sudah pun berkahwin.",
+						"focus": "驚いた",
+						"distractors": [
+							"驚いて",
+							"驚き",
+							"驚かせ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kotoni-4",
+						"text": "不思議なことに、その日の記憶がまったくない。",
+						"reading": "ふしぎなことに、そのひのきおくがまったくない。",
+						"translation": "Anehnya, saya langsung tidak ingat apa-apa tentang hari itu.",
+						"focus": "ことに",
+						"distractors": [
+							"ものに",
+							"ことを",
+							"ことが"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kotoni-5",
+						"text": "困ったことに、財布を家に忘れてきた。",
+						"reading": "こまったことに、さいふをいえにわすれてきた。",
+						"translation": "Yang menyusahkan, saya tertinggal dompet di rumah.",
+						"focus": "ことに",
+						"distractors": [
+							"ことか",
+							"ことから",
+							"ことなく"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kotoni-6",
+						"text": "毎朝走ることにしている。",
+						"reading": "まいあさはしることにしている。",
+						"translation": "Saya mengamalkan tabiat berlari setiap pagi.",
+						"focus": "ことにしている",
+						"distractors": [
+							"ことをしている",
+							"ことにいる",
+							"ことでしている"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "際(に) / に際して (on the occasion of)",
+			"lesson": {
+				"id": "n2-sai-nisaishite",
+				"level": "n2",
+				"title": "際(に) dan に際して: semasa, sempena",
+				"summary": "V-kamus / V-た / Nの + 際(に) ialah “semasa” yang formal; N / V-kamus + に際して bermaksud “sempena, pada permulaan” suatu peristiwa khas.",
+				"pattern": [
+					"V-kamus / V-た / N の + 際(に / は)",
+					"N / V-kamus + に際して / に際し"
+				],
+				"body": [
+					"際 (さい) ialah kata formal untuk とき, digunakan dalam pengumuman, arahan dan urusan perniagaan: お降りの際は, 入場の際に, 引っ越しする際は. Ia mengikuti bentuk kamus atau bentuk た kata kerja, dan kata nama dengan の. に際して (dalam tulisan に際し) disambungkan terus pada kata nama atau kata kerja bentuk kamus dan menandakan peristiwa khas yang berlaku sekali, sering kali permulaan sesuatu: 帰国に際して, 開会に際し.",
+					"Contoh perbandingan menggunakan とき biasa untuk tempoh yang panjang dalam hidup (学生のとき). 際 merujuk kepada peristiwa tertentu, bukan peringkat kehidupan, dan terlalu formal untuk sembang santai. Kesilapan biasa ialah meletakkan の sebelum に際して (帰国のに際して): に際して mengikuti kata nama secara langsung."
+				],
+				"examples": [
+					{
+						"id": "n2-sai-nisaishite-1",
+						"text": "お降りの際は、足元にご注意ください。",
+						"reading": "おおりのさいは、あしもとにごちゅういください。",
+						"translation": "Sila berhati-hati dengan langkah anda semasa turun.",
+						"focus": "際",
+						"distractors": [
+							"間",
+							"うち",
+							"末"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-sai-nisaishite-2",
+						"text": "入場の際に、チケットを見せてください。",
+						"reading": "にゅうじょうのさいに、チケットをみせてください。",
+						"translation": "Sila tunjukkan tiket semasa masuk.",
+						"focus": "入場の際に",
+						"distractors": [
+							"入場な際に",
+							"入場に際に",
+							"入場の末に"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-sai-nisaishite-3",
+						"text": "帰国に際して、お世話になった方々に挨拶をした。",
+						"reading": "きこくにさいして、おせわになったかたがたにあいさつをした。",
+						"translation": "Sempena kepulangan ke tanah air, saya mengucapkan selamat tinggal kepada mereka yang telah banyak membantu saya.",
+						"focus": "に際して",
+						"distractors": [
+							"に対して",
+							"にとって",
+							"について"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-sai-nisaishite-4",
+						"text": "引っ越しする際は、役所に届けを出す必要がある。",
+						"reading": "ひっこしするさいは、やくしょにとどけをだすひつようがある。",
+						"translation": "Semasa berpindah rumah, anda perlu menyerahkan borang pemberitahuan kepada pejabat kerajaan tempatan.",
+						"focus": "する",
+						"distractors": [
+							"して",
+							"しよう",
+							"すれ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-sai-nisaishite-5",
+						"text": "開会に際し、一言ご挨拶申し上げます。",
+						"reading": "かいかいにさいし、ひとことごあいさつもうしあげます。",
+						"translation": "Sempena pembukaan majlis ini, izinkan saya menyampaikan sepatah dua kata.",
+						"focus": "に際し",
+						"distractors": [
+							"にとって",
+							"によって",
+							"に反し"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-sai-nisaishite-6",
+						"text": "学生のとき、毎日自転車で通学した。",
+						"reading": "がくせいのとき、まいにちじてんしゃでつうがくした。",
+						"translation": "Semasa saya masih pelajar, saya berbasikal ke sekolah setiap hari.",
+						"focus": "とき",
+						"distractors": [
+							"際",
+							"際して",
+							"最中"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"際",
+					"に際して"
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "次第 (as soon as)",
+			"lesson": {
+				"id": "n2-shidai-assoonas",
+				"level": "n2",
+				"title": "次第: sebaik sahaja",
+				"summary": "Pangkal V-ます / N + 次第 bermaksud “sebaik sahaja A berlaku, B akan dilakukan”; ia formal dan merujuk kepada masa depan.",
+				"pattern": [
+					"pangkal V-ます + 次第",
+					"N (kata nama perbuatan) + 次第"
+				],
+				"body": [
+					"次第 (しだい) disambungkan pada pangkal ます (でき次第, 分かり次第, やみ次第) atau pada kata nama perbuatan (入荷次第, 到着次第). Bahagian kedua ialah tindakan yang dirancang, janji atau permintaan: 出発します, ご連絡いたします, 発送いたします. Ia lazim dalam urusan perniagaan dan pengumuman, dan tidak boleh menggambarkan sesuatu yang sudah berlaku.",
+					"Contoh perbandingan menggunakan たとたん, yang menggambarkan kejadian lampau yang berlaku secara tiba-tiba, sejurus selepas kejadian lain (ドアを開けたとたん、猫が飛び出した). 次第 memandang ke hadapan kepada tindakan yang disengajakan; とたん memandang ke belakang kepada kejutan. “Sebaik sahaja” dalam bahasa Melayu boleh digunakan untuk kedua-duanya, jadi semak sama ada kejadian itu sudah berlaku. Kesilapan biasa ialah menggunakan 次第 dengan bentuk kamus atau bentuk た (分かる次第)."
+				],
+				"examples": [
+					{
+						"id": "n2-shidai-assoonas-1",
+						"text": "準備ができ次第、出発します。",
+						"reading": "じゅんびができしだい、しゅっぱつします。",
+						"translation": "Kami akan bertolak sebaik sahaja persiapan selesai.",
+						"focus": "次第",
+						"distractors": [
+							"とたん",
+							"ながら",
+							"まま"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-shidai-assoonas-2",
+						"text": "結果が分かり次第、ご連絡いたします。",
+						"reading": "けっかがわかりしだい、ごれんらくいたします。",
+						"translation": "Kami akan menghubungi anda sebaik sahaja keputusan diketahui.",
+						"focus": "分かり",
+						"distractors": [
+							"分かる",
+							"分かった",
+							"分かって"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-shidai-assoonas-3",
+						"text": "雨がやみ次第、試合を再開します。",
+						"reading": "あめがやみしだい、しあいをさいかいします。",
+						"translation": "Perlawanan akan disambung semula sebaik sahaja hujan berhenti.",
+						"focus": "やみ次第",
+						"distractors": [
+							"やんだとたん",
+							"やむ次第",
+							"やんで次第"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-shidai-assoonas-4",
+						"text": "商品は入荷次第、発送いたします。",
+						"reading": "しょうひんはにゅうかしだい、はっそういたします。",
+						"translation": "Kami akan menghantar barang itu sebaik sahaja stoknya tiba.",
+						"focus": "入荷",
+						"distractors": [
+							"入荷の",
+							"入荷して",
+							"入荷した"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-shidai-assoonas-5",
+						"text": "駅に着き次第、電話をください。",
+						"reading": "えきにつきしだい、でんわをください。",
+						"translation": "Sila telefon saya sebaik sahaja anda tiba di stesen.",
+						"focus": "着き",
+						"distractors": [
+							"着く",
+							"着いた",
+							"着いて"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-shidai-assoonas-6",
+						"text": "ドアを開けたとたん、猫が飛び出した。",
+						"reading": "ドアをあけたとたん、ねこがとびだした。",
+						"translation": "Sebaik sahaja saya membuka pintu, seekor kucing tiba-tiba meluru keluar.",
+						"focus": "とたん",
+						"distractors": [
+							"次第",
+							"うちに",
+							"ながら"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"次第"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "次第だ (depends on)",
+			"lesson": {
+				"id": "n2-shidaida",
+				"level": "n2",
+				"title": "次第だ / 次第で: bergantung pada",
+				"summary": "N + 次第だ / 次第で menyatakan bahawa hasil bergantung sepenuhnya pada N: 努力次第だ, 天気次第で.",
+				"pattern": [
+					"N + 次第だ",
+					"N + 次第で / 次第では + hasil"
+				],
+				"body": [
+					"Di sini 次第 disambungkan terus pada kata nama: 君の努力次第だ, 天気次第で, やる気次第では. 次第だ mengakhiri ayat (“terpulang pada N”); 次第で menghubungkan N dengan hasil yang berubah mengikut N; 次第では memilih satu hasil yang mungkin (“bergantung pada N, boleh jadi sampai …”). Subjeknya sering berupa pertanyaan yang diperkenalkan dengan かどうかは atau topik seperti 料理の味は.",
+					"Contoh perbandingan menggunakan adverba 次第に, “beransur-ansur” (空が次第に明るくなってきた), yang tiada kaitan dengan kebergantungan. Dalam pelajaran sebelum ini, pangkal V-ます + 次第 bermaksud “sebaik sahaja”. Kesilapan biasa ialah meletakkan の antara kata nama dengan 次第 (天気の次第で)."
+				],
+				"examples": [
+					{
+						"id": "n2-shidaida-1",
+						"text": "合格できるかどうかは、君の努力次第だ。",
+						"reading": "ごうかくできるかどうかは、きみのどりょくしだいだ。",
+						"translation": "Sama ada kamu lulus atau tidak bergantung pada usaha kamu.",
+						"focus": "次第だ",
+						"distractors": [
+							"次第に",
+							"ばかりだ",
+							"しかない"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-shidaida-2",
+						"text": "天気次第で、予定を変えるかもしれない。",
+						"reading": "てんきしだいで、よていをかえるかもしれない。",
+						"translation": "Bergantung pada cuaca, kami mungkin akan mengubah rancangan.",
+						"focus": "次第で",
+						"distractors": [
+							"次第に",
+							"次第の",
+							"次第だ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-shidaida-3",
+						"text": "料理の味は材料次第だ。",
+						"reading": "りょうりのあじはざいりょうしだいだ。",
+						"translation": "Rasa masakan bergantung pada bahannya.",
+						"focus": "次第",
+						"distractors": [
+							"ほど",
+							"くらい",
+							"しか"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-shidaida-4",
+						"text": "やる気次第では、一年で話せるようになる。",
+						"reading": "やるきしだいでは、いちねんではなせるようになる。",
+						"translation": "Bergantung pada semangat anda, dalam setahun pun anda boleh bertutur.",
+						"focus": "では",
+						"distractors": [
+							"には",
+							"とは",
+							"へは"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-shidaida-5",
+						"text": "値段は交渉次第で、安くなることもある。",
+						"reading": "ねだんはこうしょうしだいで、やすくなることもある。",
+						"translation": "Bergantung pada rundingan, harganya kadang-kadang boleh menjadi lebih murah.",
+						"focus": "交渉次第",
+						"distractors": [
+							"交渉の次第",
+							"交渉する次第",
+							"交渉で次第"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-shidaida-6",
+						"text": "空が次第に明るくなってきた。",
+						"reading": "そらがしだいにあかるくなってきた。",
+						"translation": "Langit beransur-ansur cerah.",
+						"focus": "次第に",
+						"distractors": [
+							"次第で",
+							"次第だ",
+							"次第の"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "末(に) (after a long process)",
+			"lesson": {
+				"id": "n2-sueni",
+				"level": "n2",
+				"title": "末(に): setelah … yang panjang, akhirnya",
+				"summary": "V-た / Nの + 末(に) menyatakan bahawa suatu hasil dicapai pada penghujung usaha, perjuangan atau pertimbangan yang panjang.",
+				"pattern": [
+					"V-た + 末(に)",
+					"N + の + 末(に)"
+				],
+				"body": [
+					"末 (すえ) bermaksud “penghujung”. Ia disambungkan pada bentuk た kata kerja (考えた末に, 迷った末) atau pada kata nama dengan の (話し合いの末, 戦いの末に). Bahagian pertama ialah proses yang panjang atau sukar; bahagian kedua ialah hasilnya, sering dengan ようやく, やっと atau ついに. Hasilnya boleh jadi baik, buruk atau neutral. Dalam tulisan, に sering digugurkan (研究の末、新薬が完成した).",
+					"Contoh perbandingan menggunakan あげく, yang juga hadir selepas proses yang panjang tetapi membayangkan kesudahan yang buruk, sia-sia atau menjengkelkan (散々待たされたあげく、会議は中止になった). 末に bersifat neutral dan sesuai dengan kesudahan gembira; あげく tidak. Kesilapan biasa ialah menggunakan bentuk kamus (考える末に): proses itu sudah selesai, jadi gunakan bentuk た."
+				],
+				"examples": [
+					{
+						"id": "n2-sueni-1",
+						"text": "長い話し合いの末、ようやく結論が出た。",
+						"reading": "ながいはなしあいのすえ、ようやくけつろんがでた。",
+						"translation": "Setelah perbincangan yang panjang, akhirnya kesimpulan dicapai.",
+						"focus": "末",
+						"distractors": [
+							"前",
+							"くせ",
+							"まま"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-sueni-2",
+						"text": "何度も考えた末に、転職を決めた。",
+						"reading": "なんどもかんがえたすえに、てんしょくをきめた。",
+						"translation": "Setelah berfikir berkali-kali, saya memutuskan untuk bertukar kerja.",
+						"focus": "考えた",
+						"distractors": [
+							"考える",
+							"考えて",
+							"考え"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-sueni-3",
+						"text": "激しい戦いの末に、日本が勝った。",
+						"reading": "はげしいたたかいのすえに、にほんがかった。",
+						"translation": "Setelah pertarungan yang sengit, Jepun menang.",
+						"focus": "末に",
+						"distractors": [
+							"くせに",
+							"とたんに",
+							"ついでに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-sueni-4",
+						"text": "三年間の研究の末、新薬が完成した。",
+						"reading": "さんねんかんのけんきゅうのすえ、しんやくがかんせいした。",
+						"translation": "Setelah tiga tahun penyelidikan, ubat baharu itu akhirnya siap.",
+						"focus": "研究の末",
+						"distractors": [
+							"研究する末",
+							"研究に末",
+							"研究で末"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-sueni-5",
+						"text": "迷った末、赤いほうを選んだ。",
+						"reading": "まよったすえ、あかいほうをえらんだ。",
+						"translation": "Setelah lama teragak-agak, saya memilih yang merah.",
+						"focus": "末",
+						"distractors": [
+							"くせ",
+							"とたん",
+							"うちに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-sueni-6",
+						"text": "散々待たされたあげく、会議は中止になった。",
+						"reading": "さんざんまたされたあげく、かいぎはちゅうしになった。",
+						"translation": "Setelah kami puas dibiarkan menunggu, akhirnya mesyuarat dibatalkan pula.",
+						"focus": "あげく",
+						"distractors": [
+							"ついでに",
+							"くせに",
+							"次第"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"末"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "ずにはいられない (cannot help doing)",
+			"lesson": {
+				"id": "n2-zunihairarenai",
+				"level": "n2",
+				"title": "ずにはいられない: tidak dapat menahan diri daripada",
+				"summary": "Pangkal V-ない + ずにはいられない menyatakan bahawa suatu perasaan begitu kuat sehingga penutur tidak dapat menahan diri daripada melakukan sesuatu.",
+				"pattern": [
+					"pangkal V-ない + ずにはいられない",
+					"する → せずにはいられない"
+				],
+				"body": [
+					"Pola ini menyambungkan ず pada pangkal ない: 泣かずに, 言わずに, 笑わずに; する menjadi せず (電話せずには). Ia menggambarkan dorongan hati penutur sendiri yang dicetuskan oleh sesuatu yang dilihat, didengar atau dirasai: その話を聞いて、泣かずにはいられなかった. ないではいられない sama maksudnya dan sedikit lebih bersifat pertuturan. Untuk orang ketiga, tambahkan ようだ atau らしい.",
+					"Contoh perbandingan menggunakan ざるを得ない, “terpaksa, tiada pilihan selain” (雨なので、中止せざるを得ない). Pola itu berkenaan dengan keadaan luar yang memaksa suatu keputusan, bukan dorongan perasaan, jadi ずにはいられない salah di situ. Kesilapan biasa ialah bentuk する: tulis せず, bukan しず."
+				],
+				"examples": [
+					{
+						"id": "n2-zunihairarenai-1",
+						"text": "その話を聞いて、泣かずにはいられなかった。",
+						"reading": "そのはなしをきいて、なかずにはいられなかった。",
+						"translation": "Apabila mendengar cerita itu, saya tidak dapat menahan diri daripada menangis.",
+						"focus": "ずには",
+						"distractors": [
+							"ずにも",
+							"ずでは",
+							"なくには"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-zunihairarenai-2",
+						"text": "彼の失礼な態度に、一言言わずにはいられない。",
+						"reading": "かれのしつれいなたいどに、ひとこといわずにはいられない。",
+						"translation": "Melihat sikapnya yang biadab, saya tidak dapat menahan diri daripada menegurnya.",
+						"focus": "言わ",
+						"distractors": [
+							"言い",
+							"言う",
+							"言え"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-zunihairarenai-3",
+						"text": "この写真を見ると、笑わずにはいられない。",
+						"reading": "このしゃしんをみると、わらわずにはいられない。",
+						"translation": "Setiap kali melihat gambar ini, saya tidak dapat menahan diri daripada ketawa.",
+						"focus": "いられない",
+						"distractors": [
+							"いられる",
+							"ならない",
+							"いけない"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-zunihairarenai-4",
+						"text": "心配で、毎晩電話せずにはいられない。",
+						"reading": "しんぱいで、まいばんでんわせずにはいられない。",
+						"translation": "Saya begitu risau sehingga tidak dapat menahan diri daripada menelefon setiap malam.",
+						"focus": "せず",
+						"distractors": [
+							"しず",
+							"さず",
+							"すず"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-zunihairarenai-5",
+						"text": "あまりの美しさに、写真を撮らずにはいられなかった。",
+						"reading": "あまりのうつくしさに、しゃしんをとらずにはいられなかった。",
+						"translation": "Pemandangannya terlalu indah sehingga saya tidak dapat menahan diri daripada mengambil gambar.",
+						"focus": "撮らず",
+						"distractors": [
+							"撮りず",
+							"撮るず",
+							"撮れず"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-zunihairarenai-6",
+						"text": "雨なので、中止せざるを得ない。",
+						"reading": "あめなので、ちゅうしせざるをえない。",
+						"translation": "Oleh sebab hujan, kami terpaksa membatalkannya.",
+						"focus": "ざるを得ない",
+						"distractors": [
+							"ずにはいられない",
+							"ざるがない",
+							"ずを得ない"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "せいか (perhaps because)",
+			"lesson": {
+				"id": "n2-seika",
+				"level": "n2",
+				"title": "せいか: mungkin kerana",
+				"summary": "Bentuk biasa / Nの + せいか memberikan punca yang tidak dipastikan oleh penutur, biasanya bagi hasil yang buruk atau tidak diingini.",
+				"pattern": [
+					"bentuk biasa + せいか",
+					"な-A + な + せいか",
+					"N + の + せいか"
+				],
+				"body": [
+					"せいか ialah せい (salah, punca) dengan partikel tanya か: “mungkin gara-gara”. Ia disambungkan pada bentuk biasa (飲んだせいか, 悪いせいか), pada kata adjektif な dengan な, dan pada kata nama dengan の (年のせいか). Hasilnya biasanya negatif (letih, sakit kepala, kurang pelanggan). 気のせいか ialah frasa tetap: “mungkin perasaan saya sahaja, tetapi”.",
+					"Contoh perbandingan menggunakan おかげか untuk hasil baik yang pada fikiran penutur mungkin berkat sesuatu (練習したおかげか、少し上手になった). せいか cenderung kepada hasil buruk, おかげか kepada hasil baik; perbezaannya mirip dengan “gara-gara” dan “berkat” dalam bahasa Melayu. Kesilapan biasa ialah menggunakan bentuk kamus untuk punca yang sudah berlalu (薬を飲むせいか): puncanya berlaku dahulu, jadi gunakan bentuk た."
+				],
+				"examples": [
+					{
+						"id": "n2-seika-1",
+						"text": "年のせいか、最近疲れやすい。",
+						"reading": "としのせいか、さいきんつかれやすい。",
+						"translation": "Mungkin kerana faktor usia, kebelakangan ini saya mudah letih.",
+						"focus": "せいか",
+						"distractors": [
+							"くせに",
+							"とおり",
+							"うちに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-seika-2",
+						"text": "気のせいか、彼女は元気がないように見える。",
+						"reading": "きのせいか、かのじょはげんきがないようにみえる。",
+						"translation": "Mungkin perasaan saya sahaja, tetapi dia nampak macam tidak bersemangat.",
+						"focus": "気のせいか",
+						"distractors": [
+							"気なせいか",
+							"気がせいか",
+							"気のくせに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-seika-3",
+						"text": "薬を飲んだせいか、眠くなってきた。",
+						"reading": "くすりをのんだせいか、ねむくなってきた。",
+						"translation": "Mungkin kerana sudah makan ubat, saya mula mengantuk.",
+						"focus": "飲んだ",
+						"distractors": [
+							"飲む",
+							"飲んで",
+							"飲み"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-seika-4",
+						"text": "天気が悪いせいか、今日は客が少ない。",
+						"reading": "てんきがわるいせいか、きょうはきゃくがすくない。",
+						"translation": "Mungkin kerana cuaca buruk, pelanggan tidak ramai hari ini.",
+						"focus": "せいか",
+						"distractors": [
+							"ことか",
+							"せいだ",
+							"わけか"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n2-seika-5",
+						"text": "緊張したせいか、うまく話せなかった。",
+						"reading": "きんちょうしたせいか、うまくはなせなかった。",
+						"translation": "Mungkin kerana gementar, saya tidak dapat bercakap dengan baik.",
+						"focus": "した",
+						"distractors": [
+							"して",
+							"しよう",
+							"し"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-seika-6",
+						"text": "練習したおかげか、少し上手になった。",
+						"reading": "れんしゅうしたおかげか、すこしじょうずになった。",
+						"translation": "Mungkin berkat latihan, saya sudah menjadi mahir sedikit.",
+						"focus": "おかげか",
+						"distractors": [
+							"くせに",
+							"ものの",
+							"とたん"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "だけあって / だけに (as you would expect, all the more because)",
+			"lesson": {
+				"id": "n2-dakeatte-dakeni",
+				"level": "n2",
+				"title": "だけあって dan だけに: memang patut pun, lebih-lebih lagi kerana",
+				"summary": "Bentuk biasa + だけあって memuji hasil yang sepadan dengan jangkaan; だけに menyatakan bahawa kerana A, B menjadi lebih ketara lagi, sama ada baik atau buruk.",
+				"pattern": [
+					"bentuk biasa + だけあって (memang seperti yang dijangka)",
+					"bentuk biasa + だけに (lebih-lebih lagi kerana)",
+					"N / な-A (な) + だけあって / だけに"
+				],
+				"body": [
+					"Kedua-duanya disambungkan pada bentuk biasa; kata nama disambungkan terus (プロだけあって, 旅行だけに) dan kata adjektif な memerlukan な. だけあって bermaksud “seperti yang dijangka daripada A”: hasilnya positif dan sepadan dengan reputasi atau usaha A, sering dengan さすが (さすがプロだけあって、料理がうまい). だけに bermaksud “justeru kerana A, lebih-lebih lagi”: ia boleh positif atau negatif, dan lazim dengan kekecewaan (期待していただけに、がっかりした).",
+					"Apabila hasilnya baik dan dijangka, kedua-duanya sering boleh digunakan, jadi latihan tidak menguji perbezaannya di situ; untuk kekecewaan, hanya だけに yang sesuai. Contoh perbandingan menggunakan わりに, yang menandakan hasil yang tidak sepadan dengan jangkaan (このホテルは高いわりに、サービスがよくない). Kesilapan biasa ialah menggunakan だけあって untuk hasil yang buruk."
+				],
+				"examples": [
+					{
+						"id": "n2-dakeatte-dakeni-1",
+						"text": "さすがプロだけあって、料理がうまい。",
+						"reading": "さすがプロだけあって、りょうりがうまい。",
+						"translation": "Memang patut dipanggil profesional, masakannya sedap.",
+						"focus": "だけあって",
+						"distractors": [
+							"くせに",
+							"わりに",
+							"ばかりに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-dakeatte-dakeni-2",
+						"text": "十年も住んでいただけあって、彼は町に詳しい。",
+						"reading": "じゅうねんもすんでいただけあって、かれはまちにくわしい。",
+						"translation": "Memang patut pun dia arif tentang pekan ini, sudah sepuluh tahun dia tinggal di sini.",
+						"focus": "住んでいた",
+						"distractors": [
+							"住んで",
+							"住もう",
+							"住め"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n2-dakeatte-dakeni-3",
+						"text": "期待していただけに、がっかりした。",
+						"reading": "きたいしていただけに、がっかりした。",
+						"translation": "Oleh sebab saya sangat mengharapkannya, saya berasa lebih kecewa lagi.",
+						"focus": "だけに",
+						"distractors": [
+							"だけあって",
+							"くせに",
+							"ばかりか"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-dakeatte-dakeni-4",
+						"text": "有名な店だけに、いつも混んでいる。",
+						"reading": "ゆうめいなみせだけに、いつもこんでいる。",
+						"translation": "Sesuai dengan namanya sebagai restoran terkenal, tempat itu sentiasa sesak.",
+						"focus": "だけに",
+						"distractors": [
+							"くせに",
+							"わりに",
+							"ばかりか"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-dakeatte-dakeni-5",
+						"text": "苦労しただけあって、いい作品に仕上がった。",
+						"reading": "くろうしただけあって、いいさくひんにしあがった。",
+						"translation": "Berbaloi segala susah payah itu, hasilnya sebuah karya yang bagus.",
+						"focus": "だけ",
+						"distractors": [
+							"ほど",
+							"しか",
+							"さえ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-dakeatte-dakeni-6",
+						"text": "このホテルは高いわりに、サービスがよくない。",
+						"reading": "このホテルはたかいわりに、サービスがよくない。",
+						"translation": "Hotel ini mahal, tetapi perkhidmatannya tidak sebaik yang dijangka daripada harganya.",
+						"focus": "わりに",
+						"distractors": [
+							"だけあって",
+							"だけに",
+							"からこそ"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"だけあって",
+					"だけに"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "たところ (when I did, it turned out)",
+			"lesson": {
+				"id": "n2-tatokoro",
+				"level": "n2",
+				"title": "たところ: apabila saya …, rupa-rupanya",
+				"summary": "V-た + ところ menyatakan bahawa penutur melakukan sesuatu lalu mendapat tahu atau memperoleh hasilnya: 相談したところ、親切に教えてくれた.",
+				"pattern": [
+					"V-た + ところ, hasil / penemuan"
+				],
+				"body": [
+					"たところ mengikuti bentuk た. Bahagian pertama ialah tindakan seseorang (menelefon, bertanya, menyemak, pergi); bahagian kedua ialah apa yang diketahui atau apa yang berlaku sebagai respons, dalam bentuk lampau: 駅に電話したところ、財布が届いていた. Hasilnya boleh jadi baik, buruk atau mengejutkan, dan penutur tidak mengawalnya. Ia sedikit formal, lazim dalam laporan dan penceritaan.",
+					"Contoh perbandingan menggunakan たところで, “walaupun dibuat begitu pun” (今から急いだところで、間に合わない): ia menyatakan bahawa suatu tindakan sia-sia, dan klausa utamanya negatif atau meremehkan. Kesilapan biasa ialah menggunakan たところ untuk hasil yang dipilih oleh penutur (店に行ったところ、パンを買った); たところ digunakan untuk apa yang anda dapati, bukan tindakan anda yang seterusnya. Jangan kelirukan pola ini dengan V-たところだ, “baru sahaja melakukan”."
+				],
+				"examples": [
+					{
+						"id": "n2-tatokoro-1",
+						"text": "先生に相談したところ、親切に教えてくれた。",
+						"reading": "せんせいにそうだんしたところ、しんせつにおしえてくれた。",
+						"translation": "Apabila saya meminta nasihat guru, beliau menerangkannya kepada saya dengan baik hati.",
+						"focus": "ところ",
+						"distractors": [
+							"ところで",
+							"ところに",
+							"ばかり"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-tatokoro-2",
+						"text": "駅に電話したところ、財布が届いていた。",
+						"reading": "えきにでんわしたところ、さいふがとどいていた。",
+						"translation": "Apabila saya menelefon stesen, rupa-rupanya dompet saya sudah diserahkan di situ.",
+						"focus": "したところ",
+						"distractors": [
+							"するところ",
+							"しているところ",
+							"したばかり"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-tatokoro-3",
+						"text": "調べてみたところ、意外な事実が分かった。",
+						"reading": "しらべてみたところ、いがいなじじつがわかった。",
+						"translation": "Apabila saya cuba menyiasatnya, terbongkar fakta yang tidak disangka-sangka.",
+						"focus": "みた",
+						"distractors": [
+							"みる",
+							"みて",
+							"みよう"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-tatokoro-4",
+						"text": "店に行ったところ、休みだった。",
+						"reading": "みせにいったところ、やすみだった。",
+						"translation": "Apabila saya pergi ke kedai itu, rupa-rupanya kedai itu tutup.",
+						"focus": "ところ",
+						"distractors": [
+							"うえで",
+							"ところで",
+							"すえに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-tatokoro-5",
+						"text": "母に話したところ、すぐに賛成してくれた。",
+						"reading": "ははにはなしたところ、すぐにさんせいしてくれた。",
+						"translation": "Apabila saya memberitahu ibu, ibu terus bersetuju.",
+						"focus": "話した",
+						"distractors": [
+							"話す",
+							"話して",
+							"話そう"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-tatokoro-6",
+						"text": "今から急いだところで、間に合わない。",
+						"reading": "いまからいそいだところで、まにあわない。",
+						"translation": "Kalau kita bergegas sekarang pun, kita tidak akan sempat.",
+						"focus": "ところで",
+						"distractors": [
+							"ところ",
+							"ところに",
+							"うえで"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "っこない (no way, not a chance)",
+			"lesson": {
+				"id": "n2-kkonai",
+				"level": "n2",
+				"title": "っこない: mana mungkin, mustahil",
+				"summary": "Pangkal V-ます + っこない ialah cara santai dan tegas untuk menyatakan “mana mungkin hal itu berlaku”, sering dengan kata kerja bentuk keupayaan.",
+				"pattern": [
+					"pangkal V-ます + っこない",
+					"pangkal bentuk keupayaan + っこない (できっこない, 勝てっこない)"
+				],
+				"body": [
+					"っこない disambungkan pada pangkal ます dan kebanyakannya digunakan dengan kata kerja bentuk keupayaan serta beberapa kata kerja lain: 解けっこない, 覚えられっこない, 勝てっこない, 分かりっこない, できっこない. Ia sangat subjektif dan santai, jadi ia muncul dalam perbualan dengan よ atau さ, bukan dalam tulisan formal atau pertuturan sopan kepada orang atasan.",
+					"Contoh perbandingan menggunakan わけがない (彼がそんなことを言うわけがない), yang juga bermaksud “mana mungkin” tetapi disambungkan pada bentuk biasa dan sesuai dengan lebih banyak laras bahasa. Kesilapan biasa ialah menyambungkan っこない pada bentuk kamus (分かるっこない) atau menggunakannya dalam laporan formal."
+				],
+				"examples": [
+					{
+						"id": "n2-kkonai-1",
+						"text": "こんな難しい問題、解けっこないよ。",
+						"reading": "こんなむずかしいもんだい、とけっこないよ。",
+						"translation": "Soalan sesusah ini, mana mungkin aku boleh selesaikan.",
+						"focus": "っこない",
+						"distractors": [
+							"かねない",
+							"がちだ",
+							"っぽい"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kkonai-2",
+						"text": "一日で全部覚えられっこない。",
+						"reading": "いちにちでぜんぶおぼえられっこない。",
+						"translation": "Mana mungkin aku boleh hafal semuanya dalam sehari.",
+						"focus": "覚えられ",
+						"distractors": [
+							"覚えられる",
+							"覚えられて",
+							"覚えられた"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kkonai-3",
+						"text": "あのチームに勝てっこないさ。",
+						"reading": "あのチームにかてっこないさ。",
+						"translation": "Mana mungkin kita boleh menang lawan pasukan itu.",
+						"focus": "勝て",
+						"distractors": [
+							"勝つ",
+							"勝った",
+							"勝って"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kkonai-4",
+						"text": "いくら言っても、分かりっこない。",
+						"reading": "いくらいっても、わかりっこない。",
+						"translation": "Cakaplah banyak mana pun, mana mungkin dia faham.",
+						"focus": "分かりっこない",
+						"distractors": [
+							"分かるっこない",
+							"分かりっこある",
+							"分かりこない"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kkonai-5",
+						"text": "そんな大金、払えっこないじゃない。",
+						"reading": "そんなたいきん、はらえっこないじゃない。",
+						"translation": "Wang sebanyak itu, mana mungkin aku mampu bayar.",
+						"focus": "払え",
+						"distractors": [
+							"払う",
+							"払って",
+							"払った"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-kkonai-6",
+						"text": "彼がそんなことを言うわけがない。",
+						"reading": "かれがそんなことをいうわけがない。",
+						"translation": "Mustahil dia akan berkata begitu.",
+						"focus": "わけがない",
+						"distractors": [
+							"っこない",
+							"わけにない",
+							"わけもある"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"っこない"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "つつ / つつある (while; in the process of)",
+			"lesson": {
+				"id": "n2-tsutsu",
+				"level": "n2",
+				"title": "つつ dan つつある: sambil; semakin, sedang beransur-ansur",
+				"summary": "Pangkal V-ます + つつ bermaksud “sambil melakukan” atau, dengan も, “walaupun”; pangkal V-ます + つつある bermaksud suatu perubahan sedang berlaku secara beransur-ansur.",
+				"pattern": [
+					"pangkal V-ます + つつ (sambil)",
+					"pangkal V-ます + つつ(も) (walaupun)",
+					"pangkal V-ます + つつある (sedang beransur-ansur)"
+				],
+				"body": [
+					"つつ disambungkan pada pangkal ます dan merupakan padanan ながら dalam bahasa tulisan. Ia bermaksud dua perbuatan serentak (音楽を聴きつつ勉強する) atau, lebih kerap, percanggahan: mengetahui atau memikirkan satu perkara tetapi melakukan perkara lain (体に悪いと知りつつ, 悪いと思いつつも). つつも menjelaskan maksud “walaupun” itu.",
+					"つつある menggambarkan perubahan yang sedang bergerak ke arah suatu hasil: 上がりつつある, 回復しつつあります. Ia digunakan untuk perubahan beransur-ansur dalam masyarakat, alam atau ekonomi, dan bersifat formal. Contoh perbandingan menggunakan ている, bentuk harian untuk keadaan sekarang (部屋で寝ている), dan ながら untuk dua perbuatan serentak dalam pertuturan (聞きながら). “Sedang” dalam bahasa Melayu tidak membezakan ている daripada つつある, jadi tanya diri anda sama ada ada perubahan yang sedang berlaku. Kesilapan biasa ialah menggunakan つつある dengan perbuatan yang tiada titik akhir (食べつつある), atau menyambungkan つつ pada bentuk kamus (知るつつ)."
+				],
+				"examples": [
+					{
+						"id": "n2-tsutsu-1",
+						"text": "音楽を聴きつつ、勉強する。",
+						"reading": "おんがくをききつつ、べんきょうする。",
+						"translation": "Saya belajar sambil mendengar muzik.",
+						"focus": "つつ",
+						"distractors": [
+							"かけ",
+							"がち",
+							"すぎ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-tsutsu-2",
+						"text": "体に悪いと知りつつ、たばこをやめられない。",
+						"reading": "からだにわるいとしりつつ、たばこをやめられない。",
+						"translation": "Walaupun tahu merokok tidak baik untuk kesihatan, saya tidak dapat berhenti.",
+						"focus": "知りつつ",
+						"distractors": [
+							"知るつつ",
+							"知ってつつ",
+							"知りつつある"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-tsutsu-3",
+						"text": "地球の温度は上がりつつある。",
+						"reading": "ちきゅうのおんどはあがりつつある。",
+						"translation": "Suhu bumi semakin meningkat.",
+						"focus": "つつある",
+						"distractors": [
+							"つつ",
+							"つつも",
+							"かけない"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-tsutsu-4",
+						"text": "景気は回復しつつあります。",
+						"reading": "けいきはかいふくしつつあります。",
+						"translation": "Ekonomi sedang beransur pulih.",
+						"focus": "回復し",
+						"distractors": [
+							"回復する",
+							"回復して",
+							"回復"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-tsutsu-5",
+						"text": "悪いと思いつつも、友達の手紙を読んでしまった。",
+						"reading": "わるいとおもいつつも、ともだちのてがみをよんでしまった。",
+						"translation": "Walaupun sedar perbuatan itu salah, saya tetap membaca surat kawan saya.",
+						"focus": "つつも",
+						"distractors": [
+							"つつある",
+							"次第",
+							"ずに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-tsutsu-6",
+						"text": "弟は今、部屋で寝ている。",
+						"reading": "おとうとはいま、へやでねている。",
+						"translation": "Adik lelaki saya sedang tidur di dalam bilik sekarang.",
+						"focus": "ている",
+						"distractors": [
+							"つつ",
+							"てある",
+							"ておく"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n2-tsutsu-7",
+						"text": "音楽を聞きながら、宿題をしています。",
+						"reading": "おんがくをききながら、しゅくだいをしています。",
+						"translation": "Saya sedang membuat kerja rumah sambil mendengar muzik.",
+						"focus": "ながら",
+						"distractors": [
+							"つつある",
+							"がち",
+							"たまま"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"つつ",
+					"つつある"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "て以来 (ever since)",
+			"lesson": {
+				"id": "n2-teirai",
+				"level": "n2",
+				"title": "て以来: sejak",
+				"summary": "V-て / N + 以来 menyatakan bahawa suatu keadaan berterusan sejak kejadian lampau hingga sekarang: 日本に来て以来, あの事故以来.",
+				"pattern": [
+					"V-て + 以来",
+					"N + 以来"
+				],
+				"body": [
+					"以来 (いらい) disambungkan pada bentuk て kata kerja (来て以来, 卒業して以来) atau terus pada kata nama yang menyatakan kejadian atau masa (入院以来, あの事故以来). Klausa utamanya ialah keadaan atau tabiat yang berterusan sejak itu dan masih benar: ずっと住んでいる, 一度も会っていない, 怖くなった. Ia sedikit formal; dalam pertuturan, てから lazim digunakan.",
+					"Contoh perbandingan menggunakan てから untuk urutan mudah dua perbuatan pada masa depan (宿題をしてから、遊びに行く). て以来 memerlukan titik mula pada masa lampau dan keadaan yang berpanjangan, jadi ia salah di situ. Kesilapan biasa ialah menyambungkan 以来 pada bentuk た (卒業した以来) atau meletakkan の selepas kata nama (事故の以来)."
+				],
+				"examples": [
+					{
+						"id": "n2-teirai-1",
+						"text": "日本に来て以来、ずっとこの町に住んでいる。",
+						"reading": "にほんにきていらい、ずっとこのまちにすんでいる。",
+						"translation": "Sejak datang ke Jepun, saya terus tinggal di pekan ini.",
+						"focus": "以来",
+						"distractors": [
+							"以上",
+							"以外",
+							"以内"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-teirai-2",
+						"text": "卒業して以来、彼とは一度も会っていない。",
+						"reading": "そつぎょうしていらい、かれとはいちどもあっていない。",
+						"translation": "Sejak tamat pengajian, saya tidak pernah sekali pun berjumpa dengannya.",
+						"focus": "して",
+						"distractors": [
+							"した",
+							"する",
+							"しない"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n2-teirai-3",
+						"text": "入院以来、父はお酒を飲まなくなった。",
+						"reading": "にゅういんいらい、ちちはおさけをのまなくなった。",
+						"translation": "Sejak dimasukkan ke hospital, ayah tidak minum arak lagi.",
+						"focus": "以来",
+						"distractors": [
+							"以上",
+							"まで",
+							"ごろ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n2-teirai-4",
+						"text": "あの事故以来、車の運転が怖くなった。",
+						"reading": "あのじこいらい、くるまのうんてんがこわくなった。",
+						"translation": "Sejak kemalangan itu, saya menjadi takut untuk memandu kereta.",
+						"focus": "事故以来",
+						"distractors": [
+							"事故の以来",
+							"事故して以来",
+							"事故で以来"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-teirai-5",
+						"text": "その歌を聞いて以来、彼女のファンになった。",
+						"reading": "そのうたをきいていらい、かのじょのファンになった。",
+						"translation": "Sejak mendengar lagu itu, saya menjadi peminatnya.",
+						"focus": "聞いて",
+						"distractors": [
+							"聞いた",
+							"聞く",
+							"聞き"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-teirai-6",
+						"text": "宿題をしてから、遊びに行く。",
+						"reading": "しゅくだいをしてから、あそびにいく。",
+						"translation": "Saya akan keluar bermain selepas membuat kerja rumah.",
+						"focus": "てから",
+						"distractors": [
+							"て以来",
+							"てまで",
+							"てばかり"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

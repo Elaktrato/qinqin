@@ -1,0 +1,1507 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Past continuous: I was working",
+			"lesson": {
+				"id": "a2-past-continuous",
+				"level": "a2",
+				"title": "Past continuous: I was working",
+				"summary": "Past continuous (was/were + -ing) menggambarkan perbuatan yang sedang berlangsung pada suatu saat pada masa lampau: At eight I was having dinner. Bersama past simple, bentuk ini menunjukkan gangguan: I was cooking when the phone rang.",
+				"pattern": [
+					"I / he / she / it was + -ing; you / we / they were + -ing",
+					"Ayat nafi: wasn't / weren't + -ing; ayat tanya: Was she working? Were you sleeping?",
+					"I was cooking (latar) when the phone rang (peristiwa singkat)."
+				],
+				"body": [
+					"Past continuous (bentuk untuk perbuatan yang sedang berlangsung pada masa lampau) dibina dengan was atau were dan bentuk -ing kata kerja: I was working (saya sedang bekerja ketika itu), they were sleeping (mereka sedang tidur ketika itu). Gunakan was dengan I, he, she dan it, dan were dengan you, we dan they. Bentuk nafinya ialah wasn't atau weren't: I wasn't listening (saya tidak mendengar tadi). Dalam ayat tanya, subjek dan was/were bertukar tempat: What were you doing at ten last night? (Apakah yang awak sedang buat pada pukul sepuluh malam tadi?). Dalam bahasa Melayu, kata sedang sudah memadai dan kata kerjanya tidak berubah, malah sedang boleh digugurkan jika konteksnya jelas. Dalam bahasa Inggeris, anda mesti menggunakan bentuk ini apabila hendak mengatakan bahawa sesuatu sedang berlangsung pada saat tertentu, dan was/were tidak boleh ditinggalkan: At eight o'clock I was having dinner (Pada pukul lapan, saya sedang makan malam). Sebaliknya, I had dinner at eight (saya makan malam pada pukul lapan) bermaksud bahawa makan malam itu bermula pada pukul lapan.",
+					"Past continuous sangat kerap muncul bersama past simple (bentuk lampau mudah, I cooked, the phone rang). Perbuatan yang lebih panjang dan sudah berlangsung menggunakan past continuous; peristiwa singkat yang mengganggunya menggunakan past simple: I was cooking when the phone rang (Saya sedang memasak apabila telefon berdering). Ingat: selepas when (apabila, ketika) biasanya ada peristiwa singkat dalam past simple, manakala selepas while (semasa) biasanya ada perbuatan yang lebih panjang dalam past continuous: While we were walking home, it started to rain (Semasa kami berjalan pulang, hujan mula turun). Kesilapan yang mudah berlaku ialah I cooked when the phone rang; ayat itu berbunyi seolah-olah anda baru mula memasak selepas telefon berdering.",
+					"Dalam cerita, past continuous melukiskan latar, iaitu suasana sebelum peristiwa sebenar bermula: The sun was shining and the children were playing in the garden (Matahari bersinar dan kanak-kanak sedang bermain di taman). Selepas itu, cerita diteruskan dengan past simple: Suddenly a dog ran into the garden (Tiba-tiba seekor anjing berlari masuk ke taman). Kata kerja yang menyatakan keadaan, seperti know (tahu), like (suka) atau want (mahu), biasanya tidak digunakan dalam bentuk -ing: I knew the answer (Saya tahu jawapannya), bukan I was knowing the answer."
+				],
+				"examples": [
+					{
+						"id": "a2-past-continuous-1",
+						"text": "At eight o'clock I was having dinner with my family.",
+						"translation": "Pada pukul lapan, saya sedang makan malam bersama keluarga saya. (waktu lampau)",
+						"focus": "was having",
+						"distractors": [
+							"were having",
+							"was have",
+							"am having"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-continuous-2",
+						"text": "I was cooking when the phone rang.",
+						"translation": "Saya sedang memasak apabila telefon berdering. (waktu lampau)",
+						"focus": "rang",
+						"distractors": [
+							"ringed",
+							"rings",
+							"has rung"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-continuous-3",
+						"text": "While we were walking home, it started to rain.",
+						"translation": "Semasa kami berjalan pulang, hujan mula turun. (waktu lampau)",
+						"focus": "were walking",
+						"distractors": [
+							"was walking",
+							"are walking",
+							"have walked"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-continuous-4",
+						"text": "What were you doing at ten last night?",
+						"translation": "Apakah yang awak sedang buat pada pukul sepuluh malam tadi?",
+						"focus": "were you doing",
+						"distractors": [
+							"was you doing",
+							"you were doing",
+							"are you doing"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-continuous-5",
+						"text": "Sorry, I wasn't listening. Can you say that again?",
+						"translation": "Maaf, saya tidak mendengar tadi. Boleh awak ulang sekali lagi?",
+						"focus": "wasn't listening",
+						"distractors": [
+							"weren't listening",
+							"wasn't listen",
+							"not was listening"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-continuous-6",
+						"text": "The sun was shining and the children were playing in the garden.",
+						"translation": "Matahari bersinar dan kanak-kanak sedang bermain di taman. (waktu lampau)",
+						"focus": "were playing",
+						"distractors": [
+							"was playing",
+							"were play",
+							"are playing"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-continuous-7",
+						"text": "Were you working yesterday afternoon?",
+						"translation": "Adakah awak sedang bekerja petang semalam?",
+						"focus": "Were",
+						"distractors": [
+							"Was",
+							"Did",
+							"Are"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"be",
+					"while",
+					"when"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Present perfect: I have seen",
+			"lesson": {
+				"id": "a2-present-perfect",
+				"level": "a2",
+				"title": "Present perfect: I have seen",
+				"summary": "Present perfect (have/has + past participle) menyatakan pengalaman hidup tanpa menyebut waktunya: Have you ever been to Scotland? I've never eaten sushi. Pelajaran ini juga merangkumi past participle tidak sekata yang penting dan perbezaan antara been dengan gone.",
+				"pattern": [
+					"I / you / we / they have ('ve) + past participle; he / she / it has ('s) + past participle",
+					"Have you ever been to ...? I've never eaten ... She hasn't seen it.",
+					"He's been to Spain (pernah ke sana, sudah pulang) / He's gone to Spain (sekarang di sana)"
+				],
+				"body": [
+					"Present perfect dibina dengan have atau has dan past participle (bentuk ketiga kata kerja): I have seen (saya sudah melihat), she has worked (dia sudah bekerja). Gunakan has dengan he, she dan it, dan have dengan semua yang lain. Dalam perbualan, bentuk ini hampir selalu disingkatkan: I've, you've, we've, they've, he's, she's, it's; bentuk nafinya haven't dan hasn't: I haven't done my homework (Saya belum membuat kerja rumah saya). Awas: he's boleh bermaksud he is atau he has; kata kerja selepasnya menunjukkan yang mana satu: he's working (dia sedang bekerja), he's worked (dia sudah bekerja). Kata kerja bantunya hanya satu, iaitu have; dengan kata kerja pergerakan pun gunakan have, bukan be: She has arrived (dia sudah tiba), bukan she is arrived. Dalam bahasa Melayu, sudah, telah atau pernah diletakkan di hadapan kata kerja yang tidak berubah; dalam bahasa Inggeris, anda memerlukan have/has dan juga bentuk ketiga kata kerja.",
+					"Kata kerja sekata membentuk past participle dengan -ed, sama seperti past simple: work, worked; play, played. Kata kerja tidak sekata yang paling kerap digunakan paling baik dihafal dengan ketiga-tiga bentuknya: be, was/were, been (ialah, berada); do, did, done (membuat); see, saw, seen (melihat); go, went, gone (pergi); make, made, made (membuat, menghasilkan); write, wrote, written (menulis); eat, ate, eaten (makan). Kesilapan yang biasa ialah menggunakan bentuk kedua: I've never ate sushi salah, yang betul ialah I've never eaten sushi (Saya tidak pernah makan sushi).",
+					"Gunakan present perfect untuk pengalaman dalam hidup anda hingga sekarang, apabila waktu sebenar pengalaman itu tidak penting. Yang sesuai dengannya ialah ever (pernah) dalam ayat tanya dan never (tidak pernah): Have you ever been to Scotland? (Pernahkah awak ke Scotland?) We've seen that film three times (Kami sudah menonton filem itu tiga kali). Jika anda menyebut waktu yang sudah berakhir seperti yesterday atau last year, anda memerlukan past simple; hal ini dibincangkan dalam pelajaran seterusnya.",
+					"Untuk go, ada dua kemungkinan dalam present perfect dengan makna yang berbeza: gone dan been, iaitu past participle bagi be. Been bermaksud seseorang pernah berada di suatu tempat dan sudah kembali: She's been to Spain (Dia pernah ke Sepanyol). Gone bermaksud seseorang sudah pergi dan sekarang masih di sana: She's gone to Spain. She'll be back next week (Dia sudah pergi ke Sepanyol. Dia akan pulang minggu depan). Dalam bahasa Melayu, pernah pergi dan sudah pergi menggunakan kata kerja yang sama, jadi berhati-hatilah: untuk bertanya tentang pengalaman melancong, gunakan Have you ever been to ...?, bukan gone."
+				],
+				"examples": [
+					{
+						"id": "a2-present-perfect-1",
+						"text": "Have you ever been to Scotland?",
+						"translation": "Pernahkah awak ke Scotland?",
+						"focus": "been",
+						"distractors": [
+							"was",
+							"go",
+							"went"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-present-perfect-2",
+						"text": "I've never eaten sushi.",
+						"translation": "Saya tidak pernah makan sushi.",
+						"focus": "eaten",
+						"distractors": [
+							"ate",
+							"eat",
+							"eated"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-present-perfect-3",
+						"text": "She's gone to Spain. She'll be back next week.",
+						"translation": "Dia sudah pergi ke Sepanyol. Dia akan pulang minggu depan.",
+						"focus": "gone",
+						"distractors": [
+							"been",
+							"went",
+							"go"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-present-perfect-4",
+						"text": "We've seen that film three times.",
+						"translation": "Kami sudah menonton filem itu tiga kali.",
+						"focus": "seen",
+						"distractors": [
+							"saw",
+							"see",
+							"seed"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-present-perfect-5",
+						"text": "My brother has written two books.",
+						"translation": "Abang saya sudah menulis dua buah buku.",
+						"focus": "has written",
+						"distractors": [
+							"have written",
+							"has wrote",
+							"is written"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-present-perfect-6",
+						"text": "I haven't done my homework.",
+						"translation": "Saya belum membuat kerja rumah saya.",
+						"focus": "haven't done",
+						"distractors": [
+							"haven't did",
+							"hasn't done",
+							"don't have done"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-present-perfect-7",
+						"text": "They've made a cake for your birthday.",
+						"translation": "Mereka sudah membuat kek untuk hari jadi awak.",
+						"focus": "made",
+						"distractors": [
+							"maked",
+							"make",
+							"makes"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"have",
+					"ever",
+					"never",
+					"be",
+					"go"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "I have seen or I saw?",
+			"lesson": {
+				"id": "a2-perfect-or-past",
+				"level": "a2",
+				"title": "I have seen atau I saw? Present perfect atau past simple",
+				"summary": "Present perfect menghubungkan masa lampau dengan sekarang tanpa menyebut waktu yang sudah berakhir (Have you ever met ...? So far we have had three tests). Dengan waktu yang sudah berakhir atau dalam soalan dengan when, gunakan past simple: I saw Anna yesterday. When did you arrive?",
+				"pattern": [
+					"tiada waktu yang berakhir, kaitan dengan sekarang: Have you ever ...? I've lost my keys. so far this term",
+					"waktu yang berakhir: I saw it yesterday / last week / in 2019 / two days ago. When did you ...?",
+					"salah: I have seen him yesterday."
+				],
+				"body": [
+					"Dalam bahasa Melayu, sudah atau telah boleh digunakan bersama waktu yang sudah berakhir: Saya sudah berjumpa Anna semalam. Present perfect bahasa Inggeris, I have seen, kelihatan sepadan dengannya tetapi berfungsi secara berbeza: bentuk ini tidak boleh digunakan bersama keterangan waktu yang sudah berakhir. I have seen Anna yesterday salah. Sebaik sahaja anda menyebut bila hal itu berlaku, dengan yesterday (semalam), last week (minggu lalu), in 2019, two days ago (dua hari lalu) atau at the weekend (pada hujung minggu, jika sudah berlalu), anda memerlukan past simple: I saw Anna yesterday (Saya berjumpa Anna semalam). Begitu juga dengan soalan yang menggunakan when (bila), kerana soalan itu menanyakan waktu yang sudah berakhir: When did you arrive? (Bilakah awak tiba?), bukan When have you arrived?",
+					"Gunakan present perfect apabila masa lampau ada kaitan dengan sekarang dan tiada waktu yang sudah berakhir disebut. Pertama, pengalaman hidup hingga hari ini: Have you ever met a famous person? (Pernahkah awak berjumpa dengan orang terkenal?). Kedua, hasil yang masih penting sekarang: I've lost my keys (Kunci saya sudah hilang, dan sampai sekarang belum dijumpai). Ketiga, tempoh yang belum berakhir, seperti today, this week atau so far (setakat ini): So far we have had three tests this term (Setakat ini, kami sudah menduduki tiga ujian pada penggal ini).",
+					"Past simple juga digunakan untuk kisah yang sudah selesai dan untuk orang dan benda yang sudah tiada: Shakespeare wrote Hamlet (Shakespeare menulis Hamlet), kerana hidupnya sudah berakhir. Perbualan sering bermula dengan present perfect dan diteruskan dengan past simple sebaik sahaja masuk ke butiran: Have you ever been to Paris? Yes, we went there last summer (Pernahkah awak ke Paris? Ya, kami ke sana musim panas lalu). Jadi, tanya diri anda: Adakah saya menyebut bila hal itu berlaku, atau adakah perkara itu sudah selesai? Gunakan past simple. Adakah ini tentang tempoh hingga sekarang? Gunakan present perfect."
+				],
+				"examples": [
+					{
+						"id": "a2-perfect-or-past-1",
+						"text": "I saw Anna yesterday.",
+						"translation": "Saya berjumpa Anna semalam.",
+						"focus": "saw",
+						"distractors": [
+							"have seen",
+							"see",
+							"am seeing"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfect-or-past-2",
+						"text": "When did you arrive?",
+						"translation": "Bilakah awak tiba?",
+						"focus": "did you arrive",
+						"distractors": [
+							"have you arrived",
+							"you arrived",
+							"did you arrived"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfect-or-past-3",
+						"text": "Have you ever met a famous person?",
+						"translation": "Pernahkah awak berjumpa dengan orang terkenal?",
+						"focus": "Have",
+						"distractors": [
+							"Do",
+							"Are",
+							"Has"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfect-or-past-4",
+						"text": "We went to Paris last summer.",
+						"translation": "Kami pergi ke Paris musim panas lalu.",
+						"focus": "went",
+						"distractors": [
+							"have gone",
+							"have been",
+							"go"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfect-or-past-5",
+						"text": "Shakespeare wrote Hamlet.",
+						"translation": "Shakespeare menulis Hamlet.",
+						"focus": "wrote",
+						"distractors": [
+							"has written",
+							"has wrote",
+							"was write"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfect-or-past-6",
+						"text": "So far we have had three tests this term.",
+						"translation": "Setakat ini, kami sudah menduduki tiga ujian pada penggal ini.",
+						"focus": "have had",
+						"distractors": [
+							"had",
+							"were having",
+							"has had"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfect-or-past-7",
+						"text": "Did you see the match last night?",
+						"translation": "Adakah awak menonton perlawanan itu malam tadi?",
+						"focus": "Did",
+						"distractors": [
+							"Have",
+							"Do",
+							"Has"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"yesterday",
+					"when",
+					"ever",
+					"last"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "just, already and yet",
+			"lesson": {
+				"id": "a2-just-already-yet",
+				"level": "a2",
+				"title": "just, already dan yet dengan present perfect",
+				"summary": "Dalam bahasa Inggeris British, just (baru sahaja), already (sudah) dan yet (sudah, belum) digunakan dengan present perfect. Just dan already biasanya di hadapan past participle, yet di hujung ayat tanya dan ayat nafi: Have you eaten yet? I haven't finished yet. I still haven't ...",
+				"pattern": [
+					"I've just arrived. We've already booked. (antara have dengan past participle)",
+					"Have you eaten yet? I haven't finished yet. (yet di hujung ayat)",
+					"I still haven't found it. (still di hadapan haven't)"
+				],
+				"body": [
+					"Dalam bahasa Inggeris British, just, already dan yet digunakan dengan present perfect kerana ayatnya tentang sesuatu yang sudah atau belum berlaku hingga sekarang. Just bermaksud baru sahaja, sebentar tadi: I've just arrived at the station (Saya baru sahaja tiba di stesen). Already bermaksud sudah, lebih awal daripada yang dijangka: We've already booked the tickets (Kami sudah pun menempah tiket). Kedua-duanya biasanya terletak antara have/has dengan past participle; already juga boleh didengar di hujung ayat: I've done it already (Saya sudah pun membuatnya). Dalam bahasa Inggeris Amerika, anda sering mendengar past simple di sini, I just arrived, did you eat yet?; dalam bahasa Inggeris British, present perfect ialah kebiasaannya.",
+					"Yet digunakan dalam ayat tanya dan ayat nafi, iaitu di hujung ayat. Dalam ayat tanya, maksudnya sudah: Have you eaten yet? (Sudahkah awak makan?). Dalam ayat nafi bersama haven't, maksudnya belum: I haven't finished yet (Saya belum siap). Kata belum yang satu itu menjadi dua bahagian dalam bahasa Inggeris, haven't dan yet. Di sini ada perangkap yang biasa: sudah dalam soalan biasa ialah yet, bukan already. Already dalam ayat tanya menyatakan rasa terkejut: Have you already finished? That was quick! (Eh, awak sudah siap? Cepatnya!).",
+					"Still (masih) terletak di hadapan haven't atau hasn't dalam ayat nafi dan menekankan bahawa sesuatu sepatutnya sudah lama berlaku: I still haven't found my passport (Saya masih belum menjumpai pasport saya). Bandingkan: I haven't found it yet bernada neutral (belum), manakala I still haven't found it berbunyi tidak sabar atau bimbang (masih belum). Dalam jawapan pun, yet terletak di hujung: Is Tom here? No, he hasn't arrived yet (Tom ada di sini? Tidak, dia belum tiba)."
+				],
+				"examples": [
+					{
+						"id": "a2-just-already-yet-1",
+						"text": "I've just arrived at the station.",
+						"translation": "Saya baru sahaja tiba di stesen.",
+						"focus": "just",
+						"distractors": [
+							"yet",
+							"still",
+							"ever"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-just-already-yet-2",
+						"text": "Have you eaten yet?",
+						"translation": "Sudahkah awak makan?",
+						"focus": "yet",
+						"distractors": [
+							"still",
+							"ever"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-just-already-yet-3",
+						"text": "I haven't finished yet.",
+						"translation": "Saya belum siap.",
+						"focus": "yet",
+						"distractors": [
+							"already",
+							"still",
+							"since"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-just-already-yet-4",
+						"text": "We've already booked the tickets.",
+						"translation": "Kami sudah pun menempah tiket.",
+						"focus": "already",
+						"distractors": [
+							"yet",
+							"still",
+							"ever"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-just-already-yet-5",
+						"text": "I still haven't found my passport.",
+						"translation": "Saya masih belum menjumpai pasport saya.",
+						"focus": "still",
+						"distractors": [
+							"yet",
+							"already",
+							"since"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-just-already-yet-6",
+						"text": "Is Tom here? No, he hasn't arrived yet.",
+						"translation": "Tom ada di sini? Tidak, dia belum tiba.",
+						"focus": "hasn't arrived",
+						"distractors": [
+							"has arrived",
+							"hasn't arrive",
+							"isn't arrived"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-just-already-yet-7",
+						"text": "Have you already finished? That was quick!",
+						"translation": "Eh, awak sudah siap? Cepatnya! (penanya terkejut)",
+						"focus": "already",
+						"distractors": [
+							"yet",
+							"still"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"just",
+					"already",
+					"yet",
+					"still"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "for, since and How long have you...?",
+			"lesson": {
+				"id": "a2-for-since",
+				"level": "a2",
+				"title": "for, since dan How long have you ...?",
+				"summary": "Untuk sesuatu yang bermula pada masa lampau dan masih berterusan, bahasa Inggeris menggunakan present perfect, bukan present simple: I've lived here for three years / since 2021. For diikuti tempoh, since diikuti titik waktu; ago menyatakan bila sesuatu berlaku.",
+				"pattern": [
+					"I've lived here for three years. (for + tempoh)",
+					"I've lived here since 2021 / since I was a child. (since + titik waktu)",
+					"How long have you known her? / I met him ten years ago. (past simple)"
+				],
+				"body": [
+					"Dalam bahasa Melayu, anda boleh berkata Saya tinggal di sini sejak 2021, dan kata kerja tinggal tidak menunjukkan kala. Oleh itu, mudah sahaja untuk tersilap memilih present simple dalam bahasa Inggeris: I live here since 2021 dan I live here for three years salah untuk makna ini. Untuk keadaan yang bermula pada masa lampau dan masih berterusan sekarang, anda memerlukan present perfect: I've lived here for three years (Saya sudah tiga tahun tinggal di sini). Present simple I live here hanya menyatakan tempat tinggal anda sekarang; dalam bahasa Inggeris, hubungan dari dahulu hingga hari ini dinyatakan oleh bentuk kata kerja.",
+					"For dan since hampir sepadan dengan selama dan sejak. For diikuti tempoh: for three years (selama tiga tahun), for two weeks (selama dua minggu), for ages (sudah lama sekali). Since diikuti titik waktu permulaan: since 2021 (sejak 2021), since Monday (sejak hari Isnin), since last June (sejak Jun lalu), since I was a child (sejak saya kecil). Awas, sejak tiga tahun lalu dalam bahasa Melayu biasanya menjadi for three years, bukan since three years. Tanya diri anda: Berapa lama? Gunakan for. Sejak bila? Gunakan since. Soalan tentang tempoh ialah How long have you ...?: How long have you known her? (Sudah berapa lama awak mengenalinya?), bukan How long do you know her?",
+					"Ago berbeza: kata ini terletak selepas ungkapan waktu dan menyatakan bila sesuatu yang sudah selesai berlaku, dikira ke belakang dari hari ini, seperti lalu atau yang lalu. Oleh itu, ago digunakan dengan past simple: I met him ten years ago (Saya mula mengenalinya sepuluh tahun lalu). Bandingkan: I've known him for ten years (Saya sudah mengenalinya selama sepuluh tahun) menggambarkan keadaan hingga hari ini; I met him ten years ago menyebut saat permulaannya. For juga boleh digunakan dalam ayat nafi: I haven't seen Mark for ages (Sudah lama sekali saya tidak berjumpa Mark)."
+				],
+				"examples": [
+					{
+						"id": "a2-for-since-1",
+						"text": "I've lived here for three years.",
+						"translation": "Saya sudah tinggal di sini selama tiga tahun. (dan masih tinggal di sini)",
+						"focus": "for",
+						"distractors": [
+							"since",
+							"during",
+							"ago"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-for-since-2",
+						"text": "She's worked at the hospital since 2021.",
+						"translation": "Dia bekerja di hospital itu sejak 2021. (dan masih bekerja di sana)",
+						"focus": "since",
+						"distractors": [
+							"for",
+							"from",
+							"ago"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-for-since-3",
+						"text": "How long have you known her?",
+						"translation": "Sudah berapa lama awak mengenalinya?",
+						"focus": "have you known",
+						"distractors": [
+							"do you know",
+							"are you knowing",
+							"you have known"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-for-since-4",
+						"text": "They have had their dog since Christmas.",
+						"translation": "Mereka memelihara anjing mereka sejak Krismas. (dan masih memeliharanya)",
+						"focus": "have had",
+						"distractors": [
+							"have",
+							"are having",
+							"had"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-for-since-5",
+						"text": "I met him ten years ago.",
+						"translation": "Saya mula mengenalinya sepuluh tahun lalu.",
+						"focus": "ago",
+						"distractors": [
+							"for",
+							"since"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-for-since-6",
+						"text": "I haven't seen Mark for ages.",
+						"translation": "Sudah lama sekali saya tidak berjumpa Mark.",
+						"focus": "for",
+						"distractors": [
+							"since",
+							"ago",
+							"during"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-for-since-7",
+						"text": "I've lived in London since I was a child.",
+						"translation": "Saya tinggal di London sejak saya kecil. (dan masih tinggal di sana)",
+						"focus": "I've lived",
+						"distractors": [
+							"I live",
+							"I'm living",
+							"I lived"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"for",
+					"since",
+					"ago",
+					"long"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "going to: plans and predictions",
+			"lesson": {
+				"id": "a2-going-to",
+				"level": "a2",
+				"title": "going to: rancangan dan ramalan",
+				"summary": "Be going to + bentuk dasar menyatakan apa yang sudah anda rancang (I'm going to study medicine) dan meramalkan apa yang sudah nampak tandanya (Look at those clouds, it's going to rain). Going to go betul; gonna hanya didengar dalam bahasa lisan.",
+				"pattern": [
+					"am / is / are + going to + bentuk dasar: I'm going to study medicine.",
+					"Ayat nafi: I'm not / she isn't / we aren't going to ...; ayat tanya: Are you going to ...?",
+					"Look at those clouds. It's going to rain."
+				],
+				"body": [
+					"Going to dibina dengan bentuk be yang sesuai (am, is, are), going to dan bentuk dasar kata kerja: I'm going to study medicine (Saya akan belajar perubatan, saya bercadang untuk belajar perubatan). Ayat nafi: We aren't going to move house this year (Kami tidak akan berpindah rumah tahun ini); ayat tanya: Are you going to watch the match tonight? (Adakah awak akan menonton perlawanan itu malam ini?). Selepas going to, gunakan bentuk dasar, bukan bentuk -ing: going to study, bukan going to studying. Be juga tidak boleh ditinggalkan: I'm going to, bukan I going to. Kesilapan ini mudah berlaku kerana akan dalam bahasa Melayu berdiri sendiri di hadapan kata kerja.",
+					"Gunakan going to untuk rancangan yang sudah anda putuskan sebelum bercakap: I've decided. I'm going to learn to drive (Saya sudah buat keputusan. Saya akan belajar memandu). Dalam bahasa Melayu, maksud ini dinyatakan dengan akan, hendak, nak atau bercadang untuk. Ramalan yang sudah ada tandanya yang jelas sekarang juga menggunakan going to: Look at those clouds. It's going to rain (Lihat awan itu. Hujan akan turun sebentar lagi). Be careful! You're going to fall (Hati-hati! Awak akan jatuh nanti).",
+					"Going to go mungkin kedengaran seperti ulangan, tetapi memang biasa: She's going to go to Italy in the summer (Dia akan pergi ke Itali pada musim panas nanti). Namun, ramai yang berkata dengan lebih ringkas She's going to Italy in the summer, dengan present continuous untuk rancangan yang sudah ditetapkan. Gonna ialah sebutan lisan yang cepat bagi going to (I'm gonna call her); anda mendengarnya dalam filem dan lagu, tetapi tidak menulisnya dalam teks biasa."
+				],
+				"examples": [
+					{
+						"id": "a2-going-to-1",
+						"text": "I'm going to study medicine next year.",
+						"translation": "Saya akan belajar perubatan tahun depan. (rancangan)",
+						"focus": "going to study",
+						"distractors": [
+							"going study",
+							"going to studying",
+							"go to study"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-going-to-2",
+						"text": "Look at those clouds. It's going to rain.",
+						"translation": "Lihat awan itu. Hujan akan turun sebentar lagi.",
+						"focus": "going to rain",
+						"distractors": [
+							"going to raining",
+							"going rain",
+							"go to rain"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-going-to-3",
+						"text": "Are you going to watch the match tonight?",
+						"translation": "Adakah awak akan menonton perlawanan itu malam ini?",
+						"focus": "going to watch",
+						"distractors": [
+							"going watch",
+							"go to watch",
+							"going to watched"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-going-to-4",
+						"text": "We aren't going to move house this year.",
+						"translation": "Kami tidak akan berpindah rumah tahun ini. (rancangan)",
+						"focus": "aren't",
+						"distractors": [
+							"don't",
+							"isn't",
+							"won't"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-going-to-5",
+						"text": "She's going to go to Italy in the summer.",
+						"translation": "Dia akan pergi ke Itali pada musim panas nanti.",
+						"focus": "going to go",
+						"distractors": [
+							"going go",
+							"going to going",
+							"go to go"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-going-to-6",
+						"text": "Be careful! You're going to fall.",
+						"translation": "Hati-hati! Awak akan jatuh nanti.",
+						"focus": "going to fall",
+						"distractors": [
+							"going to falling",
+							"going fall",
+							"go to fall"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-going-to-7",
+						"text": "I've decided. I'm going to learn to drive.",
+						"translation": "Saya sudah buat keputusan. Saya akan belajar memandu.",
+						"focus": "I'm going to learn",
+						"distractors": [
+							"I going to learn",
+							"I'm go to learn",
+							"I'm going learn"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"go",
+					"rain"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "will and shall",
+			"lesson": {
+				"id": "a2-will",
+				"level": "a2",
+				"title": "will dan shall: I'll help you, Shall I ...?",
+				"summary": "Will ('ll) digunakan untuk keputusan pada saat bercakap (I'll take the green one), tawaran dan janji (I'll phone you tomorrow) serta ramalan menurut pendapat anda (I think she'll win). Shall I ...? dan Shall we ...? ialah tawaran dan cadangan British. Will di sini tidak bermaksud mahu.",
+				"pattern": [
+					"will ('ll) + bentuk dasar; ayat nafi: won't + bentuk dasar",
+					"I'll take the green one. I think she'll win. He won't eat his vegetables.",
+					"Shall I open the window? Shall we go for a walk?"
+				],
+				"body": [
+					"Will sama untuk semua orang dan terletak di hadapan bentuk dasar: I will help, she will help. Dalam perbualan, will hampir selalu disingkatkan menjadi 'll: I'll, you'll, she'll, we'll. Bentuk nafinya ialah won't (will not): I won't tell anyone, I promise (Saya tidak akan beritahu sesiapa, saya janji). Will dekat dengan akan, bukan dengan mahu. I will go bermaksud saya akan pergi; untuk saya mahu, gunakan I want: I want to go home (Saya mahu pulang). Jangan tambah to selepas will: I will go, bukan I will to go.",
+					"Gunakan will untuk keputusan yang anda buat pada saat bercakap: The green one or the blue one? I'll take the green one (Yang hijau atau yang biru? Saya ambil yang hijau). Jika anda sudah membuat keputusan sebelum itu, gunakan going to (lihat pelajaran tentang going to). Akan dalam bahasa Melayu tidak menunjukkan perbezaan ini. Will juga digunakan dalam tawaran dan janji: I'll phone you tomorrow (Saya akan telefon awak esok), dan dalam ramalan yang berdasarkan pendapat anda, sering dengan I think: I think she'll win the race (Saya rasa dia akan memenangi perlumbaan itu). Won't juga boleh bermaksud seseorang tidak mahu melakukan sesuatu dan enggan: He won't eat his vegetables (Dia tidak mahu makan sayurnya).",
+					"Dalam bahasa Inggeris British, shall digunakan terutamanya dalam soalan dengan I dan we, untuk menawarkan atau mencadangkan sesuatu: Shall I open the window? (Mahukah awak kalau saya buka tingkap?) Shall we go for a walk after lunch? (Bagaimana kalau kita berjalan-jalan selepas makan tengah hari?). Jadi, tawaran seperti Mahukah awak kalau saya ...? menjadi Shall I ...?, dan ajakan seperti Bagaimana kalau kita ...? atau Jom kita ...? boleh menjadi Shall we ...?. Dalam bahasa Inggeris Amerika, anda lebih kerap mendengar Should I ...? atau Do you want me to ...? untuk tawaran."
+				],
+				"examples": [
+					{
+						"id": "a2-will-1",
+						"text": "The green one or the blue one? I'll take the green one.",
+						"translation": "Yang hijau atau yang biru? Saya ambil yang hijau. (keputusan pada saat bercakap)",
+						"focus": "I'll take",
+						"distractors": [
+							"I will to take",
+							"I taking",
+							"I'll taking"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-will-2",
+						"text": "I won't tell anyone, I promise.",
+						"translation": "Saya tidak akan beritahu sesiapa, saya janji.",
+						"focus": "won't",
+						"distractors": [
+							"willn't",
+							"not will",
+							"don't will"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-will-3",
+						"text": "I think she'll win the race.",
+						"translation": "Saya rasa dia akan memenangi perlumbaan itu.",
+						"focus": "she'll win",
+						"distractors": [
+							"she will to win",
+							"she'll wins",
+							"she going to win"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-will-4",
+						"text": "Shall I make you a cup of tea?",
+						"translation": "Mahukah awak kalau saya buatkan secawan teh? (tawaran)",
+						"focus": "Shall",
+						"distractors": [
+							"Let",
+							"Am"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-will-5",
+						"text": "Shall we go for a walk after lunch?",
+						"translation": "Bagaimana kalau kita berjalan-jalan selepas makan tengah hari?",
+						"focus": "Shall we",
+						"distractors": [
+							"Shall us",
+							"Let we",
+							"Will we to"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-will-6",
+						"text": "I'll phone you tomorrow, I promise.",
+						"translation": "Saya akan telefon awak esok, saya janji.",
+						"focus": "I'll phone",
+						"distractors": [
+							"I phone",
+							"I'm phone",
+							"I will phoning"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-will-7",
+						"text": "He won't eat his vegetables.",
+						"translation": "Dia tidak mahu makan sayurnya. (dia enggan)",
+						"focus": "won't",
+						"distractors": [
+							"willn't",
+							"not will",
+							"don't"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"will",
+					"shall",
+					"promise"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Talking about the future with the present",
+			"lesson": {
+				"id": "a2-future-present",
+				"level": "a2",
+				"title": "Masa depan dengan bentuk present: I'm meeting Tom, the train leaves",
+				"summary": "Janji temu yang tetap menggunakan present continuous (I'm meeting Tom on Friday), jadual dan program menggunakan present simple (The train leaves at six). Dalam klausa waktu dan syarat dengan when, if, as soon as, before dan after, tiada will: When I get home, I'll call you.",
+				"pattern": [
+					"Janji temu: I'm meeting Tom on Friday. Jadual: The train leaves at six.",
+					"Ringkasan: going to = rancangan, will = keputusan sekarang, pendapat, janji",
+					"When / If / As soon as / Before / After + present simple, ... will: When I get home, I'll call you."
+				],
+				"body": [
+					"Untuk janji temu yang tetap dengan orang lain, dengan jam, hari atau tempat, bahasa Inggeris menggunakan present continuous (am/is/are + -ing): I'm meeting Tom on Friday (Saya akan berjumpa Tom pada hari Jumaat). We're flying to Rome on Saturday morning (Kami akan terbang ke Rom pada pagi Sabtu; tiketnya sudah ditempah). Bentuk -ing di sini tidak bermaksud sedang; keterangan waktu menunjukkan bahawa perbuatan itu pada masa depan. Dalam bahasa Inggeris, I meet Tom on Friday berbunyi salah untuk janji temu seperti ini.",
+					"Untuk jadual perjalanan, jadual waktu dan program yang tidak bergantung pada anda, gunakan present simple: The train leaves at six (Kereta api bertolak pada pukul enam). The film starts at half past eight (Filem itu bermula pada pukul lapan setengah). Dalam pertuturan harian British, anda sering mendengar bentuk pendek half eight; maksudnya 8.30, iaitu lapan setengah, bukan 7.30. Ringkasan tentang masa depan: present continuous untuk janji temu, present simple untuk jadual, going to untuk rancangan dan ramalan yang nampak tandanya, will untuk keputusan pada saat bercakap, tawaran, janji dan pendapat.",
+					"Satu peraturan penting: selepas kata waktu dan syarat when (apabila), if (jika), as soon as (sebaik sahaja), before (sebelum) dan after (selepas), klausa itu menggunakan present simple walaupun membicarakan masa depan. Will hanya terletak dalam klausa utama: When I get home, I'll call you (Apabila saya sampai di rumah, saya akan telefon awak), bukan when I will get home. Begitu juga: If it rains tomorrow, we'll stay at home (Jika hujan esok, kami akan tinggal di rumah) dan I'll text you as soon as I arrive (Saya akan hantar mesej kepada awak sebaik sahaja saya tiba). Bahasa Melayu juga biasanya tidak memakai akan selepas apabila atau jika di sini, jadi bandingkan dengan ayat Melayu anda. Ingat, when di sini bermaksud apabila; ini bukan soalan bila."
+				],
+				"examples": [
+					{
+						"id": "a2-future-present-1",
+						"text": "I'm meeting Tom on Friday.",
+						"translation": "Saya akan berjumpa Tom pada hari Jumaat. (sudah dijanjikan)",
+						"focus": "I'm meeting",
+						"distractors": [
+							"I meet",
+							"I'm meet",
+							"I meeting"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-present-2",
+						"text": "The train leaves at six.",
+						"translation": "Kereta api bertolak pada pukul enam. (menurut jadual)",
+						"focus": "leaves",
+						"distractors": [
+							"leave",
+							"will leaving",
+							"leaving"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-present-3",
+						"text": "When I get home, I'll call you.",
+						"translation": "Apabila saya sampai di rumah, saya akan telefon awak.",
+						"focus": "get",
+						"distractors": [
+							"will get",
+							"got",
+							"getting"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-present-4",
+						"text": "We're flying to Rome on Saturday morning.",
+						"translation": "Kami akan terbang ke Rom pada pagi Sabtu. (sudah ditempah)",
+						"focus": "We're flying",
+						"distractors": [
+							"We flying",
+							"We're fly",
+							"We'll flying"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-present-5",
+						"text": "If it rains tomorrow, we'll stay at home.",
+						"translation": "Jika hujan esok, kami akan tinggal di rumah.",
+						"focus": "rains",
+						"distractors": [
+							"will rain",
+							"rain",
+							"raining"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-present-6",
+						"text": "The film starts at half past eight.",
+						"translation": "Filem itu bermula pada pukul lapan setengah. (menurut jadual)",
+						"focus": "starts",
+						"distractors": [
+							"start",
+							"is start",
+							"starting"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-present-7",
+						"text": "I'll text you as soon as I arrive.",
+						"translation": "Saya akan hantar mesej kepada awak sebaik sahaja saya tiba.",
+						"focus": "arrive",
+						"distractors": [
+							"will arrive",
+							"arrived",
+							"arriving"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"when",
+					"if",
+					"soon",
+					"before",
+					"after"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Comparing: bigger, more expensive",
+			"lesson": {
+				"id": "a2-comparatives",
+				"level": "a2",
+				"title": "Perbandingan: bigger, more expensive, as ... as",
+				"summary": "Kata adjektif pendek mendapat -er (bigger, nicer, happier), yang panjang memakai more (more expensive). Yang tidak sekata: better, worse, further/farther. Selepas perbandingan gunakan than (taller than me, than I am); as ... as menyatakan persamaan, not as ... as ketidaksamaan.",
+				"pattern": [
+					"pendek: tall, taller; big, bigger; nice, nicer; happy, happier. panjang: more expensive",
+					"good, better; bad, worse; far, further / farther. much / a bit + darjah perbandingan",
+					"taller than me / than I am; as heavy as; not as heavy as"
+				],
+				"body": [
+					"Kebanyakan kata adjektif dengan satu suku kata mendapat -er dalam darjah perbandingan: tall, taller (tinggi, lebih tinggi), cheap, cheaper (murah, lebih murah). Ejaannya kadang-kadang berubah. Jika kata itu berakhir dengan -e, tambah -r sahaja: nice, nicer (baik, lebih baik). Jika berakhir dengan satu vokal dan satu konsonan, konsonan itu digandakan: big, bigger (besar, lebih besar), hot, hotter (panas, lebih panas); tetapi cheap, cheaper dan new, newer (baharu, lebih baharu). Kata adjektif dua suku kata yang berakhir dengan -y mendapat -ier: happy, happier (gembira, lebih gembira), easy, easier (mudah, lebih mudah). Kebanyakan kata adjektif lain yang mempunyai dua suku kata dan yang mempunyai tiga suku kata atau lebih memakai more: more expensive (lebih mahal), more interesting (lebih menarik). Dalam bahasa Melayu, lebih boleh digunakan dengan kata pendek dan panjang, jadi penutur bahasa Melayu mudah tersilap berkata more tall. Sebaliknya, expensiver tidak wujud dalam bahasa Inggeris.",
+					"Tiga kata adjektif yang kerap digunakan tidak sekata: good, better (baik, lebih baik), bad, worse (teruk, lebih teruk), far, further atau farther (jauh, lebih jauh). Further ialah bentuk yang biasa dalam bahasa Inggeris British. Perbandingan boleh dikuatkan atau dilemahkan dengan much (jauh, banyak) atau a bit (sedikit): She feels much better now (Dia berasa jauh lebih sihat sekarang). The flat is a bit smaller than our old one (Flat itu kecil sedikit daripada flat lama kami).",
+					"Daripada dalam perbandingan ialah than, bukan from, bukan as dan bukan then: My brother is taller than me (Abang saya lebih tinggi daripada saya). Selepas than, dalam perbualan biasa gunakan bentuk objek kata ganti nama, me, him, her, us, them, atau ayat penuh: taller than I am. Kata saya dalam bahasa Melayu tidak berubah di sini, jadi perhatikan bentuk me. Untuk persamaan, gunakan as ... as (sama ... dengan, atau se-): Tom is as tall as his dad (Tom sama tinggi dengan ayahnya). Bentuk nafinya ialah not as ... as: My bag isn't as heavy as yours (Beg saya tidak seberat beg awak). Kesilapan yang biasa ialah as heavy than dan heavier as."
+				],
+				"examples": [
+					{
+						"id": "a2-comparatives-1",
+						"text": "My brother is taller than me.",
+						"translation": "Abang saya lebih tinggi daripada saya.",
+						"focus": "taller",
+						"distractors": [
+							"more tall",
+							"tall",
+							"tallest"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-2",
+						"text": "This hotel is more expensive than the other one.",
+						"translation": "Hotel ini lebih mahal daripada hotel yang satu lagi.",
+						"focus": "more expensive",
+						"distractors": [
+							"expensiver",
+							"most expensive",
+							"more expensiver"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-3",
+						"text": "It's hotter today than yesterday.",
+						"translation": "Hari ini lebih panas daripada semalam.",
+						"focus": "hotter",
+						"distractors": [
+							"hoter",
+							"more hot",
+							"hottest"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-4",
+						"text": "She feels much better now.",
+						"translation": "Dia berasa jauh lebih sihat sekarang.",
+						"focus": "better",
+						"distractors": [
+							"gooder",
+							"more good",
+							"well"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-5",
+						"text": "The flat is a bit smaller than our old one.",
+						"translation": "Flat itu kecil sedikit daripada flat lama kami.",
+						"focus": "than",
+						"distractors": [
+							"as",
+							"then",
+							"like"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-6",
+						"text": "My bag isn't as heavy as yours.",
+						"translation": "Beg saya tidak seberat beg awak.",
+						"focus": "as heavy as",
+						"distractors": [
+							"as heavy than",
+							"so heavy like",
+							"heavier as"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-7",
+						"text": "Is it further to Leeds or to York?",
+						"translation": "Yang mana lebih jauh dari sini, Leeds atau York?",
+						"focus": "further",
+						"distractors": [
+							"farer",
+							"more far",
+							"furthest"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-8",
+						"text": "You're happier than you were last year.",
+						"translation": "Awak lebih gembira daripada tahun lalu.",
+						"focus": "happier",
+						"distractors": [
+							"happyer",
+							"happiest",
+							"more happier"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"than",
+					"more",
+					"good",
+					"bad",
+					"far",
+					"much"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "The best, the most expensive",
+			"lesson": {
+				"id": "a2-superlatives",
+				"level": "a2",
+				"title": "Darjah penghabisan: the tallest, the most expensive, the best",
+				"summary": "Bentuknya the + -est (the tallest) atau the most (the most expensive); tidak sekata: the best, the worst, the furthest. Gunakan in untuk tempat dan kumpulan (the biggest city in the world), of untuk bilangan (the youngest of the three). Juga: the second biggest, the best film I've ever seen.",
+				"pattern": [
+					"the tallest, the biggest, the happiest; the most expensive; the best, the worst, the furthest",
+					"in + tempat atau kumpulan: the best in the team; of + bilangan atau tempoh: the youngest of the three",
+					"the second biggest; the best film I've ever seen"
+				],
+				"body": [
+					"Darjah penghabisan berfungsi seperti darjah perbandingan: kata adjektif pendek mendapat -est, yang panjang memakai most, dan the hampir selalu ada di hadapan kedua-duanya. Tall, the tallest (yang paling tinggi), big, the biggest (yang paling besar, dengan konsonan berganda), happy, the happiest (yang paling gembira); expensive, the most expensive (yang paling mahal). Yang tidak sekata ialah good, the best (yang terbaik), bad, the worst (yang paling teruk) dan far, the furthest (yang paling jauh; farthest lebih jarang). Dalam bahasa Melayu, paling boleh digunakan dengan kata pendek dan panjang, tetapi dalam bahasa Inggeris the most tall dan the baddest salah, dan expensivest juga tidak wujud. Jangan lupa the, kerana paling dan ter- tidak memerlukan kata seperti itu.",
+					"Apakah yang mengikuti darjah penghabisan? Dengan tempat dan kumpulan, gunakan in: It's the tallest building in the city (Itu bangunan paling tinggi di bandar raya itu), the biggest city in the world (bandar raya terbesar di dunia), the best player in the team (pemain terbaik dalam pasukan itu). Di dan dalam di sini menjadi in; of salah untuk tempat dan kumpulan seperti ini, dan at juga salah dalam the biggest city in the world. Sebaliknya, dengan bilangan atau tempoh, gunakan of: She was the youngest of the three sisters (Dia yang paling muda antara tiga beradik perempuan itu), the worst day of the year (hari paling teruk pada tahun ini). Awas, antara di sini menjadi of, bukan between.",
+					"Dengan kata bilangan ordinal, anda menyatakan kedudukan sesuatu: Birmingham is the second biggest city in the UK (Birmingham ialah bandar raya kedua terbesar di United Kingdom). Susunan second biggest sama dengan kedua terbesar, tetapi the diletakkan di hadapan dan kata nama city datang selepasnya. Darjah penghabisan sangat kerap diikuti ayat dengan ever (pernah) dan present perfect: That was the best film I've ever seen (Itulah filem terbaik yang pernah saya tonton). Ever di sini bermaksud pernah; never (tidak pernah) tidak sesuai di tempat ini."
+				],
+				"examples": [
+					{
+						"id": "a2-superlatives-1",
+						"text": "It's the tallest building in the city.",
+						"translation": "Itu bangunan paling tinggi di bandar raya itu.",
+						"focus": "tallest",
+						"distractors": [
+							"taller",
+							"most tall",
+							"tallst"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-2",
+						"text": "This is the most expensive restaurant in town.",
+						"translation": "Ini restoran paling mahal di bandar ini.",
+						"focus": "most expensive",
+						"distractors": [
+							"expensivest",
+							"more expensive",
+							"most expensivest"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-3",
+						"text": "It's the biggest city in the world.",
+						"translation": "Itu bandar raya terbesar di dunia.",
+						"focus": "in",
+						"distractors": [
+							"of",
+							"at"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-4",
+						"text": "That was the best film I've ever seen.",
+						"translation": "Itulah filem terbaik yang pernah saya tonton.",
+						"focus": "ever",
+						"distractors": [
+							"never",
+							"still"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-5",
+						"text": "Yesterday was the worst day of the year.",
+						"translation": "Semalam ialah hari paling teruk pada tahun ini.",
+						"focus": "worst",
+						"distractors": [
+							"baddest",
+							"worse",
+							"most bad"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-6",
+						"text": "Birmingham is the second biggest city in the UK.",
+						"translation": "Birmingham ialah bandar raya kedua terbesar di United Kingdom.",
+						"focus": "second biggest",
+						"distractors": [
+							"second bigger",
+							"biggest second",
+							"two biggest"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-7",
+						"text": "Which is the furthest planet from the sun?",
+						"translation": "Planet manakah yang paling jauh dari matahari?",
+						"focus": "furthest",
+						"distractors": [
+							"farest",
+							"further",
+							"most far"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-8",
+						"text": "She was the youngest of the three sisters.",
+						"translation": "Dia yang paling muda antara tiga beradik perempuan itu.",
+						"focus": "of",
+						"distractors": [
+							"in",
+							"from",
+							"than"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"most",
+					"good",
+					"bad",
+					"far",
+					"ever"
+				]
+			}
+		}
+	]
+}

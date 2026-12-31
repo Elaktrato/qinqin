@@ -2585,7 +2585,7 @@
 						"id": "n4-tokoro-da-3",
 						"text": "たった今、駅に着いたところです。",
 						"reading": "たったいま、えきについたところです。",
-						"translation": "Saya baru sahaja sampai di stesen sebentar tadi.",
+						"translation": "Saya baru sahaja sampai di stesen.",
 						"focus": "着いた",
 						"distractors": [
 							"着く",
@@ -2912,7 +2912,7 @@
 				"id": "n4-o-ninaru-o-suru",
 				"level": "n4",
 				"title": "お〜になる dan お〜する: bentuk hormat dan bentuk merendah diri",
-				"summary": "お + pangkal V-ます + になる meninggikan perbuatan orang lain (bentuk hormat); お / ご + pangkal V-ます + する merendahkan perbuatan anda sendiri yang dilakukan untuk mereka (bentuk merendah diri).",
+				"summary": "お + pangkal V-ます + になる meninggikan perbuatan orang lain (bentuk hormat); お + pangkal V-ます + する (atau ご + kata nama する + する) merendahkan perbuatan anda sendiri yang dilakukan untuk mereka (bentuk merendah diri).",
 				"pattern": [
 					"お + pangkal V-ます + になる (perbuatan mereka)",
 					"お + pangkal V-ます + する; ご + kata nama する + する (perbuatan saya untuk mereka)",

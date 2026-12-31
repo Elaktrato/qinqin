@@ -1,0 +1,2419 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "The seven cases at a glance",
+			"lesson": {
+				"id": "a2-cases",
+				"level": "a2",
+				"title": "Обзор семи падежей (draugas, draugo, draugui...)",
+				"summary": "Литовское существительное меняет окончание в зависимости от своей роли в предложении. Падежей семь. У шести есть вопросы: kas?, ko?, kam?, ką?, kuo?, kur? или kame?, а седьмой, звательный, нужен для обращения.",
+				"pattern": [
+					"kas? draugas, knyga / ko? draugo, knygos / kam? draugui, knygai",
+					"ką? draugą, knygą / kuo? draugu, knyga",
+					"kur? drauge, knygoje / звательный: drauge!, knyga!"
+				],
+				"body": [
+					"Сама идея падежей вам знакома: как и в русском, роль слова видна по окончанию, поэтому порядок слов может меняться, а смысл остаётся. Учить нужно новые окончания и два падежа, которых нет в русской школьной таблице: местный, который обходится без предлога, и звательный. Вы уже употребляли именительный падеж для подлежащего (Draugas dirba, друг работает), винительный для прямого дополнения (Matau draugą, я вижу друга) и местный для места (Gyvenu mieste, я живу в городе), а также встречали родительный после глагола с отрицанием (Neturiu laiko, у меня нет времени) и дательный в Man patinka (мне нравится). Этот урок ставит рядом все семь падежей и добавляет творительный и звательный. У каждого падежа есть литовское название, а у всех, кроме звательного, есть и вопрос. Литовские учителя и таблицы всегда пользуются этими вопросами, поэтому учите их вместе с окончаниями.",
+					"Именительный падеж, vardininkas, отвечает на вопрос kas? (кто, что: по-литовски это одно слово): draugas (друг), knyga (книга). Родительный, kilmininkas, отвечает на вопрос ko? (кого, чего): draugo, knygos; он обозначает принадлежность и стоит после многих предлогов, слов количества и глаголов с отрицанием. Дательный, naudininkas, отвечает на вопрос kam? (кому, чему): draugui, knygai; это тот, кому вы что-то даёте или говорите. Винительный, galininkas, отвечает на вопрос ką? (кого, что): draugą, knygą. Творительный, įnagininkas, отвечает на вопрос kuo? (кем, чем): draugu, knyga; это орудие, вид транспорта, а после su и тот, с кем вы вместе. Местный, vietininkas, отвечает на вопрос kur? или kame? (где, в чём): drauge, knygoje. Звательный, šauksmininkas, служит для обращения: Drauge! (Друг!).",
+					"У существительного мужского рода на -as окончания единственного числа такие: -as, -o, -ui, -ą, -u, -e, -e: draugas, draugo, draugui, draugą, draugu, drauge, drauge. У существительного женского рода на -a: -a, -os, -ai, -ą, -a, -oje, -a: knyga, knygos, knygai, knygą, knyga, knygoje, knyga. Некоторые формы на письме совпадают. У слов на -as одинаковы местный и звательный падежи, drauge, а у слов на -a именительный, творительный и звательный, knyga; в речи их иногда различает ударение, но обычно помогает остальная часть предложения. У существительных на -is, -ys, -us и -ė свои окончания, и вы встретите их в уроках об отдельных падежах; пока выучите вопросы и два слова-образца.",
+					"Полезная привычка: если вы сомневаетесь в форме, задайте к существительному падежный вопрос. В предложении Parašiau laišką draugui (я написал письмо другу) спросите kam parašiau? и получите ответ draugui, дательный. В предложении Važiuoju su draugu (я еду с другом) спросите su kuo? и получите творительный. В словарях существительное даётся в именительном и родительном падеже единственного числа (draugas, draugo; knyga, knygos), потому что по этим двум формам видно, по какому образцу оно склоняется."
+				],
+				"examples": [
+					{
+						"id": "a2-cases-1",
+						"text": "Tai mano draugas.",
+						"translation": "Это мой друг.",
+						"focus": "draugas",
+						"distractors": [
+							"drauge",
+							"draugą",
+							"draugu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cases-2",
+						"text": "Tai mano draugo namas.",
+						"translation": "Это дом моего друга.",
+						"focus": "draugo",
+						"distractors": [
+							"draugas",
+							"draugą",
+							"draugu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cases-3",
+						"text": "Parašiau draugui laišką.",
+						"translation": "Я написал другу письмо.",
+						"focus": "draugui",
+						"distractors": [
+							"draugas",
+							"draugą",
+							"draugu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cases-4",
+						"text": "Vakar sutikau draugą.",
+						"translation": "Вчера я встретил друга.",
+						"focus": "draugą",
+						"distractors": [
+							"draugas",
+							"draugui",
+							"draugo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cases-5",
+						"text": "Važiuoju į Kauną su draugu.",
+						"translation": "Я еду в Каунас с другом.",
+						"focus": "draugu",
+						"distractors": [
+							"draugą",
+							"draugas",
+							"draugui"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cases-6",
+						"text": "Knyga guli ant stalo.",
+						"translation": "Книга лежит на столе.",
+						"focus": "stalo",
+						"distractors": [
+							"stalas",
+							"stalą",
+							"stalu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cases-7",
+						"text": "Mano brolis gyvena mieste.",
+						"translation": "Мой брат живёт в городе.",
+						"focus": "mieste",
+						"distractors": [
+							"miestas",
+							"miestą",
+							"miesto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cases-8",
+						"text": "Drauge, ateik čia!",
+						"translation": "Друг, иди сюда!",
+						"focus": "Drauge",
+						"distractors": [
+							"Draugas",
+							"Draugą",
+							"Draugui"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Genitive: of and whose",
+			"lesson": {
+				"id": "a2-gen-of",
+				"level": "a2",
+				"title": "Родительный принадлежности: чей? (brolio knyga, Lietuvos sostinė)",
+				"summary": "Чтобы сказать, чья это вещь или к чему она относится, поставьте владельца в родительном падеже перед существительным: brolio knyga (книга брата), Lietuvos sostinė (столица Литвы). Вопрос: kieno? (чей).",
+				"pattern": [
+					"владелец в родительном падеже + существительное: brolio knyga, mamos rankinė",
+					"-as → -o, -is/-ys мужского рода → -io, -us → -aus, -a → -os, -ė → -ės",
+					"Kieno tai knyga? Petro."
+				],
+				"body": [
+					"Принадлежность в литовском, как и в русском, выражает родительный падеж, без предлога. Но порядок слов обратный: по-русски «книга брата», а по-литовски сначала владелец, потом предмет: brolio knyga (книга брата), Lietuvos sostinė (столица Литвы). В обычной речи этот порядок твёрдый: сначала родительный падеж, затем существительное. Поэтому mamos rankinė — мамина сумка, kambario langas — окно комнаты, а Vilniaus universitetas — Вильнюсский университет. Родительный падеж владельца при этом не меняется, а существительное после него получает тот падеж, которого требует предложение: Atidaryk kambario langą (открой окно комнаты), где langą стоит в винительном, а kambario по-прежнему в родительном.",
+					"Окончания родительного падежа единственного числа легко учить парами. Мужской род: -as превращается в -o: Petras даёт Petro, namas (дом) даёт namo. Мужские -is и -ys превращаются в -io: brolis (брат) даёт brolio, kambarys (комната) даёт kambario. Мужское -us превращается в -aus: sūnus (сын) даёт sūnaus. Женский род: -a превращается в -os: mama даёт mamos, Lietuva даёт Lietuvos, а -ė превращается в -ės: upė (река) даёт upės. В словарях каждое существительное даётся с родительным падежом, так что форму всегда можно проверить.",
+					"Вопросительное слово здесь kieno?. В отличие от русского «чей, чья, чьё, чьи», оно не изменяется: Kieno čia telefonas? (чей это телефон?). Ответ — просто родительный падеж: Petro (Пятраса), mamos (мамин). Родительный может стоять и сам по себе после глагола: Ši knyga yra Petro (эта книга Пятраса). Притяжательные слова mano (мой), tavo (твой), jo (его), jos (её) и другие, которые вы уже знаете, по происхождению тоже родительный падеж местоимений, поэтому окончание у них никогда не меняется. По-русски так ведут себя «его» и «её», а по-литовски ещё и mano с tavo.",
+					"Родительный падеж часто показывает и то, из чего предмет сделан или какой он. Здесь по-русски обычно нужно прилагательное, а по-литовски стоит существительное в родительном: obuolių sultys (яблочный сок, буквально «сок яблок»), vištienos sriuba (куриный суп). Так же построены многие названия мест и учреждений: Kauno pilis (Каунасский замок), Lietuvos bankas (Банк Литвы). Если вы встретили сочетание из двух существительных, первое очень часто стоит в родительном падеже и определяет второе."
+				],
+				"examples": [
+					{
+						"id": "a2-gen-of-1",
+						"text": "Tai mano brolio knyga.",
+						"translation": "Это книга моего брата.",
+						"focus": "brolio",
+						"distractors": [
+							"brolis",
+							"brolį",
+							"broliu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-of-2",
+						"text": "Vilnius yra Lietuvos sostinė.",
+						"translation": "Вильнюс — столица Литвы.",
+						"focus": "Lietuvos",
+						"distractors": [
+							"Lietuva",
+							"Lietuvą",
+							"Lietuvoje"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-of-3",
+						"text": "Kieno čia telefonas?",
+						"translation": "Чей это телефон?",
+						"focus": "Kieno",
+						"distractors": [
+							"Kurį",
+							"Kuo",
+							"Ką"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-of-4",
+						"text": "Čia mamos rankinė.",
+						"translation": "Это мамина сумка.",
+						"focus": "mamos",
+						"distractors": [
+							"mama",
+							"mamą",
+							"mamoje"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-of-5",
+						"text": "Mano sūnaus mokytoja labai griežta.",
+						"translation": "Учительница моего сына очень строгая.",
+						"focus": "sūnaus",
+						"distractors": [
+							"sūnus",
+							"sūnuje",
+							"sūnumi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-of-6",
+						"text": "Jie gyvena prie upės kranto.",
+						"translation": "Они живут у берега реки.",
+						"focus": "upės",
+						"distractors": [
+							"upė",
+							"upę",
+							"upėje"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-of-7",
+						"text": "Atidaryk kambario langą.",
+						"translation": "Открой окно комнаты.",
+						"focus": "kambario",
+						"distractors": [
+							"kambarys",
+							"kambarį",
+							"kambariu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-of-8",
+						"text": "Ši knyga yra Petro.",
+						"translation": "Эта книга Пятраса. (то есть принадлежит Пятрасу)",
+						"focus": "Petro",
+						"distractors": [
+							"Petras",
+							"Petrą",
+							"Petru"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"kieno"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Prepositions with the genitive",
+			"lesson": {
+				"id": "a2-gen-prepositions",
+				"level": "a2",
+				"title": "Предлоги с родительным падежом: be, iki, nuo, prie, už, dėl, vietoj",
+				"summary": "Многие предлоги требуют родительного падежа: be (без), iki (до), nuo (от, с), prie (у, возле), už (за, позади), dėl (из-за), vietoj (вместо). А prieš (перед, до) требует винительного, и už в значении «за что-то» тоже стоит с винительным.",
+				"pattern": [
+					"be cukraus, iki penktadienio, nuo ryto, prie lango",
+					"už namo (позади), dėl lietaus, vietoj kavos",
+					"но: prieš pamoką, ačiū už dovaną (винительный)"
+				],
+				"body": [
+					"Каждый литовский предлог связан с определённым падежом, и большая группа требует родительного. Многие из них совпадают в этом с русскими. Be значит «без»: kava be cukraus (кофе без сахара). Iki значит «до», о времени и о месте: iki pirmadienio (до понедельника), iki stoties (до вокзала). Nuo значит «от» или «с» о начале: nuo ryto (с утра), nuo pirmadienio iki penktadienio (с понедельника до пятницы). Prie значит «у, около, возле» чего-то близкого: prie lango (у окна), Laukiu prie kavinės (я жду у кафе). Не путайте его с русским «при», после которого стоит предложный падеж. Dėl значит «из-за», а также «по поводу»: dėl lietaus (из-за дождя); на русское «для» он только похож. Vietoj, или vietoje, значит «вместо»: vietoj kavos (вместо кофе).",
+					"Предлог už требует внимания: от падежа зависит его значение. С родительным он значит «за, позади, по ту сторону»: už namo (за домом), už upės (за рекой). По-русски в этом значении стоит творительный, поэтому следите за окончанием. С винительным он значит «за» в смысле обмена, благодарности или поддержки: Ačiū už dovaną (спасибо за подарок), Sumokėjau už bilietą (я заплатил за билет). Здесь падеж тот же, что в русском. Значения настолько разные, что окончание сразу подсказывает, какое из них имеется в виду.",
+					"Частая ловушка — prieš. Он значит «перед», «до» или «против» и требует винительного падежа, а не родительного: prieš pamoką (перед уроком), prieš namą (перед домом), prieš vėją (против ветра). Русские «до» и «против» с родительным и «перед» с творительным здесь только сбивают. Запомните prieš вместе с už + винительный как исключения этого урока. Родительного требуют и ещё несколько употребительных предлогов: šalia (рядом с), tarp (между), virš (над), po в значении «после» (po darbo, после работы) и уже знакомый вам iš (из).",
+					"Большинство этих предлогов стоит прямо перед своим существительным и никогда не меняется. Помните, что существительное после них стоит в родительном падеже, какой бы падеж ни был в русском переводе: Dirbu nuo pirmadienio iki penktadienio (я работаю с понедельника до пятницы) содержит два родительных, pirmadienio и penktadienio. Если вы знаете из словаря форму родительного падежа, вы уже знаете и форму после всех этих слов."
+				],
+				"examples": [
+					{
+						"id": "a2-gen-prepositions-1",
+						"text": "Geriu kavą be cukraus.",
+						"translation": "Я пью кофе без сахара.",
+						"focus": "cukraus",
+						"distractors": [
+							"cukrų",
+							"cukrus",
+							"cukrumi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-prepositions-2",
+						"text": "Dirbu nuo pirmadienio iki penktadienio.",
+						"translation": "Я работаю с понедельника до пятницы.",
+						"focus": "penktadienio",
+						"distractors": [
+							"penktadienį",
+							"penktadienis",
+							"penktadienyje"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-prepositions-3",
+						"text": "Laukiu tavęs prie kavinės.",
+						"translation": "Я жду тебя у кафе.",
+						"focus": "kavinės",
+						"distractors": [
+							"kavinę",
+							"kavinė",
+							"kavinėje"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-prepositions-4",
+						"text": "Automobilis stovi už namo.",
+						"translation": "Машина стоит за домом.",
+						"focus": "namo",
+						"distractors": [
+							"namą",
+							"namas",
+							"name"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-prepositions-5",
+						"text": "Dėl lietaus likome namie.",
+						"translation": "Из-за дождя мы остались дома.",
+						"focus": "lietaus",
+						"distractors": [
+							"lietų",
+							"lietus",
+							"lietumi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-prepositions-6",
+						"text": "Vietoj kavos išgersiu arbatos.",
+						"translation": "Вместо кофе я выпью чаю.",
+						"focus": "kavos",
+						"distractors": [
+							"kavą",
+							"kava",
+							"kavai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-prepositions-7",
+						"text": "Prieš pamoką visada kartoju žodžius.",
+						"translation": "Перед уроком я всегда повторяю слова.",
+						"focus": "pamoką",
+						"distractors": [
+							"pamokos",
+							"pamoka",
+							"pamokoje"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-prepositions-8",
+						"text": "Ačiū už dovaną!",
+						"translation": "Спасибо за подарок!",
+						"focus": "dovaną",
+						"distractors": [
+							"dovanos",
+							"dovana",
+							"dovanai"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"be",
+					"iki",
+					"nuo",
+					"prie",
+					"prieš",
+					"už",
+					"dėl",
+					"vietoj"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Genitive plural and amounts",
+			"lesson": {
+				"id": "a2-gen-plural",
+				"level": "a2",
+				"title": "Родительный множественного числа и количество (daug vaikų, keletas knygų)",
+				"summary": "Родительный падеж множественного числа всегда оканчивается на -ų: vaikų, knygų, brolių, upių. Он нужен после слов количества: daug (много), mažai (мало), kiek (сколько), keletas (несколько). Неисчисляемое существительное остаётся в единственном числе: daug laiko.",
+				"pattern": [
+					"daug / mažai / kiek / keletas + родительный мн. числа: daug vaikų",
+					"vaikas → vaikų, knyga → knygų, brolis → brolių, upė → upių",
+					"неисчисляемые: daug laiko, šiek tiek cukraus"
+				],
+				"body": [
+					"Родительный множественного — самая приятная форма литовского склонения. Сравните русские «домов», «книг», «ночей»: окончания разные, а по-литовски у каждого существительного -ų. Слова мужского рода на -as присоединяют его к основе: vaikas (ребёнок) даёт vaikų, miestas (город) даёт miestų. Так же и слова женского рода на -a: knyga (книга) даёт knygų. У большинства слов на -is, -ys и -ė перед окончанием стоит i: brolis (брат) даёт brolių, obuolys (яблоко) даёт obuolių, upė (река) даёт upių; у некоторых слов женского рода на -is его нет, например naktis (ночь), naktų. Если такое i стоит после t или d, они превращаются в č и dž, как и в других формах: katė (кошка) даёт kačių, medis (дерево) даёт medžių, kėdė (стул) даёт kėdžių. Несколько частых нерегулярных слов стоит выучить сразу: у žmogus (человек) множественное число žmonės и родительный žmonių; pinigai (деньги) бывает только во множественном числе и даёт pinigų.",
+					"Слова количества требуют родительного падежа, как и в русском: daug (много), mažai (мало), nedaug (немного), kiek (сколько), keletas (несколько), šiek tiek (немного, чуть-чуть), dauguma (большинство). У исчисляемого существительного это родительный множественного: daug vaikų (много детей), mažai pinigų (мало денег), Kiek knygų perskaitei? (сколько книг ты прочитал?), keletas žodžių (несколько слов). Слова daug, mažai и kiek не изменяются, а keletas и dauguma сами склоняются как существительные. Глагол при подлежащем с keletas или daug стоит в третьем лице, а оно в литовском одинаково для единственного и множественного числа, так что выбирать между «растёт» и «растут» не приходится: Parke auga keletas medžių (в парке растёт несколько деревьев).",
+					"Существительное, которое нельзя сосчитать, например laikas (время), cukrus (сахар), vanduo (вода) или pienas (молоко), остаётся в родительном падеже единственного числа: daug laiko (много времени), šiek tiek cukraus (немного сахара), mažai pieno (мало молока). В русском различие то же: «много книг», но «много времени», поэтому русская фраза обычно подсказывает верное число.",
+					"Не путайте keletas с keli и kelios, которые тоже значат «несколько». Keletas — существительное и требует родительного множественного, а keli (мужской род) и kelios (женский род) ведут себя как прилагательные и согласуются с существительным в падеже: keli vaikai (несколько детей), Turiu kelis klausimus (у меня есть несколько вопросов), kelios knygos. По-русски после «несколько» здесь стоит родительный, и по привычке его хочется поставить и после keli: следите за этим. Оба варианта употребительны и значат почти одно и то же."
+				],
+				"examples": [
+					{
+						"id": "a2-gen-plural-1",
+						"text": "Mūsų klasėje yra daug vaikų.",
+						"translation": "В нашем классе много детей.",
+						"focus": "vaikų",
+						"distractors": [
+							"vaikai",
+							"vaikus",
+							"vaikams"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-plural-2",
+						"text": "Turiu mažai pinigų.",
+						"translation": "У меня мало денег.",
+						"focus": "pinigų",
+						"distractors": [
+							"pinigai",
+							"pinigus",
+							"pinigams"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-plural-3",
+						"text": "Kiek knygų perskaitei?",
+						"translation": "Сколько книг ты прочитал?",
+						"focus": "knygų",
+						"distractors": [
+							"knygoms",
+							"knygas",
+							"knygai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-plural-4",
+						"text": "Parke auga keletas medžių.",
+						"translation": "В парке растёт несколько деревьев.",
+						"focus": "medžių",
+						"distractors": [
+							"medžiai",
+							"medžius",
+							"medis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-plural-5",
+						"text": "Turguje nupirkau daug obuolių.",
+						"translation": "На рынке я купил много яблок.",
+						"focus": "obuolių",
+						"distractors": [
+							"obuoliai",
+							"obuolius",
+							"obuolys"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-plural-6",
+						"text": "Gatvėje buvo daug žmonių.",
+						"translation": "На улице было много людей.",
+						"focus": "žmonių",
+						"distractors": [
+							"žmonės",
+							"žmones",
+							"žmogus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-plural-7",
+						"text": "Man reikia daug laiko.",
+						"translation": "Мне нужно много времени.",
+						"focus": "laiko",
+						"distractors": [
+							"laikų",
+							"laikas",
+							"laiką"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-plural-8",
+						"text": "Turiu kelis klausimus.",
+						"translation": "У меня есть несколько вопросов.",
+						"focus": "klausimus",
+						"distractors": [
+							"klausimų",
+							"klausimai",
+							"klausimas"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"daug",
+					"mažai",
+					"kiek",
+					"keletas",
+					"nedaug"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Numbers above 20 and their cases",
+			"lesson": {
+				"id": "a2-number-cases",
+				"level": "a2",
+				"title": "Числа больше 20 и падежи (dvidešimt vienas studentas, šimtas eurų)",
+				"summary": "В составном числе форму существительного определяет последнее слово: dvidešimt vienas studentas, dvidešimt penki vaikai, но dvidešimt studentų. Круглые десятки, числа от 10 до 19, šimtas (100) и tūkstantis (1000) требуют родительного множественного: šimtas eurų.",
+				"pattern": [
+					"21: dvidešimt vienas studentas / dvidešimt viena knyga",
+					"22-29: dvidešimt du broliai, dvidešimt penkios knygos",
+					"20, 30, 100, 1000: trisdešimt šeimų, šimtas eurų, tūkstantis žmonių"
+				],
+				"body": [
+					"Десятки от 40 до 90 образуются от единиц с помощью -asdešimt: keturiasdešimt (40), penkiasdešimt (50), šešiasdešimt (60), septyniasdešimt (70), aštuoniasdešimt (80), devyniasdešimt (90); dvidešimt (20) и trisdešimt (30) короче, в них нет -as-. Дальше идут šimtas (100), du šimtai (200), tūkstantis (1000), du tūkstančiai (2000) и milijonas (миллион). Составное число читается по порядку, начиная с самой большой части, как в русском: šimtas dvidešimt trys (123).",
+					"Правило для существительного простое: смотрите только на последнее слово числа. Если это vienas или viena (один, одна), существительное стоит в единственном числе, как и по-русски, даже в 21 или 101: dvidešimt vienas studentas (21 студент), šimtas viena knyga (101 книга). Если это число от 2 до 9, существительное стоит во множественном числе и согласуется с числительным так же, как в пределах десяти: dvidešimt du broliai (22 брата), trisdešimt penkios knygos (35 книг), dvidešimt keturi mokiniai (24 ученика). Здесь русский язык подводит: по-русски после 2, 3, 4 и после 5–9 стоит родительный падеж, а по-литовски именительный множественного. Если число оканчивается на 10–19 или на круглый десяток, существительное стоит в родительном множественного: dvidešimt kėdžių (20 стульев), trisdešimt šeimų (30 семей), šimtas penkiolika eurų (115 евро).",
+					"Šimtas, tūkstantis и milijonas — по сути существительные, поэтому то, что считают, стоит после них в родительном множественного: šimtas eurų (100 евро), tūkstantis darbuotojų (1000 работников). У них есть и своё множественное число, которое согласуется с числительным перед ними: du šimtai (200), penki šimtai (500), trys tūkstančiai (3000), dešimt tūkstančių (10 000), а считаемое существительное по-прежнему стоит в родительном множественного: du šimtai tūkstančių žmonių (200 000 человек).",
+					"Когда всё сочетание служит дополнением при глаголе, число, оканчивающееся на 1–9, ставится вместе с существительным в винительный падеж, а родительный после круглых чисел остаётся без изменений. В предложении Bilietas kainuoja dvidešimt penkis eurus (билет стоит 25 евро) слова penkis eurus стоят в винительном, а в Bilietas kainuoja dvidešimt eurų (20 евро) остаётся eurų. После kainuoti (стоить) нужен винительный падеж, так что вы будете слышать это при каждой покупке. Не забудьте, что литовское слово euras, в отличие от русского «евро», склоняется."
+				],
+				"examples": [
+					{
+						"id": "a2-number-cases-1",
+						"text": "Mūsų grupėje yra dvidešimt vienas studentas.",
+						"translation": "В нашей группе двадцать один студент.",
+						"focus": "studentas",
+						"distractors": [
+							"studentų",
+							"studentai",
+							"studentą"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-number-cases-2",
+						"text": "Šiame name gyvena trisdešimt šeimų.",
+						"translation": "В этом доме живёт тридцать семей.",
+						"focus": "šeimų",
+						"distractors": [
+							"šeimos",
+							"šeimas",
+							"šeima"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-number-cases-3",
+						"text": "Bilietas kainuoja dvidešimt penkis eurus.",
+						"translation": "Билет стоит двадцать пять евро.",
+						"focus": "eurus",
+						"distractors": [
+							"eurų",
+							"eurai",
+							"euras"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-number-cases-4",
+						"text": "Iki Kauno yra šimtas kilometrų.",
+						"translation": "До Каунаса сто километров.",
+						"focus": "kilometrų",
+						"distractors": [
+							"kilometrai",
+							"kilometrus",
+							"kilometras"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-number-cases-5",
+						"text": "Mieste gyvena du šimtai tūkstančių žmonių.",
+						"translation": "В городе живёт двести тысяч человек.",
+						"focus": "šimtai",
+						"distractors": [
+							"šimtas",
+							"šimtų",
+							"šimtus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-number-cases-6",
+						"text": "Gamykloje dirba tūkstantis darbuotojų.",
+						"translation": "На заводе работает тысяча человек.",
+						"focus": "darbuotojų",
+						"distractors": [
+							"darbuotojai",
+							"darbuotojas",
+							"darbuotojus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-number-cases-7",
+						"text": "Klasėje sėdi dvidešimt keturi mokiniai.",
+						"translation": "В классе сидят двадцать четыре ученика.",
+						"focus": "mokiniai",
+						"distractors": [
+							"mokinių",
+							"mokinys",
+							"mokinius"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-number-cases-8",
+						"text": "Salėje yra dvidešimt kėdžių.",
+						"translation": "В зале двадцать стульев.",
+						"focus": "kėdžių",
+						"distractors": [
+							"kėdės",
+							"kėdė",
+							"kėdes"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"šimtas",
+					"tūkstantis",
+					"dvidešimt",
+					"trisdešimt"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Dative: to whom",
+			"lesson": {
+				"id": "a2-dative",
+				"level": "a2",
+				"title": "Дательный падеж: кому? (duoti draugui, rašyti mamai)",
+				"summary": "Дательный падеж отвечает на вопрос kam? (кому): это тот, кому вы даёте, пишете, говорите или показываете. Окончания: -as и -us → -ui, -is и -ys → -iui, -a → -ai, -ė → -ei. Некоторые глаголы, например padėti (помогать), всегда требуют дательного.",
+				"pattern": [
+					"duoti, rašyti, sakyti, rodyti + kam? + ką?",
+					"draugas → draugui, brolis → broliui, sūnus → sūnui",
+					"mama → mamai, kaimynė → kaimynei"
+				],
+				"body": [
+					"Дательный — падеж адресата. При глаголах duoti (давать), rašyti (писать), sakyti (говорить), rodyti (показывать), siųsti (посылать), pirkti (покупать) и dovanoti (дарить) часто бывает два дополнения: предмет в винительном падеже и человек в дательном. Duok draugui obuolį (дай другу яблоко): kam? draugui, ką? obuolį. Всё устроено как в русском, и предлог перед адресатом не нужен: достаточно окончания дательного падежа.",
+					"Окончания единственного числа: мужское -as превращается в -ui (draugas, draugui), -us тоже в -ui (sūnus, sūnui), а -is и -ys в -iui (brolis, broliui; mokinys, ученик, mokiniui). Женское -a превращается в -ai (mama, mamai), а -ė в -ei (kaimynė, соседка, kaimynei). Мужское -ui немного напоминает русское -у в слове «другу», а вот -ai в mamai на русское «маме» не похоже, его надо просто запомнить. Окончания множественного числа: -ams, -oms и -ėms (draugams, mamoms, kaimynėms); падежам множественного числа посвящён отдельный урок.",
+					"Некоторые глаголы требуют дательного падежа сами по себе, и запоминать их нужно по одному. Самые частые: padėti (помогать): Padėk kaimynei (помоги соседке), skambinti (звонить): Skambinu broliui (я звоню брату), и patikti (нравиться), который вы знаете по Man patinka. С этими тремя глаголами вам повезло: их русские соответствия тоже требуют дательного. Винительный падеж при них невозможен, поэтому Padėk kaimynę — ошибка.",
+					"Не ставьте дательный там, где человек — дополнение в другом падеже. Aplankyti (навестить), pažinti (знать человека), matyti (видеть) и laukti (ждать, с родительным падежом) с дательным не сочетаются: Aplankiau senelį (я навестил дедушку), а не seneliui. Помогает падежный вопрос: если человек отвечает на вопрос ką?, нужен винительный, а если на вопрос kam?, дательный."
+				],
+				"examples": [
+					{
+						"id": "a2-dative-1",
+						"text": "Duok draugui obuolį.",
+						"translation": "Дай другу яблоко.",
+						"focus": "draugui",
+						"distractors": [
+							"draugą",
+							"draugu",
+							"draugas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-2",
+						"text": "Vakar parašiau laišką mamai.",
+						"translation": "Вчера я написал письмо маме.",
+						"focus": "mamai",
+						"distractors": [
+							"mamą",
+							"mamos",
+							"mama"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-3",
+						"text": "Kiekvieną vakarą skambinu broliui.",
+						"translation": "Каждый вечер я звоню брату.",
+						"focus": "broliui",
+						"distractors": [
+							"brolį",
+							"brolio",
+							"brolis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-4",
+						"text": "Padėk kaimynei nešti krepšius.",
+						"translation": "Помоги соседке нести сумки.",
+						"focus": "kaimynei",
+						"distractors": [
+							"kaimynę",
+							"kaimynės",
+							"kaimynė"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-5",
+						"text": "Ką padovanosi sūnui gimtadienio proga?",
+						"translation": "Что ты подаришь сыну на день рождения?",
+						"focus": "sūnui",
+						"distractors": [
+							"sūnuje",
+							"sūnumi",
+							"sūnus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-6",
+						"text": "Mokytojas parodė mokiniui klaidą.",
+						"translation": "Учитель показал ученику ошибку.",
+						"focus": "mokiniui",
+						"distractors": [
+							"mokinį",
+							"mokiniu",
+							"mokinys"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-7",
+						"text": "Aplankiau senelį ligoninėje.",
+						"translation": "Я навестил дедушку в больнице.",
+						"focus": "senelį",
+						"distractors": [
+							"seneliui",
+							"senelio",
+							"senelis"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"duoti",
+					"padėti",
+					"skambinti",
+					"rašyti"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "How someone feels and their age: man šalta",
+			"lesson": {
+				"id": "a2-dative-feel",
+				"level": "a2",
+				"title": "Самочувствие и возраст: man šalta, man dvidešimt metų",
+				"summary": "Чтобы сказать, как человек себя чувствует, поставьте его в дательный падеж и добавьте форму на -a или -u: Man šalta (мне холодно), Jam nuobodu (ему скучно). Так же говорят о возрасте: Man dvidešimt metų (мне двадцать лет), Kiek tau metų? (сколько тебе лет?).",
+				"pattern": [
+					"Man šalta. Jai liūdna. Broliui nuobodu.",
+					"Kiek tau metų? Man dvidešimt metų.",
+					"1-9 лет: Dukrai septyneri metai."
+				],
+				"body": [
+					"Эта конструкция устроена так же, как русская «мне холодно»: Man šalta. Человек стоит в дательном падеже (man, мне; tau, тебе; jam, ему; jai, ей; broliui, брату), а esu и подлежащего в предложении нет. Слово, которое называет ощущение, — это особая форма среднего рода прилагательного: ей не с чем согласовываться. У прилагательных на -as она оканчивается на -a: šalta (холодно), karšta (жарко), šilta (тепло), liūdna (грустно), linksma (весело), gera (хорошо). У прилагательных на -us она оканчивается на -u: smagu (весело, приятно), nuobodu (скучно), baisu (страшно). Man šilta (мне тепло), Jai liūdna (ей грустно), Broliui nuobodu (брату скучно). Man bloga значит «мне плохо, меня тошнит», а Man gaila значит «мне жаль».",
+					"Без указания на человека те же формы описывают погоду или обстановку: Šiandien šalta (сегодня холодно), Čia smagu (здесь весело). Для прошедшего и будущего добавьте buvo или bus: Man buvo šalta (мне было холодно), Rytoj bus karšta (завтра будет жарко). Говорить Aš šalta или Aš esu šaltas в этом значении нельзя: aš esu šaltas описывает холодного человека, а не того, кто мёрзнет. Обратите внимание: форма среднего рода šalta пишется так же, как прилагательное женского рода šalta в предложении Sriuba šalta (суп холодный), где она согласуется с sriuba (суп, по-литовски женского рода). По-русски «холодно» и «холодная» различаются, а здесь в речи разница только в ударении; на письме значение подсказывает предложение.",
+					"О возрасте говорят по той же модели, со словом metai (год, годы), которое бывает только во множественном числе. Спросите Kiek tau metų? (сколько тебе лет?) или вежливо Kiek Jums metų? и ответьте Man dvidešimt metų (мне двадцать лет), Seneliui aštuoniasdešimt metų (дедушке восемьдесят лет). После чисел от 10 до 20 и круглых десятков стоит родительный множественного metų, как у любого существительного.",
+					"С числами от одного до девяти слова, которые бывают только во множественном числе, как metai, требуют особых собирательных числительных: vieneri, dveji, treji, ketveri, penkeri, šešeri, septyneri, aštuoneri, devyneri. По-русски так говорят, например, «двое суток». Поэтому: Dukrai septyneri metai (дочке семь лет), Jam dveji metai (ему два года), а в составных числах Man dvidešimt penkeri metai (мне двадцать пять лет). После них стоит именительный metai, а не родительный, как в русском «семь лет». Со словом metai, и только с ним, вы услышите и прочтёте также обычные числительные, например prieš tris metus (три года назад), и справочники их допускают, но собирательные формы верны всегда, поэтому привыкайте к ним."
+				],
+				"examples": [
+					{
+						"id": "a2-dative-feel-1",
+						"text": "Man šalta, uždaryk langą.",
+						"translation": "Мне холодно, закрой окно.",
+						"focus": "Man",
+						"distractors": [
+							"Aš",
+							"Mane",
+							"Mano"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-feel-2",
+						"text": "Broliui nuobodu namuose.",
+						"translation": "Брату дома скучно.",
+						"focus": "Broliui",
+						"distractors": [
+							"Brolis",
+							"Brolį",
+							"Brolio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-feel-3",
+						"text": "Kiek tau metų?",
+						"translation": "Сколько тебе лет?",
+						"focus": "tau",
+						"distractors": [
+							"tu",
+							"tave",
+							"tavo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-feel-4",
+						"text": "Man dvidešimt metų.",
+						"translation": "Мне двадцать лет.",
+						"focus": "metų",
+						"distractors": [
+							"metai",
+							"metus"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-feel-5",
+						"text": "Mano dukrai septyneri metai.",
+						"translation": "Моей дочке семь лет.",
+						"focus": "septyneri",
+						"distractors": [
+							"septynerius",
+							"septynių",
+							"septynios"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-feel-6",
+						"text": "Šiandien man labai liūdna.",
+						"translation": "Сегодня мне очень грустно.",
+						"focus": "liūdna",
+						"distractors": [
+							"liūdnas",
+							"liūdni"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-feel-7",
+						"text": "Seneliui buvo karšta.",
+						"translation": "Дедушке было жарко.",
+						"focus": "Seneliui",
+						"distractors": [
+							"Senelis",
+							"Senelį",
+							"Senelio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-feel-8",
+						"text": "Ši sriuba jau šalta.",
+						"translation": "Этот суп уже холодный.",
+						"focus": "šalta",
+						"distractors": [
+							"šaltas",
+							"šalti",
+							"šaltą"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"šalta",
+					"karšta",
+					"liūdna",
+					"nuobodu",
+					"metai"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Instrumental: with what, by what",
+			"lesson": {
+				"id": "a2-instrumental",
+				"level": "a2",
+				"title": "Творительный падеж: чем? с кем? (autobusu, pieštuku, su draugu)",
+				"summary": "Творительный падеж отвечает на вопрос kuo? (чем): это орудие действия и вид транспорта, без предлога: rašyti pieštuku, važiuoti autobusu. С предлогом su он значит «вместе с кем-то или чем-то»: su draugu, kava su pienu.",
+				"pattern": [
+					"орудие или транспорт, без предлога: rašau pieštuku, važiuoju autobusu",
+					"su + творительный: su draugu, su mama, kava su pienu",
+					"-as → -u, -is/-ys → -iu, -us → -umi, -a → -a, -ė → -e"
+				],
+				"body": [
+					"Творительный — падеж средства: чем вы что-то делаете или на чём едете. Вопрос: kuo? (чем). Rašyti pieštuku значит «писать карандашом», mokėti kortele — «платить картой», valgyti šaukštu — «есть ложкой», važiuoti autobusu — «ехать на автобусе», traukiniu — «на поезде», dviračiu — «на велосипеде». С орудием всё как в русском. С транспортом по-русски чаще говорят «на автобусе», а по-литовски предлога нет: достаточно окончания, как в русском «ехать автобусом». «Пешком» — это наречие pėsčiomis.",
+					"Окончания единственного числа: мужское -as превращается в -u (autobusas, autobusu; draugas, draugu), -is и -ys в -iu (brolis, broliu; traukinys, поезд, traukiniu), -us в -umi (sūnus, sūnumi). Женское -a остаётся -a (mama даёт mama, mašina, машина, даёт mašina), а -ė превращается в -e (kortelė, карта, даёт kortele). Не путайте: литовское -u — это творительный, хотя оно похоже на русское -у в дательном «другу». У слов женского рода на -a именительный и творительный выглядят одинаково, поэтому в предложении Važiuoju mašina (я еду на машине) слово mašina стоит в творительном, хотя и похоже на словарную форму.",
+					"С предлогом su творительный значит «вместе с», как русское «с» с творительным: Einu į kiną su draugu (я иду в кино с другом), Kalbėjau su mama (я говорил с мамой), kava su pienu (кофе с молоком). Тогда вопрос su kuo? (с кем, с чем). Не смешивайте два значения: перед орудием предлога нет. Rašau pieštuku значит «я пишу карандашом», а su pieštuku значило бы, что карандаш у вас с собой, поэтому не добавляйте su к орудию.",
+					"Творительного требуют и некоторые глаголы, вы будете запоминать их постепенно, например domėtis (интересоваться): domiuosi muzika (я интересуюсь музыкой), а также глаголы со значением «быть» и «становиться», о которых есть отдельный урок. Окончания множественного числа, -ais, -omis и -ėmis, относятся к уроку о падежах множественного числа."
+				],
+				"examples": [
+					{
+						"id": "a2-instrumental-1",
+						"text": "Į darbą važiuoju autobusu.",
+						"translation": "На работу я езжу на автобусе.",
+						"focus": "autobusu",
+						"distractors": [
+							"autobusą",
+							"autobusui",
+							"autobusas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instrumental-2",
+						"text": "Vaikas rašo pieštuku.",
+						"translation": "Ребёнок пишет карандашом.",
+						"focus": "pieštuku",
+						"distractors": [
+							"pieštuką",
+							"pieštuko",
+							"pieštukas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instrumental-3",
+						"text": "Šeštadienį eisiu į kiną su draugu.",
+						"translation": "В субботу я пойду в кино с другом.",
+						"focus": "draugu",
+						"distractors": [
+							"draugą",
+							"draugas",
+							"draugui"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instrumental-4",
+						"text": "Ar galiu mokėti kortele?",
+						"translation": "Можно заплатить картой?",
+						"focus": "kortele",
+						"distractors": [
+							"kortelę",
+							"kortelės",
+							"kortelėje"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instrumental-5",
+						"text": "Geriu kavą su pienu.",
+						"translation": "Я пью кофе с молоком.",
+						"focus": "pienu",
+						"distractors": [
+							"pieną",
+							"pieno",
+							"pienas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instrumental-6",
+						"text": "Jie atvažiavo traukiniu.",
+						"translation": "Они приехали на поезде.",
+						"focus": "traukiniu",
+						"distractors": [
+							"traukinį",
+							"traukinio",
+							"traukinys"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instrumental-7",
+						"text": "Tėvas atėjo su sūnumi.",
+						"translation": "Отец пришёл с сыном.",
+						"focus": "sūnumi",
+						"distractors": [
+							"sūnų",
+							"sūnus",
+							"sūnui"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instrumental-8",
+						"text": "Kuo tu važiuoji į darbą?",
+						"translation": "На чём ты ездишь на работу?",
+						"focus": "Kuo",
+						"distractors": [
+							"Ką",
+							"Kas",
+							"Kieno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"su"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Instrumental: being and becoming",
+			"lesson": {
+				"id": "a2-instr-be",
+				"level": "a2",
+				"title": "Творительный падеж: быть и становиться (dirbti gydytoju, tapti aktore)",
+				"summary": "После dirbti (работать кем-то) и tapti (стать) профессия или роль стоит в творительном: dirba vairuotoju, tapo direktoriumi. С yra, когда говорят, кем человек является, нужен именительный: Tėvas yra inžinierius. С другими формами būti встречаются оба падежа.",
+				"pattern": [
+					"dirbti + творительный: dirba mokytoju, dirba slaugytoja",
+					"tapti + творительный: tapo direktoriumi, nori tapti aktore",
+					"yra + именительный: Mano tėvas yra inžinierius."
+				],
+				"body": [
+					"Когда вы говорите, кем человек работает, по-литовски, как и по-русски, после dirbti (работать) профессия стоит в творительном падеже: Brolis dirba vairuotoju (брат работает водителем), Vasarą dirbau padavėju (летом я работал официантом). Глагол tapti (стать; tampa, tapo) тоже всегда требует творительного: Jis tapo direktoriumi (он стал директором), Ji nori tapti aktore (она хочет стать актрисой). Так же ведут себя некоторые глаголы со значением выбора и названия, например išrinkti (избрать): Jį išrinko klasės seniūnu (его выбрали старостой класса).",
+					"Окончания те же, что в уроке о творительном падеже: -as превращается в -u (padavėjas, padavėju), -ius в -iumi (direktorius, direktoriumi), -a остаётся -a (slaugytoja, медсестра), а -ė превращается в -e (aktorė, aktore). У названий женских профессий на -a творительный выглядит как именительный, поэтому в предложении Ji dirba mokytoja (она работает учительницей) разницы не видно, но это творительный. Вопросительное слово — kuo?: Kuo tu dirbi? (кем ты работаешь?), Kuo nori būti? (кем ты хочешь быть?).",
+					"С глаголом būti (быть) выбор свободнее. В настоящем времени, чтобы сказать, кем человек является, самая обычная и надёжная форма — именительный: Mano tėvas yra inžinierius (мой отец инженер), Ji yra gydytoja (она врач). В прошедшем и будущем времени и после инфинитива литовцы употребляют оба падежа. Именительный просто сообщает, кем человек был или будет: Senelis buvo mokytojas (дедушка был учителем). По-русски здесь обычно стоит творительный, так что к литовскому именительному нужно привыкнуть. Творительный представляет профессию как роль на время или как цель: Kai užaugsiu, būsiu gydytoju (когда вырасту, буду врачом), Noriu būti lakūnu (я хочу быть лётчиком). Оба варианта верны; справочники советуют именительный для постоянных свойств, а творительный для роли или временного состояния.",
+					"Практическое правило: после dirbti и tapti всегда творительный; после yra и esu именительный; с другими формами būti можно и так и так, но творительный больше похож на роль. Не ставьте профессию после dirbti в именительный или винительный падеж: и dirba mokytojas, и dirba mokytoją в значении «работает учителем» неверны."
+				],
+				"examples": [
+					{
+						"id": "a2-instr-be-1",
+						"text": "Mano brolis dirba vairuotoju.",
+						"translation": "Мой брат работает водителем.",
+						"focus": "vairuotoju",
+						"distractors": [
+							"vairuotoją",
+							"vairuotojo",
+							"vairuotojas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-be-2",
+						"text": "Mano sesuo dirba slaugytoja ligoninėje.",
+						"translation": "Моя сестра работает медсестрой в больнице.",
+						"focus": "slaugytoja",
+						"distractors": [
+							"slaugytoją",
+							"slaugytojas",
+							"slaugytojoje"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-be-3",
+						"text": "Po metų jis tapo direktoriumi.",
+						"translation": "Через год он стал директором.",
+						"focus": "direktoriumi",
+						"distractors": [
+							"direktorius",
+							"direktorių",
+							"direktoriaus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-be-4",
+						"text": "Ji nori tapti aktore.",
+						"translation": "Она хочет стать актрисой.",
+						"focus": "aktore",
+						"distractors": [
+							"aktorė",
+							"aktorę",
+							"aktorės"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-be-5",
+						"text": "Vasarą dirbau padavėju kavinėje.",
+						"translation": "Летом я работал официантом в кафе.",
+						"focus": "padavėju",
+						"distractors": [
+							"padavėją",
+							"padavėjas",
+							"padavėje"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-be-6",
+						"text": "Kuo tu nori būti, kai užaugsi?",
+						"translation": "Кем ты хочешь быть, когда вырастешь?",
+						"focus": "Kuo",
+						"distractors": [
+							"Ką",
+							"Kam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-be-7",
+						"text": "Jį išrinko klasės seniūnu.",
+						"translation": "Его выбрали старостой класса.",
+						"focus": "seniūnu",
+						"distractors": [
+							"seniūną",
+							"seniūno",
+							"seniūnui"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-be-8",
+						"text": "Mano tėvas yra inžinierius.",
+						"translation": "Мой отец — инженер.",
+						"focus": "inžinierius",
+						"distractors": [
+							"inžinieriaus",
+							"inžinierių",
+							"inžinieriui"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"tapti",
+					"dirbti"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Addressing people: the vocative",
+			"lesson": {
+				"id": "a2-vocative",
+				"level": "a2",
+				"title": "Обращение к людям: звательный падеж (Jonai!, Petrai!, broli!, Egle!)",
+				"summary": "При обращении имя или существительное ставят в звательный падеж: имена на -as получают -ai (Jonai!), другие слова на -as получают -e (drauge!, tėve!), -is даёт -i (broli!), -us даёт -au (sūnau!), -ė даёт -e (Egle!), а -a не меняется (Ona!).",
+				"pattern": [
+					"имена на -as: Jonas → Jonai!, Petras → Petrai!; другие слова на -as: drauge!, tėve!",
+					"-is → -i (broli!), -ys → -y (Kazy!), -us → -au (sūnau!), -jas → -jau (mokytojau!)",
+					"-a → -a (Ona!, mama!), -ė → -e (Egle!); pone, ponia"
+				],
+				"body": [
+					"В литовском есть особая форма для обращения, звательный падеж. В русском от него остались следы вроде «Боже» и «Господи», а обычно мы обращаемся в именительном падеже. По-литовски звательный нужен постоянно: в приветствиях, вопросах и просьбах: Labas, Petrai! (Привет, Пятрас!), Jonai, ateik čia! (Йонас, иди сюда!). Если сказать просто словарную форму, Jonas, ateik, литовцы сразу заметят ошибку. Обращение, где бы оно ни стояло в предложении, выделяют запятыми, как и в русском.",
+					"Больше всего форм у слов мужского рода. Имена на -as получают -ai: Jonas, Jonai; Petras, Petrai; Tomas, Tomai; так же и фамилии: pone Kazlauskai (господин Казлаускас). Обычные существительные на -as получают -e: draugas, drauge (друг); tėvas, tėve (отец); ponas, pone (господин). Слова на -jas, в основном названия людей, получают -jau: mokytojas, mokytojau (учитель). Существительные и имена на -is получают -i: brolis, broli (брат); Kęstutis, Kęstuti. Имена на -ys получают -y: Kazys, Kazy. Слова на -us получают -au: sūnus, sūnau (сын); Paulius, Pauliau. В песнях и непринуждённой речи можно услышать brolau, но нормативная звательная форма от brolis — broli.",
+					"Со словами женского рода проще. Слова на -a пишутся без изменений: Ona, Rūta, mama, ponia (госпожа), хотя в некоторых именах может сдвигаться ударение. Слова на -ė меняют его на -e: Eglė даёт Egle, močiutė (бабушка) даёт močiute, а Kazlauskienė даёт ponia Kazlauskiene. Уменьшительные формы, которые литовцы любят в семейной речи, подчиняются тем же правилам: mamytė даёт mamyte, а имена на -ukas обычно теряют окончание: Jonukas, Jonuk. Похоже на русские разговорные «мам» и «Тань».",
+					"При вежливом обращении употребляйте pone с фамилией мужчины и ponia с фамилией женщины: Laba diena, pone Petraiti (Добрый день, господин Петрайтис), Ponia Kazlauskiene, prašom užeiti (Госпожа Казлаускене, заходите, пожалуйста). Официальное письмо начинают словами Gerbiamas pone (Уважаемый господин) и Gerbiama ponia (Уважаемая госпожа). Запомните разницу для слов на -as: имя или фамилия получает -ai, обычное существительное -e."
+				],
+				"examples": [
+					{
+						"id": "a2-vocative-1",
+						"text": "Jonai, ateik čia!",
+						"translation": "Йонас, иди сюда!",
+						"focus": "Jonai",
+						"distractors": [
+							"Jonas",
+							"Jonui",
+							"Joną"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-vocative-2",
+						"text": "Labas, Petrai!",
+						"translation": "Привет, Пятрас!",
+						"focus": "Petrai",
+						"distractors": [
+							"Petras",
+							"Petro",
+							"Petrą"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-vocative-3",
+						"text": "Ona, ar tu namie?",
+						"translation": "Она, ты дома? (Она — женское имя)",
+						"focus": "Ona",
+						"distractors": [
+							"Onai",
+							"Oną",
+							"Onos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-vocative-4",
+						"text": "Tėve, kur mama?",
+						"translation": "Отец, где мама?",
+						"focus": "Tėve",
+						"distractors": [
+							"Tėvas",
+							"Tėvą",
+							"Tėvui"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-vocative-5",
+						"text": "Broli, padėk man.",
+						"translation": "Брат, помоги мне.",
+						"focus": "Broli",
+						"distractors": [
+							"Brolis",
+							"Brole",
+							"Brolį"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-vocative-6",
+						"text": "Egle, ačiū už dovaną!",
+						"translation": "Эгле, спасибо за подарок!",
+						"focus": "Egle",
+						"distractors": [
+							"Eglė",
+							"Eglę",
+							"Eglei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-vocative-7",
+						"text": "Labas, drauge!",
+						"translation": "Привет, друг!",
+						"focus": "drauge",
+						"distractors": [
+							"draugas",
+							"draugui",
+							"draugą"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-vocative-8",
+						"text": "Mokytojau, ar galiu išeiti?",
+						"translation": "Учитель, можно выйти?",
+						"focus": "Mokytojau",
+						"distractors": [
+							"Mokytojas",
+							"Mokytoje",
+							"Mokytoją"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Personal pronouns in all cases",
+			"lesson": {
+				"id": "a2-pronoun-cases",
+				"level": "a2",
+				"title": "Личные местоимения во всех падежах (manęs, man, mane, manimi, manyje)",
+				"summary": "Личные местоимения склоняются, как и существительные: aš, manęs, man, mane, manimi, manyje; tu, tavęs, tau, tave; jis, jo, jam, jį; ji, jos, jai, ją. Учите их рядами: это одни из самых частых слов.",
+				"pattern": [
+					"aš: manęs, man, mane, manimi, manyje / tu: tavęs, tau, tave, tavimi, tavyje",
+					"jis: jo, jam, jį, juo, jame / ji: jos, jai, ją, ja, joje",
+					"mes: mūsų, mums, mus, mumis / jūs: jūsų, jums, jus, jumis / jie: jų, jiems, juos, jais"
+				],
+				"body": [
+					"У каждого личного местоимения есть форма для каждого падежа, и стоит она там, где стояло бы существительное в этом падеже. Для aš (я) это manęs (родительный), man (дательный), mane (винительный), manimi (творительный) и manyje (местный); tu (ты) склоняется так же: tavęs, tau, tave, tavimi, tavyje. Главная трудность: русские «меня» и «тебя» служат и родительным, и винительным падежом, а по-литовски это разные формы, manęs и mane, tavęs и tave. В предложении Aš tave myliu (я тебя люблю) tave стоит в винительном, в Duok man (дай мне) man стоит в дательном, а в Ar manęs lauki? (ты меня ждёшь?) стоит manęs, потому что laukti (ждать) требует родительного. В речи manimi и tavimi часто сокращают до manim и tavim: Eik su manim (иди со мной).",
+					"Jis (он) и ji (она) склоняются по образцу существительных: jis, jo, jam, jį, juo, jame и ji, jos, jai, ją, ja, joje. Vakar mačiau ją (вчера я видел её), Paskambink jam (позвони ему). Во множественном числе mes (мы) даёт mūsų, mums, mus, mumis, mumyse; jūs (вы, о нескольких людях или вежливо) даёт jūsų, jums, jus, jumis, jumyse; jie (они, о мужчинах или смешанной группе) даёт jų, jiems, juos, jais, juose; а jos (они, только о женщинах) даёт jų, joms, jas, jomis, jose. Вежливое Jūs в письмах пишется с большой буквы во всех формах: Dėkojame Jums (благодарим Вас).",
+					"Различайте два родительных. Mano, tavo, jo, jos, mūsų, jūsų и jų — притяжательные слова (мой, твой, его...), и для «он», «она», «мы», «вы» и «они» они совпадают с родительным падежом личного местоимения. А вот у aš и tu родительный падеж местоимения — manęs и tavęs, тогда как mano и tavo значат «мой» и «твой». Поэтому в Jis manęs nemato (он меня не видит) стоит manęs из-за глагола с отрицанием, а в Tai mano knyga (это моя книга) стоит mano.",
+					"После предлогов местоимение стоит в том падеже, которого требует предлог: su manimi (со мной), be tavęs (без тебя), apie juos (о них, apie с винительным), pas mus (у нас). В русском после предлога появляется н («его», но «без него»), а в литовском форма остаётся прежней. Падеж виден по форме, поэтому местоимения свободно передвигаются: Aš tave myliu и Myliu tave одинаково естественны, а само местоимение aš часто опускают, ведь лицо уже видно по окончанию глагола."
+				],
+				"examples": [
+					{
+						"id": "a2-pronoun-cases-1",
+						"text": "Ar tu manęs lauki?",
+						"translation": "Ты меня ждёшь?",
+						"focus": "manęs",
+						"distractors": [
+							"manimi",
+							"mano",
+							"man"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-cases-2",
+						"text": "Duok man vandens.",
+						"translation": "Дай мне воды.",
+						"focus": "man",
+						"distractors": [
+							"mane",
+							"manęs",
+							"aš"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-cases-3",
+						"text": "Aš tave myliu.",
+						"translation": "Я тебя люблю.",
+						"focus": "tave",
+						"distractors": [
+							"tau",
+							"tavęs",
+							"tu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-cases-4",
+						"text": "Ar gali jam paskambinti?",
+						"translation": "Ты можешь ему позвонить?",
+						"focus": "jam",
+						"distractors": [
+							"jį",
+							"jame",
+							"jo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-cases-5",
+						"text": "Vakar mačiau ją parduotuvėje.",
+						"translation": "Вчера я видел её в магазине.",
+						"focus": "ją",
+						"distractors": [
+							"jai",
+							"ji",
+							"ja"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-cases-6",
+						"text": "Eik kartu su mumis.",
+						"translation": "Иди вместе с нами.",
+						"focus": "mumis",
+						"distractors": [
+							"mus",
+							"mums",
+							"mes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-cases-7",
+						"text": "Kalbėjome apie juos visą vakarą.",
+						"translation": "Мы весь вечер говорили о них.",
+						"focus": "juos",
+						"distractors": [
+							"jiems",
+							"jie",
+							"jais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-cases-8",
+						"text": "Jie mūsų nematė.",
+						"translation": "Они нас не видели.",
+						"focus": "mūsų",
+						"distractors": [
+							"mus",
+							"mums",
+							"mes"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Adjectives in the singular cases",
+			"lesson": {
+				"id": "a2-adj-cases",
+				"level": "a2",
+				"title": "Прилагательные в падежах единственного числа (gero, geram, gerą, geru, gerame)",
+				"summary": "Прилагательное стоит в том же падеже, роде и числе, что и существительное. Мужской род geras: gero, geram, gerą, geru, gerame. Женский род gera: geros, gerai, gerą, gera, geroje. У прилагательных на -us появляется i: gražiam, gražią, gražioje.",
+				"pattern": [
+					"м. р.: geras, gero, geram, gerą, geru, gerame",
+					"ж. р.: gera, geros, gerai, gerą, gera, geroje",
+					"-us: gražus, gražaus, gražiam, gražų / graži, gražios, gražiai, gražią"
+				],
+				"body": [
+					"Вы знаете geras (хороший) и gera (хорошая) в именительном падеже. Когда существительное меняет падеж, прилагательное перед ним меняется вместе с ним, как и в русском: geras draugas, gero draugo, geram draugui, gerą draugą, geru draugu, gerame drauge. Большинство окончаний мужского рода вы знаете по существительным: -o, -ą и -u. Но в дательном и местном у прилагательного свои окончания, -am и -ame: senam draugui (старому другу), naujame name (в новом доме). Винительный здесь проще русского: нет разницы между «нового друга» и «новый дом», окончание одно и то же, -ą.",
+					"Формы женского рода gera: geros, gerai, gerą, gera, geroje, и они почти такие же, как у существительного knyga: geros knygos, gerai knygai, gerą knygą, gera knyga, geroje knygoje. Прилагательные на -is, -ė, например didelis, didelė (большой, большая), склоняются похоже, но с i или ė в формах: didelio, dideliam, didelį, dideliu, dideliame; didelės, didelei, didelę, didele, didelėje. Поэтому: Sesuo dirba didelėje ligoninėje (сестра работает в большой больнице).",
+					"У прилагательных на -us, например gražus (красивый) и brangus (дорогой), в большинстве падежей к основе добавляется i. Формы мужского рода: gražus, gražaus, gražiam, gražų, gražiu, gražiame, а женского: graži, gražios, gražiai, gražią, gražia, gražioje. Следите за винительным: gražų при существительном мужского рода, gražią при существительном женского: Nusipirkau gražią suknelę (я купила красивое платье). Род определяет литовское слово, а не русский перевод: suknelė женского рода, хотя «платье» среднего.",
+					"Сами падежи употребляются так же, как у существительных: винительный для дополнения (Skaitau gerą knygą), родительный после глагола с отрицанием или предлога с родительным (Neturiu šilto palto, у меня нет тёплого пальто), творительный для транспорта и после su (nauju autobusu, su gražia mergina). Притяжательные слова mano и tavo, в отличие от русских «мой» и «твой», никогда не изменяются, поэтому окончание нужно только прилагательному и существительному: mano naujame name."
+				],
+				"examples": [
+					{
+						"id": "a2-adj-cases-1",
+						"text": "Gyvename naujame name.",
+						"translation": "Мы живём в новом доме.",
+						"focus": "naujame",
+						"distractors": [
+							"naujas",
+							"naujo",
+							"naujoje"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adj-cases-2",
+						"text": "Nusipirkau gražią suknelę.",
+						"translation": "Я купила красивое платье.",
+						"focus": "gražią",
+						"distractors": [
+							"gražų",
+							"graži",
+							"gražios"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adj-cases-3",
+						"text": "Skaitau labai gerą knygą.",
+						"translation": "Я читаю очень хорошую книгу.",
+						"focus": "gerą",
+						"distractors": [
+							"gera",
+							"geros",
+							"geram"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adj-cases-4",
+						"text": "Paskambinau senam draugui.",
+						"translation": "Я позвонил старому другу.",
+						"focus": "senam",
+						"distractors": [
+							"senas",
+							"seno",
+							"senu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adj-cases-5",
+						"text": "Mano sesuo dirba didelėje ligoninėje.",
+						"translation": "Моя сестра работает в большой больнице.",
+						"focus": "didelėje",
+						"distractors": [
+							"dideliame",
+							"didelė",
+							"didelės"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adj-cases-6",
+						"text": "Neturiu šilto palto.",
+						"translation": "У меня нет тёплого пальто.",
+						"focus": "šilto",
+						"distractors": [
+							"šiltas",
+							"šiltą",
+							"šilta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adj-cases-7",
+						"text": "Važiuojame nauju autobusu.",
+						"translation": "Мы едем на новом автобусе.",
+						"focus": "nauju",
+						"distractors": [
+							"naują",
+							"naujo",
+							"naujame"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adj-cases-8",
+						"text": "Jis kalba su gražia mergina.",
+						"translation": "Он разговаривает с красивой девушкой.",
+						"focus": "gražia",
+						"distractors": [
+							"gražią",
+							"graži",
+							"gražios"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Plural cases: nouns",
+			"lesson": {
+				"id": "a2-locative-plural",
+				"level": "a2",
+				"title": "Падежи множественного числа: существительные (vaikų, vaikams, vaikus, vaikais, vaikuose)",
+				"summary": "Во множественном числе слова на -as склоняются так: vaikai, vaikų, vaikams, vaikus, vaikais, vaikuose; слова на -a: knygos, knygų, knygoms, knygas, knygomis, knygose; слова на -ė: upės, upių, upėms, upes, upėmis, upėse.",
+				"pattern": [
+					"-as: vaikai, vaikų, vaikams, vaikus, vaikais, vaikuose",
+					"-a: knygos, knygų, knygoms, knygas, knygomis, knygose",
+					"-ė: upės, upių, upėms, upes, upėmis, upėse"
+				],
+				"body": [
+					"Падежи множественного числа отвечают на те же вопросы, что и в единственном, и употребляются точно в тех же случаях; меняются только окончания. У слов мужского рода на -as, например vaikas (ребёнок), ряд такой: vaikai (именительный), vaikų (родительный), vaikams (дательный), vaikus (винительный), vaikais (творительный), vaikuose (местный). У слов на -is и -ys сохраняется i: broliai, brolių, broliams, brolius, broliais, broliuose. Поэтому в Vaikams patinka ledai (детям нравится мороженое) стоит дательный, в Mačiau tavo brolius (я видел твоих братьев) винительный, а в Kalbėjome su kaimynais (мы разговаривали с соседями) творительный после su.",
+					"Слова женского рода на -a, например knyga (книга), имеют формы knygos, knygų, knygoms, knygas, knygomis, knygose, а слова на -ė, например upė (река), формы upės, upių, upėms, upes, upėmis, upėse. Обратите внимание на винительный: -as у слов на -a, -es у слов на -ė. В отличие от русского, он не зависит от одушевлённости и не совпадает ни с именительным, ни с родительным. Knygas похоже на именительный единственного числа мужского рода, но предложение всё проясняет: Skaitau knygas (я читаю книги).",
+					"Местный падеж множественного числа отвечает на вопрос kur?, когда мест много: miestuose (в городах), knygose (в книгах), upėse (в реках). Уже знакомое вам слово namuose (дома) — это местный падеж множественного числа от namai (дом, родное жильё), которое в этом значении бывает только во множественном числе. Родительный множественного всегда оканчивается на -ų, как вы видели в уроке о количестве, а дательный множественного очень часто встречается с patikti и reikėti: Vaikams reikia miego (детям нужен сон).",
+					"Как и в единственном числе, образец склонения подсказывает словарная форма. Окончания множественного числа у слов мужского рода на -as: -ai, -ų, -ams, -us, -ais, -uose; у слов женского рода на -a: -os, -ų, -oms, -as, -omis, -ose; у слов женского рода на -ė: -ės, -ių, -ėms, -es, -ėmis, -ėse. По-русски «детям», «книгам» и «рекам» имеют общее -ам, а по-литовски каждому типу нужен свой гласный: -ams, -oms, -ėms. Выучите три ряда рядом, и соответствующие окончания прилагательных потом дадутся легко."
+				],
+				"examples": [
+					{
+						"id": "a2-locative-plural-1",
+						"text": "Vaikams patinka ledai.",
+						"translation": "Детям нравится мороженое.",
+						"focus": "Vaikams",
+						"distractors": [
+							"Vaikai",
+							"Vaikus",
+							"Vaikų"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-locative-plural-2",
+						"text": "Rašau laiškus draugams.",
+						"translation": "Я пишу письма друзьям.",
+						"focus": "draugams",
+						"distractors": [
+							"draugai",
+							"draugus",
+							"draugų"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-locative-plural-3",
+						"text": "Vakar mačiau tavo brolius parke.",
+						"translation": "Вчера я видел твоих братьев в парке.",
+						"focus": "brolius",
+						"distractors": [
+							"broliai",
+							"broliams",
+							"broliais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-locative-plural-4",
+						"text": "Lietuvos miestuose yra daug parkų.",
+						"translation": "В городах Литвы много парков.",
+						"focus": "miestuose",
+						"distractors": [
+							"miestai",
+							"miestus",
+							"miestams"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-locative-plural-5",
+						"text": "Mes kalbėjome su kaimynais.",
+						"translation": "Мы разговаривали с соседями.",
+						"focus": "kaimynais",
+						"distractors": [
+							"kaimynus",
+							"kaimynams",
+							"kaimynai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-locative-plural-6",
+						"text": "Šiose knygose yra daug paveikslėlių.",
+						"translation": "В этих книгах много картинок.",
+						"focus": "knygose",
+						"distractors": [
+							"knygos",
+							"knygas",
+							"knygomis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-locative-plural-7",
+						"text": "Nupirkau gėlių mokytojoms.",
+						"translation": "Я купил цветы учительницам.",
+						"focus": "mokytojoms",
+						"distractors": [
+							"mokytojos",
+							"mokytojas",
+							"mokytojų"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-locative-plural-8",
+						"text": "Lietuvos upėse gyvena daug žuvų.",
+						"translation": "В реках Литвы живёт много рыбы.",
+						"focus": "upėse",
+						"distractors": [
+							"upėmis",
+							"upes",
+							"upių"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Savo: one's own",
+			"lesson": {
+				"id": "a2-savo",
+				"level": "a2",
+				"title": "Savo: свой (Jis myli savo žmoną)",
+				"summary": "Если владелец — подлежащее предложения, вместо mano, tavo, jo и других употребляют savo: Aš skambinu savo mamai, Jis myli savo žmoną. Savo никогда не изменяется и в само подлежащее обычно не входит.",
+				"pattern": [
+					"владелец = подлежащее → savo: Aš myliu savo mamą. Jis myli savo žmoną.",
+					"Jis myli savo žmoną (свою) / jo žmoną (жену другого)",
+					"не в подлежащем: Mano brolis gyvena Kaune."
+				],
+				"body": [
+					"Savo значит «свой» и заменяет притяжательное слово, когда владелец — подлежащее того же предложения. Jis myli savo žmoną значит «он любит свою жену». Если сказать Jis myli jo žmoną, то jo укажет на другого мужчину: он любит его жену, то есть жену кого-то ещё. В русском «свою жену» и «его жену» различаются точно так же, поэтому чутьё вас не подведёт. Новое здесь то, что savo не склоняется.",
+					"Savo употребляется со всеми лицами, а не только с третьим: Aš dažnai skambinu savo mamai (я часто звоню своей маме), Ar padarei savo namų darbus? (ты сделал свои уроки?), Mes važiuojame pas savo senelius (мы едем к своим бабушке и дедушке), Vaikai tvarko savo kambarį (дети убирают свою комнату). С aš, tu, mes и jūs в непринуждённой речи или для выделения вы услышите в таких предложениях и mano, tavo, mūsų или jūsų, но savo — нормативный и самый естественный выбор, поэтому привыкайте говорить savo всякий раз, когда владелец — подлежащее. С третьим лицом разница важнее всего, потому что jo, jos или jų тогда указывают на кого-то другого.",
+					"Как mano и tavo, savo не изменяется ни по родам, ни по числам, ни по падежам: savo brolis, savo sesers, savo vaikams. По-русски было бы «свой», «своей», «своим», а по-литовски слово одно. В обычном предложении savo не входит в само подлежащее, потому что указывает на него. Поэтому говорят Mano brolis gyvena Kaune (мой брат живёт в Каунасе), а не savo brolis, и Ten stovi Jonas ir jo žmona (там стоят Йонас и его жена), потому что jo žmona — часть подлежащего.",
+					"Чтобы выбрать, спросите себя, кому принадлежит вещь и кто совершает действие. Если это одно лицо, нужно savo: Petras parodė mums savo naują namą (Пятрас показал нам свой новый дом). Если лица разные, нужно обычное притяжательное слово: Petras parodė mums jo namą значило бы, что дом чужой. Savo встречается также при инфинитиве и в общих утверждениях: Reikia mylėti savo tėvus (нужно любить своих родителей)."
+				],
+				"examples": [
+					{
+						"id": "a2-savo-1",
+						"text": "Jis myli savo žmoną.",
+						"translation": "Он любит свою жену.",
+						"focus": "savo",
+						"distractors": [
+							"save",
+							"sau",
+							"savęs"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-savo-2",
+						"text": "Aš dažnai skambinu savo mamai.",
+						"translation": "Я часто звоню своей маме.",
+						"focus": "savo",
+						"distractors": [
+							"manęs",
+							"save",
+							"savęs"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-savo-3",
+						"text": "Ar jau padarei savo namų darbus?",
+						"translation": "Ты уже сделал свои уроки?",
+						"focus": "savo",
+						"distractors": [
+							"tavęs",
+							"save",
+							"savimi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-savo-4",
+						"text": "Petras parodė mums savo naują namą.",
+						"translation": "Пятрас показал нам свой новый дом.",
+						"focus": "savo",
+						"distractors": [
+							"save",
+							"sau",
+							"savęs"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-savo-5",
+						"text": "Mes važiuojame pas savo senelius.",
+						"translation": "Мы едем к своим бабушке и дедушке.",
+						"focus": "savo",
+						"distractors": [
+							"mus",
+							"save",
+							"sau"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-savo-6",
+						"text": "Vaikai tvarko savo kambarį.",
+						"translation": "Дети убирают свою комнату.",
+						"focus": "savo",
+						"distractors": [
+							"save",
+							"savimi",
+							"savęs"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-savo-7",
+						"text": "Mano brolis gyvena Kaune.",
+						"translation": "Мой брат живёт в Каунасе.",
+						"focus": "Mano",
+						"distractors": [
+							"Savo",
+							"Save",
+							"Sau"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-savo-8",
+						"text": "Ten stovi Jonas ir jo žmona.",
+						"translation": "Там стоят Йонас и его жена.",
+						"focus": "jo",
+						"distractors": [
+							"savo",
+							"savęs",
+							"jį"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"savo"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "Commands: the imperative",
+			"lesson": {
+				"id": "a2-imperative",
+				"level": "a2",
+				"title": "Просьбы и приказы: повелительное наклонение (dirbk, dirbkite, dirbkime)",
+				"summary": "Возьмите инфинитив, отбросьте -ti и добавьте -k для tu, -kite для jūs и -kime для «давайте»: dirbti → dirbk, dirbkite, dirbkime. Ne- в начале даёт запрет: nedirbk. Prašau или prašom делает просьбу вежливой.",
+				"pattern": [
+					"инфинитив - ti + k / kite / kime: rašyti → rašyk, rašykite, rašykime",
+					"eiti → eik, imti → imk, bėgti → bėk; ne- в начале: nerašyk",
+					"возвратные: sėstis → sėskis, sėskitės; Prašau, sėskitės."
+				],
+				"body": [
+					"Повелительное наклонение — одна из самых лёгких литовских форм, потому что оно образуется прямо от инфинитива. В русском приходится помнить пары вроде «писать — пиши», а здесь достаточно отбросить -ti и добавить -k, если вы обращаетесь к одному человеку на tu: dirbti (работать) даёт dirbk, rašyti (писать) даёт rašyk, eiti (идти) даёт eik, imti (брать) даёт imk, duoti (давать) даёт duok, kalbėti (говорить) даёт kalbėk. Добавьте -kite, если обращаетесь к нескольким людям или к тому, с кем вы на Jūs: dirbkite, rašykite, eikite. Добавьте -kime, чтобы предложить сделать что-то вместе: dirbkime (давайте работать), eikime (пойдёмте). В разговоре конечное e часто пропадает: eikit, dirbkim; на письме употребляйте полные формы.",
+					"Если основа оканчивается на g или k, этот согласный сливается с k окончания в одно k: bėgti (бежать) даёт bėk, а не bėgk; degti (гореть, жечь) даёт dek; sekti (следовать) даёт sek. У возвратных глаголов частица -si остаётся в конце, в виде -is для tu и -ės для форм множественного числа: sėstis (садиться) даёт sėskis и sėskitės, praustis (умываться) даёт prauskis и prauskitės. Приставки остаются впереди: paskambinti (позвонить) даёт paskambinkite.",
+					"Чтобы что-то запретить, присоедините ne- в начале, как у любого глагола; по-литовски оно пишется слитно: nedirbk (не работай), nerašyk, nekalbėk taip garsiai (не говори так громко), Vaikai, nebėgiokite koridoriuje (дети, не бегайте в коридоре). У возвратных глаголов ne- и -si ведут себя так, как вы уже учили: nesijaudink (не волнуйся).",
+					"Простая форма на tu уместна с родными и друзьями, а с незнакомыми и в магазине употребляйте форму на -kite и смягчайте её словом prašau или prašom (пожалуйста): Prašau, sėskitės (садитесь, пожалуйста), Prašom užeiti (заходите, пожалуйста; здесь стоит инфинитив, который после prašom тоже обычен). На табличках и в инструкциях вместо повелительного наклонения часто стоит один инфинитив, как и по-русски: Nerūkyti (не курить)."
+				],
+				"examples": [
+					{
+						"id": "a2-imperative-1",
+						"text": "Rašyk man dažniau!",
+						"translation": "Пиши мне чаще!",
+						"focus": "Rašyk",
+						"distractors": [
+							"Rašau",
+							"Rašiau",
+							"Rašytk"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-2",
+						"text": "Eik namo, jau vėlu.",
+						"translation": "Иди домой, уже поздно.",
+						"focus": "Eik",
+						"distractors": [
+							"Eitk",
+							"Eikis",
+							"Eitas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-3",
+						"text": "Imk obuolį, jie labai skanūs.",
+						"translation": "Возьми яблоко, они очень вкусные.",
+						"focus": "Imk",
+						"distractors": [
+							"Imtk",
+							"Imkis",
+							"Imtas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-4",
+						"text": "Paskambinkite man rytoj.",
+						"translation": "Позвоните мне завтра.",
+						"focus": "Paskambinkite",
+						"distractors": [
+							"Paskambino",
+							"Paskambinsiu",
+							"Paskambinau"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-5",
+						"text": "Eikime į kiną!",
+						"translation": "Пойдёмте в кино!",
+						"focus": "Eikime",
+						"distractors": [
+							"Eitkime",
+							"Eikimės"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-6",
+						"text": "Vaikai, nebėgiokite koridoriuje!",
+						"translation": "Дети, не бегайте в коридоре!",
+						"focus": "nebėgiokite",
+						"distractors": [
+							"nebėgiotkite",
+							"nebėgiojo",
+							"nebėgios"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-7",
+						"text": "Bėk greičiau!",
+						"translation": "Беги быстрее!",
+						"focus": "Bėk",
+						"distractors": [
+							"Bėgk",
+							"Bėgkite"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-8",
+						"text": "Prašau, sėskitės.",
+						"translation": "Садитесь, пожалуйста.",
+						"focus": "sėskitės",
+						"distractors": [
+							"sėdate",
+							"sėdėjote",
+							"sėdo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

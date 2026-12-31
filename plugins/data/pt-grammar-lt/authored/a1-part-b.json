@@ -1,0 +1,2242 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 17,
+			"label": "Possessives: o meu, a minha",
+			"lesson": {
+				"id": "a1-possessives",
+				"level": "a1",
+				"title": "Savybiniai žodžiai: o meu, a minha ir dele, dela (jo, jos)",
+				"summary": "Savybinis žodis derinamas su tuo, kas turima, o ne su savininku, ir Portugalijoje paprastai turi artikelį: o meu carro (mano automobilis), a minha casa (mano namas). Jo ir jos reiškiama žodžiais dele ir dela po daiktavardžio; jie derinami su savininku: o carro dela (jos automobilis).",
+				"pattern": [
+					"o meu, a minha, os meus, as minhas (mano); o teu, a tua, os teus, as tuas (tavo, kai sakoma tu)",
+					"o seu, a sua, os seus, as suas (jūsų: o senhor, a senhora, você); o nosso, a nossa, os nossos, as nossas (mūsų)",
+					"o vosso, a vossa, os vossos, as vossas (jūsų: vocês); po daiktavardžio: dele, dela, deles, delas (jo, jos, jų)"
+				],
+				"body": [
+					"Savybinis žodis pasako, kieno kas yra. Lietuviškai mano, tavo, mūsų nekaitomi, o portugališkai savybinis žodis gimine ir skaičiumi derinamas su tuo, kas turima, o ne su žmogumi, kuriam tai priklauso: o meu carro (mano automobilis), a minha casa (mano namas), os meus livros (mano knygos), as minhas chaves (mano raktai). Todėl ir Pedro, ir Rita sako a minha mãe (mano mama) ir o meu pai (mano tėtis). Tas pats galioja ir formoms o teu, a tua, os teus, as tuas (tavo, kai kreipiamasi tu) bei o nosso, a nossa, os nossos, as nossas (mūsų). Dar yra o vosso, a vossa, os vossos, as vossas (jūsų, kai kreipiamasi į kelis žmones, vocês): a vossa casa (jūsų namas). Portugalijoje tai įprasta kasdienės kalbos forma; girdėsite ir a casa de vocês. Brazilijoje vosso retas.",
+					"Portugalijoje savybinis žodis paprastai vartojamas su žymimuoju artikeliu: o meu irmão, a nossa casa. Be artikelio prieš daiktavardį dažniausiai skamba braziliškai, todėl jo nepraleiskite; išimtys – kreipiniai (Meu amor!, Mano meile!) ir pastovūs posakiai (Meu Deus!, Dieve mano!). Kai yra um arba uma, savybinis žodis paprastai eina po daiktavardžio: um amigo meu (vienas mano draugas), uma colega minha (viena mano kolegė). Artikelis kaip visada susilieja su de ir em: a casa do meu irmão (mano brolio namas), no meu quarto (mano kambaryje). Po ser, kai sakoma, kam kas priklauso, artikelis paprastai praleidžiamas: A mala é minha. (Krepšys mano.) Os livros são teus? (Ar knygos tavo?) Su artikeliu išskiriamas vienas daiktas iš kelių, pavyzdžiui, kai į klausimą Qual é a tua mala? (Kuris krepšys tavo?) atsakoma Esta é a minha. (Šis yra mano.)",
+					"Formos o seu, a sua, os seus, as suas gali reikšti ir jo, jos ar jų, ypač rašte (O Rui lava o seu carro yra taisyklinga), bet kasdienėje Portugalijos kalboje jos dažniausiai reiškia jūsų, kai kreipiamasi o senhor, a senhora ar você: A sua filha está em casa? (Ar jūsų dukra namie?) Mandagiai kalbant, paties žodžio você Portugalijoje paprastai vengiama, nes jis gali skambėti per tiesmukai: sakykite o senhor, a senhora arba žmogaus vardą, kaip Bom dia, Dona Inês (Dona – mandagus kreipinys prieš moters vardą). Šnekamojoje kalboje jo, jos, jų reiškiama žodžiais dele, dela, deles, delas po daiktavardžio: o carro dele (jo automobilis), a casa dela (jos namas), os filhos deles (jų vaikai). Atskiro žodžio, atitinkančio lietuvišką savo, nėra. Kai savininkas yra veiksnys ir kitaip suprasti neįmanoma, dažnai užtenka artikelio: Lavo as mãos (Plaunuosi rankas), O Rui lava o carro (Rui plauna automobilį). Dele ar dela pridėkite, kai reikia patikslinti ar pabrėžti, kieno tai. Palyginimo pavyzdys O Rui lava a bicicleta dele (Rui plauna savo dviratį) rodo pinkles: dele derinamas su savininku (Rui – vyras), o ne su daiktu (bicicleta – moteriškosios giminės), todėl a bicicleta dela būtų jos, kurios nors moters, dviratis. Dele visada eina po daiktavardžio, o šia reikšme (jo, jos, jų) de + ele visada susilieja į dele. A dele bicicleta ir a bicicleta de ele yra klaidos, kaip ir a seu bicicleta: seu ir sua derinami su daiktu, taip pat kaip meu ir minha."
+				],
+				"examples": [
+					{
+						"id": "a1-possessives-1",
+						"text": "O meu irmão mora em Lisboa.",
+						"translation": "Mano brolis gyvena Lisabonoje.",
+						"focus": "meu",
+						"distractors": [
+							"minha",
+							"meus",
+							"minhas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-2",
+						"text": "A minha casa é pequena.",
+						"translation": "Mano namas mažas.",
+						"focus": "minha",
+						"distractors": [
+							"meu",
+							"minhas",
+							"meus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-3",
+						"text": "Onde estão as tuas chaves?",
+						"translation": "Kur tavo raktai?",
+						"focus": "tuas",
+						"distractors": [
+							"teus",
+							"tua",
+							"teu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-4",
+						"text": "A nossa professora é do Porto.",
+						"translation": "Mūsų mokytoja yra iš Porto.",
+						"focus": "nossa",
+						"distractors": [
+							"nosso",
+							"nossas",
+							"nossos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-5",
+						"text": "A mala azul é minha.",
+						"translation": "Mėlynas krepšys yra mano.",
+						"focus": "minha",
+						"distractors": [
+							"meu",
+							"minhas",
+							"meus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-6",
+						"text": "Bom dia, Dona Inês. A sua filha está em casa?",
+						"translation": "Labas rytas, ponia Inês. Ar jūsų dukra namie?",
+						"focus": "sua",
+						"distractors": [
+							"seu",
+							"suas",
+							"seus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-7",
+						"text": "O Rui lava a bicicleta dele.",
+						"translation": "Rui plauna savo dviratį.",
+						"focus": "a bicicleta dele",
+						"distractors": [
+							"a seu bicicleta",
+							"a dele bicicleta",
+							"a bicicleta de ele",
+							"o bicicleta dele"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "This and that: este, esse, aquele; isto, isso, aquilo",
+			"lesson": {
+				"id": "a1-demonstratives",
+				"level": "a1",
+				"title": "Šis, tas, anas: este, esse, aquele; isto, isso, aquilo",
+				"summary": "Portugalų kalboje, kaip ir lietuvių, yra trys rodomieji žodžiai: este (prie manęs), esse (prie tavęs) ir aquele (toli nuo mūsų abiejų). Jie derinami su daiktavardžiu, o isto, isso ir aquilo rodo neįvardytą daiktą: O que é isto?",
+				"pattern": [
+					"este, esta, estes, estas (prie manęs); esse, essa, esses, essas (prie tavęs)",
+					"aquele, aquela, aqueles, aquelas (ten, toliau); isto, isso, aquilo (šitai, tai, anai)",
+					"de + este = deste, de + aquele = daquele, em + este = neste, em + aquele = naquele, em + isso = nisso"
+				],
+				"body": [
+					"Rodomieji žodžiai portugalų kalboje skirstomi į tris pagal atstumą. Este – prie manęs, kalbančiojo: este livro (ši knyga). Esse – prie tavęs, to, su kuriuo kalbu: esse livro (ta knyga, kuri prie tavęs). Aquele – toli nuo mūsų abiejų: aquele livro (ana knyga, ten). Šie trys žodžiai atitinka aqui (čia), aí (ten, prie tavęs) ir ali (ten, toliau): este livro aqui, esse livro aí, aquele livro ali. Kiekvienas derinamas su savo daiktavardžiu: esta casa, estes livros, essas chaves, aquelas raparigas (rapariga Portugalijoje – įprastas žodis merginai ar mergaitei; Brazilijoje jis gali įžeisti, ten sakoma menina arba moça). Rodomasis žodis eina tiesiai prieš daiktavardį, be artikelio: este livro, ne o este livro. Jį galima vartoti ir be daiktavardžio, kai aišku, apie ką kalbama: Este é o meu, e aquele é do Rui. (Šis yra mano, o anas – Rui.) Esse ir isso taip pat nurodo į tai, kas ką tik pasakyta: Isso é verdade. (Tai tiesa.) Brazilijoje esse ir isso dažnai pakeičia este ir isto net tada, kai daiktas prie kalbančiojo; Portugalijoje este ir isto sakykite apie tai, kas prie kalbančiojo, o esse ir isso – apie tai, kas prie pašnekovo: O que é isso que tens na mão? (Kas tai, ką laikai rankoje?)",
+					"Isto, isso ir aquilo rodo tai, ko neįvardijate, dažnai todėl, kad nežinote, kas tai: O que é isto? (Kas čia?) Galioja tie patys trys atstumai (isto – čia, isso – prie jūsų, aquilo – ten), bet šių žodžių galūnė niekada nesikeičia ir jie niekada neina prieš daiktavardį: isto livro yra klaida, sakykite este livro. Isso šnekamojoje kalboje girdėti nuolat: Isso é ótimo! (Tai puiku!) ir tiesiog Isso! (Būtent! Taip!)",
+					"De ir em susilieja su visais šiais žodžiais, kaip ir su artikeliu: de + este = deste, de + aquele = daquele, de + isso = disso; em + este = neste, em + essa = nessa, em + aquele = naquele, em + isso = nisso. Taigi sakoma Moramos naquele prédio (Gyvename aname name), neste momento (šiuo metu) ir Gosto disso (Man tai patinka), o ne em aquele, em este ar de isso. A + aquele taip pat susilieja: àquele, àquela, àquilo; bet a + este ir a + esse lieka atskirai: a este, a esse.",
+					"Lietuviškai apie daiktą, kurio neįvardijame, dažniausiai sakome vieną žodį tai, kad ir kur tas daiktas būtų, o ir vietoj anas kasdien dažnai pasakome tas. Todėl lietuviams sunkiausia nepamiršti trijų atstumų. Galvokite apie pašnekovą: kas yra jo rankoje ar šalia jo, yra esse arba isso. Palyginimo pavyzdyje O que é isso que tens na mão? (Kas tai, ką laikai rankoje?) daiktas yra prie kito žmogaus, todėl tinka isso. Isto reikštų, kad daiktas prie kalbančiojo, o aquilo – kad jis toli nuo abiejų. Netinka ir esses: tai daugiskaita, ir, kaip esse, ji eina su daiktavardžiu arba pakeičia tai, kas ką tik įvardyta (esses livros; Quero esses, Noriu tų), todėl O que é esses? neįmanoma. Po O que é klausiama apie dar neįvardytą daiktą, tad reikia nekaitomo isso."
+				],
+				"examples": [
+					{
+						"id": "a1-demonstratives-1",
+						"text": "Esta casa é muito bonita.",
+						"translation": "Šis namas labai gražus.",
+						"focus": "Esta",
+						"distractors": [
+							"Este",
+							"Estas",
+							"Isto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-2",
+						"text": "Estes livros são do Pedro.",
+						"translation": "Šios knygos yra Pedro.",
+						"focus": "Estes",
+						"distractors": [
+							"Este",
+							"Estas",
+							"Isto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-8",
+						"text": "Essa mala é tua?",
+						"translation": "Ar tas krepšys tavo? (krepšys yra prie pašnekovo)",
+						"focus": "Essa",
+						"distractors": [
+							"Esse",
+							"Essas",
+							"Isso"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-3",
+						"text": "Aquela rapariga é a irmã da Sofia.",
+						"translation": "Ana mergina ten yra Sofios sesuo.",
+						"focus": "Aquela",
+						"distractors": [
+							"Aquele",
+							"Aquelas",
+							"Aquilo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-4",
+						"text": "O que é isto?",
+						"translation": "Kas čia?",
+						"focus": "isto",
+						"distractors": [
+							"estes",
+							"estas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-5",
+						"text": "Moramos naquele prédio amarelo.",
+						"translation": "Gyvename aname geltoname name.",
+						"focus": "naquele",
+						"distractors": [
+							"em aquele",
+							"naquela",
+							"daquele"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-6",
+						"text": "Neste momento, a Ana está em Braga.",
+						"translation": "Šiuo metu Ana yra Bragoje.",
+						"focus": "Neste",
+						"distractors": [
+							"Nesta",
+							"Em este",
+							"Deste"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-7",
+						"text": "O que é isso que tens na mão?",
+						"translation": "Kas tai, ką laikai rankoje?",
+						"focus": "isso",
+						"distractors": [
+							"isto",
+							"aquilo",
+							"esses"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"este",
+					"esse",
+					"aquele",
+					"isto",
+					"isso",
+					"aquilo"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Ter: have, age, ter de",
+			"lesson": {
+				"id": "a1-ter",
+				"level": "a1",
+				"title": "Ter: turėti ką nors, amžius ir ter de",
+				"summary": "Ter (turėti) yra netaisyklingas: tenho, tens, tem, temos, têm. Jis vartojamas kalbant apie tai, ką turite, apie amžių (Tenho trinta anos), alkį, troškulį ar šaltį (ter fome), o su de + bendratis – apie tai, ką turite padaryti.",
+				"pattern": [
+					"eu tenho, tu tens, ele / ela / você tem, nós temos, eles / elas / vocês têm",
+					"Tenho vinte anos. Tenho fome, sede, frio, calor, sono.",
+					"ter de + bendratis: Tenho de trabalhar. (Turiu dirbti.)"
+				],
+				"body": [
+					"Ter (turėti) presente (esamajame laike) yra netaisyklingas: eu tenho, tu tens, ele, ela arba você tem, nós temos, eles, elas arba vocês têm. Atidžiai pažiūrėkite į tem ir têm: stogelis žodyje têm žymi daugiskaitą, o rūpestingoje Lisabonos tartyje skirtumas ir girdimas, nes nosinis garsas pakartojamas du kartus: tem /ˈtɐ̃j̃/, têm /ˈtɐ̃j̃ɐ̃j̃/. Greitai kalbant têm dažnai skamba taip pat kaip tem, tad klausykitės veiksnio. Kaip ir lietuviškas turėti, ter vartojamas kalbant apie daiktus, šeimą ir draugus: Tenho um carro. (Turiu automobilį.) Tens irmãos? (Ar turi brolių ar seserų?)",
+					"Ter vartojamas ir ten, kur lietuviškai sakoma kitaip. Portugališkai amžius turimas: Tenho trinta anos (Man trisdešimt metų), o klausiama Quantos anos tens? (Kiek tau metų?) Taip pat ir su savijauta: ter fome (būti alkanam), ter sede (būti ištroškusiam), ter frio (kai šalta), ter calor (kai karšta), ter sono (norėti miego). Lietuviškai sakome man šalta, o portugalas šaltį turi: Tenho frio. Fome ir sede yra moteriškosios giminės, todėl didelis alkis yra muita fome; frio, calor ir sono – vyriškosios: muito frio. Girdėsite ir estar com: Estou com fome, Estou com frio. Tai irgi taisyklinga. Bet oras šalčio neturi: Está frio arba Faz frio (Šalta); Tem frio reiškia, kad šalta jam ar jai (arba jums, kai kreipiamasi o senhor, a senhora ar você). Kai norima pasakyti, kad kas nors kur nors yra, Portugalijoje vartojamas haver, o ne ter: Há um café aqui perto (Čia netoliese yra kavinė). Tem um café aqui perto šia reikšme yra braziliška.",
+					"Ter de + bendratis reiškia turėti ką padaryti: Tenho de sair. (Turiu išeiti.) Hoje temos de trabalhar. (Šiandien turime dirbti.) Lietuviškai bendratis eina iškart po turėti, o portugališkai tarp jų reikia de. Portugalijoje šnekamojoje kalboje nuolat girdėsite ir ter de, ir ter que; gramatikos rekomenduoja ter de, tad rašant ir per egzaminus tai saugus pasirinkimas. Ter que yra ir įprasta Brazilijos forma.",
+					"Du palyginimo pavyzdžiai rodo, kur lengva suklysti. A minha filha tem dez anos (Mano dukrai dešimt metų): su amžiumi vartojamas ter, todėl é dez anos ir está dez anos yra klaidos. As crianças têm fome (Vaikai alkani): lietuviškai esame alkani, o portugališkai alkis yra tai, ką turime, o ne tai, kas esame, todėl são fome ir estão fome yra klaidos (estão com fome tinka), o daugiskaitos veiksniui reikia têm su stogeliu, ne tem."
+				],
+				"examples": [
+					{
+						"id": "a1-ter-1",
+						"text": "Eu tenho um irmão e uma irmã.",
+						"translation": "Turiu brolį ir seserį.",
+						"focus": "tenho",
+						"distractors": [
+							"tem",
+							"tens",
+							"têm"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ter-2",
+						"text": "O Pedro tem um carro novo.",
+						"translation": "Pedro turi naują automobilį.",
+						"focus": "tem",
+						"distractors": [
+							"têm",
+							"tens",
+							"tenho"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ter-3",
+						"text": "Nós temos uma casa no Algarve.",
+						"translation": "Mes turime namą Algarvėje.",
+						"focus": "temos",
+						"distractors": [
+							"têm",
+							"tenho",
+							"tem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ter-4",
+						"text": "A minha filha tem dez anos.",
+						"translation": "Mano dukrai dešimt metų.",
+						"focus": "tem",
+						"distractors": [
+							"é",
+							"está",
+							"têm"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ter-5",
+						"text": "As crianças têm fome.",
+						"reading": "/ɐʃ kɾiˈɐ̃sɐʃ ˈtɐ̃j̃ɐ̃j̃ ˈfɔmɨ/",
+						"translation": "Vaikai alkani.",
+						"focus": "têm",
+						"distractors": [
+							"tem",
+							"estão",
+							"são"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ter-6",
+						"text": "Hoje tenho de trabalhar até tarde.",
+						"translation": "Šiandien turiu dirbti iki vėlumos.",
+						"focus": "tenho de",
+						"distractors": [
+							"tenho a",
+							"tenho",
+							"estou de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ter-7",
+						"text": "Quantos anos tens?",
+						"translation": "Kiek tau metų?",
+						"focus": "tens",
+						"distractors": [
+							"és",
+							"estás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ter"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Ir: going places",
+			"lesson": {
+				"id": "a1-ir",
+				"level": "a1",
+				"title": "Ir: kur einame ir važiuojame (vou, vais, vai, vamos, vão)",
+				"summary": "Ir (eiti, važiuoti, vykti) yra netaisyklingas: vou, vais, vai, vamos, vão. Ir a sakoma, kai einama trumpam ar su reikalu, ir para – kai vykstama ilgiau pabūti arba namo; kaip vykstama, pasako a pé, de carro ar de comboio.",
+				"pattern": [
+					"eu vou, tu vais, ele / ela / você vai, nós vamos, eles / elas / vocês vão",
+					"ir a (ao, à, aos, às) + vieta: trumpam ar su reikalu; ir para + vieta: ilgiau pabūti arba ten link",
+					"a pé, de carro, de autocarro, de comboio, de metro, de avião"
+				],
+				"body": [
+					"Ir presente (esamajame laike) labai netaisyklingas: eu vou, tu vais, ele, ela arba você vai, nós vamos, eles, elas arba vocês vão. Vão baigiasi nosiniu garsu /ɐ̃w̃/, kaip pão. Lietuviškai skiriame eiti ir važiuoti, o portugališkai abiem atvejais tinka ir. Veiksnys paprastai praleidžiamas: Vou ao Porto. (Važiuoju į Portą.) Vien Vamos reiškia eime: Vamos! arba Vamos embora! (Eime! Einam iš čia!) Kaip ir lietuviškai, ir esamasis laikas dažnai pasako ir artimą ateitį: Amanhã vou a Faro. (Rytoj važiuoju į Farą.)",
+					"Lietuvišką į po ir atitinka du prielinksniai. Ir a vartojamas, kai užsukama trumpam ar su reikalu: nueinama, kas nors padaroma ir grįžtama: Vou ao supermercado, Vamos à praia, Vou a Sintra. Prisiminkite, kad a susilieja su artikeliu: ao, à, aos, às. Ir para vartojamas, kai vykstama ten pasilikti ar praleisti kiek laiko, pavyzdžiui, namo, į darbą ar mokyklą: Vou para casa (Einu namo), O Miguel vai para o trabalho, Os meus pais vão para o Algarve no verão (Vasarą mano tėvai važiuoja į Algarvę). Kasdienėje kalboje para vartojamas ir beveik bet kokios kelionės tikslui nurodyti. Casa (namai) po ir artikelio neturi: Vou para casa – einu namo ir ten liksiu, o Vou a casa (a + casa, be artikelio) – trumpam užsuku namo ir grįžtu: Vou a casa buscar o casaco (Užsuksiu namo pasiimti striukės). Dauguma miestų artikelio neturi (a Lisboa, a Faro, a Sintra), bet kai kurios vietos turi, pavyzdžiui, o Porto ir o Algarve, todėl sakoma ao Porto ir para o Algarve.",
+					"Kuo važiuojama, lietuviškai pasako įnagininkas (traukiniu), o portugališkai – de + transporto priemonė be artikelio: de carro (automobiliu), de autocarro (autobusu), de comboio (traukiniu), de metro, de avião, de bicicleta. Pėsčiomis yra a pé; de pé reiškia stovint (Vou de pé no autocarro: autobusu važiuoju stovėdamas), o ao pé de – prie, šalia (ao pé da escola: prie mokyklos). Autocarro ir comboio yra Portugalijoje vartojami žodžiai; ônibus ir trem – braziliški.",
+					"Du palyginimo pavyzdžiai rodo, kur dažnai klystama. Sakinyje Amanhã vou ao médico (Rytoj einu pas gydytoją) nueinama ir grįžtama, todėl reikia ao (a + o). Lietuviškai pas žmogų ir į vietą einama su skirtingais prielinksniais, o čia abiem atvejais tinka a. Em po ir Portugalijoje nerodo, kur einama (vou no médico yra šnekamoji Brazilijos kalba), todėl no médico ir em o yra klaidos, o à netinka vyriškosios giminės daiktavardžiui. Sakinyje Depois do trabalho, vou para casa (Po darbo einu namo) namo einama pasilikti, todėl sakoma para casa be artikelio: à casa, na casa ir em casa čia netinka. Nurodžius savininką galima sakyti Vou a casa da Rita, kas Portugalijoje labai įprasta, arba Vou à casa da Rita."
+				],
+				"examples": [
+					{
+						"id": "a1-ir-1",
+						"text": "Nós vamos a Sintra de comboio.",
+						"translation": "Mes važiuojame į Sintrą traukiniu.",
+						"focus": "vamos",
+						"distractors": [
+							"vão",
+							"vai",
+							"vou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-2",
+						"text": "Tu vais à praia hoje?",
+						"translation": "Ar tu šiandien eini į paplūdimį?",
+						"focus": "vais",
+						"distractors": [
+							"vai",
+							"vou",
+							"vão"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-3",
+						"text": "Os meus pais vão para o Algarve no verão.",
+						"translation": "Vasarą mano tėvai važiuoja į Algarvę.",
+						"focus": "vão",
+						"distractors": [
+							"vai",
+							"vamos",
+							"vais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-4",
+						"text": "O Miguel vai para o trabalho de autocarro.",
+						"translation": "Miguelis į darbą važiuoja autobusu.",
+						"focus": "de autocarro",
+						"distractors": [
+							"a autocarro",
+							"com autocarro",
+							"do autocarro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-5",
+						"text": "A Rita vai a pé para a escola.",
+						"translation": "Rita į mokyklą eina pėsčiomis.",
+						"focus": "a pé",
+						"distractors": [
+							"ao pé",
+							"à pé",
+							"com pé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-6",
+						"text": "Amanhã vou ao médico.",
+						"translation": "Rytoj einu pas gydytoją.",
+						"focus": "ao",
+						"distractors": [
+							"à",
+							"no",
+							"em o"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-7",
+						"text": "Depois do trabalho, vou para casa.",
+						"translation": "Po darbo einu namo.",
+						"focus": "para casa",
+						"distractors": [
+							"à casa",
+							"na casa",
+							"em casa"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ir"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Irregular present: fazer, dizer, trazer, ver, vir",
+			"lesson": {
+				"id": "a1-irregular-1",
+				"level": "a1",
+				"title": "Faço, digo, trago, vejo, venho: netaisyklingi fazer, dizer, trazer, ver, vir",
+				"summary": "Fazer (daryti), dizer (sakyti), trazer (atnešti), ver (matyti) ir vir (ateiti, atvykti) – kasdieniai veiksmažodžiai, kurių presente netaisyklingas. Mintinai išmokite eu formą (faço, digo, trago, vejo, venho) ir ele formą (faz, diz, traz, vê, vem).",
+				"pattern": [
+					"fazer: faço, fazes, faz, fazemos, fazem (dizer: digo, diz; trazer: trago, traz)",
+					"ver: vejo, vês, vê, vemos, veem",
+					"vir: venho, vens, vem, vimos, vêm"
+				],
+				"body": [
+					"Presente (esamajame laike) fazer (daryti, gaminti), dizer (sakyti, pasakyti) ir trazer (atnešti, atvežti) kaitomi pagal tą patį modelį. Eu forma netaisyklinga: faço, digo, trago. Ele ir ela forma netenka galinio -e: faz, diz, traz. Frazės gale ir prieš dusliuosius priebalsius (p, t, c, qu, f, s, ch) z tariamas /ʃ/, todėl faz yra /ˈfaʃ/, o Faz frio – /ˈfaʃ ˈfɾiu/; prieš skardžiuosius ir balsinguosius priebalsius (b, d, g, v, j, z, m, n, l, r) – /ʒ/: faz bem /ˈfaʒ ˈbɐ̃j̃/; prieš balsį – /z/: faz anos (jo ar jos gimtadienis). Lygiai taip elgiasi galinis s: os pais vêm yra /uʃ ˈpajʒ ˈvɐ̃j̃ɐ̃j̃/. Visos kitos formos yra taisyklingos -er formos: fazes, fazemos, fazem; dizes, dizemos, dizem; trazes, trazemos, trazem. Taigi, išmokę eu ir ele formas (faço/faz, digo/diz, trago/traz), mokate visą šių trijų veiksmažodžių esamąjį laiką. Fazer girdėti visur: Faço o jantar (Gaminu vakarienę), Faz frio (Šalta), O que fazes? (Ką veiki gyvenime, kuo dirbi? Ką dabar darai? būtų O que estás a fazer?).",
+					"Ver (matyti) ir vir (ateiti, atvykti) yra trumpi veiksmažodžiai su savitomis formomis: vejo, vês, vê, vemos, veem ir venho, vens, vem, vimos, vêm. Abu išmokite mintinai; dažniausiai klystama vartojant vejo, venho ir vimos (mes ateiname, ne vemos). Žiūrėkite ženklų: vês ir vê turi stogelį, o veem (jie mato) nuo 1990 m. rašybos susitarimo jo neturi. Vir reiškia judėti ten, kur yra kalbantysis: A Ana vem hoje (Ana šiandien ateina). Kai judate link pašnekovo, vartojamas ir, o ne vir: Já vou! Lietuviškai lygiai taip pat sakome Jau einu! Dažnai su de pasakoma, iš kur ar kuo: Venho de Lisboa (Atvykstu iš Lisabonos), Vem de autocarro (Jis ar ji atvažiuoja autobusu). Kilmei nurodyti vartojamas ser: Sou de Lisboa (Esu iš Lisabonos).",
+					"Besimokantiesiems painiojasi dvi formų poros. Vem (jis ar ji ateina) ir vêm (jie ateina) rašte skiriasi tik ženklu, bet skamba skirtingai: vem yra vienas skiemuo, /ˈvɐ̃j̃/, o vêm nosinį garsą pakartoja, /ˈvɐ̃j̃ɐ̃j̃/, visai kaip tem ir têm. Lietuviškai trečiojo asmens vienaskaita ir daugiskaita sutampa (jis ateina, jie ateina), todėl apie šį skirtumą reikia galvoti sąmoningai. Nepainiokite ir vêm (jie ateina, /ˈvɐ̃j̃ɐ̃j̃/) su veem (jie mato, /ˈveɐ̃j̃/). Antroji pora yra vemos (mes matome) ir vimos (mes ateiname). Vimos atrodo kaip ver forma, ir vėliau sužinosite, kad jis reiškia ir mes matėme, bet esamajame laike tai vir forma: Nós vimos sempre de comboio reiškia Mes visada atvykstame traukiniu."
+				],
+				"examples": [
+					{
+						"id": "a1-irregular-1-1",
+						"text": "Eu faço o jantar todos os dias.",
+						"translation": "Aš kasdien gaminu vakarienę.",
+						"focus": "faço",
+						"distractors": [
+							"fazo",
+							"faz",
+							"fazes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-1-2",
+						"text": "O Rui diz sempre a verdade.",
+						"translation": "Rui visada sako tiesą.",
+						"focus": "diz",
+						"distractors": [
+							"digo",
+							"dizes",
+							"dizem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-1-3",
+						"text": "Eu trago sempre o almoço de casa.",
+						"translation": "Pietus visada atsinešu iš namų.",
+						"focus": "trago",
+						"distractors": [
+							"trazo",
+							"traz",
+							"trazes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-1-4",
+						"text": "Os meus avós veem televisão à noite.",
+						"translation": "Mano seneliai vakarais žiūri televizorių.",
+						"focus": "veem",
+						"distractors": [
+							"vêm",
+							"vê",
+							"vejo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-1-5",
+						"text": "O João vem de comboio e os pais vêm de carro.",
+						"reading": "/u ʒuˈɐ̃w̃ ˈvɐ̃j̃ dɨ kõˈbɔju i uʃ ˈpajʒ ˈvɐ̃j̃ɐ̃j̃ dɨ ˈkaʁu/",
+						"translation": "João atvyksta traukiniu, o jo tėvai – automobiliu.",
+						"focus": "vêm",
+						"distractors": [
+							"vem",
+							"vens",
+							"venho"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-1-6",
+						"text": "Nós vimos sempre de comboio.",
+						"translation": "Mes visada atvykstame traukiniu.",
+						"focus": "vimos",
+						"distractors": [
+							"vemos",
+							"vêm",
+							"venho"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"fazer",
+					"dizer",
+					"trazer",
+					"ver",
+					"vir"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Irregular present: poder, querer, saber, dar, pôr",
+			"lesson": {
+				"id": "a1-irregular-2",
+				"level": "a1",
+				"title": "Posso, quero, sei, dou, ponho: netaisyklingi poder, querer, saber, dar, pôr",
+				"summary": "Poder (galėti), querer (norėti), saber (žinoti, mokėti), dar (duoti) ir pôr (dėti) turi netaisyklingų esamojo laiko formų, kurių reikia nuolat: posso, sei, dou, ponho ir quer (jis ar ji nori). Pôr išlaiko ženklą, kad skirtųsi nuo por.",
+				"pattern": [
+					"posso, podes, pode, podemos, podem; quero, queres, quer, queremos, querem",
+					"sei, sabes, sabe, sabemos, sabem; dou, dás, dá, damos, dão",
+					"ponho, pões, põe, pomos, põem (pôr, dėti, išlaiko ženklą)"
+				],
+				"body": [
+					"Presente (esamajame laike) poder (galėti) ir querer (norėti) turi tik po vieną netaisyklingą formą. Poder su eu yra posso, toliau podes, pode, podemos, podem; kirčiuotas o formose posso, podes, pode ir podem yra atviras, /ɔ/ (posso tariamas /ˈpɔsu/), o formoje podemos jis nekirčiuotas ir skamba /u/: /puˈdemuʃ/. Querer formos yra quero, queres, quer, queremos, querem: ele forma tiesiog quer, be galinio -e. Saber (žinoti ką nors, mokėti ką daryti) netaisyklingas tik su eu: sei. Kitos formos taisyklingos: sabes, sabe, sabemos, sabem. Taigi lietuviškus žinoti ir mokėti atitinka vienas saber: Sei nadar (Moku plaukti). Posso nadar reiškia, kad plaukti leidžiama arba kad dabar galite. Pažinoti žmogų ar vietą yra conhecer: Conheço a Inês (Pažįstu Inês). Não sei (Nežinau) – viena naudingiausių frazių. Su o senhor ir a senhora iš poder gaunamas mandagus prašymas, kurio prireiks dažniausiai: Pode repetir, por favor? (Ar galėtumėte pakartoti, prašau?)",
+					"Dar (duoti) yra trumpas ir kaitomas kaip estar: dou, dás, dá, damos, dão. Pôr (dėti, padėti) turi savitas formas: ponho, pões, põe, pomos, põem. Formose pões ir põe yra nosinis garsas /õj̃/ (/ˈpõj̃ʃ/, /ˈpõj̃/), o põem turi du nosinius skiemenis, /ˈpõj̃ɐ̃j̃/. Pôr sakoma ir apie stalo dengimą: pôr a mesa.",
+					"Pôr ir po 1990 m. susitarimo išlaikė stogelį, kad skirtųsi nuo por (per, pro, už). Skiriasi ir tartis: pôr yra /ˈpoɾ/ su uždaru o, por – /puɾ/ su garsu u. Sakinyje Podes pôr a mala aqui? (Ar gali padėti krepšį čia?) reikia veiksmažodžio, todėl rašykite ženklą. Iš šios pamokos pôr formų stogelį turi tik bendratis: ponho ir pomos ženklo neturi, o pões, põe ir põem turi bangelę, ne stogelį. (Vėliau sutiksite pôs, jis ar ji padėjo, kuris taip pat išlaiko stogelį.)"
+				],
+				"examples": [
+					{
+						"id": "a1-irregular-2-1",
+						"text": "O senhor pode repetir, por favor?",
+						"translation": "Ar galėtumėte pakartoti, prašau? (mandagiai, vyrui)",
+						"focus": "pode",
+						"distractors": [
+							"posso",
+							"podes",
+							"podem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-2-2",
+						"text": "Eu não sei a morada da Inês.",
+						"translation": "Aš nežinau Inês adreso.",
+						"focus": "sei",
+						"distractors": [
+							"sabo",
+							"sabe",
+							"sabes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-2-3",
+						"text": "A Beatriz quer um sumo de laranja.",
+						"translation": "Beatriz nori apelsinų sulčių.",
+						"focus": "quer",
+						"distractors": [
+							"quero",
+							"queres",
+							"querem"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-2-4",
+						"text": "Eu dou o livro à Sofia.",
+						"translation": "Aš duodu knygą Sofiai.",
+						"focus": "dou",
+						"distractors": [
+							"do",
+							"dá",
+							"dás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-2-5",
+						"text": "Eu ponho o leite no frigorífico.",
+						"translation": "Aš dedu pieną į šaldytuvą.",
+						"focus": "ponho",
+						"distractors": [
+							"pono",
+							"põe",
+							"pões"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-2-6",
+						"text": "Podes pôr a mala aqui?",
+						"reading": "/ˈpɔdɨʃ ˈpoɾ ɐ ˈmalɐ ɐˈki/",
+						"translation": "Ar gali padėti krepšį čia?",
+						"focus": "pôr",
+						"distractors": [
+							"por",
+							"pões",
+							"põe"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"poder",
+					"querer",
+					"saber",
+					"dar",
+					"pôr"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Estar a + infinitive: what is happening now",
+			"lesson": {
+				"id": "a1-estar-a",
+				"level": "a1",
+				"title": "Estar a + bendratis: kas vyksta dabar",
+				"summary": "Kad pasakytume, kas vyksta šiuo metu, Europos portugalų kalboje vartojama estar a + bendratis: Estou a trabalhar, Estamos a jantar. Būseną reiškiantys veiksmažodžiai, pavyzdžiui, querer ir saber, lieka paprastajame esamajame laike.",
+				"pattern": [
+					"estou, estás, está, estamos, estão + a + bendratis",
+					"Estou a trabalhar. A Rita está a ler. Os miúdos estão a brincar."
+				],
+				"body": [
+					"Apie tai, kas vyksta šiuo metu, Europos portugalų kalboje sakoma estar (estou, estás, está, estamos, estão), tada a, tada bendratis: Estou a trabalhar (Dabar dirbu), Estamos a jantar (Vakarieniaujame). Pagal asmenį keičiasi tik estar; a ir bendratis lieka tokie patys: o Rui está a dormir, os miúdos estão a brincar. Mažasis a nekirčiuotas, /ɐ/, greitoje kalboje jį lengva praleisti pro ausis, bet jis visada būtinas.",
+					"Estar a vartokite kalbėdami apie veiksmą, vykstantį šią akimirką, arba apie tai, kas vyksta šiomis dienomis: Estou a aprender português (Mokausi portugalų kalbos). Apie veiksmą klausiama ir atsakoma su estar a: O que estás a fazer? Estou a ler o jornal. (Ką darai? Skaitau laikraštį.) Ne kiekvienam veiksmažodžiui to reikia. Su ir net apie šią akimirką įprastas paprastasis presente (esamasis laikas): Onde vais? Vou ao supermercado. (Kur eini? Einu į parduotuvę.) Būseną reiškiantys veiksmažodžiai, kaip querer, saber ir conhecer, taip pat ter, kai jis reiškia turėti nuosavybę, paprastai lieka paprastajame presente: Quero um café (Noriu kavos), Não sei (Nežinau), Tenho um carro (Turiu automobilį). Taip pat ir gostar, kai kalbama apie tai, kas patinka apskritai, Gosto de café (Mėgstu kavą), bet apie tai, kas patinka būtent dabar, sakoma estar a gostar: Estás a gostar do filme? (Ar tau patinka šis filmas, kurį žiūri?) Brazilijoje sakoma estou trabalhando, su -ndo forma (gerundijumi). Ją išgirsite ir kai kuriose Alentežo bei Algarvės vietose, bet Lisabonoje ir bendrinėje Europos portugalų kalboje vartojama estar a + bendratis.",
+					"Lietuviškai esamasis laikas dirbu tinka ir tam, ką darau dabar, ir tam, ką darau paprastai, todėl lengva pamiršti estar a ir apie šią akimirką pasakyti tik Trabalho. O apie planus estar a portugališkai paprastai nevartojama. Planui, kaip ir lietuviškai, tinka paprastasis presente, Amanhã eu janto com a Ana (Rytoj vakarieniauju su Ana), arba ir + bendratis, kurią rasite kitoje pamokoje. Estar a palikite tam, kas vyksta dabar ar šiomis dienomis, arba veiklai, kuri vyks tam tikru metu: Amanhã não posso, estou a trabalhar (Rytoj negaliu, dirbu). Ir prisiminkite, kad čia visada vartojamas estar, niekada ser, nors lietuviškai abu yra būti: A Rita está a ler, ne é a ler."
+				],
+				"examples": [
+					{
+						"id": "a1-estar-a-1",
+						"text": "Estou a trabalhar agora.",
+						"translation": "Aš dabar dirbu.",
+						"focus": "a trabalhar",
+						"distractors": [
+							"trabalhar",
+							"a trabalho",
+							"de trabalhar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-a-2",
+						"text": "Nós estamos a jantar em casa.",
+						"translation": "Mes vakarieniaujame namie. (dabar)",
+						"focus": "estamos",
+						"distractors": [
+							"somos",
+							"estão",
+							"estou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-a-3",
+						"text": "A Rita está a ler um livro.",
+						"translation": "Rita skaito knygą. (dabar)",
+						"focus": "está",
+						"distractors": [
+							"é",
+							"estou",
+							"estás"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-a-4",
+						"text": "O que estás a fazer?",
+						"translation": "Ką darai? (šiuo metu)",
+						"focus": "a fazer",
+						"distractors": [
+							"fazer",
+							"a fazes",
+							"de fazer"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-a-5",
+						"text": "Os miúdos estão a brincar no jardim.",
+						"translation": "Vaikai žaidžia sode. (dabar)",
+						"focus": "estão",
+						"distractors": [
+							"está",
+							"são",
+							"estamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-a-6",
+						"text": "Amanhã eu janto com a Ana.",
+						"translation": "Rytoj vakarieniauju su Ana.",
+						"focus": "janto",
+						"distractors": [
+							"jantar",
+							"a jantar",
+							"jantas"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Ir + infinitive: the near future",
+			"lesson": {
+				"id": "a1-ir-infinitive",
+				"level": "a1",
+				"title": "Ir + bendratis: vou jantar, artima ateitis",
+				"summary": "Ir esamajame laike kartu su bendratimi – kasdienis būdas kalbėti apie ateitį: Vou jantar, Vamos sair. Kai kur nors einama ar važiuojama, užtenka paties ir: Vou ao cinema amanhã.",
+				"pattern": [
+					"vou, vais, vai, vamos, vão + bendratis",
+					"Vou jantar. Vamos sair. A Sofia vai estudar.",
+					"kai kur nors einama: Vou ao cinema amanhã (ne vou ir ao cinema)"
+				],
+				"body": [
+					"Šnekamojoje portugalų kalboje apie ateitį paprastai kalbama taip: ir presente (esamajame laike), vou, vais, vai, vamos, vão, o po jo bendratis: Vou jantar (Vakarieniausiu), Vamos sair (Išeisime). Lietuviškai tam užtenka vieno žodžio, būsimojo laiko. Keičiasi tik ir; bendratis lieka tokia pati. Kalbant apie ateitį, tarp jų nėra jokio prielinksnio: vou jantar, ne vou a jantar. (Vou a conduzir, dabar vairuoju, yra kita konstrukcija, kurią sutiksite vėliau.) Taip kalbama apie planus ir ketinimus, artimus ir tolimesnius, ir apie tai, kas tuoj įvyks: A Sofia vai estudar em Coimbra (Sofia studijuos Koimbroje).",
+					"Kai planas tvirtas arba kalbama apie tvarkaraštį, labai dažnas ir paprastasis presente, paprastai su laiko žodžiu: O comboio para Faro sai amanhã às oito (Traukinys į Farą rytoj išvyksta aštuntą), Amanhã trabalho (Rytoj dirbu). Lietuviškai čia irgi tinka esamasis laikas. Vamos + bendratimi taip pat siūloma ką nors daryti kartu: Vamos sair hoje à noite? (Gal šįvakar kur nors išeinam?)",
+					"Kai ketinate kur nors eiti, nesakykite vou ir ao cinema, nors lietuviškas eisiu tam ir gundo. Paties ir užtenka, o ateitį parodo laiko žodis: Amanhã vou ao cinema (Rytoj eisiu į kiną). Vou ir girdėti Brazilijoje, bet Portugalijoje tai skamba netaisyklingai. Prisiminkite ir tai, kad po ir prieš vietą eina a, susiliejęs su artikeliu: ao cinema, à praia. Dauguma miestų pavadinimų artikelio neturi, tad lieka vien a: Vou a Lisboa; keli turi: Vou ao Porto. Brazilijoje dažnai sakoma vou no cinema, bet Portugalijoje reikia ao. Einant namo arba kur nors pasilikti vartojamas para: Vou para casa (Einu namo). Vou a casa reiškia trumpam užsukti namo ir grįžti: Vou a casa buscar o casaco (Užsuksiu namo pasiimti striukės)."
+				],
+				"examples": [
+					{
+						"id": "a1-ir-infinitive-1",
+						"text": "Eu vou jantar com a Inês.",
+						"translation": "Aš vakarieniausiu su Inês.",
+						"focus": "vou",
+						"distractors": [
+							"vai",
+							"vais",
+							"vamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-infinitive-2",
+						"text": "Vamos sair hoje à noite?",
+						"translation": "Gal šįvakar kur nors išeinam?",
+						"focus": "sair",
+						"distractors": [
+							"saímos",
+							"saem",
+							"de sair"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-infinitive-3",
+						"text": "A Sofia vai estudar em Coimbra.",
+						"translation": "Sofia studijuos Koimbroje.",
+						"focus": "vai",
+						"distractors": [
+							"vou",
+							"vão",
+							"vais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-infinitive-4",
+						"text": "Os meus pais vão visitar o Porto.",
+						"translation": "Mano tėvai aplankys Portą.",
+						"focus": "vão",
+						"distractors": [
+							"vai",
+							"vamos",
+							"vou"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-infinitive-5",
+						"text": "Amanhã vou ao cinema.",
+						"translation": "Rytoj eisiu į kiną.",
+						"focus": "ao cinema",
+						"distractors": [
+							"o cinema",
+							"no cinema",
+							"à cinema"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-infinitive-6",
+						"text": "O comboio para Faro sai amanhã às oito.",
+						"translation": "Traukinys į Farą rytoj išvyksta aštuntą valandą.",
+						"focus": "sai",
+						"distractors": [
+							"sais",
+							"saio",
+							"saem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-infinitive-7",
+						"text": "A Inês vai ao cinema com o Rui.",
+						"translation": "Inês eina į kiną su Rui.",
+						"focus": "ao",
+						"distractors": [
+							"no",
+							"o",
+							"à"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Gostar de: saying what you like",
+			"lesson": {
+				"id": "a1-gostar-de",
+				"level": "a1",
+				"title": "Gostar de: kaip pasakyti, kas patinka (gosto do, gosto de ler)",
+				"summary": "Kas patinka, sakoma su gostar de: de susilieja su artikeliu (gosto do Porto, gosto da Rita), bet kalbant apie dalykus apskritai artikelio nėra (gosto de café), o prieš veiksmą eina bendratis (gosto de ler). Adorar, detestar ir preferir vartojami be de.",
+				"pattern": [
+					"gostar de + daiktavardis: Gosto do Porto. Gostas da Rita? Gosto de café (kava apskritai).",
+					"gostar de + bendratis: Gosto de ler. Não gosto nada de cozinhar.",
+					"adorar, detestar, preferir + be de: Adoro música. Prefiro o comboio."
+				],
+				"body": [
+					"Gostar (mėgti; patikti) yra taisyklingas -ar veiksmažodis: gosto, gostas, gosta, gostamos, gostam. Veiksnys čia yra tas, kuriam patinka, kaip su lietuvišku mėgstu, o ne kaip su man patinka. Žmogus, vieta ar daiktas, kuris patinka, visada eina po de, niekada iškart po veiksmažodžio. Kai daiktavardis turi artikelį, de su juo susilieja: de + o = do, de + a = da, de + os = dos, de + as = das. Todėl sakoma Gosto do Porto, Gostas da Rita? ir Gostamos das praias do Algarve. Po gostar de maistas, gėrimai, muzika, sportas ir kiti dalykai apskritai paprastai artikelio neturi, tad de lieka de: Gosto de café (Mėgstu kavą), Gostas de chocolate?, Não gosto de futebol. Su artikeliu kalbama apie konkretų dalyką: Gosto do café daqui (Man patinka čionykštė kava). Lisboa artikelio neturi, todėl tiesiog Gosto de Lisboa. Vietovardžius mokykitės kartu su artikeliu, jei jie jį turi: o Porto, o Algarve ir o Brasil turi, o Lisboa ir Portugal – ne (Gosto de Portugal). Portugalijoje artikelį paprastai turi ir vardai (a Rita, o Pedro), todėl sakoma Gosto da Rita, ne Gosto de Rita. Prieš veiksmą po de eina bendratis: Gosto de ler, A Sofia gosta de cozinhar.",
+					"Norėdami sustiprinti, pridėkite muito: Gosto muito de café (Labai mėgstu kavą). Kad kas nors visai nepatinka, sakoma su não ... nada: Não gosto nada de futebol. Į klausimą Gostas de...? natūralu trumpai atsakyti pakartojant veiksmažodį, o ne vien sim: Gostas de chocolate? Gosto. arba Sim, gosto. (Mėgstu. Taip, mėgstu.) Lygiai taip atsakome ir lietuviškai: Ar mėgsti? Mėgstu. Neigiamai: Não gosto. (Nemėgstu.) Su o senhor ar a senhora klausiama Gosta de...?, o atsakoma taip pat: Gosto.",
+					"Ne visi panašios reikšmės veiksmažodžiai vartojami taip. Adorar (dievinti, labai mėgti), detestar (nekęsti) ir preferir (labiau mėgti; eu prefiro, tu preferes) papildinį prisijungia tiesiogiai, be de: A Inês adora música, Detesto acordar cedo, Prefiro o comboio ao autocarro. Su šiais veiksmažodžiais artikelis dažnai vartojamas net kalbant apie dalykus apskritai, kaip Prefiro o comboio ao autocarro ar Detesto o frio, o su adorar tinka ir Adoro música, ir Adoro a música. Kai su preferir lyginami du dalykai, antrasis eina po a, kuris susilieja su artikeliu: a + o = ao, a + a = à, kaip anksčiau matytas ao autocarro arba Prefiro a praia à montanha. Lietuviškai prie mėgti jokio prielinksnio nereikia, todėl po gostar dažnai pamirštamas de (Gosto o Porto yra klaida), o jį išmokus de pridedamas ir ten, kur jo nereikia, po adorar ar preferir (adora de música yra klaida). Tiesiog įsidėmėkite: iš šių keturių veiksmažodžių de reikia tik su gostar."
+				],
+				"examples": [
+					{
+						"id": "a1-gostar-de-1",
+						"text": "Gosto muito do Porto.",
+						"translation": "Man labai patinka Portas.",
+						"focus": "do",
+						"distractors": [
+							"de",
+							"da",
+							"o"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gostar-de-2",
+						"text": "Gostas da Rita?",
+						"translation": "Ar tau patinka Rita?",
+						"focus": "da",
+						"distractors": [
+							"do",
+							"a",
+							"de a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gostar-de-3",
+						"text": "O Pedro gosta de ler à noite.",
+						"translation": "Pedro mėgsta skaityti vakarais.",
+						"focus": "de",
+						"distractors": [
+							"do",
+							"da",
+							"a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gostar-de-4",
+						"text": "Gostas de café? Gosto.",
+						"translation": "– Ar mėgsti kavą? – Mėgstu.",
+						"focus": "Gosto",
+						"distractors": [
+							"Gostas",
+							"Gosta",
+							"Gosto de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gostar-de-5",
+						"text": "Não gosto nada de acordar cedo.",
+						"translation": "Visai nemėgstu anksti keltis.",
+						"focus": "nada de",
+						"distractors": [
+							"nada",
+							"de nada",
+							"nada da"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gostar-de-6",
+						"text": "A Inês adora música.",
+						"translation": "Inês dievina muziką.",
+						"focus": "adora",
+						"distractors": [
+							"adora de",
+							"gosta",
+							"adora da"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gostar-de-7",
+						"text": "Prefiro o comboio ao autocarro.",
+						"translation": "Man labiau patinka traukinys negu autobusas.",
+						"focus": "Prefiro o",
+						"distractors": [
+							"Prefiro do",
+							"Prefiro de",
+							"Gosto o"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"gostar",
+					"adorar",
+					"detestar",
+					"preferir"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Há: there is, there are",
+			"lesson": {
+				"id": "a1-ha",
+				"level": "a1",
+				"title": "Há: yra (kas nors kur nors)",
+				"summary": "Há (iš haver) pasako, kad kas nors yra, ir daugiskaitoje nesikeičia: há um café, há muitos turistas. Kad ko nors nėra, sakoma não há.",
+				"pattern": [
+					"há + vienaskaita: Há um café aqui perto.",
+					"há + daugiskaita: Há muitos turistas em Lisboa.",
+					"não há + daiktavardis be artikelio: Não há pão."
+				],
+				"body": [
+					"Há reiškia yra, kai sakoma, kad kas nors egzistuoja ar kur nors randasi. Tai veiksmažodžio haver forma; h netariamas, todėl há skamba /a/, lygiai kaip à (a + a), o artikelis a yra silpnesnis /ɐ/. Há, kaip ir lietuviškas yra, nesikeičia nei vienaskaitoje, nei daugiskaitoje: Há um café aqui perto (Čia netoliese yra kavinė) ir Há muitos turistas em Lisboa (Lisabonoje yra daug turistų) sakoma visiškai tuo pačiu žodžiu. Po há paprastai eina um arba uma, skaičius, muito, muita, muitos ar muitas (Há muita gente) arba daiktavardis visai be artikelio: Há leite? (Ar yra pieno?)",
+					"Klausiant žodžiai lieka tie patys, tik gale pakeliamas balsas: Há uma farmácia aqui? Trumpai atsakoma pakartojant veiksmažodį: Há. (Yra.) arba Não há. (Nėra.) Kad ko nors nėra, prieš há pridedamas não, o artikelis praleidžiamas: Não há pão, Não há bilhetes. Lietuviškai po nėra keičiasi linksnis (duona, bet nėra duonos), o portugališkai daiktavardis lieka toks pats. Brazilijoje šia reikšme labai dažnas tem (Tem um café aqui?), bet Portugalijoje tai skambėtų kaip Ar jūs čia turite kavinę?, todėl sakykite há. Há sutiksite ir su laiku, reikšme prieš arba jau: há dois anos (prieš dvejus metus), Moro em Lisboa há dois anos (Lisabonoje gyvenu jau dvejus metus). Tai tas pats žodis, ir daugiskaitoje jis čia taip pat nesikeičia: há três meses (prieš tris mėnesius).",
+					"Dažnos dvi klaidos. Pirma, kadangi kiti portugalų kalbos veiksmažodžiai turi daugiskaitą, bandoma ją sudaryti ir iš há: Hão muitos turistas yra klaida, visada sakoma Há muitos turistas. Antra, ir tai lietuviams sunkiausia: lietuviškas yra tinka abiem atvejais, o portugališkai há sako, kad kas nors kur nors egzistuoja, dažniausiai tai, kas pokalbyje nauja (um, uma, muitos). Kai jau žinoma, apie kurį daiktą kalbama, su o, a, os, as ar vardu, vieta nurodoma su estar arba, Portugalijoje labai dažnai apie pastatus ir vietas, su ficar: A farmácia está na praça arba A farmácia fica na praça (Vaistinė yra aikštėje), niekada A farmácia há na praça. Palyginkite: Há uma farmácia na praça? (Ar aikštėje yra vaistinė?) ir Onde fica a farmácia? (Kur yra vaistinė?)"
+				],
+				"examples": [
+					{
+						"id": "a1-ha-1",
+						"text": "Há um café aqui perto?",
+						"translation": "Ar čia netoliese yra kavinė?",
+						"focus": "Há",
+						"distractors": [
+							"Hão",
+							"Haver",
+							"Estão"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ha-2",
+						"text": "Há muitos turistas em Lisboa.",
+						"translation": "Lisabonoje yra daug turistų.",
+						"focus": "Há",
+						"distractors": [
+							"Hão",
+							"Haver",
+							"Hás"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ha-3",
+						"text": "Não há pão hoje.",
+						"translation": "Šiandien nėra duonos.",
+						"focus": "Não há",
+						"distractors": [
+							"Não está",
+							"Não hão",
+							"Não haver"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ha-4",
+						"text": "Na mochila há um livro e uma garrafa de água.",
+						"translation": "Kuprinėje yra knyga ir butelis vandens.",
+						"focus": "há",
+						"distractors": [
+							"hão",
+							"haver",
+							"é"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ha-5",
+						"text": "Desculpe, há casa de banho aqui?",
+						"translation": "Atsiprašau, ar čia yra tualetas?",
+						"focus": "há",
+						"distractors": [
+							"hão",
+							"hás",
+							"está"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ha-6",
+						"text": "A farmácia está na praça.",
+						"translation": "Vaistinė yra aikštėje.",
+						"focus": "está",
+						"distractors": [
+							"há",
+							"hão",
+							"tem"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"haver"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Numbers from 0 to 100",
+			"lesson": {
+				"id": "a1-numbers",
+				"level": "a1",
+				"title": "Skaičiai nuo 0 iki 100: um, duas, dezasseis, vinte e um",
+				"summary": "Išmokite skaičiuoti nuo 0 iki 100. Um ir dois prieš moteriškosios giminės daiktavardžius virsta uma ir duas (duas cervejas), 16, 17 ir 19 turi Europos portugalų kalbos rašybą (dezasseis, dezassete, dezanove), o dešimtis su vienetais jungia e: vinte e um.",
+				"pattern": [
+					"0–10: zero, um/uma, dois/duas, três, quatro, cinco, seis, sete, oito, nove, dez",
+					"11–19: onze, doze, treze, catorze, quinze, dezasseis, dezassete, dezoito, dezanove",
+					"vinte, trinta, quarenta, cinquenta, sessenta, setenta, oitenta, noventa, cem; vinte e um, trinta e dois"
+				],
+				"body": [
+					"Nuo 0 iki 10 skaičiai yra zero, um, dois, três, quatro, cinco, seis, sete, oito, nove, dez. Nuo 11 iki 19 kiekvienas skaičius yra vienas žodis: onze, doze, treze, catorze, quinze, dezasseis, dezassete, dezoito, dezanove. Atkreipkite dėmesį į Europos portugalų kalbos rašybą dezasseis /dɨzɐˈsɐjʃ/, dezassete ir dezanove, su a viduryje (dezoito jos neturi). Brazilijoje rašoma dezesseis, dezessete ir dezenove, todėl Portugalijoje šių formų nevartokite.",
+					"Dešimtys yra vinte, trinta, quarenta, cinquenta, sessenta, setenta, oitenta ir noventa, o 100 – cem. Nuo 101 iki 199 sakoma cento: cento e um, cento e vinte. Nuo 21 iki 99 dešimtis su vienetais jungia e (ir): vinte e um (21), trinta e cinco (35), noventa e nove (99). Lietuviškai čia jokio jungtuko nėra (dvidešimt vienas), todėl e lengva pamiršti. Tai atskiri žodžiai, be brūkšnelio. Būkite atidūs su sessenta (60) ir setenta (70), kurie skamba panašiai: sessenta kilęs iš seis, setenta – iš sete. Skaičių reikia kasdien: amžiui (Tenho vinte e dois anos), kainoms (Custa cinco euros), autobusams ir namų numeriams.",
+					"Dauguma šių skaičių nekaitomi, bet um ir dois kaitomi: prieš moteriškosios giminės daiktavardį jie virsta uma ir duas. Todėl užsisakoma duas cervejas (du alaus), ne dois cervejas. Tas pats ir didesnių skaičių gale: vinte e dois livros, bet vinte e duas pessoas, trinta e um alunos, bet trinta e uma casas. Lietuviškai irgi skiriame du ir dvi, tačiau daiktavardžių giminė dažnai nesutampa: žmogus, alus ir namas yra vyriškosios giminės, o pessoa, cerveja ir casa, kaip ir hora, – moteriškosios. Taigi žiūrėkite portugališko daiktavardžio giminės. Ir dar vienas skirtumas: lietuviškai po 31 daiktavardis yra vienaskaitos (trisdešimt vienas mokinys), o portugališkai – daugiskaitos (trinta e um alunos)."
+				],
+				"examples": [
+					{
+						"id": "a1-numbers-1",
+						"text": "Duas cervejas, por favor.",
+						"translation": "Du alaus, prašau.",
+						"focus": "Duas",
+						"distractors": [
+							"Dois",
+							"Um",
+							"Uma"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-2",
+						"text": "O João tem dezasseis anos.",
+						"reading": "/u ʒuˈɐ̃w̃ ˈtɐ̃j̃ dɨzɐˈsɐjz‿ˈɐnuʃ/",
+						"translation": "João yra šešiolikos metų.",
+						"focus": "dezasseis",
+						"distractors": [
+							"dezesseis",
+							"dez e seis",
+							"dezaseis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-3",
+						"text": "A Rita mora no número vinte e três.",
+						"translation": "Rita gyvena dvidešimt trečiu numeriu pažymėtame name.",
+						"focus": "vinte e três",
+						"distractors": [
+							"vinte três",
+							"vinte-e-três",
+							"vintetrês"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-4",
+						"text": "Há trinta e duas pessoas na sala.",
+						"translation": "Kambaryje yra trisdešimt du žmonės.",
+						"focus": "trinta e duas",
+						"distractors": [
+							"trinta e dois",
+							"trinta duas",
+							"trinta-e-duas"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-5",
+						"text": "O bilhete custa cem euros.",
+						"translation": "Bilietas kainuoja šimtą eurų.",
+						"focus": "cem",
+						"distractors": [
+							"cento",
+							"um cem",
+							"cens"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-6",
+						"text": "Dez mais nove são dezanove.",
+						"translation": "Dešimt plius devyni yra devyniolika.",
+						"focus": "dezanove",
+						"distractors": [
+							"dezenove",
+							"dez e nove",
+							"noventa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-7",
+						"text": "O autocarro setenta e oito vai para o centro.",
+						"translation": "Septyniasdešimt aštuntas autobusas važiuoja į centrą.",
+						"focus": "setenta e oito",
+						"distractors": [
+							"setenta oito",
+							"sete e oito",
+							"setenta e oitenta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Telling the time",
+			"lesson": {
+				"id": "a1-time",
+				"level": "a1",
+				"title": "Kiek valandų: Que horas são?",
+				"summary": "Klauskite Que horas são?, o atsakykite su é, kai pirma valanda, vidurdienis ar vidurnaktis, ir su são, kai kitos valandos. Pridėkite e um quarto, e meia ar menos um quarto, o kada kas vyksta, sakykite à uma arba às duas.",
+				"pattern": [
+					"Que horas são? É uma hora. É meio-dia. São duas horas.",
+					"São três e um quarto, três e meia, quatro menos um quarto (um quarto para as quatro).",
+					"à uma, às duas, ao meio-dia; de manhã, à tarde, à noite; às quinze horas"
+				],
+				"body": [
+					"Laiko klausiama Que horas são? (Kiek valandų?) Kai pirma valanda, vidurdienis ar vidurnaktis, atsakoma vienaskaita: É uma hora, É meio-dia, É meia-noite. Visoms kitoms valandoms reikia daugiskaitos: São duas horas, São dez horas. Horas galima praleisti: São duas. Minutės pridedamos su e (ir): São duas e dez (dešimt po dviejų), São duas e um quarto (penkiolika po dviejų), São duas e meia (pusė trijų). Atsargiai: lietuviškai sakome pusė trijų, žiūrėdami į ateinančią valandą, o portugališkai pusvalandis pridedamas prie jau praėjusios, duas e meia. Meia derinama su hora, kuri yra moteriškosios giminės, todėl sakoma e meia, ne e meio, net po meio-dia ir meia-noite: É meio-dia e meia (Pusė pirmos dienos). Dėl tos pačios priežasties ir pati valanda yra moteriškosios giminės: São duas (ne dois), às vinte e uma, às vinte e duas. Minutės yra vyriškosios giminės (minutos), todėl São duas e vinte e um, ne e vinte e uma.",
+					"Po pusvalandžio skaičiuojama atgal nuo kitos valandos su menos (minus, be): São três menos vinte (be dvidešimt trys), São três menos um quarto (be penkiolikos trys). Portugališkai valanda sakoma pirma, o lietuviškai – paskutinė. Girdėsite ir um quarto para as três bei vinte para as três. Kada kas nors vyksta, klausiama A que horas...?: A que horas começa a aula? Às duas. Atsakant daugumai valandų tinka às (às duas, às dez e meia), bet sakoma ao meio-dia ir à meia-noite. Paros dalys: de manhã (ryte), à tarde (po pietų), à noite (vakare, naktį). Po tikslaus laiko vietoj to vartojamas da: às oito da manhã, às três da tarde, às dez da noite. Tvarkaraščiuose, parduotuvėse ir per radiją dažnai vartojamas 24 valandų laikas: O comboio parte às quinze horas, às vinte e uma e trinta.",
+					"Sudėtingiausia yra uma. Kadangi uma yra vienaskaita, pirma valanda visur lieka vienaskaitos: É uma e meia (Pusė dviejų), ne São uma e meia. Lietuviškas pusė dviejų gali suklaidinti dvigubai: portugališkai čia yra uma, o ne duas. Taip pat ir pirmą valandą yra à uma (a + a), su vienaskaitos à, o nuo dviejų valandų reikia às: A aula começa à uma, bet A aula começa às duas. Iš skaičiais sakomų valandų vienaskaita tinka tik pirmai: 21:00 yra daugiskaita, kaip São vinte e uma horas ir O comboio parte às vinte e uma. Klausykitės ir garso: é yra atviras /ɛ/, o e, kuris prideda minutes, tariamas /i/, panašiai kaip lietuviškas i. Taip pat à ir às turi atvirą /a/, kitaip negu silpnas artikelio a garsas /ɐ/: à uma /a ˈumɐ/, às duas /aʒ ˈduɐʃ/."
+				],
+				"examples": [
+					{
+						"id": "a1-time-1",
+						"text": "Que horas são? São duas e um quarto.",
+						"translation": "– Kiek valandų? – Penkiolika po dviejų.",
+						"focus": "São duas",
+						"distractors": [
+							"É duas",
+							"Está duas",
+							"São dois"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-2",
+						"text": "É meio-dia. Vamos almoçar?",
+						"translation": "Dabar vidurdienis. Gal einam pietauti?",
+						"focus": "É meio-dia",
+						"distractors": [
+							"São meio-dia",
+							"Está meio-dia",
+							"É meia-dia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-3",
+						"text": "O comboio parte às quinze horas.",
+						"translation": "Traukinys išvyksta penkioliktą valandą.",
+						"focus": "às quinze",
+						"distractors": [
+							"à quinze",
+							"as quinze",
+							"nas quinze"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-4",
+						"text": "Janto às nove menos um quarto.",
+						"translation": "Vakarieniauju be penkiolikos devynios.",
+						"focus": "menos um quarto",
+						"distractors": [
+							"menos uma quarta",
+							"menos um quarta",
+							"um quarto menos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-5",
+						"text": "De manhã estudo e à tarde trabalho.",
+						"translation": "Ryte mokausi, o po pietų dirbu.",
+						"focus": "à tarde",
+						"distractors": [
+							"na tarde",
+							"às tarde",
+							"a tarde"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-6",
+						"text": "É uma e meia.",
+						"reading": "/ˈɛ ˈumɐ i ˈmɐjɐ/",
+						"translation": "Dabar pusė dviejų. (1.30)",
+						"focus": "É uma",
+						"distractors": [
+							"São uma",
+							"Está uma",
+							"São umas"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-7",
+						"text": "A aula começa à uma.",
+						"translation": "Pamoka prasideda pirmą valandą.",
+						"focus": "à uma",
+						"distractors": [
+							"às uma",
+							"a uma",
+							"às umas"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "Days, months and dates",
+			"lesson": {
+				"id": "a1-days-dates",
+				"level": "a1",
+				"title": "Dienos, mėnesiai ir datos: segunda-feira, ao sábado, a 5 de maio",
+				"summary": "Dienos ir mėnesiai portugališkai, kaip ir lietuviškai, rašomi mažąja raide. Na arba no vartojama vienai konkrečiai dienai (no sábado), à arba ao – savaitiniam įpročiui (ao sábado), o data sakoma a 5 de maio arba no dia 5 de maio.",
+				"pattern": [
+					"segunda-feira, terça-feira, quarta-feira, quinta-feira, sexta-feira, sábado, domingo",
+					"na segunda-feira, no sábado (vieną dieną) · à segunda-feira, ao sábado (kiekvieną savaitę)",
+					"a 5 de maio, no dia 5 de maio · em maio · a 1 de outubro (a um / a primeiro de outubro)"
+				],
+				"body": [
+					"Dienos nuo pirmadienio iki penktadienio numeruojamos, pirmąja diena laikant sekmadienį: segunda-feira (pirmadienis, pažodžiui antroji diena), terça-feira (antradienis), quarta-feira (trečiadienis), quinta-feira (ketvirtadienis) ir sexta-feira (penktadienis). Lietuviškai dienos irgi numeruojamos, bet nuo pirmadienio, todėl portugališkas skaičius visada vienetu didesnis: segunda nėra antradienis. Šios dienos yra moteriškosios giminės, o kasdienėje kalboje -feira dažnai praleidžiama: segunda, terça, sexta. Savaitgalis yra sábado (šeštadienis) ir domingo (sekmadienis), abu vyriškosios giminės. Mėnesiai taip pat vyriškosios: janeiro, fevereiro, março, abril, maio, junho, julho, agosto, setembro, outubro, novembro, dezembro. Portugalijoje savaitės dienos rašomos mažąja raide, o nuo 1990 m. rašybos susitarimo – ir mėnesiai, taip pat ir datose: segunda-feira, 5 de maio.",
+					"Kad pasakytume kada, prieš dieną dedamas trumpas žodelis. Na segunda-feira, no sábado (pirmadienį, šeštadienį) reiškia vieną konkrečią dieną, ateinančią arba praėjusią: No sábado vou a Sintra. Kai kas nors vyksta kiekvieną savaitę, Europos portugalų kalboje vartojamas a su artikeliu: à segunda-feira, ao sábado (pirmadieniais, šeštadieniais). Ta pačia reikšme girdėti ir daugiskaita: às segundas-feiras, aos domingos. Su mėnesiu vartojamas em: em maio (gegužę). Datoje, atvirkščiai negu lietuviškai, pirma eina diena, tada de ir mėnuo: a 5 de maio arba no dia 5 de maio (gegužės 5-ąją). Pirmoji mėnesio diena sakoma kaip kitos: a 1 de outubro, skaitoma a um de outubro arba a primeiro de outubro, arba no dia 1 (dia um). Portugalijoje įprasta ir um, ir primeiro, o švenčių pavadinimuose visada vartojamas primeiro: o Primeiro de Maio, o Primeiro de Dezembro, paprastai rašoma 1.º de Maio, 1.º de Dezembro (švenčių pavadinimai rašomi didžiosiomis raidėmis). Brazilijoje įprasta primeiro. Datos klausiama Que dia é hoje? ir atsakoma Hoje é dia 5. Girdėsite ir A quantos estamos hoje? – Estamos a 5.",
+					"Lietuviškai vieną šeštadienį ir kiekvieną šeštadienį skiriame linksniu ir skaičiumi: šeštadienį ir šeštadieniais. Portugalijoje tą patį skirtumą rodo prielinksnis: no sábado yra viena diena jūsų kalendoriuje, ao sábado – įprotis. Nesuklyskite dėl to, kad ao sábado yra vienaskaita. Palyginimo pavyzdys Ao sábado o Pedro trabalha, mas este sábado não (Šeštadieniais Pedro dirba, bet šį šeštadienį – ne) rodo skirtumą: ao sábado reiškia kiekvieną šeštadienį, o šis vienas šeštadienis yra išimtis. Su no sábado sakinys pats sau prieštarautų, nes no sábado jau reiškia vieną vienintelį šeštadienį. Žiūrėkite ir giminės: na ir à eina su -feira dienomis, no ir ao – su sábado ir domingo, todėl na sábado ar à sábado visada yra klaida."
+				],
+				"examples": [
+					{
+						"id": "a1-days-dates-1",
+						"text": "Hoje é sexta-feira.",
+						"translation": "Šiandien penktadienis.",
+						"focus": "sexta-feira",
+						"distractors": [
+							"na sexta-feira",
+							"à sexta-feira"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-2",
+						"text": "No sábado vou a Sintra com a Rita.",
+						"translation": "Šeštadienį su Rita važiuoju į Sintrą.",
+						"focus": "No sábado",
+						"distractors": [
+							"Na sábado",
+							"Em sábado",
+							"À sábado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-3",
+						"text": "Ao sábado o Pedro trabalha, mas este sábado não.",
+						"translation": "Šeštadieniais Pedro dirba, bet šį šeštadienį – ne.",
+						"focus": "Ao sábado",
+						"distractors": [
+							"No sábado",
+							"Na sábado",
+							"À sábado"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-4",
+						"text": "O meu aniversário é a 12 de março.",
+						"translation": "Mano gimtadienis yra kovo 12-ąją.",
+						"focus": "a 12",
+						"distractors": [
+							"no 12",
+							"na 12",
+							"ao 12"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-5",
+						"text": "As aulas começam em setembro.",
+						"translation": "Pamokos prasideda rugsėjį.",
+						"focus": "em setembro",
+						"distractors": [
+							"no setembro",
+							"a setembro",
+							"de setembro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-6",
+						"text": "O curso começa no dia 1 de outubro.",
+						"translation": "Kursas prasideda spalio 1-ąją.",
+						"focus": "no dia",
+						"distractors": [
+							"na dia",
+							"ao dia",
+							"em dia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "Where things are: em, ao lado de, perto de",
+			"lesson": {
+				"id": "a1-prepositions-place",
+				"level": "a1",
+				"title": "Kur kas yra: em, ao lado de, perto de",
+				"summary": "Kur kas yra, pasako em (kur? kame? ant ko?) ir junginiai ao lado de, perto de, em cima de. Em ir de susilieja su po jų einančiu artikeliu: na mesa, ao lado do banco, perto da estação.",
+				"pattern": [
+					"em + o, a, os, as = no, na, nos, nas · em + um, uma = num, numa",
+					"em cima de, debaixo de, dentro de, ao lado de, à frente de / em frente de (em frente a), atrás de, perto de, longe de",
+					"de + o, a = do, da: ao lado do banco, perto da estação · entre o banco e o café"
+				],
+				"body": [
+					"Naudingiausias vietos žodis yra em. Jis atitinka lietuvišką vietininką, o dažnai ir prielinksnį ant: em Lisboa (Lisabonoje), em casa (namie). Em susilieja su žymimuoju artikeliu: em + o = no, em + a = na, em + os = nos, em + as = nas. Todėl sakoma no Porto, na mesa (ant stalo), na caixa (dėžėje), no trabalho (darbe). Portugalijoje em susilieja ir su um bei uma: num café, numa rua (kavinėje, gatvėje).",
+					"Tikslesnei vietai nurodyti vartojami junginiai, kurie baigiasi de: em cima de (ant), debaixo de (po), dentro de (viduje), ao lado de (šalia), à frente de (prieš, priekyje), em frente de (priešais; taip pat prieš, priekyje), atrás de (už), perto de (netoli, arti) ir longe de (toli nuo). Šis de susilieja su po jo einančiu artikeliu, visai kaip em: em cima da mesa, debaixo do sofá, ao lado do banco, perto da estação. Portugalijoje dažnai girdėsite ir em frente a (em frente ao banco, em frente à escola) bei ao pé de (prie, visai šalia: ao pé da porta). Entre (tarp) kitoks: jam de nereikia, todėl sakoma entre o banco e o café. Kur yra daiktas, pasakoma su estar: As chaves estão na mesa. Apie pastatą, kuris nejuda, portugališkai paprastai sakoma fica, o kasdienėje kalboje ir é: A farmácia fica ao lado do banco. Onde fica a estação? Kad kur nors kas nors yra, sakoma su há: Há um supermercado em frente da escola.",
+					"Lietuviškai po prielinksnio keičiasi daiktavardžio linksnis (šalia banko, po sofa), o portugališkai daiktavardis lieka toks pats, bet reikia de ir artikelio. Dažnai de pamirštamas (perto a estação) arba de ir artikelis paliekami atskirai (perto de a estação): abu variantai klaidingi. Tačiau atkreipkite dėmesį į vietovardžius, kaip palyginimo pavyzdyje. Lisboa, Coimbra, Braga, Faro ir Sintra artikelio neturi, todėl em ir de lieka vieni: em Lisboa, perto de Lisboa. O Porto ir o Algarve artikelį turi, todėl susilieja: no Porto, perto do Porto. Štai kodėl sakinyje O Rui mora perto de Lisboa yra vien de, o perto da Lisboa yra klaida."
+				],
+				"examples": [
+					{
+						"id": "a1-prepositions-place-1",
+						"text": "As chaves estão em cima da mesa.",
+						"translation": "Raktai yra ant stalo.",
+						"focus": "em cima da",
+						"distractors": [
+							"em cima do",
+							"em cima na",
+							"em cima a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-2",
+						"text": "O gato está debaixo do sofá.",
+						"translation": "Katinas yra po sofa.",
+						"focus": "debaixo do",
+						"distractors": [
+							"debaixo da",
+							"debaixo no",
+							"debaixo o"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-3",
+						"text": "A farmácia fica ao lado do banco.",
+						"translation": "Vaistinė yra šalia banko.",
+						"focus": "ao lado do",
+						"distractors": [
+							"ao lado da",
+							"ao lado o",
+							"à lado do"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-4",
+						"text": "O João está na casa de banho.",
+						"translation": "João yra vonios kambaryje.",
+						"focus": "na",
+						"distractors": [
+							"no",
+							"à",
+							"em a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-5",
+						"text": "O café fica entre a farmácia e o banco.",
+						"translation": "Kavinė yra tarp vaistinės ir banko.",
+						"focus": "entre a",
+						"distractors": [
+							"entre da",
+							"entre na",
+							"atrás a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-6",
+						"text": "Há um supermercado em frente da escola.",
+						"translation": "Priešais mokyklą yra prekybos centras.",
+						"focus": "em frente da",
+						"distractors": [
+							"em frente do",
+							"em frente na",
+							"em frente o"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-7",
+						"text": "O Rui mora perto de Lisboa.",
+						"translation": "Rui gyvena netoli Lisabonos.",
+						"focus": "perto de",
+						"distractors": [
+							"perto da",
+							"perto a",
+							"perto em"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 31,
+			"label": "Reflexive verbs: chamar-se, levantar-se",
+			"lesson": {
+				"id": "a1-reflexive",
+				"level": "a1",
+				"title": "Sangrąžiniai veiksmažodžiai: chamar-se, levantar-se (Chamo-me Ana)",
+				"summary": "Sangrąžiniai veiksmažodžiai turi įvardį (me, te, se, nos, se), kuris nurodo atgal į veiksnį. Paprastame teiginyje jis eina po veiksmažodžio su brūkšneliu (Levanto-me às sete), o po não ar klausiamojo žodžio – prieš veiksmažodį (Não me lembro).",
+				"pattern": [
+					"levanto-me, levantas-te, levanta-se, levantamo-nos, levantam-se",
+					"teiginys: Chamo-me Rui. · po não ar klausiamojo žodžio: Não me lembro. Como te chamas?"
+				],
+				"body": [
+					"Sangrąžinis veiksmažodis turi įvardį, kuris nurodo atgal į veiksnį: levantar-se (keltis, pažodžiui kelti save), deitar-se (gultis), sentar-se (sėstis), lembrar-se de (prisiminti) ir chamar-se (vadintis, būti vardu, pažodžiui vadinti save). Lietuviškai tam užtenka vienos dalelytės -si, tinkamos visiems asmenims, o portugališkai įvardis keičiasi pagal asmenį: eu levanto-me, tu levantas-te, ele, ela, o senhor arba você levanta-se, nós levantamo-nos, eles, elas arba vocês levantam-se. Todėl dažna klaida visur sakyti se. Įvardis čia būtinas, jo praleisti negalima.",
+					"Paprastame teiginyje įvardis eina po veiksmažodžio, prijungtas brūkšneliu: Chamo-me Pedro. Levanto-me às sete. A Sofia deita-se cedo. Su nós veiksmažodis prieš nos netenka galinio -s: levantamos + nos virsta levantamo-nos (niekada levantamos-nos). Po não ir po klausiamojo žodžio, pavyzdžiui, como, onde ar quando, įvardis persikelia prieš veiksmažodį, be brūkšnelio: Não me lembro. Como te chamas? Lietuviškai su neigimu vyksta panašiai: keliuosi, bet nesikeliu. Klausimas, į kurį atsakoma taip arba ne, veiksnys ar laiko junginys sakinio pradžioje, pavyzdžiui, ao sábado, įvardžio neperkelia: Levantas-te cedo? Eu levanto-me às sete. Ao sábado levantamo-nos tarde. Žmogaus, į kurį kreipiatės o senhor ar a senhora, klauskite Como se chama? Įvardį į priekį patraukia ir kai kurie kiti trumpi žodžiai, kaip também, já ir sempre (Eu também me levanto cedo); juos sutiksite vėlesnėje pamokoje.",
+					"Du palyginimo pavyzdžiai rodo šį šuolį į priekį. Como te chamas? (Kuo tu vardu?) prasideda como, todėl te eina prieš chamas; Como chamas-te? Portugalijoje yra klaida. Não me lembro do nome (Neprisimenu vardo) turi não, todėl me eina prieš lembro; Não lembro-me yra tipiška besimokančiųjų klaida. Priešinga klaida – pradėti sakinį įvardžiu. Brazilijoje sakoma Me chamo Ana, bet Portugalijoje sakinys niekada nepradedamas įvardžiu me, te, se ar nos: sakykite Chamo-me Ana."
+				],
+				"examples": [
+					{
+						"id": "a1-reflexive-1",
+						"text": "Chamo-me Pedro e sou do Porto.",
+						"translation": "Mano vardas Pedro, esu iš Porto.",
+						"focus": "Chamo-me",
+						"distractors": [
+							"Me chamo",
+							"Chamo-se",
+							"Se chamo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-2",
+						"text": "Levanto-me às sete.",
+						"translation": "Keliuosi septintą valandą.",
+						"focus": "Levanto-me",
+						"distractors": [
+							"Me levanto",
+							"Levanto-se",
+							"Se levanto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-3",
+						"text": "Ao sábado levantamo-nos tarde.",
+						"translation": "Šeštadieniais keliamės vėlai.",
+						"focus": "levantamo-nos",
+						"distractors": [
+							"levantamos-nos",
+							"nos levantamos",
+							"levantamo-se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-4",
+						"text": "A Sofia deita-se muito cedo.",
+						"translation": "Sofia gulasi labai anksti.",
+						"focus": "deita-se",
+						"distractors": [
+							"se deita",
+							"deitas-se",
+							"deitam-se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-5",
+						"text": "Eles sentam-se sempre à janela.",
+						"translation": "Jie visada sėdasi prie lango.",
+						"focus": "sentam-se",
+						"distractors": [
+							"se sentam",
+							"senta-se",
+							"sentamo-se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-6",
+						"text": "Como te chamas?",
+						"translation": "Kuo tu vardu?",
+						"focus": "te chamas",
+						"distractors": [
+							"chamas-te",
+							"se chamas"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-7",
+						"text": "Não me lembro do nome.",
+						"translation": "Neprisimenu vardo.",
+						"focus": "me lembro",
+						"distractors": [
+							"lembro-me",
+							"se lembro",
+							"me lembramos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 32,
+			"label": "Joining ideas: e, mas, ou, porque, também",
+			"lesson": {
+				"id": "a1-conjunctions",
+				"level": "a1",
+				"title": "Kaip sujungti mintis: e, mas, ou, porque, também",
+				"summary": "Mintis jungia e (ir), mas (bet), ou (ar, arba) ir porque (nes). Porquê (kodėl) eina klausimo gale; também (taip pat, irgi), também não ir nem padeda pritarti, o então arba por isso reiškia todėl.",
+				"pattern": [
+					"e (ir) · mas (bet) · ou (ar, arba) · porque (nes) · então / por isso (todėl)",
+					"Porque é que...? (Kodėl...?) · ... porquê? (gale) · Porque... (Nes...)",
+					"Eu também. (Aš irgi.) · Eu também não. / Nem eu. (Aš irgi ne. / Nei aš.)"
+				],
+				"body": [
+					"Mintis jungia trys trumpi žodžiai: e (ir), mas (bet) ir ou (ar, arba). O João e a Rita moram em Braga. Gosto de peixe, mas não gosto de carne. Queres chá ou café? Žodis e (ir) tariamas /i/, panašiai kaip lietuviškas i. Então (tai, todėl) nurodo pasekmę: Estou cansado, então vou para casa. Por isso (todėl, dėl to) Portugalijoje ne mažiau įprasta, o rašte paprastai renkamasi būtent jis: Estou cansado, por isso vou para casa. Prieš mas, então ir por isso rašykite kablelį; prieš e ir ou jo paprastai nereikia.",
+					"Porque (nes, rašoma vienu žodžiu) nurodo priežastį: Não vou à praia porque está a chover. Lietuviškai prieš nes rašome kablelį, o šiame portugališkame sakinyje prieš porque jo nėra. Portugalijoje tas pats žodis pradeda ir klausimą: Porque é que estás triste? (Kodėl tu liūdnas?) Klausimo gale arba vienas šis žodis gauna ženklą, o kirtis persikelia į galą: porquê /puɾˈke/. Estás triste porquê? Porquê? Brazilijoje klausiamasis žodis rašomas dviem žodžiais (por que, por quê), Portugalijoje – ne. Também (taip pat, irgi) pritaria teigiamam sakiniui: Gosto de café. Eu também. Neigiamam sakiniui pritariama su também não arba nem: Não gosto de futebol. Eu também não. Nem eu.",
+					"Palyginimo pavyzdžiai rodo dvejas pinkles. Porque ir porquê atrodo beveik vienodai, bet atlieka skirtingą darbą: porque /ˈpuɾkɨ/ reiškia nes arba pradeda klausimą, o porquê, kirčiuojamas gale, yra kodėl klausimo gale. Lietuviškai nes ir kodėl yra visai skirtingi žodžiai, todėl čia reikia atidumo. Taigi Estás triste porquê? būtinas ženklas. O ten, kur lietuviškai sakome aš irgi ir aš irgi ne, portugališkai yra também ir também não: po neigiamo sakinio pridedamas não, kaip O Rui não come carne e a Inês também não. Žodžių tvarka tokia pati kaip lietuviško irgi ne, ir jos nekeiskite: não também yra klaida."
+				],
+				"examples": [
+					{
+						"id": "a1-conjunctions-1",
+						"text": "O João e a Rita moram em Braga.",
+						"reading": "/u ʒuˈɐ̃w̃ i ɐ ˈʁitɐ ˈmɔɾɐ̃w̃ ɐ̃j̃ ˈbɾaɡɐ/",
+						"translation": "João ir Rita gyvena Bragoje.",
+						"focus": "e a Rita",
+						"distractors": [
+							"mas a Rita",
+							"porque a Rita"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-2",
+						"text": "Gosto de peixe, mas não gosto de carne.",
+						"translation": "Mėgstu žuvį, bet nemėgstu mėsos.",
+						"focus": "mas",
+						"distractors": [
+							"ou",
+							"nem",
+							"porquê"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-3",
+						"text": "Queres chá ou café?",
+						"translation": "Nori arbatos ar kavos?",
+						"focus": "ou",
+						"distractors": [
+							"mas",
+							"porque",
+							"nem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-4",
+						"text": "Não vou à praia porque está a chover.",
+						"translation": "Neinu į paplūdimį, nes lyja.",
+						"focus": "porque",
+						"distractors": [
+							"porquê",
+							"por que",
+							"então"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-5",
+						"text": "Estás triste porquê?",
+						"reading": "/ɨʃˈtaʃ ˈtɾiʃtɨ puɾˈke/",
+						"translation": "Kodėl tu liūdnas?",
+						"focus": "porquê",
+						"distractors": [
+							"porque",
+							"por que"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-6",
+						"text": "Estou cansado, então vou para casa.",
+						"translation": "Esu pavargęs, todėl einu namo.",
+						"focus": "então",
+						"distractors": [
+							"ou",
+							"porquê",
+							"por que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-7",
+						"text": "O Rui não come carne e a Inês também não.",
+						"translation": "Rui nevalgo mėsos, Inês irgi ne.",
+						"focus": "também não",
+						"distractors": [
+							"não também",
+							"nem também"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"e",
+					"mas",
+					"ou",
+					"porque",
+					"porquê",
+					"também",
+					"nem",
+					"então",
+					"por isso"
+				]
+			}
+		}
+	]
+}

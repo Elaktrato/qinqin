@@ -1,0 +1,2480 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 16,
+			"label": "Verb prefixes: at-, iš-, nu-, pa-, per-, pri-, su-, į-",
+			"lesson": {
+				"id": "a2-prefixes",
+				"level": "a2",
+				"title": "Глагольные приставки: at-, iš-, nu-, pa-, per-, pri-, su-, į-",
+				"summary": "Приставка перед глаголом добавляет направление: eiti (идти) даёт ateiti (прийти), išeiti (выйти), įeiti (войти), pereiti (перейти), prieiti (подойти). Приставка пишется слитно с глаголом, а окончания остаются прежними.",
+				"pattern": [
+					"at- сюда: ateiti · iš- изнутри наружу: išeiti · į- внутрь: įeiti",
+					"pri- вплотную к чему-то: prieiti prie · per- через: pereiti · nu- туда, до места: nueiti",
+					"su- вместе: sueiti · pa- немного: paeiti · ne- стоит первой: neateiti"
+				],
+				"words": [
+					"ateiti",
+					"išeiti",
+					"įeiti",
+					"nueiti",
+					"pereiti",
+					"prieiti",
+					"sueiti",
+					"eiti"
+				],
+				"body": [
+					"В литовском, как и в русском, много новых глаголов образуется с помощью короткой приставки: идти, прийти, выйти, перейти. Приставка всегда пишется слитно с глаголом и никогда от него не отделяется. Глагол сохраняет все свои окончания: eiti (идти), eina (идёт), ėjo (шёл) превращаются в ateiti (прийти, приходить), ateina (приходит), atėjo (пришёл); точно так же aš einu (я иду) становится aš ateinu (я прихожу), а eisiu (пойду) становится ateisiu (приду). Поэтому, выучив три основные формы глагола eiti, вы знаете их для всех его приставочных глаголов. Те же приставки присоединяются к važiuoti (ехать): atvažiuoti (приехать на машине, автобусе или поезде), išvažiuoti (уехать).",
+					"У каждой приставки есть основное значение направления. At- означает движение к говорящему или прибытие: Ateik čia! (Иди сюда!). Iš- означает движение изнутри или прочь: išeiti iš namų (выйти из дома). Į- означает движение внутрь: įeiti į kambarį (войти в комнату). Pri- означает приближение вплотную к чему-то: prieiti prie lango (подойти к окну). Per- означает движение через что-то: pereiti gatvę (перейти улицу), где улица стоит в винительном падеже, или pereiti per gatvę. Nu- означает уйти отсюда и добраться до другого места: nueiti į parduotuvę (сходить в магазин, дойти до него). Su- означает, что люди сходятся с разных сторон: Svečiai sueina į salę (гости собираются в зале). Pa- с глаголом eiti означает короткий путь или «немного»: paeiti kelis žingsnius (пройти несколько шагов), Jis negali paeiti (он не может ходить).",
+					"Не поддавайтесь сходству с русским: pri- похожа на «при-», но прийти будет ateiti, а prieiti значит «подойти». Обратите внимание, что предлог часто повторяет приставку: išeiti iš (выйти из), įeiti į (войти в), prieiti prie (подойти к). Это хорошая проверка: предложению с iš namų (из дома) нужен глагол išeiti, а не įeiti. Полезно запомнить пару ateiti и nueiti. Ateiti значит прийти туда, где находится говорящий, nueiti значит уйти в другое место: Ateik pas mane (приходи ко мне), но Nueik pas gydytoją (сходи к врачу). Отрицание ne (не) ставится перед приставкой и, в отличие от русского, пишется с глаголом слитно: neateisiu (я не приду), neišeik (не уходи).",
+					"Приставки показывают не только направление. Pa-, per-, su-, iš- и nu- указывают ещё и на то, что действие завершено, как в parašyti (написать) или suvalgyti (съесть); об этом следующий урок. У некоторых приставок есть дополнительные значения, которые вам встретятся: per- может означать, что действие делают заново, как в perrašyti (переписать), а par- означает возвращение домой, как в pareiti (прийти домой). Если глагол оканчивается на -si, то -si- встаёт между приставкой и глаголом (atsikelti, встать); возвратным глаголам с приставками посвящён отдельный урок."
+				],
+				"examples": [
+					{
+						"id": "a2-prefixes-1",
+						"text": "Ateik pas mus vakare.",
+						"translation": "Приходи к нам вечером.",
+						"focus": "Ateik",
+						"distractors": [
+							"Prieik",
+							"Išeik",
+							"Ateitk"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prefixes-2",
+						"text": "Ji išėjo iš namų septintą valandą.",
+						"translation": "Она вышла из дома в семь часов.",
+						"focus": "išėjo",
+						"distractors": [
+							"įėjo",
+							"priėjo"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prefixes-3",
+						"text": "Pasibeldžiau ir įėjau į kabinetą.",
+						"translation": "Я постучал и вошёл в кабинет.",
+						"focus": "įėjau",
+						"distractors": [
+							"išėjau",
+							"priėjau",
+							"įeiti"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prefixes-4",
+						"text": "Priėjau prie lango ir pažiūrėjau į kiemą.",
+						"translation": "Я подошёл к окну и посмотрел во двор.",
+						"focus": "Priėjau",
+						"distractors": [
+							"Įėjau",
+							"Priėjo",
+							"Išėjau"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prefixes-5",
+						"text": "Vaikai, pereikite gatvę tik per perėją.",
+						"translation": "Дети, переходите улицу только по переходу.",
+						"focus": "pereikite",
+						"distractors": [
+							"išeikite",
+							"įeikite",
+							"pereina"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prefixes-6",
+						"text": "Vakar po darbo nuėjau į parduotuvę.",
+						"translation": "Вчера после работы я сходил в магазин.",
+						"focus": "nuėjau",
+						"distractors": [
+							"priėjau",
+							"nueisiu",
+							"nueiti"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prefixes-7",
+						"text": "Traukinys atvažiuoja į Vilnių dešimtą valandą.",
+						"translation": "Поезд прибывает в Вильнюс в десять часов.",
+						"focus": "atvažiuoja",
+						"distractors": [
+							"atvažiuoti",
+							"atvažiuojame",
+							"privažiuoja"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prefixes-8",
+						"text": "Šiandien neateisiu į darbą.",
+						"translation": "Сегодня я не приду на работу.",
+						"focus": "neateisiu",
+						"distractors": [
+							"atneisiu",
+							"ne ateisiu",
+							"ateisiu ne"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Finished and unfinished actions: rašė and parašė",
+			"lesson": {
+				"id": "a2-completion",
+				"level": "a2",
+				"title": "Незавершённое и завершённое действие: rašė и parašė",
+				"summary": "Глагол без приставки называет занятие: rašiau laišką (я писал письмо). Тот же глагол с приставкой, чаще всего pa-, называет достигнутый результат: parašiau laišką (я написал письмо). Строгих видовых пар в литовском нет, а настоящее время глагола с приставкой остаётся настоящим.",
+				"pattern": [
+					"занятие: rašyti, daryti, skaityti → результат: parašyti, padaryti, perskaityti",
+					"Visą vakarą rašiau laišką. / Jau parašiau laišką.",
+					"также su-, iš-, per-, nu-: suvalgyti, išgerti, perskaityti"
+				],
+				"words": [
+					"parašyti",
+					"padaryti",
+					"perskaityti",
+					"suvalgyti",
+					"išgerti",
+					"pastatyti",
+					"išmokti"
+				],
+				"body": [
+					"Сравните два предложения: Vakar rašiau laišką (вчера я писал письмо) и Vakar parašiau laišką (вчера я написал письмо). Первое говорит о занятии: вы потратили на него время, но неизвестно, закончено ли письмо. Второе сообщает результат: письмо написано. Разницу создаёт приставка pa-, с которой вы познакомились в уроке о глагольных приставках. У глагола, который не обозначает направления, приставка обычно показывает, что действие доведено до конца. Так с приставкой pa- ведут себя многие частые глаголы: rašyti, parašyti (писать, написать), daryti, padaryti (делать, сделать), statyti, pastatyti (строить, построить), skambinti, paskambinti (звонить, позвонить), klausti, paklausti (спрашивать, спросить).",
+					"Pa- самая частая из этих приставок, но не единственная. Некоторые глаголы берут другую: skaityti, perskaityti (читать, прочитать), valgyti, suvalgyti (есть, съесть), gerti, išgerti (пить, выпить), mokytis, išmokti (учиться, выучить), virti, išvirti (варить, сварить). Какая приставка нужна глаголу, подскажет словарь или слух. С формой результата хорошо сочетаются слова jau (уже) и dar ne (ещё не): Ar jau padarei namų darbus? (ты уже сделал уроки?), Dar neparašiau (я ещё не написал). Слова, указывающие на длительность, такие как visą dieną (весь день) или ilgai (долго), сочетаются с глаголом без приставки: Visą dieną skaičiau (я весь день читал).",
+					"Русские пары «писать» и «написать» помогают понять идею, но не ждите такой же строгой системы. В литовском нет правила, по которому каждый глагол должен входить в пару, и прошедшее время без приставки может называть и простое законченное событие, если результат не важен: Vakar pirkau duoną (вчера я купил хлеб) звучит совершенно нормально. Кроме того, один глагол может принимать несколько приставок с разными оттенками: pavalgyti значит поесть, а suvalgyti значит съесть что-то целиком. Считайте приставку способом подчеркнуть результат, а не грамматическим переключателем, который обязательно нужно ставить.",
+					"Есть одно большое отличие от русского: у литовского глагола с приставкой форма настоящего времени по-прежнему означает настоящее. Русское «выпьет» относится к будущему, а išgeria значит «выпивает». Такая форма называет законченное действие, которое повторяется снова и снова: Jis kiekvieną rytą išgeria puodelį kavos (каждое утро он выпивает чашку кофе). Для будущего берите будущее время глагола с приставкой: parašysiu (я напишу), perskaitysiu (я прочитаю). Отрицание, как всегда, присоединяется спереди: neparašiau (я не написал), nepadarysiu (я не сделаю)."
+				],
+				"examples": [
+					{
+						"id": "a2-completion-1",
+						"text": "Jau parašiau laišką, gali jį perskaityti.",
+						"translation": "Я уже написал письмо, можешь его прочитать.",
+						"focus": "parašiau",
+						"distractors": [
+							"rašysiu",
+							"rašau",
+							"parašyti"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-completion-2",
+						"text": "Visą vakarą rašiau laišką, bet nebaigiau.",
+						"translation": "Я весь вечер писал письмо, но не закончил.",
+						"focus": "rašiau",
+						"distractors": [
+							"parašiau",
+							"parašysiu",
+							"rašyti"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-completion-3",
+						"text": "Ar jau padarei namų darbus?",
+						"translation": "Ты уже сделал уроки?",
+						"focus": "padarei",
+						"distractors": [
+							"padarytas",
+							"padarau",
+							"padarysiu"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-completion-4",
+						"text": "Vakar per pietus suvalgiau visą sriubą.",
+						"translation": "Вчера за обедом я съел весь суп.",
+						"focus": "suvalgiau",
+						"distractors": [
+							"suvalgyti",
+							"suvalgysiu",
+							"suvalgai"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-completion-5",
+						"text": "Kai perskaitysiu šią knygą, tau ją paskolinsiu.",
+						"translation": "Когда я прочитаю эту книгу, я одолжу её тебе.",
+						"focus": "perskaitysiu",
+						"distractors": [
+							"skaitysiu",
+							"perskaičiau",
+							"skaitau"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-completion-6",
+						"text": "Jis kiekvieną rytą išgeria puodelį kavos.",
+						"translation": "Каждое утро он выпивает чашку кофе.",
+						"focus": "išgeria",
+						"distractors": [
+							"išgerti",
+							"išgeriu",
+							"išgerk"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-completion-7",
+						"text": "Tėvai pastatė naują namą prie ežero.",
+						"translation": "Родители построили новый дом у озера.",
+						"focus": "pastatė",
+						"distractors": [
+							"pastatyti",
+							"statyk",
+							"pastatau"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-completion-8",
+						"text": "Dar neišmokau visų žodžių.",
+						"translation": "Я ещё не выучил все слова.",
+						"focus": "neišmokau",
+						"distractors": [
+							"neišmokti",
+							"ne išmokau",
+							"išmokau ne"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Going: eiti, važiuoti, skristi, plaukti, bėgti",
+			"lesson": {
+				"id": "a2-motion",
+				"level": "a2",
+				"title": "Глаголы движения: eiti, važiuoti, skristi, plaukti, bėgti",
+				"summary": "Глагол выбирают по способу передвижения: eiti пешком, važiuoti на машине, автобусе, поезде или велосипеде, skristi по воздуху, plaukti по воде или вплавь, bėgti бегом. Транспорт стоит в творительном падеже без предлога: važiuoti traukiniu.",
+				"pattern": [
+					"eiti (eina, ėjo) пешком · važiuoti (važiuoja, važiavo) на транспорте",
+					"skristi (skrenda, skrido) лететь · plaukti (plaukia, plaukė) плыть · bėgti (bėga, bėgo) бежать",
+					"važiuoti autobusu, traukiniu, dviračiu · skristi lėktuvu · plaukti laivu"
+				],
+				"words": [
+					"eiti",
+					"važiuoti",
+					"skristi",
+					"plaukti",
+					"bėgti",
+					"pėsčiomis"
+				],
+				"body": [
+					"Как и в русском, глагол показывает, каким способом вы передвигаетесь. О движении человека eiti (идти) говорят, только когда он идёт пешком: Einu į parduotuvę (я иду в магазин). Как только появляются колёса, нужен глагол važiuoti (ехать, ездить, водить машину): Į Kauną važiuoju autobusu (в Каунас я еду на автобусе). Если литовец говорит einu į Kauną, значит, он идёт туда пешком, а от Вильнюса это около 100 километров. Чтобы подчеркнуть, что вы идёте пешком, добавьте pėsčiomis (пешком): Į darbą einu pėsčiomis (на работу я хожу пешком). Этот пример показывает и удобное отличие от русского: einu и važiuoju могут означать и «иду, еду» сейчас, и «хожу, езжу» регулярно.",
+					"Набор дополняют ещё три глагола. Skristi (лететь) говорят о самолётах и птицах: Rytoj skrendu į Londoną (завтра я лечу в Лондон). Plaukti значит и плыть самому, и плыть на судне: Jis gerai plaukia (он хорошо плавает), Per ežerą plaukėme laivu (через озеро мы плыли на корабле). Bėgti (бежать) говорят о беге, например когда вы спешите: Vėlavau, todėl bėgau (я опаздывал, поэтому бежал). Вид транспорта стоит в творительном падеже без предлога, а не с предлогом «на», как обычно в русском: važiuoti traukiniu (на поезде), automobiliu (на машине), dviračiu (на велосипеде), skristi lėktuvu (на самолёте), plaukti laivu (на корабле).",
+					"Выучите основные формы, потому что у некоторых глаголов они меняются: eiti, eina, ėjo (einu, eini, eina); važiuoti, važiuoja, važiavo (važiuoju, važiuoji); skristi, skrenda, skrido (skrendu, skrendi); plaukti, plaukia, plaukė (plaukiu, plauki); bėgti, bėga, bėgo (bėgu, bėgi). Будущее время образуется от инфинитива по правилам: eisiu, važiuosiu, skrisiu, plauksiu, bėgsiu. Подлежащим может быть и сам транспорт, и тогда он тоже važiuoja, даже там, где по-русски автобус «идёт»: Kuris autobusas važiuoja į centrą? (какой автобус идёт в центр?), Lėktuvas skrenda į Rygą (самолёт летит в Ригу).",
+					"Все эти глаголы принимают приставки из урока о глагольных приставках, поэтому вы можете образовать atvažiuoti (приехать), išskristi (улететь, вылететь), atbėgti (прибежать) и nuplaukti (доплыть до какого-то места). На вопрос «куда» отвечает į с винительным падежом, как в уже знакомом вам į mokyklą (в школу): važiuoti į Vilnių, skristi į Paryžių. На вопрос «откуда» отвечает iš с родительным падежом: grįžti iš Londono (вернуться из Лондона)."
+				],
+				"examples": [
+					{
+						"id": "a2-motion-1",
+						"text": "Į darbą einu pėsčiomis.",
+						"translation": "На работу я хожу пешком.",
+						"focus": "einu",
+						"distractors": [
+							"važiuoju",
+							"važiuoja",
+							"einau"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-motion-2",
+						"text": "Į Kauną važiuosime traukiniu.",
+						"translation": "В Каунас мы поедем на поезде.",
+						"focus": "važiuosime",
+						"distractors": [
+							"eisime",
+							"skrisime",
+							"važiuosiame"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-motion-3",
+						"text": "Rytoj skrendu į Londoną.",
+						"translation": "Завтра я лечу в Лондон.",
+						"focus": "skrendu",
+						"distractors": [
+							"skridau",
+							"skrido",
+							"skrendau"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-motion-4",
+						"text": "Per ežerą plaukėme laivu.",
+						"translation": "Через озеро мы плыли на корабле.",
+						"focus": "plaukėme",
+						"distractors": [
+							"ėjome",
+							"skridome",
+							"plaukome"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-motion-5",
+						"text": "Vėlavau, todėl bėgau į stotelę.",
+						"translation": "Я опаздывал, поэтому бежал на остановку.",
+						"focus": "bėgau",
+						"distractors": [
+							"bėga",
+							"bėgti",
+							"plaukiau"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-motion-6",
+						"text": "Ar važiuoji į darbą dviračiu?",
+						"translation": "Ты ездишь на работу на велосипеде?",
+						"focus": "važiuoji",
+						"distractors": [
+							"eini",
+							"važiuoju",
+							"skrendi"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-motion-7",
+						"text": "Kuris autobusas važiuoja į centrą?",
+						"translation": "Какой автобус идёт в центр?",
+						"focus": "važiuoja",
+						"distractors": [
+							"važiuoju",
+							"važiuoti",
+							"skrenda"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-motion-8",
+						"text": "Jis labai gerai plaukia.",
+						"translation": "Он очень хорошо плавает.",
+						"focus": "plaukia",
+						"distractors": [
+							"plaukti",
+							"plaukiu",
+							"plauka"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Used to: the past frequentative -davo",
+			"lesson": {
+				"id": "a2-frequentative",
+				"level": "a2",
+				"title": "Прошедшее многократное время: -davo",
+				"summary": "В литовском есть особое прошедшее время для того, что происходило снова и снова: dirbdavau (я, бывало, работал), eidavo (он обычно ходил). Возьмите инфинитив, отбросьте -ti и добавьте -davau, -davai, -davo, -davome, -davote, -davo.",
+				"pattern": [
+					"инфинитив без -ti + -davau, -davai, -davo, -davome, -davote, -davo",
+					"dirbti → dirbdavau · žaisti → žaisdavome · būti → būdavo",
+					"Vaikystėje dažnai žaisdavome lauke."
+				],
+				"body": [
+					"Чтобы сказать о привычке в прошлом, по-русски обычно берут несовершенный вид, иногда со словом «бывало»: в детстве мы часто играли на улице. В литовском для этого есть целое время, прошедшее многократное. Оно говорит о действиях, которые повторялись или были обычными, а не об одном событии. Сравните Vakar ėjau į kiną (вчера я ходил в кино, один раз) и Studijų metais dažnai eidavau į kiną (в студенческие годы я часто ходил в кино, много раз). Это время очень часто встречается в рассказах о детстве, о былых временах и привычках, нередко вместе со словами dažnai (часто), kartais (иногда), kasmet (каждый год), vaikystėje (в детстве) или kiekvieną vasarą (каждое лето).",
+					"Форма простая и полностью правильная. Возьмите инфинитив, отбросьте -ti и добавьте -dav- с окончаниями прошедшего времени на -o: dirbti (работать) даёт dirbdavau, dirbdavai, dirbdavo, dirbdavome, dirbdavote, dirbdavo. Как и в других временах, в третьем лице одна форма для «он», «она», «оно» и «они». Все глаголы ведут себя одинаково, даже неправильные: eiti (идти) даёт eidavau, būti (быть) даёт būdavau, žaisti (играть) даёт žaisdavau, skaityti (читать) даёт skaitydavau, važiuoti даёт važiuodavau. Всегда образуйте это время от инфинитива, а не от настоящего или прошедшего: у žaisti прошедшее время žaidė, но многократное žaisdavo.",
+					"Возвратные глаголы сохраняют -si в конце, с окончаниями прошедшего времени: mokytis (учиться) даёт mokydavausi (я обычно учился), mokydavosi (он обычно учился, она обычно училась, они обычно учились). Отрицание, как всегда, присоединяется спереди: nedirbdavau (я обычно не работал), nebūdavo (обычно не бывало). Для рассказов полезно начало Kai būdavo šalta... (когда бывало холодно...), за которым следует другой глагол на -davo.",
+					"Обычное прошедшее время для привычек тоже не ошибка: Studijų metais dirbau kavinėje (в студенческие годы я работал в кафе) тоже хорошее предложение. Форма на -davo просто подчёркивает, что что-то происходило снова и снова. Но об одном событии в известный момент нужно говорить в обычном прошедшем: Praėjusį šeštadienį ėjome į teatrą (в прошлую субботу мы ходили в театр), и никогда eidavome. Русское «ходили» годится для обоих случаев, поэтому спрашивайте себя: один раз или много раз? При этом -davo не говорит, что привычка прекратилась; форма сообщает только, что действие в прошлом повторялось."
+				],
+				"examples": [
+					{
+						"id": "a2-frequentative-1",
+						"text": "Vaikystėje mes dažnai žaisdavome lauke.",
+						"translation": "В детстве мы часто играли на улице.",
+						"focus": "žaisdavome",
+						"distractors": [
+							"žaisdavo",
+							"žaisdavote",
+							"žaidavome"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-frequentative-2",
+						"text": "Kiekvieną vasarą mes važiuodavome pas senelius į kaimą.",
+						"translation": "Каждое лето мы ездили к бабушке и дедушке в деревню.",
+						"focus": "važiuodavome",
+						"distractors": [
+							"važiuodavo",
+							"važiavodavome",
+							"važiuodavote"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-frequentative-3",
+						"text": "Senelis man vakarais skaitydavo pasakas.",
+						"translation": "Дедушка по вечерам читал мне сказки.",
+						"focus": "skaitydavo",
+						"distractors": [
+							"skaitydavau",
+							"skaitėdavo",
+							"skaitysdavo"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-frequentative-4",
+						"text": "Studijų metais aš dirbdavau kavinėje savaitgaliais.",
+						"translation": "В студенческие годы я по выходным работал в кафе.",
+						"focus": "dirbdavau",
+						"distractors": [
+							"dirbdavo",
+							"dirbsdavau",
+							"dirbdavai"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-frequentative-5",
+						"text": "Anksčiau jis būdavo labai tylus.",
+						"translation": "Раньше он бывал очень тихим.",
+						"focus": "būdavo",
+						"distractors": [
+							"būdavau",
+							"esdavo",
+							"buvdavo"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-frequentative-6",
+						"text": "Praėjusį šeštadienį mes ėjome į teatrą.",
+						"translation": "В прошлую субботу мы ходили в театр (один раз).",
+						"focus": "ėjome",
+						"distractors": [
+							"eidavome",
+							"eidavo",
+							"ėjo"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-frequentative-7",
+						"text": "Kai būdavo šalta, mama mums virdavo arbatą.",
+						"translation": "Когда бывало холодно, мама заваривала нам чай.",
+						"focus": "virdavo",
+						"distractors": [
+							"virdavau",
+							"virėdavo",
+							"virsdavo"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-frequentative-8",
+						"text": "Mokykloje aš gerai mokydavausi.",
+						"translation": "В школе я обычно хорошо учился.",
+						"focus": "mokydavausi",
+						"distractors": [
+							"mokydavosi",
+							"mokysdavausi",
+							"mokydavausis"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Must and should: turėti, reikėti, privalėti",
+			"lesson": {
+				"id": "a2-must",
+				"level": "a2",
+				"title": "Долженствование: turėti, reikėti, privalėti",
+				"summary": "Turiu eiti (я должен идти): turėti с инфинитивом, лицо в именительном падеже. Man reikia eiti (мне нужно идти): reikėti, лицо в дательном падеже. Privalėti выражает официальную обязанность, а reikėtų даёт вежливый совет: Tau reikėtų pailsėti.",
+				"pattern": [
+					"Aš turiu eiti. (turėti + инфинитив, лицо в именительном падеже)",
+					"Man reikia eiti. Tau reikėtų pailsėti. (reikėti, лицо в дательном падеже)",
+					"Keleiviai privalo turėti bilietą. · Tau nereikia ateiti."
+				],
+				"words": [
+					"turėti",
+					"reikėti",
+					"privalėti",
+					"reikia"
+				],
+				"body": [
+					"Вы уже знаете turėti в значении «иметь», а reikia с дательным падежом знакомо вам из урока о reikia и galima. Оба глагола служат и обычным способом сказать «должен» или «нужно». Turėti с инфинитивом означает «быть должным»: Aš turiu eiti (я должен идти), Tu turi pailsėti (ты должен отдохнуть). Лицо здесь подлежащее в именительном падеже, как в русском «я должен», а turėti изменяется как обычный глагол: turiu, turi, turi, turime, turite; прошедшее время turėjau, turėjo; будущее turėsiu. Vakar turėjome laukti visą valandą значит «вчера нам пришлось ждать целый час», дословно «мы должны были ждать».",
+					"Reikėti (быть нужным) устроен иначе. Это безличный глагол: он остаётся в третьем лице, а тот, кому нужно что-то сделать, стоит в дательном падеже, как в русском «мне нужно»: Man reikia anksti keltis (мне нужно рано вставать), Jam reikia daugiau miegoti (ему нужно больше спать). Меняется только время: reikia (настоящее), reikėjo (прошедшее), reikės (будущее): Rytoj mums reikės dirbti visą dieną (завтра нам нужно будет работать весь день). Если нужно не действие, а предмет, он ставится в родительном падеже, а не в именительном, как в русском «мне нужны»: Man reikia naujų batų (мне нужны новые туфли), Ar tau reikia pagalbos? (тебе нужна помощь?). Turiu и man reikia часто взаимозаменяемы; turiu звучит чуть больше как обязанность, reikia скорее как потребность.",
+					"Чтобы дать совет, литовцы используют форму reikėtų (следовало бы), которая относится к сослагательному наклонению. Пока её можно выучить как готовое выражение со значением «следовало бы, стоило бы»: Tau reikėtų pailsėti (тебе бы следовало отдохнуть), Jums reikėtų pasikalbėti su gydytoju (вам стоило бы поговорить с врачом). Это мягче и вежливее, чем reikia. Privalėti (быть обязанным) выражает строгую, официальную обязанность в законах, правилах и объявлениях: Visi keleiviai privalo turėti bilietą (все пассажиры обязаны иметь билет). Его формы: privalau, privalai, privalo; прошедшее время privalėjo. В повседневном разговоре о себе естественнее turiu и reikia.",
+					"Будьте внимательны с отрицанием. «Не нужно, нет необходимости» передаёт nereikia: Tau nereikia ateiti (тебе не нужно приходить), Nereikėjo jaudintis (не нужно было волноваться). Если вы хотите сказать «нельзя», то есть что-то запрещено, используйте negalima (нельзя), которое вы встречали вместе с reikia и galima: Čia negalima rūkyti (здесь нельзя курить)."
+				],
+				"examples": [
+					{
+						"id": "a2-must-1",
+						"text": "Atsiprašau, aš jau turiu eiti.",
+						"translation": "Извините, я уже должен идти.",
+						"focus": "turiu",
+						"distractors": [
+							"turi",
+							"reikia",
+							"turėti"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-must-2",
+						"text": "Man reikia anksti keltis.",
+						"translation": "Мне нужно рано вставать.",
+						"focus": "reikia",
+						"distractors": [
+							"turiu",
+							"reikiu",
+							"reikėti"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-must-3",
+						"text": "Rytoj mums reikės dirbti visą dieną.",
+						"translation": "Завтра нам нужно будет работать весь день.",
+						"focus": "reikės",
+						"distractors": [
+							"reikėjo",
+							"reikėsime"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-must-4",
+						"text": "Tau reikėtų pailsėti.",
+						"translation": "Тебе бы следовало отдохнуть.",
+						"focus": "reikėtų",
+						"distractors": [
+							"reikėtum",
+							"turėtų",
+							"reikėti"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-must-5",
+						"text": "Visi keleiviai privalo turėti bilietą.",
+						"translation": "Все пассажиры обязаны иметь билет.",
+						"focus": "privalo",
+						"distractors": [
+							"privalau",
+							"reikia",
+							"privalėti"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-must-6",
+						"text": "Vakar mes turėjome laukti visą valandą.",
+						"translation": "Вчера мы должны были ждать целый час.",
+						"focus": "turėjome",
+						"distractors": [
+							"turime",
+							"turėjo",
+							"reikėjo"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-must-7",
+						"text": "Tau nereikia ateiti, aš pats viską padarysiu.",
+						"translation": "Тебе не нужно приходить, я сам всё сделаю.",
+						"focus": "nereikia",
+						"distractors": [
+							"ne reikia",
+							"nereiki",
+							"neturiu"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-must-8",
+						"text": "Man reikia naujų batų.",
+						"translation": "Мне нужны новые туфли.",
+						"focus": "naujų batų",
+						"distractors": [
+							"nauji batai",
+							"naujiems batams"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Comparative: gražesnis, geriau",
+			"lesson": {
+				"id": "a2-comparative",
+				"level": "a2",
+				"title": "Сравнительная степень: gražesnis, geriau",
+				"summary": "Прилагательные в сравнительной степени оканчиваются на -esnis (мужской род) и -esnė (женский): geresnis, gražesnė. «Чем» передают nei или negu с тем же падежом либо už с винительным. Наречия в сравнительной степени оканчиваются на -iau: geriau, greičiau.",
+				"pattern": [
+					"geras → geresnis, geresnė · gražus → gražesnis, gražesnė",
+					"Jonas aukštesnis nei Petras. = Jonas aukštesnis už Petrą.",
+					"gerai → geriau · greitai → greičiau · daug → daugiau"
+				],
+				"words": [
+					"nei",
+					"negu",
+					"geriau",
+					"daugiau"
+				],
+				"body": [
+					"Чтобы сказать «больше», «старше» или «красивее», добавьте -esnis (мужской род) или -esnė (женский) к основе прилагательного, то есть к части перед -as или -us: geras (хороший) даёт geresnis, geresnė (лучше); gražus (красивый) даёт gražesnis, gražesnė; senas (старый) даёт senesnis; jaunas (молодой) даёт jaunesnis; brangus (дорогой) даёт brangesnis; pigus (дешёвый) даёт pigesnis. Didelis (большой) теряет -el-: didesnis (больше). Русские формы «лучше», «красивее» не изменяются, а литовская сравнительная степень согласуется с существительным, как любое прилагательное. Во множественном числе это -esni в мужском роде и -esnės в женском: Šie batai brangesni (эти туфли дороже), Šios gėlės gražesnės (эти цветы красивее). В других падежах: мужской род geresnio, geresniam, geresnį, женский geresnės, geresnei, geresnę.",
+					"«Чем» можно передать двумя способами. Первый: nei или negu (оба значат «чем», nei встречается чаще), после которых стоит тот же падеж, что и у того, что сравнивают. Обычно это именительный: Jonas aukštesnis nei Petras (Йонас выше, чем Петрас). Второй: už с винительным падежом, там, где в русском стоит родительный без предлога: Jonas aukštesnis už Petrą (Йонас выше Петраса). Оба способа правильны и очень употребительны; už короче и удобно с местоимениями: Sesuo jaunesnė už mane (сестра младше меня). В отличие от русского «чем», перед nei или negu запятая не ставится, если дальше идёт только слово или короткое словосочетание, как в этих примерах.",
+					"У наречий, то есть слов, которые говорят, как совершается действие, сравнительная степень оканчивается на -iau: gerai (хорошо) даёт geriau (лучше), blogai (плохо) даёт blogiau (хуже), gražiai (красиво) даёт gražiau, daug (много) даёт daugiau (больше), mažai (мало) даёт mažiau (меньше). Перед -iau t переходит в č, а d в dž: greitai (быстро) даёт greičiau (быстрее), lėtai (медленно) даёт lėčiau (медленнее), anksti (рано) даёт anksčiau (раньше). По-русски «медленнее» и «лучше» годятся и для прилагательного, и для наречия, а в литовском это разные формы: в Kalbėkite lėčiau (говорите медленнее) стоит наречие, а в Šis kelias lėtesnis (эта дорога медленнее) прилагательное. Частая ошибка: поставить прилагательное к глаголу. Говорите Dabar kalbu geriau (теперь я говорю лучше), но никогда geresnis.",
+					"Чтобы усилить сравнение, поставьте впереди daug (гораздо) или dar (ещё): daug geresnis (гораздо лучше), dar brangesnis (ещё дороже). Vis со сравнительной степенью означает «всё более»: Mano lietuvių kalba vis geresnė (мой литовский становится всё лучше). Высшей степени, «самый лучший» и «самый красивый», посвящён отдельный урок."
+				],
+				"examples": [
+					{
+						"id": "a2-comparative-1",
+						"text": "Šis butas didesnis nei tas.",
+						"translation": "Эта квартира больше, чем та.",
+						"focus": "didesnis",
+						"distractors": [
+							"didelesnis",
+							"didesnė",
+							"didžiausias"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparative-2",
+						"text": "Mano sesuo jaunesnė už mane.",
+						"translation": "Моя сестра младше меня.",
+						"focus": "jaunesnė",
+						"distractors": [
+							"jaunesnis",
+							"jaunesnės",
+							"jaunas"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparative-3",
+						"text": "Jonas aukštesnis už Petrą.",
+						"translation": "Йонас выше Петраса.",
+						"focus": "Petrą",
+						"distractors": [
+							"Petras",
+							"Petro",
+							"Petrui"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparative-4",
+						"text": "Jonas aukštesnis nei Petras.",
+						"translation": "Йонас выше, чем Петрас.",
+						"focus": "Petras",
+						"distractors": [
+							"Petrą",
+							"Petro",
+							"Petrui"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparative-5",
+						"text": "Kalbėkite lėčiau, prašau.",
+						"translation": "Говорите медленнее, пожалуйста.",
+						"focus": "lėčiau",
+						"distractors": [
+							"lėtesnis",
+							"lėtiau",
+							"lėtesnė"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparative-6",
+						"text": "Dabar lietuviškai kalbu geriau nei pernai.",
+						"translation": "Сейчас я говорю по-литовски лучше, чем в прошлом году.",
+						"focus": "geriau",
+						"distractors": [
+							"geresnis",
+							"gerai",
+							"gerau"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparative-7",
+						"text": "Traukiniu nuvažiuosi greičiau negu autobusu.",
+						"translation": "На поезде ты доберёшься быстрее, чем на автобусе.",
+						"focus": "greičiau",
+						"distractors": [
+							"greitesnis",
+							"greitiau",
+							"greitai"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparative-8",
+						"text": "Šie batai brangesni, bet patogesni.",
+						"translation": "Эти туфли дороже, но удобнее.",
+						"focus": "brangesni",
+						"distractors": [
+							"brangesnis",
+							"brangesnės",
+							"brangiau"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Superlative: gražiausias, pats",
+			"lesson": {
+				"id": "a2-superlative",
+				"level": "a2",
+				"title": "Превосходная степень: gražiausias, pats",
+				"summary": "Превосходная степень оканчивается на -iausias (мужской род) и -iausia (женский): geriausias, gražiausia (самый лучший, самая красивая). Pats или pati впереди усиливает её: pats geriausias. Наречия оканчиваются на -iausiai: geriausiai (лучше всего).",
+				"pattern": [
+					"geras → geriausias, geriausia · didelis → didžiausias",
+					"pats geriausias, pati gražiausia, patys, pačios",
+					"gerai → geriausiai · greitai → greičiausiai (также: скорее всего)"
+				],
+				"words": [
+					"pats",
+					"geriausiai",
+					"greičiausiai"
+				],
+				"body": [
+					"Превосходная степень, то есть «самый лучший» или «самый красивый», образуется прибавлением -iausias (мужской род) или -iausia (женский) к основе: geras (хороший) даёт geriausias, geriausia (самый лучший, самая лучшая); gražus (красивый) даёт gražiausias; jaunas (молодой) даёт jauniausias; brangus (дорогой) даёт brangiausias. Перед этим суффиксом t переходит в č, а d в dž, как в сравнительной степени наречий: aukštas (высокий) даёт aukščiausias, didelis (большой) даёт didžiausias (здесь тоже выпадает -el-), saldus (сладкий) даёт saldžiausias. Превосходная степень согласуется, как geras: множественное число geriausi (мужской род), geriausios (женский), а в падежах geriausio, geriausią, geriausioje. Отдельного слова «самый» не требуется: Vilnius yra didžiausias Lietuvos miestas (Вильнюс самый большой город Литвы).",
+					"Группу, с которой сравнивают, можно назвать тремя способами: родительным падежом, как в didžiausias Lietuvos miestas (самый большой город Литвы); предлогом iš (из) с родительным падежом множественного числа, как в geriausias iš visų (лучший из всех), Kas iš jūsų? (кто из вас?); или местом в местном падеже, как в geriausias restoranas mieste (лучший ресторан в городе).",
+					"В речи превосходную степень часто ещё усиливают словом pats (сам, самый), которое согласуется с существительным: pats geriausias (самый лучший, мужской род), pati gražiausia (женский род), patys (множественное число мужского рода), pačios (множественное число женского рода): Tai buvo pati karščiausia vasaros diena (это был самый-самый жаркий день лета), Šie obuoliai patys saldžiausi (эти яблоки самые-самые сладкие). Pats только усиливает; без него смысл тот же. Не заменяйте им саму превосходную степень: в русском «самый» стоит перед обычным прилагательным, а здесь pats стоит перед формой на -iausias.",
+					"У наречий превосходная степень оканчивается на -iausiai: gerai (хорошо) даёт geriausiai (лучше всего), greitai (быстро) даёт greičiausiai (быстрее всего), daug даёт daugiausiai или daugiausia (больше всего). Ji geriausiai iš visų kalba angliškai значит «она лучше всех говорит по-английски». Не путайте наречие и прилагательное: kalba geriausiai (говорит лучше всех), но geriausias mokinys (лучший ученик). Отметьте одно очень частое слово: greičiausiai, когда оно относится ко всему предложению и часто стоит в его начале, означает ещё и «скорее всего», «вероятно»: Greičiausiai rytoj lis (скорее всего, завтра будет дождь)."
+				],
+				"examples": [
+					{
+						"id": "a2-superlative-1",
+						"text": "Tai geriausias restoranas mieste.",
+						"translation": "Это лучший ресторан в городе.",
+						"focus": "geriausias",
+						"distractors": [
+							"geriausia",
+							"gerausias",
+							"geriausiai"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlative-2",
+						"text": "Vilnius yra didžiausias Lietuvos miestas.",
+						"translation": "Вильнюс — самый большой город Литвы.",
+						"focus": "didžiausias",
+						"distractors": [
+							"didelesnis",
+							"didiausias",
+							"didžiausia"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlative-3",
+						"text": "Mano jauniausia sesuo gyvena Klaipėdoje.",
+						"translation": "Моя самая младшая сестра живёт в Клайпеде.",
+						"focus": "jauniausia",
+						"distractors": [
+							"jauniausias",
+							"jauniausios",
+							"jaunesniausia"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlative-4",
+						"text": "Tai buvo pati karščiausia vasaros diena.",
+						"translation": "Это был самый-самый жаркий день лета.",
+						"focus": "pati",
+						"distractors": [
+							"pats",
+							"pačios",
+							"patys"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlative-5",
+						"text": "Kas iš jūsų bėga greičiausiai?",
+						"translation": "Кто из вас бегает быстрее всех?",
+						"focus": "greičiausiai",
+						"distractors": [
+							"greičiausias",
+							"greitiausiai",
+							"greitesniai"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlative-6",
+						"text": "Ji geriausiai iš visų kalba angliškai.",
+						"translation": "Она лучше всех говорит по-английски.",
+						"focus": "geriausiai",
+						"distractors": [
+							"geriausias",
+							"geriau",
+							"gerausiai"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlative-7",
+						"text": "Greičiausiai rytoj lis.",
+						"translation": "Скорее всего, завтра будет дождь.",
+						"focus": "Greičiausiai",
+						"distractors": [
+							"Greičiausias",
+							"Greitai",
+							"Greitesnis"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlative-8",
+						"text": "Šie obuoliai patys saldžiausi.",
+						"translation": "Эти яблоки самые-самые сладкие.",
+						"focus": "patys",
+						"distractors": [
+							"pats",
+							"pačios",
+							"pati"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Relative clauses: kuris, kuri",
+			"lesson": {
+				"id": "a2-relative",
+				"level": "a2",
+				"title": "Определительные придаточные: kuris, kuri",
+				"summary": "Kuris (мужской род) и kuri (женский) значат «который», «которая»: Žmogus, kuris dirba... Род и число зависят от существительного, падеж от роли в придаточном: knyga, kurią skaitau. После viskas и tai берите kas или ką. Перед придаточным с kuris всегда стоит запятая.",
+				"pattern": [
+					"Žmogus, kuris dirba čia... · Knyga, kurią skaitau, ...",
+					"kuris, kurio, kuriam, kurį, kuriuo, kuriame · kuri, kurios, kuriai, kurią, kuria, kurioje",
+					"Viskas, ką žinau... · Tai, kas atsitiko, ..."
+				],
+				"words": [
+					"kuris",
+					"kas",
+					"viskas"
+				],
+				"body": [
+					"Чтобы присоединить к существительному описание, как в «человек, который здесь работает», в литовском используют kuris (который). У него есть род и число, как у прилагательного: kuris для существительного мужского рода, kuri для женского, kurie и kurios во множественном числе. Как и русское «который», оно подходит и для людей, и для предметов: žmogus, kuris dirba šalia manęs (человек, который работает рядом со мной), knyga, kuri guli ant stalo (книга, которая лежит на столе). Опустить его нельзя: «книга, которую я читаю» будет knyga, kurią skaitau.",
+					"Труднее всего падеж, но принцип тот же, что у русского «который». Род и число kuris берёт у существительного, к которому относится, а падеж зависит от его роли в придаточном. В knyga, kurią skaitau (книга, которую я читаю) слово knyga женского рода, а книга служит дополнением при skaitau, поэтому kuri стоит в винительном падеже: kurią. В draugas, kuriam galiu paskambinti (друг, которому я могу позвонить) глагол paskambinti требует дательного, поэтому kuriam. После предлога ставится падеж, которого требует предлог: mergina, su kuria kalbėjai (девушка, с которой ты разговаривал); без предлога, в местном падеже: miestas, kuriame gyvenu (город, в котором я живу). Формы единственного числа: kuris, kurio, kuriam, kurį, kuriuo, kuriame (мужской род) и kuri, kurios, kuriai, kurią, kuria, kurioje (женский). Во множественном числе: kurie, kurių, kuriems, kuriuos, kuriais, kuriuose; kurios, kurių, kurioms, kurias, kuriomis, kuriose.",
+					"Литовская пунктуация здесь строгая, и русские привычки вам помогут: запятая всегда стоит перед придаточным с kuris (перед самим kuris или перед его предлогом, как в mergina, su kuria kalbėjai), а если предложение продолжается, то и после придаточного: Knyga, kurią skaitau, labai įdomi (книга, которую я читаю, очень интересная). Неважно, уточняет придаточное, о каком предмете речь, или просто добавляет сведения: запятые нужны всегда.",
+					"После слов viskas (всё) и tai (то) вместо kuris стоит относительное слово kas (что, кто), опять в падеже по своей роли: Viskas, ką sakai, yra tiesa (всё, что ты говоришь, правда; ką здесь дополнение при sakai), Tai, kas atsitiko, mus nustebino (то, что случилось, нас удивило; kas здесь подлежащее). Русское «что» в обоих случаях одинаково, а в литовском нужно выбирать между kas и ką. После tas (тот) употребляются оба слова: tas, kas и tas, kuris. В речи можно услышать kas вместо kuris и после обычного существительного, как в žmogus, kas dirba, но это не литературная норма; говорите kuris."
+				],
+				"examples": [
+					{
+						"id": "a2-relative-1",
+						"text": "Žmogus, kuris dirba šalia manęs, yra iš Latvijos.",
+						"translation": "Человек, который работает рядом со мной, из Латвии.",
+						"focus": "kuris",
+						"distractors": [
+							"kuri",
+							"kurį",
+							"kurie"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-2",
+						"text": "Knyga, kurią skaitau, labai įdomi.",
+						"translation": "Книга, которую я читаю, очень интересная.",
+						"focus": "kurią",
+						"distractors": [
+							"kuri",
+							"kurį",
+							"kurios"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-3",
+						"text": "Tai draugas, kuriam visada galiu paskambinti.",
+						"translation": "Это друг, которому я всегда могу позвонить.",
+						"focus": "kuriam",
+						"distractors": [
+							"kurį",
+							"kuris",
+							"kuriai"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-4",
+						"text": "Miestas, kuriame gyvenu, nėra didelis.",
+						"translation": "Город, в котором я живу, небольшой.",
+						"focus": "kuriame",
+						"distractors": [
+							"kuris",
+							"kurį",
+							"kurioje"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-5",
+						"text": "Mergina, su kuria kalbėjai, yra mano sesuo.",
+						"translation": "Девушка, с которой ты разговаривал, моя сестра.",
+						"focus": "kuria",
+						"distractors": [
+							"kuri",
+							"kurią",
+							"kuriuo"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-6",
+						"text": "Ar matei vaikus, kurie žaidė kieme?",
+						"translation": "Ты видел детей, которые играли во дворе?",
+						"focus": "kurie",
+						"distractors": [
+							"kuris",
+							"kurios",
+							"kuriuos"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-7",
+						"text": "Viskas, ką sakai, yra tiesa.",
+						"translation": "Всё, что ты говоришь, правда.",
+						"focus": "ką",
+						"distractors": [
+							"kurį",
+							"kuris",
+							"kas"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-8",
+						"text": "Tai, kas atsitiko, mus visus nustebino.",
+						"translation": "То, что случилось, всех нас удивило.",
+						"focus": "kas",
+						"distractors": [
+							"ką",
+							"kuris",
+							"kuri"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Ordinal numbers and dates",
+			"lesson": {
+				"id": "a2-ordinals",
+				"level": "a2",
+				"title": "Порядковые числительные и даты",
+				"summary": "Порядковые числительные изменяются как прилагательные: pirmas, antras, trečias (первый, второй, третий), женский род pirma, antra, trečia. В датах месяц стоит в родительном падеже, а день в женском роде и в полной форме: gruodžio dvidešimt trečioji (diena), двадцать третье декабря.",
+				"pattern": [
+					"pirmas, antras, trečias, ketvirtas, penktas ... dešimtas · dvidešimt pirmas",
+					"Kelinta šiandien? — Gruodžio dvidešimt trečioji.",
+					"какого числа: gegužės penktąją · в каком году: du tūkstančiai dešimtaisiais metais"
+				],
+				"body": [
+					"Порядковые числительные показывают место в ряду: pirmas (первый), antras (второй), trečias (третий), ketvirtas (четвёртый), penktas (пятый), šeštas, septintas, aštuntas, devintas, dešimtas (десятый); затем vienuoliktas (одиннадцатый), dvyliktas (двенадцатый) и так далее до dvidešimtas (двадцатый). В составных числительных, как и в русском, порядковым бывает только последнее слово: dvidešimt pirmas (двадцать первый), šimtas trečias (сто третий). Они ведут себя как прилагательные и согласуются с существительным в роде, числе и падеже: pirmas aukštas (первый этаж; в Литве, как и в России, это этаж на уровне улицы), pirma pamoka (первый урок), Gyvenu trečiame aukšte (я живу на третьем этаже). Вопросительное слово здесь kelintas, kelinta (который по порядку), как в Kelinta valanda? (который час?).",
+					"У порядковых числительных есть и полная (местоименная) форма, которая оканчивается на -asis (мужской род) и -oji (женский): pirmasis, pirmoji; trečiasis, trečioji. Она указывает на один определённый предмет, и именно она употребляется в датах. В дате месяц стоит в родительном падеже и идёт первым, а день выражен порядковым числительным женского рода, потому что подразумевается слово diena (день, в литовском оно женского рода): gruodžio dvidešimt trečioji (diena), двадцать третье декабря. В русском здесь средний род («двадцать третье»), поэтому к женскому нужно привыкнуть. Месяцы в родительном падеже: sausio, vasario, kovo, balandžio, gegužės, birželio, liepos, rugpjūčio, rugsėjo, spalio, lapkričio, gruodžio; они пишутся с маленькой буквы. Чтобы спросить о дате, скажите Kelinta šiandien? или Kelinta šiandien diena? (какое сегодня число?), а ответ будет Šiandien gruodžio dvidešimt trečioji.",
+					"Чтобы сказать, какого числа что-то происходит, поставьте день в винительном падеже, а не в родительном, как в русском: Gimiau gegužės penktąją (я родился пятого мая), Atostogos prasideda liepos pirmąją (каникулы начинаются первого июля). Можно также сказать gegužės penktą dieną с краткой формой; оба варианта правильны. На письме даты выглядят так: 2026 m. gruodžio 23 d. (m. означает metai, год, а d. означает diena, день) или 2026-12-23.",
+					"Годы тоже называют порядковым числительным: 2026 читается du tūkstančiai dvidešimt šeštieji metai, «две тысячи двадцать шестой год», но со словом metai (год), у которого есть только множественное число. Изменяется лишь последнее слово числительного. Чтобы сказать «в таком-то году», используйте творительный падеж множественного числа полной формы без предлога: du tūkstančiai dešimtaisiais metais (в 2010 году), tūkstantis devyni šimtai devyniasdešimt penktaisiais metais (в 1995 году). На письме вы увидите 2010 m. или 2010-aisiais."
+				],
+				"examples": [
+					{
+						"id": "a2-ordinals-1",
+						"text": "Gyvenu trečiame aukšte.",
+						"translation": "Я живу на третьем этаже.",
+						"focus": "trečiame",
+						"distractors": [
+							"trys",
+							"trečioje",
+							"trečias"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ordinals-2",
+						"text": "Pirma pamoka prasideda aštuntą valandą.",
+						"translation": "Первый урок начинается в восемь часов.",
+						"focus": "Pirma",
+						"distractors": [
+							"Pirmas",
+							"Pirmą",
+							"Pirmos"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ordinals-3",
+						"text": "Šiandien gruodžio dvidešimt trečioji.",
+						"translation": "Сегодня двадцать третье декабря.",
+						"focus": "trečioji",
+						"distractors": [
+							"trys",
+							"trečiasis",
+							"trečiąją"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ordinals-4",
+						"text": "Gimiau gegužės penktąją.",
+						"translation": "Я родился пятого мая.",
+						"focus": "penktąją",
+						"distractors": [
+							"penki",
+							"penktoji",
+							"penktasis"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ordinals-5",
+						"text": "Atostogos prasideda liepos pirmąją.",
+						"translation": "Каникулы начинаются первого июля.",
+						"focus": "liepos",
+						"distractors": [
+							"liepa",
+							"liepą",
+							"liepoje"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ordinals-6",
+						"text": "Kelinta šiandien?",
+						"translation": "Какое сегодня число?",
+						"focus": "Kelinta",
+						"distractors": [
+							"Kelintė",
+							"Kelinto",
+							"Kelintam"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ordinals-7",
+						"text": "Jis atbėgo dvidešimt pirmas.",
+						"translation": "Он прибежал двадцать первым.",
+						"focus": "dvidešimt pirmas",
+						"distractors": [
+							"dvidešimtas pirmas",
+							"dvidešimt vienas"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ordinals-8",
+						"text": "Baigiau mokyklą du tūkstančiai dešimtaisiais metais.",
+						"translation": "Я окончил школу в 2010 году.",
+						"focus": "dešimtaisiais",
+						"distractors": [
+							"dešimt",
+							"dešimtieji",
+							"dešimtuose"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Time expressions",
+			"lesson": {
+				"id": "a2-time-expr",
+				"level": "a2",
+				"title": "Выражения времени",
+				"summary": "У каждого выражения времени свой падеж: prieš savaitę (неделю назад, винительный), po pietų (после обеда, родительный), per savaitę (за неделю), nuo ... iki (с ... до, родительный), pirmadieniais (по понедельникам), kas savaitę (каждую неделю), vakare (вечером), žiemą (зимой).",
+				"pattern": [
+					"prieš + винительный: prieš savaitę · po + родительный: po pietų · per + винительный: per savaitę",
+					"nuo + родительный ... iki + родительный: nuo pirmadienio iki penktadienio",
+					"pirmadieniais, rytais · kas savaitę · vakare · žiemą, pirmadienį"
+				],
+				"words": [
+					"prieš",
+					"po",
+					"per",
+					"nuo",
+					"iki"
+				],
+				"body": [
+					"Каждый предлог времени требует своего падежа, и не всегда того, которого вы ждёте. Prieš (перед, до; назад) требует винительного: prieš pamoką (перед уроком), prieš savaitę (неделю назад), prieš metus (год назад). Русское «назад» стоит после слова, а prieš всегда перед ним. Po (после, через) требует родительного: po darbo (после работы), po pietų (после обеда, в том числе в значении «во второй половине дня»), po savaitės (через неделю). Per (во время, за) требует винительного: per pietus (во время обеда), per atostogas (во время каникул), Padarysiu per savaitę (я сделаю это за неделю).",
+					"«С ... до» передаёт nuo ... iki, оба с родительным падежом: nuo pirmadienio iki penktadienio (с понедельника до пятницы), nuo devynių iki šešių (с девяти до шести; часы здесь выражены числительными в родительном падеже). Само по себе iki значит «до» или «к»: iki rytojaus (до завтра, в том числе как прощание).",
+					"Многим словам времени предлог вообще не нужен, достаточно падежа. Винительный отвечает на вопрос «когда», если речь об одном случае: pirmadienį (в понедельник), šią savaitę (на этой неделе), kitą mėnesį (в следующем месяце), naktį (ночью), а также времена года žiemą (зимой), vasarą, pavasarį, rudenį. Местный падеж употребляется для частей суток: ryte (утром), vakare (вечером). Русский творительный («зимой», «вечером») здесь подводит: литовский творительный множественного числа означает то, что происходит регулярно: pirmadieniais (по понедельникам), rytais (по утрам), vakarais (по вечерам), savaitgaliais (по выходным). Поэтому Vakare žiūrėsime filmą значит, что мы будем смотреть фильм сегодня вечером, один раз, а Vakarais žiūrime filmus значит, что мы смотрим фильмы по вечерам, это привычка.",
+					"«Каждый» передаёт kas с винительным падежом: kas savaitę (каждую неделю), kas rytą (каждое утро), kas dvi dienas (каждые два дня). Kiekvieną dieną (каждый день) выражает то же самое словом kiekvienas (каждый). Винительный падеж показывает и то, как долго что-то длится, как в русском: Laukiau visą valandą (я ждал целый час), Gyvenu čia jau dvejus metus (я живу здесь уже два года)."
+				],
+				"examples": [
+					{
+						"id": "a2-time-expr-1",
+						"text": "Į Lietuvą atvažiavau prieš metus.",
+						"translation": "Я приехал в Литву год назад.",
+						"focus": "metus",
+						"distractors": [
+							"metų",
+							"metai",
+							"metais"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expr-2",
+						"text": "Susitikime po pietų.",
+						"translation": "Давай встретимся после обеда.",
+						"focus": "pietų",
+						"distractors": [
+							"pietus",
+							"pietūs",
+							"pietums"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expr-3",
+						"text": "Šį darbą padarysiu per savaitę.",
+						"translation": "Эту работу я сделаю за неделю.",
+						"focus": "savaitę",
+						"distractors": [
+							"savaitės",
+							"savaitėje",
+							"savaitė"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expr-4",
+						"text": "Parduotuvė dirba nuo devynių iki šešių.",
+						"translation": "Магазин работает с девяти до шести.",
+						"focus": "devynių",
+						"distractors": [
+							"devyni",
+							"devynis",
+							"devyniais"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expr-5",
+						"text": "Pirmadieniais einu į baseiną.",
+						"translation": "По понедельникам я хожу в бассейн.",
+						"focus": "Pirmadieniais",
+						"distractors": [
+							"Pirmadienis",
+							"Pirmadienyje",
+							"Pirmadienių"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expr-6",
+						"text": "Kas rytą bėgioju parke.",
+						"translation": "Каждое утро я бегаю в парке.",
+						"focus": "rytą",
+						"distractors": [
+							"ryto",
+							"ryte",
+							"rytas"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expr-7",
+						"text": "Vakare žiūrėsime filmą.",
+						"translation": "Вечером мы будем смотреть фильм.",
+						"focus": "Vakare",
+						"distractors": [
+							"Vakaras",
+							"Vakaro",
+							"Vakarui"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expr-8",
+						"text": "Žiemą čia labai šalta.",
+						"translation": "Зимой здесь очень холодно.",
+						"focus": "Žiemą",
+						"distractors": [
+							"Žiemų",
+							"Žiemos",
+							"Žiemai"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Nouns that change their stem: sesuo, akmuo, duktė, mėnuo, žmogus",
+			"lesson": {
+				"id": "a2-tricky-nouns",
+				"level": "a2",
+				"title": "Существительные с меняющейся основой: sesuo, akmuo, duktė, mėnuo, žmogus",
+				"summary": "У нескольких частых существительных в остальных падежах основа длиннее: sesuo, sesers (сестра); duktė, dukters (дочь); akmuo, akmens (камень); mėnuo, mėnesio (месяц). Žmogus (человек) склоняется по правилам, но его множественное число žmonės (люди).",
+				"pattern": [
+					"sesuo – sesers, seserį · duktė – dukters, dukterį (ж. р.)",
+					"akmuo – akmens, akmenį · vanduo – vandens · šuo – šuns · mėnuo – mėnesio (м. р.)",
+					"žmogus – žmogaus · мн. ч. žmonės – žmonių"
+				],
+				"words": [
+					"sesuo",
+					"duktė",
+					"akmuo",
+					"mėnuo",
+					"žmogus",
+					"vanduo",
+					"šuo",
+					"žmonės"
+				],
+				"body": [
+					"Большинство литовских существительных сохраняет одну основу во всех падежах, но небольшая группа очень частых слов после именительного падежа единственного числа что-то добавляет. Русским это знакомо: мать, матери; дочь, дочери; имя, имени. Два таких слова женского рода называют родственниц. У sesuo (сестра) основа seser-: sesers (сестры), seseriai, seserį, seserimi, seseryje, множественное число seserys, seserų. У duktė (дочь) основа dukter-: dukters, dukteriai, dukterį, dukterimi, dukteryje, множественное число dukterys, dukterų. Поэтому Tai mano sesers vyras значит «это муж моей сестры». В повседневной речи вы услышите и dukra, правильное существительное на -a с тем же значением (dukros, dukrai, dukrą); оба слова литературные.",
+					"Существительные мужского рода на -uo добавляют -en-: akmuo (камень) даёт akmens, akmeniui, akmenį, akmeniu, akmenyje, множественное число akmenys, akmenų. По тому же образцу изменяются три повседневных слова: vanduo (вода; в литовском мужского рода) с формами vandens, vandenį; ruduo (осень; тоже мужского рода) с формами rudens, rudenį (также «осенью»); и šuo (собака), покороче, с формами šuns, šuniui, šunį, šunimi, множественное число šunys, šunų. Mėnuo (месяц) опять устроено иначе: остальные его формы образуются от mėnes-, и склоняется оно как brolis: mėnesio, mėnesiui, mėnesį, mėnesiu, mėnesyje, множественное число mėnesiai, mėnesių. Не путайте его с mėnulis (луна): русское «месяц» может означать и то и другое.",
+					"Žmogus (человек) в единственном числе склоняется по правилам, как sūnus: žmogaus, žmogui, žmogų, žmogumi, žmoguje. А множественное число, как и русское «люди», другое слово: žmonės (люди). Оно склоняется как существительное женского рода на -ė, но остаётся мужского рода: žmonių, žmonėms, žmones, žmonėmis, žmonėse. Gatvėje buvo daug žmonių значит «на улице было много людей», а Šie žmonės man padėjo значит «эти люди мне помогли». Следите за тем, чтобы не сказать žmonų: это родительный падеж множественного числа слова žmona (жена).",
+					"Хорошая новость: большинство окончаний после длинной основы вы уже знаете. Sesuo, duktė, akmuo, vanduo и šuo в основном берут окончания слова naktis (ночь), поэтому seserį и akmenį изменяются как naktį, а seserų и akmenų как naktų, тогда как mėnuo берёт окончания brolis. Свои у них родительный падеж единственного числа на -s, как в sesers и akmens, и у слов мужского рода несколько мужских окончаний, как в akmeniui и šuniui. Если вы запомнили длинную основу по родительному падежу из словаря, остальное получится само. Словари приводят его сразу после заглавного слова: sesuo, sesers; akmuo, akmens."
+				],
+				"examples": [
+					{
+						"id": "a2-tricky-nouns-1",
+						"text": "Tai mano sesers vyras.",
+						"translation": "Это муж моей сестры.",
+						"focus": "sesers",
+						"distractors": [
+							"sesuo",
+							"sesuos",
+							"seseries"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-tricky-nouns-2",
+						"text": "Turiu dvi dukteris.",
+						"translation": "У меня две дочери.",
+						"focus": "dukteris",
+						"distractors": [
+							"duktes",
+							"dukterys",
+							"duktėrys"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-tricky-nouns-3",
+						"text": "Kursas truks tris mėnesius.",
+						"translation": "Курс продлится три месяца.",
+						"focus": "mėnesius",
+						"distractors": [
+							"mėnuos",
+							"mėnus",
+							"mėnesiai"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-tricky-nouns-4",
+						"text": "Vaikas įmetė akmenį į vandenį.",
+						"translation": "Ребёнок бросил камень в воду.",
+						"focus": "akmenį",
+						"distractors": [
+							"akmuo",
+							"akmeną",
+							"akmens"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-tricky-nouns-5",
+						"text": "Atnešk man stiklinę vandens.",
+						"translation": "Принеси мне стакан воды.",
+						"focus": "vandens",
+						"distractors": [
+							"vanduo",
+							"vandenio",
+							"vandenį"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-tricky-nouns-6",
+						"text": "Gatvėje buvo daug žmonių.",
+						"translation": "На улице было много людей.",
+						"focus": "žmonių",
+						"distractors": [
+							"žmonės",
+							"žmogų",
+							"žmogaus"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-tricky-nouns-7",
+						"text": "Šis žmogus man labai padėjo.",
+						"translation": "Этот человек мне очень помог.",
+						"focus": "žmogus",
+						"distractors": [
+							"žmonės",
+							"žmogaus",
+							"žmogų"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-tricky-nouns-8",
+						"text": "Vakar paskambinau dukrai.",
+						"translation": "Вчера я позвонил дочери.",
+						"focus": "dukrai",
+						"distractors": [
+							"dukra",
+							"dukrą",
+							"duktei"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Nouns used only in the plural",
+			"lesson": {
+				"id": "a2-plural-only",
+				"level": "a2",
+				"title": "Существительные, у которых есть только множественное число",
+				"summary": "Некоторые существительные есть только во множественном числе, даже об одном предмете: durys (дверь), marškiniai (рубашка), kelnės (брюки), metai (год), akiniai (очки), žirklės (ножницы). Прилагательные, местоимения и глаголы согласуются с ними, а для чисел 1–9 есть особые формы: dveji metai.",
+				"pattern": [
+					"durys, kelnės, žirklės (ж. р.) · marškiniai, akiniai, metai (м. р.)",
+					"Mano naujos kelnės per ilgos. · Šie marškiniai brangūs.",
+					"vieneri, dveji, treji metai · dvejos durys · dešimt metų"
+				],
+				"words": [
+					"durys",
+					"marškiniai",
+					"kelnės",
+					"metai",
+					"akiniai",
+					"žirklės",
+					"vestuvės",
+					"pinigai"
+				],
+				"body": [
+					"В русском есть «брюки», «ножницы» и «очки», которые стоят во множественном числе, даже если предмет один. В литовском таких существительных тоже много, но это не всегда те же слова: kelnės (брюки), akiniai (очки), žirklės (ножницы), pinigai (деньги), atostogos (каникулы, отпуск) совпадают с русскими, а durys (дверь), marškiniai (рубашка), metai (год, годы), vestuvės (свадьба), lubos (потолок) и названия еды pietūs (обед) и pusryčiai (завтрак) могут удивить. Формы единственного числа у них нет вообще: одна дверь всё равно durys, а «закрой дверь» будет Uždaryk duris, в винительном падеже множественного числа.",
+					"Всё, что относится к этим существительным, стоит во множественном числе. Слова женского рода требуют женских форм множественного числа: Mano naujos kelnės per ilgos (мои новые брюки слишком длинные), Šios durys visada uždarytos (эта дверь всегда закрыта). Слова мужского рода требуют мужских форм множественного числа: Šie marškiniai man patinka (мне нравится эта рубашка), Kur mano akiniai? Negaliu jų rasti (где мои очки? я не могу их найти). Обратите внимание на jų (их): это родительный падеж местоимения во множественном числе после глагола с отрицанием, хотя речь об одних очках.",
+					"Чтобы их считать, нужны особые числительные, собирательные, от одного до девяти: vieneri, dveji, treji, ketveri, penkeri и так далее для мужского рода и vienerios, dvejos, trejos для женского. Их можно сравнить с русскими «одни ножницы, двое ножниц». Поэтому говорят dveji metai (два года), treji marškiniai (три рубашки), dvejos durys (две двери). Они изменяются по падежам, как прилагательные: Lietuvoje gyvenu jau dvejus metus (я живу в Литве уже два года), в винительном падеже. С ними часто называют и возраст: Jai treji metai (ей три года). Со словом metai, и только с ним, употребляются и допустимы также обычные числительные, как в prieš tris metus (три года назад), но собирательные формы правильны всегда.",
+					"С dešimt (десять), с числами от одиннадцати до девятнадцати и с круглыми десятками существительное, как обычно, стоит в родительном падеже множественного числа: dešimt metų (десять лет), Mūsų sūnui jau dešimt metų (нашему сыну уже десять лет). В составных числах, которые кончаются на числа от одного до девяти, последнее слово снова собирательное: dvidešimt penkeri metai (двадцать пять лет). Слово metai стоит выучить как следует, потому что оно означает и «год», и «годы»: šie metai (этот год), kiti metai (следующий год), daug metų (много лет)."
+				],
+				"examples": [
+					{
+						"id": "a2-plural-only-1",
+						"text": "Uždaryk duris, prašau.",
+						"translation": "Закрой дверь, пожалуйста.",
+						"focus": "duris",
+						"distractors": [
+							"durys",
+							"durį",
+							"durų"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-plural-only-2",
+						"text": "Mano naujos kelnės per ilgos.",
+						"translation": "Мои новые брюки слишком длинные.",
+						"focus": "ilgos",
+						"distractors": [
+							"ilga",
+							"ilgas",
+							"ilgi"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-plural-only-3",
+						"text": "Šie marškiniai man labai patinka.",
+						"translation": "Мне очень нравится эта рубашка.",
+						"focus": "marškiniai",
+						"distractors": [
+							"marškinis",
+							"marškinius",
+							"marškinių"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-plural-only-4",
+						"text": "Kur mano akiniai? Negaliu jų rasti.",
+						"translation": "Где мои очки? Я не могу их найти.",
+						"focus": "jų",
+						"distractors": [
+							"jo",
+							"jos",
+							"jį"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-plural-only-5",
+						"text": "Lietuvoje gyvenu jau dvejus metus.",
+						"translation": "Я живу в Литве уже два года.",
+						"focus": "dvejus",
+						"distractors": [
+							"dveji",
+							"dvi",
+							"dvejos"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-plural-only-6",
+						"text": "Ar turi žirkles?",
+						"translation": "У тебя есть ножницы?",
+						"focus": "žirkles",
+						"distractors": [
+							"žirklę",
+							"žirklės",
+							"žirklėmis"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-plural-only-7",
+						"text": "Jai treji metai.",
+						"translation": "Ей три года.",
+						"focus": "treji",
+						"distractors": [
+							"trims",
+							"trejos",
+							"trečias"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-plural-only-8",
+						"text": "Mūsų sūnui jau dešimt metų.",
+						"translation": "Нашему сыну уже десять лет.",
+						"focus": "metų",
+						"distractors": [
+							"metai",
+							"metus",
+							"metais"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Diminutives: -elis, -ukas, -ytė, -utė",
+			"lesson": {
+				"id": "a2-diminutives",
+				"level": "a2",
+				"title": "Уменьшительные формы: -elis, -ukas, -ytė, -utė",
+				"summary": "Литовский любит уменьшительные формы: namelis (домик), broliukas (братик), katytė (кошечка), mamytė (мамочка). Они обозначают небольшой размер, но ещё чаще ласку, дружелюбие или вежливость, и в речи встречаются очень часто.",
+				"pattern": [
+					"мужской род: namas → namelis · brolis → broliukas · šuo → šuniukas",
+					"женский род: katė → katytė · mama → mamytė · Ona → Onutė",
+					"Gal norite kavutės? · močiutė, mergaitė"
+				],
+				"words": [
+					"namelis",
+					"broliukas",
+					"katytė",
+					"mamytė",
+					"močiutė",
+					"šuniukas",
+					"kavutė"
+				],
+				"body": [
+					"Уменьшительная форма показывает, что предмет маленький или дорогой сердцу, как русские «домик» или «Ванечка». В литовском, как и в русском, таких суффиксов много, и пользуются ими охотно. У существительных мужского рода самые частые -elis (или -ėlis) и -ukas (или -iukas): namas (дом) даёт namelis (домик), medis (дерево) даёт medelis (деревце), brolis (брат) даёт broliukas (братик), šuo (собака) даёт šuniukas (щенок). У существительных женского рода это -ytė, -utė и -elė: katė (кошка) даёт katytė (кошечка), mama (мама) даёт mamytė (мамочка), ranka (рука) даёт rankutė (ручка), knyga (книга) даёт knygelė (книжечка).",
+					"Уменьшительная форма сохраняет род существительного и склоняется по правилам в соответствии с новым окончанием: -elis как brolis (namelio, nameliui, namelį), -ukas как vaikas (broliuko, broliukui, broliuką), а -ytė, -utė, -elė как upė (katytės, katytei, katytę). В звательном падеже mamytė превращается в Mamyte!, а Jonukas в Jonuk! Твёрдого правила, какой суффикс берёт существительное, нет, а некоторые принимают несколько: vaikas (ребёнок) даёт vaikelis и vaikutis. Учите частые формы по мере того, как они вам встречаются.",
+					"Уменьшительные формы говорят не только о размере. Они выражают тепло и ласку, поэтому родители постоянно используют их с детьми и друг с другом, и имена часто тоже становятся уменьшительными: Jonas даёт Jonukas, Ona даёт Onutė. Кроме того, предложения и просьбы звучат с ними приветливее и мягче: в Gal norite kavutės? (не хотите ли кофейку?) стоит kavutė от kava (кофе), и точно так же можно услышать arbatėlė (чаёк) и duonelė (хлебушек). Продавец или официант, который так говорит, проявляет дружелюбие, а не сюсюкает.",
+					"Некоторые уменьшительные формы стали обычными словами, и никто уже не воспринимает их как «маленькие»: močiutė (бабушка), mergaitė (девочка), senelis (дедушка) и puodelis (чашка). Употребляйте их как обычные слова. С другими существительными не злоупотребляйте этими формами в официальных текстах, где они звучат слишком фамильярно; в повседневном разговоре с друзьями и родными они совершенно естественны."
+				],
+				"examples": [
+					{
+						"id": "a2-diminutives-1",
+						"text": "Prie ežero stovi mažas namelis.",
+						"translation": "У озера стоит маленький домик.",
+						"focus": "namelis",
+						"distractors": [
+							"namelė",
+							"namytė",
+							"nameliai"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-diminutives-2",
+						"text": "Mamyte, ar galiu eiti į lauką?",
+						"translation": "Мамочка, можно мне пойти на улицу?",
+						"focus": "Mamyte",
+						"distractors": [
+							"Mamytė",
+							"Mamytei",
+							"Mamytę"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-diminutives-3",
+						"text": "Mūsų katytė mėgsta miegoti ant palangės.",
+						"translation": "Наша кошечка любит спать на подоконнике.",
+						"focus": "katytė",
+						"distractors": [
+							"katytę",
+							"katytei",
+							"katytis"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-diminutives-4",
+						"text": "Mano mažasis broliukas eina į darželį.",
+						"translation": "Мой младший братик ходит в детский сад.",
+						"focus": "broliukas",
+						"distractors": [
+							"broliukė",
+							"brolukas",
+							"broliuką"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-diminutives-5",
+						"text": "Gal norite kavutės?",
+						"translation": "Не хотите ли кофейку?",
+						"focus": "kavutės",
+						"distractors": [
+							"kavutė",
+							"kavutei",
+							"kavelis"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-diminutives-6",
+						"text": "Onutė šiandien švenčia gimtadienį.",
+						"translation": "Онуте сегодня празднует день рождения.",
+						"focus": "Onutė",
+						"distractors": [
+							"Onutis",
+							"Onukas",
+							"Onutę"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-diminutives-7",
+						"text": "Mano močiutė gyvena kaime.",
+						"translation": "Моя бабушка живёт в деревне.",
+						"focus": "močiutė",
+						"distractors": [
+							"močiutis",
+							"močiutę",
+							"močiutei"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-diminutives-8",
+						"text": "Ar matei, kokie gražūs šuniukai?",
+						"translation": "Ты видел, какие красивые щенки?",
+						"focus": "šuniukai",
+						"distractors": [
+							"šuniukas",
+							"šuniukės",
+							"šuniukų"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "Neuter adjectives: Čia šalta, gera",
+			"lesson": {
+				"id": "a2-neuter",
+				"level": "a2",
+				"title": "Прилагательные в среднем роде: Čia šalta, gera",
+				"summary": "Существительных среднего рода в литовском нет, но у прилагательных есть форма среднего рода для предложений без подлежащего: Čia šalta (здесь холодно), Man gera (мне хорошо), Gražu! (красиво!). Прилагательные на -as дают -a, на -us дают -u. Gerai, gražiai — наречия, они описывают действие.",
+				"pattern": [
+					"šaltas → šalta · geras → gera · gražus → gražu · įdomus → įdomu",
+					"Čia šalta. Man gera. Sunku išmokti. Gražu!",
+					"средний род: Čia gražu. · наречие: Ji gražiai dainuoja."
+				],
+				"body": [
+					"По-русски мы говорим «Холодно» или «Интересно» без подлежащего. Литовский делает так же: Šalta (холодно), Įdomu (интересно), но использует для этого особую форму прилагательного, средний род. Вы уже встречали её в уроке о том, как человек себя чувствует: Man šalta (мне холодно). Образовать её легко. Прилагательные на -as теряют -s: šaltas (холодный) даёт šalta, karštas (горячий, жаркий) даёт karšta, geras (хороший) даёт gera, liūdnas (грустный) даёт liūdna. Прилагательные на -us тоже теряют -s: gražus (красивый) даёт gražu, įdomus (интересный) даёт įdomu, sunkus (трудный) даёт sunku, malonus (приятный) даёт malonu. Форма на -a похожа на женский род, но существительного, с которым она могла бы согласоваться, здесь нет.",
+					"Средний род употребляется в предложениях трёх типов. Во-первых, о погоде и обстановке: Šiandien lauke labai šalta (сегодня на улице очень холодно), Čia gražu (здесь красиво). Во-вторых, с лицом в дательном падеже, о том, как человек себя чувствует: Man gera (мне хорошо), Jam liūdna (ему грустно). В-третьих, с инфинитивом, чтобы оценить действие: Sunku išmokti lietuvių kalbą (трудно выучить литовский язык), Malonu susipažinti (приятно познакомиться). Для прошедшего и будущего добавьте buvo или bus: Vakar buvo karšta (вчера было жарко), Rytoj bus šilta (завтра будет тепло).",
+					"Не путайте средний род с наречием на -ai: gera и gerai, gražu и gražiai. Для русских это главная трудность, потому что «красиво» и «хорошо» по-русски годятся в обоих случаях. Наречие говорит, как кто-то что-то делает, поэтому стоит при глаголе: Ji gražiai dainuoja (она красиво поёт), Jis gerai kalba (он хорошо говорит). Средний род описывает состояние или обстановку, где никто ничего не делает: Čia gražu (здесь красиво). На вопрос Kaip sekasi? (как дела?) отвечают наречием Gerai (хорошо), потому что оно относится к глаголу sektis (идти, удаваться, о делах).",
+					"Средний род сам по себе очень часто служит восклицанием: Gražu! (красиво!), Puiku! (отлично!), Įdomu! (интересно!), Nuobodu (скучно). Вместе с tai (это) он оценивает сказанное: Tai labai įdomu (это очень интересно). У сравнительной степени тоже есть средний род, который совпадает по виду со сравнительной степенью наречия: Šiandien šilčiau nei vakar (сегодня теплее, чем вчера)."
+				],
+				"examples": [
+					{
+						"id": "a2-neuter-1",
+						"text": "Šiandien lauke labai šalta.",
+						"translation": "Сегодня на улице очень холодно.",
+						"focus": "šalta",
+						"distractors": [
+							"šaltą",
+							"šaltai",
+							"šaltų"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-neuter-2",
+						"text": "Man čia labai gera.",
+						"translation": "Мне здесь очень хорошо.",
+						"focus": "gera",
+						"distractors": [
+							"gero",
+							"gerą",
+							"geram"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-neuter-3",
+						"text": "Kaip čia gražu!",
+						"translation": "Как здесь красиво!",
+						"focus": "gražu",
+						"distractors": [
+							"gražią",
+							"gražaus",
+							"gražiam"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-neuter-4",
+						"text": "Išmokti lietuvių kalbą nėra lengva.",
+						"translation": "Выучить литовский язык нелегко.",
+						"focus": "lengva",
+						"distractors": [
+							"lengvas",
+							"lengvai",
+							"lengvi"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-neuter-5",
+						"text": "Malonu susipažinti.",
+						"translation": "Приятно познакомиться.",
+						"focus": "Malonu",
+						"distractors": [
+							"Malonus",
+							"Maloniai",
+							"Maloni"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-neuter-6",
+						"text": "Vakar buvo labai karšta.",
+						"translation": "Вчера было очень жарко.",
+						"focus": "karšta",
+						"distractors": [
+							"karštą",
+							"karštai",
+							"karštų"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-neuter-7",
+						"text": "Ji labai gražiai dainuoja.",
+						"translation": "Она очень красиво поёт.",
+						"focus": "gražiai",
+						"distractors": [
+							"gražu",
+							"graži",
+							"gražus"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-neuter-8",
+						"text": "Kai tu išvažiavai, man buvo liūdna.",
+						"translation": "Когда ты уехал, мне было грустно.",
+						"focus": "liūdna",
+						"distractors": [
+							"liūdnas",
+							"liūdnai",
+							"liūdni"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "Reflexive verbs with prefixes",
+			"lesson": {
+				"id": "a2-reflexive-prefix",
+				"level": "a2",
+				"title": "Возвратные глаголы с приставками",
+				"summary": "Если у возвратного глагола есть приставка, -si- переходит из конца в середину, между приставкой и корнем: keltis (вставать), но atsikelti, aš atsikeliu. Отрицание ne- стоит перед всем остальным: neatsikėliau, nesusitikome.",
+				"pattern": [
+					"keltis → atsikelti · rengtis → apsirengti · praustis → nusiprausti",
+					"aš keliuosi → aš atsikeliu · kelkis! → atsikelk!",
+					"nesikeliu → neatsikeliu · nesusitikome"
+				],
+				"words": [
+					"atsikelti",
+					"susitikti",
+					"nusiprausti",
+					"apsirengti",
+					"atsisėsti",
+					"susipažinti"
+				],
+				"body": [
+					"Из урока о глаголах на -si вы знаете, что у возвратных глаголов -si стоит в конце: praustis (умываться), prausiuosi (я умываюсь), keltis (вставать), keliuosi (я встаю). Русское «-ся» остаётся в конце и после приставки: умываться, умыться. В литовском иначе: когда такой глагол получает приставку, возвратная частица уходит из конца и встаёт между приставкой и корнем, всегда в виде -si-: keltis превращается в atsikelti (встать), praustis в nusiprausti (умыться), rengtis в apsirengti (одеться), с приставкой ap- (вокруг). Некоторые глаголы употребляются почти только в таком виде: susitikti (встретиться), susipažinti (познакомиться). У других, например у atsisėsti (сесть), есть и форма без приставки: sėstis.",
+					"Раз -si- стоит внутри, на конце остаются обычные окончания, без возвратного: aš atsikeliu (я встаю), tu atsikeli, jis atsikelia, mes atsikeliame; прошедшее время atsikėliau, atsikėlė; будущее atsikelsiu. Сравните формы без приставки keliuosi, keliesi, keliasi с возвратными окончаниями. То же самое в повелительном наклонении: kelkis! (вставай!), но atsikelk!, sėskitės (садитесь), но atsisėskite!, а «давайте встретимся» будет Susitikime!",
+					"Отрицание ne- стоит в самом начале и пишется слитно со всем остальным: neatsikeliu (я не встаю), neatsikėliau laiku (я не встал вовремя), nesusitikome (мы не встретились), nenusiprausiau (я не умылся). Итак, порядок всегда такой: ne, затем приставка, затем si, затем корень. Без приставки, как вы уже знаете, вперёд выходят и ne-, и si: nesikeliu (я не встаю).",
+					"Приставка вносит те значения, которые вы узнали в уроках о глагольных приставках и о завершённом действии. Su- вместе с -si- часто означает, что люди делают что-то вместе или по отношению друг к другу: susitikti (встретиться), susipažinti (познакомиться), susitarti (договориться). At- есть в нескольких глаголах перемены положения: atsikelti (встать), atsisėsti (сесть), atsigulti (лечь). Nu- и ap- обычно показывают достигнутый результат: nusiprausti, apsirengti. Многие возвратные глаголы с приставками относятся к самым полезным глаголам повседневной жизни, поэтому их стоит учить как целые слова."
+				],
+				"examples": [
+					{
+						"id": "a2-reflexive-prefix-1",
+						"text": "Aš kasdien atsikeliu septintą valandą.",
+						"translation": "Я каждый день встаю в семь часов.",
+						"focus": "atsikeliu",
+						"distractors": [
+							"atkeliuosi",
+							"atsikelia",
+							"atsikeliuosi"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-prefix-2",
+						"text": "Susitikime prie teatro šeštą.",
+						"translation": "Давай встретимся у театра в шесть.",
+						"focus": "Susitikime",
+						"distractors": [
+							"Sutikimės",
+							"Susitikimės"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-prefix-3",
+						"text": "Vakar mes nesusitikome, nes susirgau.",
+						"translation": "Вчера мы не встретились, потому что я заболел.",
+						"focus": "nesusitikome",
+						"distractors": [
+							"nesutikomės",
+							"susinetikome",
+							"ne susitikome"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-prefix-4",
+						"text": "Prieš pusryčius nusiprausiu ir apsirengiu.",
+						"translation": "Перед завтраком я умываюсь и одеваюсь.",
+						"focus": "nusiprausiu",
+						"distractors": [
+							"nuprausiuosi",
+							"nusiprausia",
+							"nusiprausiuosi"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-prefix-5",
+						"text": "Atsisėskite, prašau.",
+						"translation": "Садитесь, пожалуйста.",
+						"focus": "Atsisėskite",
+						"distractors": [
+							"Atsėskitės",
+							"Atsisėskitės",
+							"Sisėskite"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-prefix-6",
+						"text": "Aš keliuosi anksti.",
+						"translation": "Я встаю рано.",
+						"focus": "keliuosi",
+						"distractors": [
+							"sikeliu",
+							"keliu",
+							"keliasi"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-prefix-7",
+						"text": "Ar jūs jau susipažinote su mano broliu?",
+						"translation": "Вы уже познакомились с моим братом?",
+						"focus": "susipažinote",
+						"distractors": [
+							"supažinotės",
+							"susipažinti",
+							"susipažino"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-prefix-8",
+						"text": "Šiandien neatsikėliau laiku.",
+						"translation": "Сегодня я не встал вовремя.",
+						"focus": "neatsikėliau",
+						"distractors": [
+							"nesiatkėliau",
+							"atsinekėliau",
+							"neatkėliausi"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

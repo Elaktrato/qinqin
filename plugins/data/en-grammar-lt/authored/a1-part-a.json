@@ -1256,7 +1256,7 @@
 					"Neiginys / klausimas: There isn't, There aren't any; Is there...? Are there any...?"
 				],
 				"body": [
-					"Norint pasakyti, kad kas nors yra, egzistuoja ar kur nors stovi, guli, vartojama there is arba there are. There is eina prieš vienaskaitos daiktavardį arba prieš neskaičiuojamąjį daiktavardį, pavyzdžiui, milk (pienas) ar bread (duona): There's a bank near here (Netoliese yra bankas), There's some bread on the table (Ant stalo yra duonos). There are eina prieš daugiskaitą: There are two supermarkets in our street (Mūsų gatvėje yra dvi didelės maisto prekių parduotuvės). Kalbant there is sutraukiama į there's. Veiksmažodis derinamas su po jo einančiu daiktavardžiu.",
+					"Norint pasakyti, kad kas nors yra, egzistuoja ar kur nors stovi, guli, vartojama there is arba there are. There is eina prieš vienaskaitos daiktavardį arba prieš neskaičiuojamąjį daiktavardį, pavyzdžiui, milk (pienas) ar bread (duona): There's a bank near here (Netoliese yra bankas), There's some bread on the table (Ant stalo yra duonos). There are eina prieš daugiskaitą: There are two supermarkets in our street (Mūsų gatvėje yra du prekybos centrai). Kalbant there is sutraukiama į there's. Veiksmažodis derinamas su po jo einančiu daiktavardžiu.",
 					"Lietuviško yra negalima versti pažodžiui: Is a bank near here kaip teiginys yra klaida, nes trūksta there. It has šia reikšme anglų kalboje irgi nevartojama. Lietuviškas sakinys dažnai prasideda vieta, o angliškas – paprastai there is, vieta eina gale: Virtuvėje nėra kėdžių angliškai yra There aren't any chairs in the kitchen.",
 					"Neiginys yra there isn't (prieš vienaskaitą ir neskaičiuojamuosius daiktavardžius) ir there aren't (prieš daugiskaitą), abu reiškia nėra: There isn't a lift in this building (Šiame pastate nėra lifto). Klausimui žodžiai sukeičiami: Is there any milk? (Ar yra pieno?), Are there any good restaurants here? (Ar čia yra gerų restoranų?). Su there is teiginiuose dažnai vartojami a ir some (šiek tiek, keletas), o klausimuose ir neiginiuose – any (kiek nors, kokių nors): There's some milk, bet Is there any milk? ir There isn't any milk.",
 					"There is pristato ką nors nauja. Toliau kalbant apie tą patį daiktą vartojama it arba they: There's a new café in town. It's very small. (Mieste yra nauja kavinė. Ji labai maža.) Šių dviejų dalykų nepainiokite: pirmame sakinyje there's praneša, kad kavinė yra, o antrame kalbama apie konkrečią kavinę, todėl it. Lietuviškai apie kavinę sakome ji, bet angliškai čia tinka ne she, o it."
@@ -1282,7 +1282,7 @@
 					{
 						"id": "a1-there-is-2",
 						"text": "There are two supermarkets in our street.",
-						"translation": "Mūsų gatvėje yra dvi didelės maisto prekių parduotuvės.",
+						"translation": "Mūsų gatvėje yra du prekybos centrai.",
 						"focus": "There are",
 						"distractors": [
 							"There is",
