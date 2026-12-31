@@ -14,7 +14,7 @@
 				"pattern": [
 					"je (j'), tu, il / elle / on, nous, vous, ils / elles",
 					"한 사람: tu(편한 사이) 또는 vous(격식); 여러 사람: vous",
-					"Je suis anglais.(대명사는 생략하지 않음)"
+					"Je suis anglais.(평서문에서는 대명사를 생략하지 않음)"
 				],
 				"body": [
 					"주어 대명사는 je(나), tu(너), il(그), elle(그녀), on(사람들, 우리), nous(우리), vous(너희, 여러분, 또는 격식을 갖춰 부르는 상대 한 사람), ils과 elles(그들)이에요. je는 모음이나 무음 h 앞에서 j'가 돼요: j'aime(나는 좋아한다), j'habite(나는 산다). 한국어에서는 문맥으로 알 수 있으면 주어를 자주 생략하지만, 프랑스어 평서문에서는 주어 대명사를 빼지 않아요. 소리가 같은 동사 형태가 많기 때문이에요. je parle, tu parles, il parle, ils parlent의 동사는 모두 /paʁl/로 소리 나서, 누가 말하는지는 대명사만 알려 줘요. il과 elle은 명사의 성에 따라 사물도 가리켜요: le livre(책) → il est sur la table(그것은 탁자 위에 있다); la voiture(자동차) → elle est rouge(그것은 빨갛다). 사물만 가리키는 인칭 대명사가 따로 있지는 않아요.",
@@ -512,7 +512,7 @@
 				"body": [
 					"정관사는 단수형이 세 개, 복수형이 하나예요. le는 남성 명사와(le livre 책), la는 여성 명사와(la table 탁자) 쓰고, 둘 다 모음이나 무음 h 앞에서 l'가 돼요: l'ami(남자인 친구), l'amie(여자인 친구), l'école(학교), l'hôtel(호텔), l'heure(시간). les는 이 모두의 복수예요: les livres, les tables, les écoles. h로 시작하는 단어 가운데 몇몇은 모음 생략(élision)과 연음(liaison)을 막아요. 이것을 유음 h라고 해요: le héros(영웅), le haricot(강낭콩), la honte(부끄러움), les héros /le eʁo/. 사전에 표시되어 있고, 이 단계에서는 많이 나오지 않아요.",
 					"명사의 복수 -s는 소리가 나지 않아서, 단수인지 복수인지 관사로만 들릴 때가 많아요: le livre /lə livʁ/, les livres /le livʁ/. le는 짧고 가벼운 /ə/로, les는 또렷한 /e/로 발음하세요. 모음 앞에서 les는 연음해요: les‿enfants /lez‿ɑ̃fɑ̃/(아이들). 전치사 à, de 뒤에서 le와 les는 하나로 합쳐져 au, aux, du, des가 돼요(축약 레슨을 보세요).",
-					"한국어에는 관사가 없어서 le, la, les를 빠뜨리기 쉬워요. 영어에서 관사를 쓰지 않는 자리에도 프랑스어는 정관사를 쓰니, 영어 습관대로 빼지 마세요. 일반적인 사물: Le sucre est mauvais pour la santé.(설탕은 건강에 나빠요.) Les Français aiment le pain.(프랑스 사람들은 빵을 좋아해요.) 좋아하거나 싫어한다는 동사 뒤: J'aime le café(저는 커피를 좋아해요), je déteste les épinards(저는 시금치를 아주 싫어해요). j'aime café라고는 하지 않아요. 언어와 나라: Le français est beau.(프랑스어는 아름다워요.) La Suisse est petite.(스위스는 작아요.) 신체 부위: Il a les yeux bleus(그는 눈이 파래요). 직함 앞: le docteur Martin(마르탱 박사). 요일 앞에서는 ‘~마다’라는 뜻이에요: le lundi(월요일마다).",
+					"한국어에는 관사가 없어서 le, la, les를 빠뜨리기 쉬워요. 영어에서 관사를 쓰지 않는 자리에도 프랑스어는 정관사를 쓰니, 영어 습관대로 빼지 마세요. 일반적인 사물: Le sucre est mauvais pour la santé.(설탕은 건강에 나빠요.) Les Français aiment le pain.(프랑스 사람들은 빵을 좋아해요.) 좋아하거나 싫어한다는 동사 뒤: J'aime le café(저는 커피를 좋아해요), je déteste les épinards(저는 시금치를 아주 싫어해요). j'aime café라고는 하지 않아요. 언어와 나라: Le français est beau.(프랑스어는 아름다워요.) La Suisse est petite.(스위스는 작아요.) 신체 부위: Il a les yeux bleus(그는 눈이 파래요). 직함 앞: le docteur Martin(마르탱 박사). 요일 앞에서는 보통 ‘~마다’라는 뜻이에요: le lundi(월요일마다).",
 					"parler(말하다) 뒤에 언어가 오면 보통 관사를 빼요: je parle français(저는 프랑스어를 해요). 일반적인 것을 말하는 le와 ‘얼마간’을 뜻하는 부분관사 du를 헷갈리지 마세요. j'aime le pain(저는 빵을 좋아해요)은 빵이라는 것 전체를 말하고, j'achète du pain(저는 빵을 사요)은 빵을 얼마간 산다는 뜻이에요."
 				],
 				"examples": [
@@ -1937,7 +1937,7 @@
 				"id": "a1-question-words",
 				"level": "a1",
 				"title": "의문사: qui, que / quoi, où, quand, comment, combien, pourquoi",
-				"summary": "의문사는 의문문 맨 앞에서 est-ce que나 도치와 함께 쓰거나(Où est-ce que tu habites ? Où habites-tu ? 너는 어디 살아?), 말할 때는 끝에 자주 와요(Tu habites où ?). ‘무엇을’은 앞에서는 qu'est-ce que, 끝에서는 quoi예요: Tu fais quoi ?(너 뭐 해?) pourquoi에는 parce que로 대답해요.",
+				"summary": "의문사는 의문문 맨 앞에서 est-ce que나 도치와 함께 쓰거나(Où est-ce que tu habites ? Où habites-tu ? 너는 어디 살아?), 말할 때는 끝에 자주 와요(Tu habites où ?). ‘무엇을’은 앞에서는 보통 qu'est-ce que, 끝에서는 quoi예요: Tu fais quoi ?(너 뭐 해?) pourquoi에는 parce que로 대답해요.",
 				"pattern": [
 					"qui(누구), que / quoi(무엇), où(어디), quand(언제), comment(어떻게), combien(얼마나), pourquoi(왜)",
 					"Où est-ce que tu habites ? / Où habites-tu ? / Tu habites où ?",
@@ -1946,7 +1946,7 @@
 				"body": [
 					"의문사는 qui(누구), que와 quoi(무엇), où(어디), quand(언제), comment(어떻게), combien(얼마나, 몇), pourquoi(왜)예요. combien은 명사 앞에서 de를 붙여요: Combien de frères avez-vous?(남자 형제가 몇 명이세요?) Combien ça coûte?(얼마예요?) pourquoi에는 parce que(왜냐하면)로 대답해요: Pourquoi tu ris? Parce que c'est drôle.(왜 웃어? 웃기니까.) où의 u에는 악상 그라브(accent grave)가 있어요. 부호가 없는 ou는 ‘또는’이라는 뜻이에요. Comment?만 따로 쓰면 다시 말해 달라는 뜻이고, Pardon?이 더 공손해요.",
 					"의문사도 예/아니요 의문문처럼 세 가지 방법으로 써요. 중립적인 방법은 의문사 + est-ce que + 보통 어순이에요: Où est-ce que tu habites?(너는 어디 살아?) Quand est-ce que le train arrive?(기차는 언제 도착해요?) 격식체는 의문사 + 도치예요: Où habites-tu? Quand arrive le train? 일상 회화에서는 보통 어순에 의문사를 끝에 두거나(Tu habites où? Tu pars quand? 너 언제 떠나?), est-ce que 없이 앞에 둬요(Où tu habites?). 동사 뒤에 명사 주어만 올 때는 어느 말투에서나 명사와 동사의 자리를 바꾸는 것이 보통이에요: Où est la gare?(역이 어디예요?) Comment va ta mère?(어머니는 잘 지내셔?)",
-					"‘무엇’에는 여러 형태가 있어요. ‘무엇을’처럼 목적어일 때 문장 앞에서는 qu'est-ce que를 쓰고(Qu'est-ce que tu fais? 너 뭐 해?), 도치할 때는 que를 써요(Que fais-tu?). 의문문 끝과 전치사 뒤에서는 quoi가 돼요: Tu fais quoi? De quoi tu parles?(너 무슨 얘기 하는 거야?) Quoi?만 쓰면 퉁명스럽게 들려요. ‘누구’는 어디서나 qui예요: Qui est-ce?(누구예요?) Qui parle?(누가 말해요?) Tu cherches qui?(너 누구 찾아?) ‘어느, 무슨’ 뒤에 명사가 올 때는 quel을 써요: Quelle heure est-il?(몇 시예요?) A2의 quel 레슨을 보세요.",
+					"‘무엇’에는 여러 형태가 있어요. ‘무엇을’처럼 목적어일 때 문장 앞에서는 qu'est-ce que를 쓰고(Qu'est-ce que tu fais? 너 뭐 해?), 주어일 때는 qu'est-ce qui를 써요(Qu'est-ce qui se passe? 무슨 일이야?). 목적어를 도치 의문문으로 물을 때는 que를 써요(Que fais-tu?). 의문문 끝과 전치사 뒤에서는 quoi가 돼요: Tu fais quoi? De quoi tu parles?(너 무슨 얘기 하는 거야?) Quoi?만 쓰면 퉁명스럽게 들려요. ‘누구’는 어디서나 qui예요: Qui est-ce?(누구예요?) Qui parle?(누가 말해요?) Tu cherches qui?(너 누구 찾아?) ‘어느, 무슨’ 뒤에 명사가 올 때는 quel을 써요: Quelle heure est-il?(몇 시예요?) A2의 quel 레슨을 보세요.",
 					"영어를 먼저 배웠다면 do에 해당하는 말을 넣고 싶을 수 있는데, 프랑스어 의문문에는 그런 조동사를 쓰지 않아요: Où est-ce que tu travailles?(너는 어디서 일해?)"
 				],
 				"examples": [

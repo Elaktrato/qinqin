@@ -175,7 +175,7 @@
 					"pronunciation"
 				],
 				"title": "강세의 위치: parole piane, sdrucciole, tronche",
-				"summary": "이탈리아어 단어는 대부분 끝에서 두 번째 음절에 강세가 있어요(parlo). 끝에서 세 번째에 있는 단어도 많고(tavolo, parlano), 마지막 음절에 있는 두 음절 이상의 단어에는 강세 부호를 적어요(città). 단어 중간에는 부호를 쓰지 않으니 강세를 단어와 함께 외우세요.",
+				"summary": "이탈리아어 단어는 대부분 끝에서 두 번째 음절에 강세가 있어요(parlo). 끝에서 세 번째에 있는 단어도 많고(tavolo, parlano), 마지막 음절에 있고 모음으로 끝나는 두 음절 이상의 단어에는 강세 부호를 적어요(città). 단어 중간에는 부호를 쓰지 않으니 강세를 단어와 함께 외우세요.",
 				"pattern": [
 					"piana, 끝에서 두 번째 음절에 강세(대부분의 단어): parlo, amico, ragazza",
 					"sdrucciola, 끝에서 세 번째: tavolo, telefono, macchina; parla → parlano, abita → abitano",
@@ -183,7 +183,7 @@
 				],
 				"body": [
 					"이탈리아어에는 모든 단어에 통하는 강세 규칙은 없지만 뚜렷한 경향이 있어요. 단어 대부분은 끝에서 두 번째 음절에 강세가 있는 parole piane예요: parlo(나는 말한다) /ˈparlo/, amico(친구) /aˈmiko/, ragazza(여자아이) /raˈɡatt͡sa/. 자주 쓰는 단어 중에는 끝에서 세 번째 음절에 강세가 있는 parole sdrucciole도 많아요: tavolo(탁자) /ˈtavolo/, telefono(전화) /teˈlɛfono/, macchina(자동차) /ˈmakkina/, piccolo(작은) /ˈpikkolo/. parole tronche는 마지막 음절에 강세가 있어요. 두 음절 이상이고 모음으로 끝나는 tronca에는 언제나 강세 부호를 적어요: città(도시) /t͡ʃitˈta/, perché(왜), caffè(커피), lunedì(월요일) /luneˈdi/. 동사 현재형에서 loro(그들) 형태는 단수형의 강세 자리를 그대로 지켜요. 그래서 강세가 끝에서 한 음절 더 멀어져요: parla(그는/그녀는 말한다) /ˈparla/와 parlano(그들은 말한다) /ˈparlano/, abita(그는/그녀는 산다)와 abitano(그들은 산다) /ˈabitano/. telefona(그는/그녀는 전화한다)의 loro 형태 telefonano /teˈlɛfonano/는 강세가 끝에서 네 번째 음절에 있어요.",
-					"스페인어와 달리 이탈리아어는 단어 중간에 강세 부호를 쓰지 않아요. tavolo, telefono, macchina를 부호 없이 쓰고, 강세 자리는 이탈리아 사람들처럼 단어와 함께 익혀요. 사전에는 강세가 표시되어 있어요. 문맥만으로 두 단어가 구별되지 않을 때는 글쓴이가 부호를 붙이기도 해요: àncora(닻) /ˈankora/와 ancora(다시, 아직) /anˈkora/, prìncipi(왕자들)와 princìpi(원칙들). 하지만 일상적인 글에서는 이런 단어도 부호 없이 써요. 반면 강세 있는 끝 모음의 부호는 철자의 일부라서 뺄 수 없어요. citta는 틀린 철자이고, città가 맞는 단어예요.",
+					"스페인어와 달리 이탈리아어는 단어 중간에 강세 부호를 쓰지 않아요. tavolo, telefono, macchina를 부호 없이 쓰고, 강세 자리는 이탈리아 사람들처럼 단어와 함께 익혀요. 사전에는 강세가 표시되어 있어요. 문맥만으로 두 단어가 구별되지 않을 때는 글쓴이가 부호를 붙이기도 해요: àncora(닻) /ˈankora/와 ancora(다시, 아직) /anˈkora/, prìncipi(왕자들)와 princìpi(원칙들). 하지만 일상적인 글에서는 이런 단어도 부호 없이 써요. 반면 parola tronca의 끝 모음에 붙는 부호는 철자의 일부라서 뺄 수 없어요. citta는 틀린 철자이고, città가 맞는 단어예요.",
 					"한국어 표준어에는 단어의 뜻을 가르는 강세가 없어서, 한국어 화자는 모든 음절을 비슷한 세기로 읽기 쉬워요. 영어를 먼저 배운 사람은 강세를 영어의 자리로 옮기기도 해요. telefono의 강세는 영어 telephone과 달라서 te-LE-fo-no예요. Milano(밀라노)는 MI-lan-o가 아니라 mi-LA-no이고, Napoli(나폴리)는 NA-po-li예요. 가장 흔한 실수는 동사의 loro 형태에서 나와요. parlano, abitano, lavorano(그들은 일한다)의 강세는 parlo, abito, lavoro와 같은 자리에 있어요. parLAno나 abiTAno라고 하면 안 돼요. 강세에 따라 단어가 달라지기도 해요: papa(교황) /ˈpapa/와 papà(아빠) /paˈpa/, parlo(나는 말한다)와 parlò(그는/그녀는 말했다, 주로 글에서 쓰는 과거 시제), ancora와 àncora. 강세 없는 모음도 제소리를 온전히 지키니까, 강세는 다른 모음을 삼켜서 만드는 것이 아니라 강세 있는 모음을 더 길고 크고 높게 내서 만들어요."
 				],
 				"examples": [
@@ -506,7 +506,7 @@
 				],
 				"body": [
 					"gli는 한 소리 /ʎ/를 나타내요. 혀를 센입천장에 넓게 붙이고 공기를 혀 양옆으로 내보내는 소리예요. ‘빨리’에서 ‘ㅣ’ 앞에 이어지는 ㄹㄹ 소리와 비슷해요. 관사이자 대명사인 gli /ʎi/, figlio(아들) /ˈfiʎʎo/, famiglia(가족) /faˈmiʎʎa/, aglio(마늘) /ˈaʎʎo/에서 들을 수 있어요. 다른 모음 앞에서 i는 철자일 뿐이라서 figlio는 fi-glio 두 음절이에요. i가 없으면 gl은 보통의 g와 l이에요: gloria(영광) /ˈɡlɔrja/, inglese(영어, 영국의) /iŋˈɡlese/. glicine(등나무) 같은 몇몇 학술적인 단어에서는 i 앞에서도 /ɡl/로 소리 나요.",
-					"gn은 /ɲ/이고, 스페인어의 ñ이나 프랑스어 champagne의 gn과 같은 소리예요. ‘어머니’의 ‘니’나 ‘뉴스’의 ‘뉴’를 말할 때처럼 혀 가운데를 입천장에 대고 한 번에 내요: bagno(욕실, 화장실) /ˈbaɲɲo/, signora(부인) /siɲˈɲora/, montagna(산) /monˈtaɲɲa/, gnocchi(뇨키) /ˈɲɔkki/. 영어 signal처럼 g와 n을 차례로 발음하지 마세요. e나 i 앞의 sc는 /ʃ/예요. ‘시’나 ‘셰’의 ‘ㅅ’과 비슷하지만 혀를 조금 더 뒤에 두고 입술을 살짝 내밀어요: pesce(생선) /ˈpeʃʃe/, scena(장면) /ˈʃɛna/, uscire(나가다) /uʃˈʃire/. a, o, u 앞에서는 소리 나지 않는 i를 넣어 적어요: sciarpa(목도리) /ˈʃarpa/, lasciare(두다, 떠나다) /laʃˈʃare/. 그 밖의 sc는 s 뒤에 k가 이어지는 소리예요: scuola(학교) /ˈskwɔla/, scala(계단). e와 i 앞에서는 h를 넣어 적어요: schiena(등, 허리) /ˈskjɛna/, scherzo(농담) /ˈskert͡so/.",
+					"gn은 /ɲ/이고, 스페인어의 ñ이나 프랑스어 champagne의 gn과 같은 소리예요. ‘어머니’의 ‘니’나 ‘뉴스’의 ‘뉴’를 말할 때처럼 혀 가운데를 입천장에 대고 한 번에 내요: bagno(욕실, 화장실) /ˈbaɲɲo/, signora(부인) /siɲˈɲora/, montagna(산) /monˈtaɲɲa/, gnocchi(뇨키) /ˈɲɔkki/. 영어 signal처럼 g와 n을 차례로 발음하지 마세요. e나 i 앞의 sc는 /ʃ/예요. ‘시’나 ‘셰’의 ‘ㅅ’과 비슷하지만 혀를 조금 더 뒤에 두고 입술을 살짝 내밀어요: pesce(생선) /ˈpeʃʃe/, scena(장면) /ˈʃɛna/, uscire(나가다) /uʃˈʃire/. a, o, u 앞에서는 소리 나지 않는 i를 넣어 적어요: sciarpa(목도리) /ˈʃarpa/, lasciare(두다, 떠나다) /laʃˈʃare/. 다만 sci에서 온 sciare(스키를 타다)에서는 i가 들려요. 그 밖의 sc는 s 뒤에 k가 이어지는 소리예요: scuola(학교) /ˈskwɔla/, scala(계단). e와 i 앞에서는 h를 넣어 적어요: schiena(등, 허리) /ˈskjɛna/, scherzo(농담) /ˈskert͡so/.",
 					"이탈리아어의 sch는 /ʃ/가 아니에요. schiena는 /sk/로 시작해요. 메뉴에서 자주 보는 bruschetta(브루스케타)도 /bruˈsketta/이고, /ʃ/가 아니라 /sk/로 발음해요. 이때 s와 k 사이에 ‘ㅡ’를 넣지 마세요. gli와 gn도 한 소리로 내야 해요. famiglia를 fa-mig-lia로 끊으면 안 되고, lasagne(라자냐)는 /ɲe/로 끝나요.",
 					"모음 사이에서 이 세 소리는 언제나 길어요. 글자 묶음은 하나뿐이지만 다른 홑자음보다 잠깐 더 끌어요. 발음 표기에서는 겹쳐서 적어요: /ˈfiʎʎo/, /ˈbaɲɲo/, /ˈpeʃʃe/. 북부 일부에서는 짧게 말하는데, 이것은 지역 발음이에요."
 				],
@@ -1153,7 +1153,7 @@
 				"body": [
 					"글자 h는 이탈리아어에서 발음하지 않아요. h가 하는 일은 세 가지예요. 첫째, ch와 gh에서 c와 g를 단단하게 유지해요(chi(누구), ghiaccio(얼음)). 둘째, avere(가지다)의 네 형태를 글에서 다른 단어와 구별해 줘요. ho(나는 가지고 있다) /ɔ/, hai(너는 가지고 있다) /ai/, ha(그는/그녀는 가지고 있다) /a/, hanno(그들은 가지고 있다) /ˈanno/는 o(또는), ai(~에, 전치사 a와 관사 i가 합쳐진 말), a(~에), anno(해, 년)처럼 들려요. h가 더하는 소리는 없어요(표준 발음에서 ho의 o는 열린 소리, o(또는)의 o는 닫힌 소리예요). 셋째, 감탄사(ah, oh, eh, ahi)와 hotel(호텔) /oˈtɛl/, hobby(취미) 같은 외래어에 나오는데, 외래어에서도 이탈리아 사람들은 대부분 h를 발음하지 않아요. 한국어 화자는 ‘호텔’의 ‘ㅎ’에 익숙하고 영어에서도 h를 발음하기 때문에 h를 소리 내기 쉬워요. hanno나 ho에서 h를 발음하면 바로 외국인의 말투로 들려요. ho는 열린 o 하나일 뿐이에요.",
 					"글에서 ha와 a를 헷갈리는 것은 이탈리아 초등학생도 자주 빠지는 함정이에요. ha는 동사이고(Lei ha un cane, 그녀에게는 개가 한 마리 있어요), a는 전치사예요(Vado a Roma, 저는 로마에 가요). 그 자리에 aveva(가지고 있었다)를 넣을 수 있으면 ha, 넣을 수 없으면 a를 쓰세요. hanno(그들은 가지고 있다)와 anno(해, 년), ho(나는 가지고 있다)와 o(또는)도 같은 방법으로 구별해요.",
-					"이탈리아어 단어에서 q 뒤에는 언제나 u가 오고, qu는 영어 quick에서처럼 /kw/예요: quando(언제) /ˈkwando/, quattro(넷) /ˈkwattro/, questo(이것), qui(여기) /kwi/. 입술을 둥글게 했다가 바로 다음 모음으로 넘어가세요. quando의 ua는 ‘ㅘ’와 비슷해요. quello(저것)의 u를 v로 발음하면 안 돼요. 스페인어나 프랑스어를 배운 사람은 qu를 /k/로만 읽는 일이 많은데(que, qui), 이탈리아어에서는 u가 들려야 해요. qui는 /ki/가 아니라 /kwi/예요. 자주 쓰는 단어 몇 개는 같은 /kw/를 cu로 적고, 대개 cuo의 형태예요: cuore(심장) /ˈkwɔre/, cuoco(요리사), scuola(학교), cuocere(익히다). quore와 squola는 전형적인 철자 실수예요. 긴 /kkw/는 cqu로 적어요: acqua(물) /ˈakkwa/, acquistare(구입하다), nacque(그는/그녀는 태어났다). qq로 적는 일상 단어는 soqquadro(난장판)뿐이에요. acqua를 라틴어 철자인 aqua로 쓰지 않도록 조심하세요.",
+					"이탈리아어 단어에서 q 뒤에는 거의 언제나 u가 오고, qu는 영어 quick에서처럼 /kw/예요: quando(언제) /ˈkwando/, quattro(넷) /ˈkwattro/, questo(이것), qui(여기) /kwi/. 입술을 둥글게 했다가 바로 다음 모음으로 넘어가세요. quando의 ua는 ‘ㅘ’와 비슷해요. quello(저것)의 u를 v로 발음하면 안 돼요. 스페인어나 프랑스어를 배운 사람은 qu를 /k/로만 읽는 일이 많은데(que, qui), 이탈리아어에서는 u가 들려야 해요. qui는 /ki/가 아니라 /kwi/예요. 자주 쓰는 단어 몇 개는 같은 /kw/를 cu로 적고, 대개 cuo의 형태예요: cuore(심장) /ˈkwɔre/, cuoco(요리사), scuola(학교), cuocere(익히다). quore와 squola는 전형적인 철자 실수예요. 긴 /kkw/는 cqu로 적어요: acqua(물) /ˈakkwa/, acquistare(구입하다), nacque(그는/그녀는 태어났다). qq로 적는 일상 단어는 soqquadro(난장판)뿐이에요. acqua를 라틴어 철자인 aqua로 쓰지 않도록 조심하세요.",
 					"qual è(무엇이다, 어느 것이다)는 아포스트로피 없이 써요. qual은 모음 앞에서만 생기는 생략형이 아니라 자음 앞에도 쓰는 짧은 형태예요(qual buon vento, 무슨 좋은 바람이 불어서). qual'è는 이탈리아어 글에서 가장 자주 보이는 실수 가운데 하나예요."
 				],
 				"examples": [

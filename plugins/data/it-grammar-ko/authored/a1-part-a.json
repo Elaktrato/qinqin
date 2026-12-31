@@ -337,7 +337,7 @@
 				"body": [
 					"이탈리아어에는 남성과 여성, 두 가지 성이 있고, 사물이나 개념을 나타내는 것까지 모든 명사에 성이 있어요. 한국어 명사에는 이런 문법적인 성이 없어서 처음에는 낯설 거예요. 보통은 어미를 보면 알 수 있어요. -o로 끝나는 명사는 남성이고(il libro 책, il tavolo 탁자, il vino 와인), -a로 끝나는 명사는 여성이에요(la casa 집, la pizza 피자, la lingua 언어). -e로 끝나는 명사는 어느 쪽도 될 수 있어요. il pane(빵), il mare(바다), il fiore(꽃), il nome(이름)는 남성이지만, la notte(밤), la chiave(열쇠), la classe(반), la gente(사람들, 이탈리아어에서는 단수)는 여성이에요. 이런 명사는 관사와 함께 외우세요. 도움이 되는 어미도 있어요. -ione로 끝나는 명사는 거의 언제나 여성이고(la stazione 역, la lezione 수업, la televisione 텔레비전), -ore로 끝나는 명사는 남성이며(il colore 색, il dottore 의사, l'errore 실수), -tà와 -tù로 끝나는 명사는 여성이에요(la città 도시, l'università 대학교, la virtù 미덕).",
 					"아주 자주 쓰는 단어 중에 규칙을 벗어나는 것이 있어요. la mano(손)는 -o로 끝나지만 여성이에요. la foto(사진), la moto(오토바이), l'auto(자동차)는 la fotografia, la motocicletta, l'automobile를 줄인 말이라서 그대로 여성이고, la radio(라디오)도 여성이에요. 그리스어에서 온 -a 명사 가운데 많은 수는 남성이에요: il problema(문제), il programma(프로그램), il sistema(체계), il tema(주제), il clima(기후). il cinema(영화관)는 il cinematografo를 줄인 말이고, il papà(아빠)는 당연히 남성이에요. 다른 언어에서 들어온 단어는 대부분 남성이에요: il bar(바), lo sport(스포츠), il computer(컴퓨터), il weekend(주말), il film(영화).",
-					"사람을 가리키는 명사는 어미가 성별을 따르는 일이 많아요: il ragazzo(남자아이), la ragazza(여자아이); l'amico(남자인 친구), l'amica(여자인 친구); il signore(신사), la signora(부인). 형태가 하나이고 관사만 바뀌는 명사도 있어요: il cantante, la cantante(가수); il turista, la turista(관광객, -ista로 끝나는 명사는 모두 이래요). 여성형이 따로 있는 명사도 있어요: lo studente, la studentessa(학생); il dottore, la dottoressa(의사). 뜻만 보고 성을 짐작하지 마세요. il sole(해), la luna(달), il tavolo(탁자)는 관사와 함께 외워야 해요. 형용사도 명사에 맞추기 때문에 성은 문장 전체에 드러나요: la mano fredda(차가운 손), il problema nuovo(새로운 문제)."
+					"사람을 가리키는 명사는 어미가 성별을 따르는 일이 많아요: il ragazzo(남자아이), la ragazza(여자아이); l'amico(남자인 친구), l'amica(여자인 친구); il signore(신사), la signora(부인). 형태가 하나이고 관사만 바뀌는 명사도 있어요: il cantante, la cantante(가수); il turista, la turista(관광객, -ista로 끝나는 명사는 모두 이래요). 여성형이 따로 있는 명사도 있어요: lo studente, la studentessa(학생); il dottore, la dottoressa(의사). 사물을 가리키는 명사는 뜻만 보고 성을 짐작하지 마세요. il sole(해), la luna(달), il tavolo(탁자)는 관사와 함께 외워야 해요. 형용사도 명사에 맞추기 때문에 성은 문장 전체에 드러나요: la mano fredda(차가운 손), il problema nuovo(새로운 문제)."
 				],
 				"examples": [
 					{
@@ -1421,7 +1421,7 @@
 				"id": "a1-present-ere-ire",
 				"level": "a1",
 				"title": "현재형: -ere, -ire 동사(prendo, prendi, prende; dormo, dormi, dorme)",
-				"summary": "-ere와 -ire 동사는 -o, -i, -e, -iamo를 붙이고, 그다음 -ete나 -ite, 그리고 -ono를 붙여요: prendo, prendete, prendono; dormo, dormite, dormono. 두 무리는 voi 형태만 달라요. 어간은 소리가 바뀌어도 철자가 그대로예요: leggo, leggi.",
+				"summary": "-ere와 -ire 동사는 -o, -i, -e, -iamo를 붙이고, 그다음 -ete나 -ite, 그리고 -ono를 붙여요: prendo, prendete, prendono; dormo, dormite, dormono. 두 무리는 voi 형태만 달라요. 규칙 동사의 어간은 소리가 바뀌어도 철자가 그대로예요: leggo, leggi.",
 				"pattern": [
 					"prendere: prendo, prendi, prende, prendiamo, prendete, prendono",
 					"dormire: dormo, dormi, dorme, dormiamo, dormite, dormono",
@@ -1908,7 +1908,7 @@
 				],
 				"body": [
 					"non은 동사 바로 앞에 와요: Non parlo tedesco(저는 독일어를 못해요), Marco non lavora oggi(마르코는 오늘 일하지 않아요). 목적어 대명사는 non과 동사 사이에 들어가요: Non lo so(모르겠어요), Non mi piace(마음에 안 들어요). no는 질문에 대답하는 말이고(No, grazie 아니요, 괜찮아요) 동사 앞에는 오지 않아요. 그래서 No parlo는 틀린 말이에요. 영어의 No나 스페인어의 no를 떠올리면 하기 쉬운 실수예요. 이탈리아어에는 부정문에 쓰는 영어의 do 같은 말이 없어요. ‘이해가 안 돼요’는 Non capisco예요.",
-					"부정어 mai(한 번도, 절대), niente나 nulla(아무것도), nessuno(아무도), più(더 이상)를 쓸 때는 동사 앞에 non을 두고 부정어를 동사 뒤에 둬요: Non mangio mai carne(저는 고기를 절대 안 먹어요), Non c'è niente nel frigo(냉장고에 아무것도 없어요), Non conosco nessuno(저는 아무도 몰라요), Paolo non lavora più qui(파올로는 이제 여기에서 일하지 않아요). 영어에서 부정어를 두 번 쓰면 틀린다고 배웠더라도, 이탈리아어에서 부정어가 동사 뒤에 올 때는 non... mai, non... niente만 맞고 Mangio mai carne는 틀려요. 한국어의 ‘아무도 안 봐요’를 떠올려 보세요. ‘아무도’가 있어도 ‘안’을 넣지요. 영어의 I see nobody처럼 부정어를 하나만 쓰지 말고 non도 꼭 넣으세요: Non vedo nessuno(저는 아무도 안 보여요).",
+					"부정어 mai(한 번도, 절대), niente나 nulla(아무것도), nessuno(아무도), più(더 이상)를 쓸 때는 동사 앞에 non을 두고 부정어를 동사 뒤에 둬요: Non mangio mai carne(저는 고기를 절대 안 먹어요), Non c'è niente nel frigo(냉장고에 아무것도 없어요), Non conosco nessuno(저는 아무도 몰라요), Paolo non lavora più qui(파올로는 이제 여기에서 일하지 않아요). 영어에서 부정어를 두 번 쓰면 틀린다고 배웠더라도, 이탈리아어 평서문에서 부정어가 동사 뒤에 올 때는 non... mai, non... niente만 맞고 Mangio mai carne는 틀려요. 한국어의 ‘아무도 안 봐요’를 떠올려 보세요. ‘아무도’가 있어도 ‘안’을 넣지요. 영어의 I see nobody처럼 부정어를 하나만 쓰지 말고 non도 꼭 넣으세요: Non vedo nessuno(저는 아무도 안 보여요).",
 					"부정어가 동사 앞에 오면 non을 쓰지 않아요: Nessuno parla inglese qui(여기에서는 아무도 영어를 못해요), Niente è impossibile(불가능한 것은 없어요). 한국어 ‘아무도 영어를 못해요’에는 ‘못’이 있지만, 이때 이탈리아어에는 non을 넣지 않으니 조심하세요. 명사 앞에 쓰는 nessuno는 형용사이고, 복수형이 없으며, 부정관사 un처럼 바뀌어요: nessun problema(아무 문제도), nessuno studente(어떤 학생도), nessuna idea(아무 생각도). Non ho nessuna idea(전혀 모르겠어요)처럼 써요. mai, niente, nessuno는 대답으로 혼자 쓸 수도 있어요: Mai!(절대로!) Niente(아무것도). Nessuno(아무도)."
 				],
 				"examples": [
@@ -2051,7 +2051,7 @@
 				"id": "a1-numbers",
 				"level": "a1",
 				"title": "숫자: 0부터 100까지와 그 이상(ventuno, ventotto; cento, mille, duemila)",
-				"summary": "이탈리아어 숫자는 한국어처럼 십의 자리를 먼저, 일의 자리를 나중에 말해요: ventidue(22). venti, trenta 같은 십 단위는 uno와 otto 앞에서 마지막 모음이 떨어져요: ventuno, ventotto. cento에는 un을 붙이지 않고, mille는 복수에서 -mila가 되고(duemila), 긴 숫자도 한 단어로 붙여 써요.",
+				"summary": "이탈리아어 숫자는 한국어처럼 십의 자리를 먼저, 일의 자리를 나중에 말해요: ventidue(22). venti, trenta 같은 십 단위는 uno와 otto 앞에서 마지막 모음이 떨어져요: ventuno, ventotto. cento에는 un을 붙이지 않고, mille는 복수에서 -mila가 되고(duemila), 백만보다 작은 수는 길어도 한 단어로 붙여 써요.",
 				"pattern": [
 					"venti, ventuno, ventidue, ventitré... ventotto, ventinove, trenta",
 					"cento, duecento; mille, duemila; un milione, due milioni di",

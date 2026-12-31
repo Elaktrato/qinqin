@@ -180,12 +180,12 @@
 				"pattern": [
 					"uzajamno: nous nous voyons, ils s'écrivent, elles se sont rencontrées",
 					"pasivno značenje: Ça se dit. Ce plat se mange chaud. Ça ne se fait pas.",
-					"passé composé s être; slaganje samo ako je se izravni objekt"
+					"passé composé s être; bez slaganja ako je se neizravni objekt"
 				],
 				"body": [
 					"Već poznaješ povratne glagole kao što su se laver i se lever, gdje se radnja vraća na subjekt. Sa subjektom u množini isti oblik može opisivati radnju koju ljudi čine jedni drugima: Ils se téléphonent tous les soirs (čuju se telefonom), Nous nous voyons le samedi, Marc et Julie s'aiment. Ovdje se možeš osloniti na hrvatski, jer i mi kažemo „vide se“, „vole se“, „pomažu si“. Pazi samo na to da francuski mijenja zamjenicu prema osobi: nous nous voyons, vous vous aimez, a ne „nous se“, na što bi te moglo navesti hrvatsko „se“. Ako bi značenje moglo biti nejasno, francuski dodaje l'un l'autre ili mutuellement: Ils se regardent l'un l'autre. Mnogi glagoli kojima je objekt osoba, izravno ili s à, mogu se tako upotrijebiti: s'aider, se comprendre, se quitter, se rencontrer, se téléphoner.",
 					"Sa stvari kao subjektom povratni oblik često djeluje kao pasiv bez vršitelja radnje, za nešto što se općenito radi ili vrijedi: Ce mot ne se dit plus (više se ne govori), Ce vin se boit frais, Les billets se vendent en ligne, Ça ne se fait pas (to se ne radi). I to je isto kao hrvatski pasiv sa „se“ (karte se prodaju, to se ne radi), pa ti neće biti teško. Taj je oblik vrlo čest u uputama, pravilima i opisima navika i često je prirodniji od être + particip (Ce vin est bu frais zvuči čudno). Glagol se slaže sa stvari: les billets se vendent, a ne se vend.",
-					"U passé composéu svi povratni glagoli imaju pomoćni glagol être: Nous nous sommes rencontrés à Lyon, nikad nous nous avons rencontrés. Particip se slaže sa se samo kad je se izravni objekt. Se rencontrer, se voir, s'aimer imaju izravni objekt (rencontrer quelqu'un), dakle: elles se sont rencontrées, ils se sont vus. Ali écrire, parler, téléphoner, dire traže à + osoba, pa je se neizravan i slaganja nema: Elles se sont écrit, Ils se sont parlé, Nous nous sommes téléphoné. Hrvatska razlika između „se“ i „si“ (pisali su si, rekli su si) može ti pomoći, ali nije pouzdana: aider ima izravni objekt (aider quelqu'un), pa je ils se sont aidés sa slaganjem iako hrvatski kaže „pomagali su si“. Uvijek provjeri kako francuski glagol veže objekt."
+					"U passé composéu svi povratni glagoli imaju pomoćni glagol être: Nous nous sommes rencontrés à Lyon, nikad nous nous avons rencontrés. Kad je se objekt, particip se s njim slaže samo ako je to izravni objekt. Se rencontrer, se voir, s'aimer imaju izravni objekt (rencontrer quelqu'un), dakle: elles se sont rencontrées, ils se sont vus. Ali écrire, parler, téléphoner, dire traže à + osoba, pa je se neizravan i slaganja nema: Elles se sont écrit, Ils se sont parlé, Nous nous sommes téléphoné. U pasivnom značenju i kod glagola kao se souvenir, gdje zamjenica se nema vlastito značenje, particip se slaže sa subjektom: Les billets se sont bien vendus, Elle s'est souvenue de moi. Hrvatska razlika između „se“ i „si“ (pisali su si, rekli su si) može ti pomoći, ali nije pouzdana: aider ima izravni objekt (aider quelqu'un), pa je ils se sont aidés sa slaganjem iako hrvatski kaže „pomagali su si“. Uvijek provjeri kako francuski glagol veže objekt."
 				],
 				"examples": [
 					{
@@ -843,7 +843,7 @@
 				"id": "b1-time-clauses",
 				"level": "b1",
 				"title": "Vremenske rečenice: quand, dès que, avant que, après que",
-				"summary": "Quand, lorsque i dès que traže futur kad je radnja u budućnosti (Quand tu arriveras, appelle-moi). Avant que i jusqu'à ce que traže subjunktiv, après que indikativ. S jednim subjektom upotrijebi avant de i après + infinitiv.",
+				"summary": "Quand, lorsque i dès que traže futur kad je radnja u budućnosti (Quand tu arriveras, appelle-moi). Avant que i jusqu'à ce que traže subjunktiv, après que indikativ. S jednim subjektom upotrijebi avant de + infinitiv i après + prošli infinitiv.",
 				"pattern": [
 					"quand / lorsque / dès que / aussitôt que + futur za budućnost",
 					"avant que, jusqu'à ce que, en attendant que + subjonctif",
@@ -1013,12 +1013,12 @@
 				"pattern": [
 					"faire + infinitif: Je fais réparer ma voiture. Il fait lire les élèves.",
 					"se faire + infinitif: Elle s'est fait couper les cheveux.",
-					"zamjenice ispred faire: Je les fais entrer. Je leur ai fait visiter la ville."
+					"zamjenice obično ispred faire: Je les fais entrer. Je leur ai fait visiter la ville."
 				],
 				"body": [
 					"Hrvatski za to često kaže „dati + infinitiv“ (dati popraviti auto, dati sašiti haljinu), a francuski uvijek upotrebljava faire + infinitiv: Je fais réparer ma voiture. Nous allons faire construire une maison, Tu devrais faire vérifier tes freins. Ista struktura znači i „natjerati nekoga da nešto učini“: Ce film m'a fait pleurer (film me rasplakao), Le professeur fait lire les élèves. Faire i infinitiv ostaju zajedno kao cjelina, a imenica dolazi iza obaju: je fais réparer ma voiture, nikad je fais ma voiture réparer. Faire faire posve je ispravno: Je fais faire une robe (dajem sašiti haljinu).",
-					"Za nešto što se radi tebi samome upotrijebi se faire: Elle s'est fait couper les cheveux (ošišala se, tj. dala se ošišati), Je me suis fait voler mon portable (ukrali su mi mobitel). Zamjenice u službi objekta dolaze ispred faire, a ne ispred infinitiva: Je les fais entrer, Je l'ai fait réparer. Ako infinitiv već ima vlastiti objekt, osoba koja vrši radnju postaje neizravni objekt, s à ili zamjenicom kao lui ili leur: J'ai fait visiter la ville à mes parents → Je leur ai fait visiter la ville.",
-					"Particip fait iza kojega dolazi infinitiv nikad se ne slaže: elle s'est fait couper, les fleurs que j'ai fait pousser, je les ai fait entrer. To je česta pogreška u pisanju čak i kod izvornih govornika (s'est faite couper). Laisser + infinitiv gradi se na isti način i znači „pustiti, dopustiti“: Laisse-moi parler, Je les ai laissé partir (za razliku od fait, laissé se ovdje smije i slagati: laissés je tradicionalni pravopis, laissé onaj koji se preporučuje od 1990.). Ukratko: faire odgovara hrvatskom „dati“ ili „natjerati“ (Ce film m'a fait pleurer, Je fais réparer ma voiture), a laisser hrvatskom „pustiti“ (Laisse-moi parler: pusti me da govorim)."
+					"Za nešto što se radi tebi samome upotrijebi se faire: Elle s'est fait couper les cheveux (ošišala se, tj. dala se ošišati), Je me suis fait voler mon portable (ukrali su mi mobitel). Zamjenice u službi objekta dolaze ispred faire, a ne ispred infinitiva: Je les fais entrer, Je l'ai fait réparer. Samo u jesnoj zapovijedi stoje iza faire: Fais-les entrer ! Ako infinitiv već ima vlastiti objekt, osoba koja vrši radnju postaje neizravni objekt, s à ili zamjenicom kao lui ili leur: J'ai fait visiter la ville à mes parents → Je leur ai fait visiter la ville.",
+					"Particip fait iza kojega dolazi infinitiv nikad se ne slaže: elle s'est fait couper, les fleurs que j'ai fait pousser, je les ai fait entrer. To je česta pogreška u pisanju čak i kod izvornih govornika (s'est faite couper). Laisser + infinitiv gradi se uglavnom na isti način, samo što imenica može stajati i ispred infinitiva (laisser jouer les enfants ili laisser les enfants jouer), a znači „pustiti, dopustiti“: Laisse-moi parler, Je les ai laissé partir (za razliku od fait, laissé se ovdje smije i slagati: laissés je tradicionalni pravopis, laissé onaj koji se preporučuje od 1990.). Ukratko: faire odgovara hrvatskom „dati“ ili „natjerati“ (Ce film m'a fait pleurer, Je fais réparer ma voiture), a laisser hrvatskom „pustiti“ (Laisse-moi parler: pusti me da govorim)."
 				],
 				"examples": [
 					{
@@ -1174,14 +1174,14 @@
 				"id": "b1-mise-en-relief",
 				"level": "b1",
 				"title": "Isticanje: c'est moi qui..., moi, je...",
-				"summary": "Francuski riječ ne ističe glasom, nego građom rečenice: c'est... qui za subjekt (C'est moi qui ai payé), c'est... que za sve ostalo (C'est demain que je pars) ili premještanjem na početak ili kraj i ponavljanjem zamjenicom (Ce film, je l'ai vu).",
+				"summary": "Francuski riječ obično ne ističe glasom, nego građom rečenice: c'est... qui za subjekt (C'est moi qui ai payé), c'est... que za sve ostalo (C'est demain que je pars) ili premještanjem na početak ili kraj i ponavljanjem zamjenicom (Ce film, je l'ai vu).",
 				"pattern": [
 					"c'est + subjekt + qui + glagol koji se s njim slaže: C'est nous qui avons gagné.",
 					"c'est + drugi dio rečenice + que: C'est à Paris qu'ils se sont rencontrés.",
 					"dislokacija: Moi, je... · Ce film, je l'ai déjà vu. · Je l'ai vu, ce film."
 				],
 				"body": [
-					"U hrvatskom riječ ističeš naglaskom ili slobodnim redom riječi: „Ja sam platio“, „Platio sam ja“. Francuski naglasak pada na kraj skupine riječi, a red riječi je čvrst, pa to ne može, nego mijenja rečenicu. Rascijepljena rečenica c'est... qui izdvaja subjekt: C'est moi qui ai payé („ja sam taj koji je platio“). Glagol iza qui slaže se s izdvojenom osobom, a ne s c'est: c'est moi qui ai, c'est toi qui as, c'est nous qui avons, c'est vous qui êtes. Uz eux i elles njegovani francuski upotrebljava ce sont: Ce sont eux qui ont raison (c'est eux normalno je u govoru).",
+					"U hrvatskom riječ ističeš naglaskom ili slobodnim redom riječi: „Ja sam platio“, „Platio sam ja“. Francuski naglasak obično pada na kraj skupine riječi, a red riječi je čvrst, pa francuski umjesto toga obično mijenja rečenicu. Rascijepljena rečenica c'est... qui izdvaja subjekt: C'est moi qui ai payé („ja sam taj koji je platio“). Glagol iza qui slaže se s izdvojenom osobom, a ne s c'est: c'est moi qui ai, c'est toi qui as, c'est nous qui avons, c'est vous qui êtes. Uz eux i elles njegovani francuski upotrebljava ce sont: Ce sont eux qui ont raison (c'est eux normalno je u govoru).",
 					"Sve osim subjekta izdvaja se s c'est... que: objekt (C'est ce livre que je veux), vrijeme (C'est demain que je pars), mjesto (C'est à Paris qu'ils se sont rencontrés), uzrok (C'est pour toi que je le fais). Prijedlog ostaje u istaknutom dijelu. Où iza mjesta ili vremena (c'est demain où...) čuje se, ali nije standardno; piši que. Slično rade i ce qui i ce que na početku: Ce qui me plaît, c'est le calme.",
 					"Dislokacija je drugo veliko sredstvo, osobito u govoru: dio rečenice staviš na početak ili na kraj i ponoviš ga u rečenici zamjenicom. Moi, je préfère le thé. Lui, il ne dit jamais rien. Ce film, je l'ai déjà vu. Je l'ai déjà vu, ce film. Naglašene zamjenice su moi, toi, lui, elle, nous, vous, eux, elles; je, il i le ne mogu stajati same. Gdje bi hrvatski jednostavno rekao „Ja više volim čaj“ ili „Taj sam film već gledao“, francuski treba i istaknuti dio i zamjenicu (moi + je, ce film + l'). Dislokacija nije nemaran francuski: prirodna je u razgovoru i u neformalnom pisanju."
 				],
@@ -1674,7 +1674,7 @@
 				"body": [
 					"Aucun je jače „nijedan, nikakav“, obično u jednini i slaže se sa svojom imenicom: Je n'ai aucune idée, Il n'y a aucun problème. Kao personne i rien, treba ne ispred glagola i zamjenjuje pas. Dvostruka negacija ti je poznata iz hrvatskoga (nemam nikakvu ideju, nitko ne zna), ali pazi da ne zadržiš pas: nikad ne... pas aucun. Kao subjekt dolazi na početak, i opet s ne: Aucun élève n'a répondu (nijedan učenik nije odgovorio). Bez imenice može stajati sam kao zamjenica: Aucun de mes amis n'est venu. – Tu as des questions ? – Aucune. Množina aucuns ograničena je na nekoliko imenica koje postoje samo u množini (aucuns frais), pa ti gotovo nikad neće trebati.",
 					"Nul znači isto što i aucun, ali je formalan ili književan: nul ne sait (nitko ne zna), sans nul doute. U svakodnevnom govoru nul je pridjev sa značenjem „bezvrijedan, loš“: Ce film est nul, Je suis nul en maths. Nulle part znači „nigdje“ i također treba ne: Je ne l'ai vu nulle part. U govornom francuskom ne nestaje (J'ai aucune idée), ali u pisanju je obvezan, a izostavljanje u ispitnom tekstu računa se kao pogreška.",
-					"N'importe + upitna riječ znači „bilo koji, svejedno koji“: n'importe qui (bilo tko), n'importe quoi (bilo što), n'importe où (bilo gdje), n'importe quand (bilo kad), n'importe comment (bilo kako), n'importe lequel (bilo koji od njih). Često nose i procjenu: Il dit n'importe quoi (priča gluposti), Ne parle pas à n'importe qui (ne razgovaraj s bilo kim), C'est fait n'importe comment (napravljeno je bilo kako, aljkavo). Upotrebljavaju se bez ne; nisu niječne riječi."
+					"N'importe + upitna riječ znači „bilo koji, svejedno koji“: n'importe qui (bilo tko), n'importe quoi (bilo što), n'importe où (bilo gdje), n'importe quand (bilo kad), n'importe comment (bilo kako), n'importe lequel (bilo koji od njih). Često nose i procjenu: Il dit n'importe quoi (priča gluposti), Ne parle pas à n'importe qui (ne razgovaraj s bilo kim), C'est fait n'importe comment (napravljeno je bilo kako, aljkavo). Nisu niječne riječi i ne traže dodatno ne: rečenica Ne parle pas à n'importe qui niječna je zbog ne... pas."
 				],
 				"examples": [
 					{

@@ -79,9 +79,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - The second teacher review also went through the French and Italian grammar lessons, the travel and culture courses
   and the phrasebooks: about 25 exercises accepted only one word order where a second one is right, or had a second
   right answer, and a few rules were wrong (Italian *fare* + infinitive, French *supprimé* for trains).
-- The Spanish, Portuguese, French and Italian grammar lessons explained in English: about 140 rules that were too
-  absolute or left out a common exception made accurate (Spanish *dudar* and *como si*, Portuguese *cento*, French
-  agreement with *se*, Italian *anche se*). The versions explained in other languages are not changed yet.
+- The Spanish, Portuguese, French and Italian grammar lessons, in every language they are explained in: about 140 rules
+  that were too absolute or left out a common exception made accurate (Spanish *dudar* and *como si*, Portuguese *cento*,
+  French agreement with *se*, Italian *anche se*).
 - The Italian article lesson no longer gives "il mio zio" as an example (standard Italian says "mio zio").
 - Dictionaries: better first meanings for common English words in German and Croatian (an ambulance is a
   Krankenwagen, soccer is Fußball), good evening and good afternoon no longer marked American, Malay sama-sama means

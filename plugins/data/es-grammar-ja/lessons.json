@@ -36,7 +36,7 @@
         "スペイン語の母音は5つだけで、書かれた母音字はそれぞれそのうちの1つの音を表します。このアプリの発音表記はマドリードの発音を斜線の間にIPAで示し、記号 ˈ はアクセントのある音節の直前に置かれます。/a/ は日本語の「ア」とほぼ同じ開いた a です：casa（家）/ˈkasa/。/e/ は日本語の「エ」に近い音です：mesa（テーブル）/ˈmesa/。/i/ は日本語の「イ」に近い音です：piso（マンション）/ˈpiso/。/o/ は日本語の「オ」に近い音です：todo（全部）/ˈtoðo/（/ð/ は b、v、d の課で学ぶ柔らかい d です）。/u/ は日本語の「ウ」と違って唇を丸めます（ただし、突き出すほど強くは丸めません）：luna（月）/ˈluna/。日本語の「ウ」は唇をあまり丸めないので、そのまま使うと少しあいまいに聞こえます。これで母音の体系はすべてです。",
         "この5母音の体系は日本語とよく似ていて、日本語話者には大きな強みです。ただし注意点が3つあります。1つ目は長さです。スペイン語には長母音と短母音の区別がなく、アクセントのある母音も短く発音します。カタカナ語の癖で piso を「ピーソ」、mesa を「メーサ」のように伸ばさないようにしましょう。2つ目は母音の無声化です。日本語では「した」の「し」のように無声子音にはさまれた「イ」「ウ」や、「です」の文末の「す」の母音が聞こえなくなることがありますが、スペイン語ではどの母音もはっきり声に出します。3つ目は母音を弱めないことです。アクセントのない母音も完全な音を保ちます：chocolate は4つの母音がすべてはっきりした /t͡ʃokoˈlate/、Barcelona /baɾθeˈlona/ もアクセントのない a、e、a がアクセントのある o と同じくらいはっきりしています。noche（夜）/ˈnot͡ʃe/、nombre（名前）/ˈnombɾe/ の語末の e も完全な /e/ です。",
         "また、どの母音も途中で別の音に移りません。se や no は最後まで舌と唇を動かさずに発音します。この点は日本語の「セ」「ノ」と同じなので、安心して日本語の感覚を使って構いません。",
-        "どの学習者にも当てはまる規則が1つあります。書かれている母音はすべて、語末でも発音します。nube（雲）は nu-be の2音節、calle（通り）も2音節です。日本語話者の場合は逆の注意も必要です。書かれていない母音を足さないことです。カタカナでは Madrid が「マドリード」のように子音のあとに母音が付きますが、スペイン語の Madrid の最後に「ド」の母音はありません。長い単語でも、書かれた母音をすべて、速くはっきりと言えば自然に聞こえます。"
+        "どの学習者にも当てはまる規則が1つあります。書かれている母音はすべて、語末でも発音します。例外は、que、qui、gue、gui の発音しない u です。nube（雲）は nu-be の2音節、calle（通り）も2音節です。日本語話者の場合は逆の注意も必要です。書かれていない母音を足さないことです。カタカナでは Madrid が「マドリード」のように子音のあとに母音が付きますが、スペイン語の Madrid の最後に「ド」の母音はありません。長い単語でも、書かれた母音をすべて、速くはっきりと言えば自然に聞こえます。"
       ],
       "examples": [
         {
@@ -139,9 +139,9 @@
         "アクセント記号は規則に合わないアクセントを示す：café、árbol、música、canción"
       ],
       "body": [
-        "2音節以上のスペイン語の単語には、アクセントのある音節が1つあり、少し強く、少し長く発音されます。日本語の高低アクセントとは違い、スペイン語のアクセントは強さのアクセント（強勢）です。どの音節にアクセントがあるかは綴りでわかります。母音、n、s で終わる単語は後ろから2番目の音節にアクセントがあります：casa（家）/ˈkasa/、hablan（彼らは話す）/ˈaβlan/、libros（本、複数）/ˈliβɾos/。それ以外の子音で終わる単語は最後の音節にアクセントがあります：hotel /oˈtel/、Madrid /maˈðɾið/、hablar（話す）/aˈβlaɾ/。発音表記では、記号 ˈ がアクセントのある音節の直前に置かれます。なお、スペイン語で数えるのは拍ではなく音節です。「ン」や伸ばす音で拍を数える日本語とは数え方が違うので注意しましょう。",
+        "2音節以上のスペイン語の単語には、ほとんどの場合、アクセントのある音節が1つあり、少し強く、少し長く発音されます。日本語の高低アクセントとは違い、スペイン語のアクセントは強さのアクセント（強勢）です。どの音節にアクセントがあるかは綴りでわかります。母音、n、s で終わる単語は後ろから2番目の音節にアクセントがあります：casa（家）/ˈkasa/、hablan（彼らは話す）/ˈaβlan/、libros（本、複数）/ˈliβɾos/。それ以外の子音で終わる単語は最後の音節にアクセントがあります：hotel /oˈtel/、Madrid /maˈðɾið/、hablar（話す）/aˈβlaɾ/。発音表記では、記号 ˈ がアクセントのある音節の直前に置かれます。なお、スペイン語で数えるのは拍ではなく音節です。「ン」や伸ばす音で拍を数える日本語とは数え方が違うので注意しましょう。",
         "規則に合わない単語には、アクセントのある母音にアクセント記号（´、スペイン語では tilde）が付きます。café（コーヒー）/kaˈfe/ と canción（歌）/kanˈθjon/ は母音と n で終わるのに最後にアクセントがあり、árbol（木）/ˈaɾβol/ と lápiz（鉛筆）/ˈlapiθ/ はほかの子音で終わるのに後ろから2番目にアクセントがあります。後ろから3番目の音節にアクセントがある単語には必ずアクセント記号が付きます：música /ˈmusika/、teléfono /teˈlefono/、sábado（土曜日）/ˈsaβaðo/。規則は最後の文字を見るので、複数形でアクセント記号がなくなったり付いたりします：canción と canciones、joven（若い）と jóvenes。アクセント記号があれば、初めて見る単語でも正しく読めます。",
-        "アクセント記号は意味を変えることもあります。日本語の「箸」と「橋」が高低の違いで区別されるように、スペイン語では強勢の位置で単語が区別されます。el papa（ローマ教皇）/ˈpapa/ と papá（お父さん）/paˈpa/、hablo（私は話す）/ˈaβlo/ と habló（彼・彼女は話した）/aˈβlo/、esta（この）と está（〜にいる・〜である）は別の単語です。いくつかの短い単語では、同じ綴りの2つの単語をアクセント記号で区別します。記号のあるほうはアクセントを持つ単語で、記号のないほうはアクセントなしで次の単語に寄りかかって発音されます。tú（君）と tu（君の）、él（彼）と el（定冠詞）、sí（はい）と si（もし）、más（もっと）と mas（しかし、文語のみ）：tú tienes、tu coche、sí, quiero、si quieres。現在の正書法では solo（〜だけ）と este（これ）はアクセント記号なしで書きます。",
+        "アクセント記号は意味を変えることもあります。日本語の「箸」と「橋」が高低の違いで区別されるように、スペイン語では強勢の位置で単語が区別されます。el papa（ローマ教皇）/ˈpapa/ と papá（お父さん）/paˈpa/、hablo（私は話す）/ˈaβlo/ と habló（彼・彼女は話した）/aˈβlo/、esta（この）と está（〜にいる・〜である）は別の単語です。いくつかの短い単語では、同じ綴りの2つの単語をアクセント記号で区別します。記号のあるほうはアクセントを持つ単語で、記号のないほうはアクセントなしで次の単語に寄りかかって発音されます。tú（君）と tu（君の）、él（彼）と el（定冠詞）、sí（はい）と si（もし）、más（もっと）と mas（しかし、文語のみ）：tú tienes、tu coche、sí, quiero、si quieres。現在の正書法では solo（〜だけ）と este（これ）はふつうアクセント記号なしで書きます。",
         "日本語話者は、カタカナ語の発音につられてアクセントの位置を間違えたり、全体を平板に発音したりしがちです。hotel や Madrid は規則どおりですが、teléfono は英語の telephone の印象で te を強めてしまいがちで、música も平板に言うと mú のアクセントが消えてしまいます。話す前にアクセント記号を確認しましょう。アクセント記号は決して飾りではなく、書くときに省くと綴りの誤りになります。"
       ],
       "examples": [
@@ -370,7 +370,7 @@
       "summary": "スペインでは z と、e や i の前の c は、舌先を歯の間に軽くはさんで出す /θ/ の音で、s はいつも s です。そのため casa と caza、coser と cocer は別の単語です。/k/ の音の綴り方と、lápiz が lápices になる理由も学びます。",
       "pattern": [
         "z と、e・i の前の c → /θ/（舌先を歯の間にはさむ）：zapato、cine、cerveza、gracias",
-        "s → いつも /s/、濁らない：casa、mesa、rosa、つまり casa ≠ caza、coser ≠ cocer",
+        "s → /s/、母音の前では濁らない：casa、mesa、rosa、つまり casa ≠ caza、coser ≠ cocer",
         "/k/ → ca、que、qui、co、cu：casa、queso、aquí、cosa、cuna、z は e の前で c に：lápiz、lápices"
       ],
       "body": [
@@ -723,12 +723,12 @@
       "title": "r と rr：はじき音と震え音",
       "summary": "スペイン語には2つの r があります。pero や caro のような舌先で1回だけ軽くはじく音と、perro、carro、rosa のような舌先を震わせる巻き舌の音です。この違いで単語が変わるので、pero（しかし）と perro（犬）を同じに発音してはいけません。",
       "pattern": [
-        "母音の間、同じ音節の子音のあと、語末の r → はじき音 /ɾ/：pero、caro、tres、hablar",
+        "母音の間、同じ音節の子音のあと、音節末の r → はじき音 /ɾ/：pero、caro、tres、hablar",
         "rr と、語頭や n、l、s のあとの r → 震え音 /r/：perro、rosa、Enrique、alrededor",
         "pero ≠ perro、caro ≠ carro、coro ≠ corro：はじき音か震え音かで単語が変わる"
       ],
       "body": [
-        "はじき音は /ɾ/ と書き、舌先で上の歯のすぐ裏の歯茎を1回だけすばやく軽くはじく音です。日本語の「ラ」行の子音はふつうこのはじき音なので、日本語話者には大きな強みです：pero（しかし）は「ペロ」に近く聞こえます。ただし「ラ」行の発音には個人差があり、舌を歯茎に当てたままにして l のように言う人もいるので、舌先が一瞬だけ触れて離れることを確かめましょう。母音の間、同じ音節の子音のあと（tres、otro、libro）、語末の r ははじき音です：pero /ˈpeɾo/、caro（高い）/ˈkaɾo/、tres（3）/tɾes/、hablar（話す）/aˈβlaɾ/。語末の r は必ず発音します。",
+        "はじき音は /ɾ/ と書き、舌先で上の歯のすぐ裏の歯茎を1回だけすばやく軽くはじく音です。日本語の「ラ」行の子音はふつうこのはじき音なので、日本語話者には大きな強みです：pero（しかし）は「ペロ」に近く聞こえます。ただし「ラ」行の発音には個人差があり、舌を歯茎に当てたままにして l のように言う人もいるので、舌先が一瞬だけ触れて離れることを確かめましょう。母音の間、同じ音節の子音のあと（tres、otro、libro）、音節末や語末の r（carta、hablar）ははじき音です：pero /ˈpeɾo/、caro（高い）/ˈkaɾo/、tres（3）/tɾes/、hablar（話す）/aˈβlaɾ/。語末の r は必ず発音します。",
         "震え音は /r/ と書き、いわゆる巻き舌の r です。舌先が歯茎に当たって2回、3回、またはそれ以上震えます。母音の間では rr と書きます：perro（犬）/ˈpero/、carro（荷車）/ˈkaro/。語頭の r と、n、l、s のあとの r も震え音です：rosa（バラ）/ˈrosa/、la rosa /la ˈrosa/、Enrique /enˈrike/、alrededor（周りに）/alreðeˈðoɾ/、Israel /israˈel/。rr という二重の文字は、子音のあとや語頭には決して書きません。",
         "2つの音で単語が変わるので、最小対立のペアを練習する価値があります：pero（しかし）と perro（犬）、caro（高い）と carro（荷車、スペインで「車」は el coche）、coro（合唱団）と corro（人の輪）。Es caro, pero me gusta（高いけれど気に入っています）ははじき音を2回すばやく、El perro come（犬が食べています）は長く巻き舌で言いましょう。",
         "日本語話者に多い誤りは3つあります。1つ目は、日本語では r と l を区別しないので、r の代わりに l を言ったり、l の代わりに r を言ったりすることです。pero（しかし）と pelo（髪）は別の単語なので、l では舌先を歯茎に付けたままにし、r でははじきましょう。2つ目は、語末の r のあとに母音を足して hablar を「アブラル」と言ったり、逆に r を落として habla（彼・彼女は話す）のように聞こえさせたりすることです。r ではじいたら、そこで止めましょう。3つ目は震え音です。巻き舌は練習が必要です。tres のような tr や dr から始めて、r を長く伸ばしてみましょう。できるようになるまでは、強めのはじき音で代用すれば十分に通じます。"
@@ -945,16 +945,16 @@
       "id": "sounds-diphthongs",
       "level": "sounds",
       "title": "二重母音と母音分立：1音節か2音節か",
-      "summary": "弱母音の i と u は強母音と結びついて1つの音節になります：bueno、tiene、aire。強母音どうしは別々の音節のままで（leer）、i や u にアクセント記号が付くと組み合わせが分かれます：día、país、Raúl。",
+      "summary": "弱母音の i と u は強母音と結びついて1つの音節になります：bueno、tiene、aire。強母音どうしは別々の音節のままで（leer）、強母音の隣の i や u にアクセント記号が付くと組み合わせが分かれます：día、país、Raúl。",
       "pattern": [
         "a、e、o の隣の i・u、または i と u の組み合わせ → 1音節：bueno、tiene、aire、ciudad、hoy",
         "強母音（a、e、o）どうし → 2音節：le-er、ma-es-tro、pa-se-o",
-        "i・u のアクセント記号で組み合わせが分かれる：dí-a、pa-ís、rí-o、ba-úl、Ra-úl、ただし cau-sa"
+        "a・e・o の隣の i・u のアクセント記号で組み合わせが分かれる：dí-a、pa-ís、rí-o、ba-úl、Ra-úl、ただし cau-sa"
       ],
       "body": [
         "スペイン語には強母音 a、e、o と、弱母音 i、u があります。弱母音が強母音の隣に来るとき、または i と u が並ぶとき、2つは1つの音節にまとまり、二重母音になります。弱母音は短いわたり音になり、発音表記では /j/（「ヤ」行の子音）と /w/（「ワ」の子音）と書きます：bueno（よい）/ˈbweno/、tiene（彼・彼女は持っている）/ˈtjene/、aire（空気）/ˈajɾe/、ciudad（都市）/θjuˈðað/、causa（原因）/ˈkawsa/、seis（6）/sejs/、euro /ˈewɾo/、hoy（今日）/oj/。アクセントの規則では、二重母音は1つの音節として数えます：bueno は bue-no の2音節です。動詞の形によっては、estudiáis（君たちは勉強する）/estuˈðjajs/ のように3つの母音が1つの音節に入ることもあります。",
         "単語の中では、丁寧な発音の場合、強母音どうしは結びつきません。それぞれが自分の音節を持ち、完全な音を保ちます（速い話し方や単語の境目では、連結の課で見るように、まとまって発音されることもあります）。leer（読む）は le-er /leˈeɾ/、maestro（先生）は ma-es-tro /maˈestɾo/、paseo（散歩）は pa-se-o /paˈseo/、teatro（劇場）は te-a-tro です。",
-        "弱母音にアクセント記号が付くと、二重母音は分かれます。i や u がアクセントのある完全な母音になり、独立した音節を作ります。día（日）は dí-a /ˈdia/、país（国）は pa-ís /paˈis/、río（川）/ˈrio/、frío（寒い）/ˈfɾio/、baúl（大型トランク）/baˈul/、tenía（私・彼は持っていた）は te-ní-a /teˈnia/ です。このアクセント記号は、ふつうの規則では必要ない場合でも書かれます。母音が分かれていることを示すためです。Raúl は2音節で u にアクセントがある /raˈul/、それに対して causa では au が1音節 /ˈkawsa/ です。",
+        "強母音の隣の弱母音にアクセント記号が付くと、二重母音は分かれます。i や u がアクセントのある完全な母音になり、独立した音節を作ります。día（日）は dí-a /ˈdia/、país（国）は pa-ís /paˈis/、río（川）/ˈrio/、frío（寒い）/ˈfɾio/、baúl（大型トランク）/baˈul/、tenía（私・彼は持っていた）は te-ní-a /teˈnia/ です。このアクセント記号は、ふつうの規則では必要ない場合でも書かれます。母音が分かれていることを示すためです。Raúl は2音節で u にアクセントがある /raˈul/、それに対して causa では au が1音節 /ˈkawsa/ です。",
         "日本語では「アイ」「ウエ」のような母音の連続も1つずつ拍を数えるので、日本語話者は二重母音を2つの音節に分けて、bueno を「ブ・エ・ノ」と3つに言いがちです。bue は「ブエ」ではなく、/w/ から e へすばやく移る1つの音節です。もう1つ気をつけたいのは、日本語の「先生」の「せい」が「セー」と発音されるように、ei を長い e にしてしまうことです。seis は「セース」ではなく、e のあとにはっきり短い i が聞こえます。また、euro は日本語の「ユーロ」とは違い、e のあとに u が続く /ˈewɾo/ です。スペイン語ではそれぞれの文字が自分の音を保ちます。"
       ],
       "examples": [
@@ -1724,14 +1724,14 @@
       "id": "a1-adjective-agreement",
       "level": "a1",
       "title": "形容詞：一致と位置（un piso pequeño, una casa pequeña）",
-      "summary": "形容詞は名詞と性・数を一致させ、ふつう名詞の後に置きます：un piso pequeño, unas casas pequeñas。-e や子音で終わる形容詞は男女同形です：grande, azul, joven。",
+      "summary": "形容詞は名詞と性・数を一致させ、ふつう名詞の後に置きます：un piso pequeño, unas casas pequeñas。-e で終わる形容詞と、子音で終わる形容詞の多くは男女同形です：grande, azul, joven。",
       "pattern": [
         "-o の形容詞：pequeño, pequeña, pequeños, pequeñas",
-        "-e・子音で終わる形容詞：grande, grandes／azul, azules／joven, jóvenes",
+        "-e で終わる形容詞と、子音で終わる形容詞の多く：grande, grandes／azul, azules／joven, jóvenes",
         "国籍：español, española／alemán, alemana／inglés, inglesa"
       ],
       "body": [
-        "スペイン語の形容詞は名詞と性・数を一致させます。-o で終わる形容詞には4つの形があります：un piso pequeño（小さなマンション）、una casa pequeña、unos pisos pequeños、unas casas pequeñas。-e や子音で終わる形容詞は男性と女性が同じ形で、複数のときだけ -s か -es を付けます：un coche grande、una casa grande、unas casas grandes、un coche azul、unas camisetas azules、un chico joven、unas chicas jóvenes（jóvenes は強勢を jo- に保つためにアクセント記号が必要です）。ほとんどの場合、形容詞は名詞の後に来ます：un coche rojo（赤い車）、una ciudad bonita（きれいな街）、unos amigos simpáticos（感じのいい友人たち）。日本語では「赤い車」のように形容詞が名詞の前に来るので、un rojo coche と言ってしまいがちですが、これは誤りです。名詞の前に置いて少しニュアンスを変えられる形容詞もありますが、今は後に置きましょう。",
+        "スペイン語の形容詞は名詞と性・数を一致させます。-o で終わる形容詞には4つの形があります：un piso pequeño（小さなマンション）、una casa pequeña、unos pisos pequeños、unas casas pequeñas。-e で終わる形容詞と、子音で終わる形容詞の多くは男性と女性が同じ形で、複数のときだけ -s か -es を付けます：un coche grande、una casa grande、unas casas grandes、un coche azul、unas camisetas azules、un chico joven、unas chicas jóvenes（jóvenes は強勢を jo- に保つためにアクセント記号が必要です）。ほとんどの場合、形容詞は名詞の後に来ます：un coche rojo（赤い車）、una ciudad bonita（きれいな街）、unos amigos simpáticos（感じのいい友人たち）。日本語では「赤い車」のように形容詞が名詞の前に来るので、un rojo coche と言ってしまいがちですが、これは誤りです。名詞の前に置いて少しニュアンスを変えられる形容詞もありますが、今は後に置きましょう。",
         "一致は ser の後、名詞から離れた位置でも起こります。La casa es pequeña が正しく、la casa es pequeño ではありません。Los pisos son caros も同様です。日本語の「小さい」は何について言っても形が変わらないので、ここは特に注意が必要です。色の形容詞もほかの形容詞と同じように変化します：rojo、roja、rojos、rojas（赤い）、blanco（白い）、negro（黒い）、amarillo（黄色い）。ただし azul（青い）、verde（緑の）、gris（灰色の）は男女同形です。人や場所についてよく使う形容詞には、alto と bajo（背が高い、低い）、simpático（感じがいい）、antiguo（古い、建物について）、moderno、bonito（きれいな）、feo（醜い）、caro と barato（高い、安い）、grande、pequeño、nuevo と viejo（新しい、古い・年取った）があります。",
         "子音で終わる国籍の形容詞は特別で、女性形では -a を付けます：español、española（スペインの）、alemán、alemana（ドイツの）、inglés、inglesa（イギリスの）、francés、francesa（フランスの）。alemán、inglés、francés のアクセント記号は、強勢が最後の音節に来なくなるので、女性形と複数形では消えます：Emma es inglesa、los chicos son ingleses。スペイン語では国籍や言語名は小文字で書きます。"
       ],
@@ -1834,16 +1834,16 @@
       "id": "a1-question-words",
       "level": "a1",
       "title": "疑問文と疑問詞：qué, quién, dónde, cómo, cuál, cuánto",
-      "summary": "はい・いいえで答える疑問文は、平叙文と同じ語順で文末を上げて言います。疑問詞には必ずアクセント記号が付き、そのすぐ後に動詞が来ます：¿De dónde eres? ser と一緒に使うときは qué でなく cuál：¿Cuál es tu número?",
+      "summary": "はい・いいえで答える疑問文は、平叙文と同じ語順で文末を上げて言います。疑問詞には必ずアクセント記号が付き、ふつうそのすぐ後に動詞が来ます：¿De dónde eres? ser と一緒に使うときは qué でなく cuál：¿Cuál es tu número?",
       "pattern": [
         "はい・いいえ：¿Eres de Madrid?（文末を上げる）",
         "疑問詞 + 動詞：¿De dónde eres? ¿Quiénes son? ¿Cuántas personas sois?",
         "¿Cuál es tu número? ただし ¿Qué día es hoy?／¿Por qué? Porque..."
       ],
       "body": [
-        "書き言葉では、スペイン語の疑問文は ¿ で始まり ? で終わります。はい・いいえで答える疑問文はふつう平叙文と同じ語で、文末で声を上げます：Eres de Madrid（君はマドリード出身だ）が ¿Eres de Madrid?（君はマドリード出身？）になります。日本語のくだけた話し言葉で「マドリード出身？」と語尾を上げるのと同じ感覚です。疑問詞は qué（何）、quién と quiénes（誰）、dónde（どこ）、de dónde（どこから）、cómo（どのように）、cuál と cuáles（どれ、何）、cuánto、cuánta、cuántos、cuántas（どれだけ、いくつ）、cuándo（いつ）、por qué（なぜ）です。疑問文の中では必ずアクセント記号が付きます。動詞は疑問詞のすぐ後に来て、主語がある場合は動詞の後に置きます：¿De dónde es Lucía?（ルシアはどこの出身ですか）。日本語では疑問詞を文の途中に置けますが、スペイン語では疑問詞を文頭に出します。前置詞は疑問詞の前に置き、そこから動きません。日本語の「どこから」は「から」が後ろに来ますが、スペイン語では ¿De dónde eres? で、de を後ろに回すことはありません。¿Cómo te llamas?（名前は何？）は決まった言い方なので、まとめて覚えましょう。",
+        "書き言葉では、スペイン語の疑問文は ¿ で始まり ? で終わります。はい・いいえで答える疑問文はふつう平叙文と同じ語で、文末で声を上げます：Eres de Madrid（君はマドリード出身だ）が ¿Eres de Madrid?（君はマドリード出身？）になります。日本語のくだけた話し言葉で「マドリード出身？」と語尾を上げるのと同じ感覚です。疑問詞は qué（何）、quién と quiénes（誰）、dónde（どこ）、de dónde（どこから）、cómo（どのように）、cuál と cuáles（どれ、何）、cuánto、cuánta、cuántos、cuántas（どれだけ、いくつ）、cuándo（いつ）、por qué（なぜ）です。疑問文の中では必ずアクセント記号が付きます。動詞はふつう、疑問詞のすぐ後か、疑問詞が付いた名詞のすぐ後（¿Qué día es hoy?）に来て、主語がある場合は動詞の後に置きます：¿De dónde es Lucía?（ルシアはどこの出身ですか）。日本語では疑問詞を文の途中に置けますが、スペイン語では疑問詞を文頭に出します。前置詞は疑問詞の前に置き、そこから動きません。日本語の「どこから」は「から」が後ろに来ますが、スペイン語では ¿De dónde eres? で、de を後ろに回すことはありません。¿Cómo te llamas?（名前は何？）は決まった言い方なので、まとめて覚えましょう。",
         "cuánto は尋ねる名詞に一致します：¿Cuántas personas sois?（君たちは何人？）、¿Cuántos años...?（何年…？）。quién は2人以上なら quiénes になります：¿Quiénes son Pedro y Lola? qué も cuál も日本語では「何」や「どれ」にあたることがあります。名詞の前では qué を使います：¿Qué día es hoy?（今日は何曜日？）、¿Qué número? 中南米では名詞の前で cuál を聞くこともありますが、スペインでは qué です。ser と一緒に、一つの情報を尋ねるときは cuál を使います：¿Cuál es tu número de móvil?（携帯の番号は何番？）、¿Cuál es la capital de Australia? Qué es tu número は誤りです。¿Qué es? は定義を尋ねる質問で、¿Qué es un pincho?（pincho って何？）のように使います。日本語では「番号は何？」と「何」を使うので、qué を選んでしまいやすい点に注意しましょう。",
-        "「なぜ」と「なぜなら」は音が似ていますが、書き方が違います。質問は por qué で、2語に分けアクセント記号を付けます：¿Por qué es tan caro?（どうしてそんなに高いの？）。答えは porque で、1語でアクセント記号なしです：Porque es nuevo（新しいからだよ）。話すときは強勢の位置が違い、por qué は qué に、porque は por に強勢があります。"
+        "「なぜ」と「なぜなら」は音が似ていますが、書き方が違います。質問は por qué で、2語に分けアクセント記号を付けます：¿Por qué es tan caro?（どうしてそんなに高いの？）。答えは porque で、1語でアクセント記号なしです：Porque es nuevo（新しいからだよ）。話すときは強勢の位置が違い、por qué は qué に強勢がありますが、porque はふつう強勢を持たず、次の語に続けて発音します。ゆっくり丁寧に言うときには por に強勢が付きます。"
       ],
       "examples": [
         {
@@ -1921,7 +1921,7 @@
         {
           "id": "a1-question-words-7",
           "text": "—¿Por qué es tan caro? —Porque es nuevo.",
-          "reading": "/poɾ ˈke es tan ˈkaɾo ˈpoɾke es ˈnweβo/",
+          "reading": "/poɾ ˈke es tan ˈkaɾo poɾke es ˈnweβo/",
           "translation": "「どうしてそんなに高いの？」「新しいからだよ。」",
           "focus": "Por qué",
           "distractors": [
@@ -2402,7 +2402,7 @@
         "状態：Estoy cansado. Elena está cansada. ¿Cómo estás? Estoy bien."
       ],
       "body": [
-        "estar（～にいる、～である）は、yo の形と強勢の位置が不規則です：estoy（私は～にいる）、estás（君は～にいる）、está（彼・彼女・それは～にある、usted está）、estamos（私たちは～にいる）、estáis（君たちは～にいる）、están（彼らは～にいる、ustedes están）。está、están、estás は最後の音節にアクセント記号が付きます。記号がないと esta、estas は別の語（この、これらの）になってしまうので、アクセント記号を書くことが大切です。",
+        "estar（～にいる、～である）は、yo の形と強勢の位置が不規則です：estoy（私は～にいる）、estás（君は～にいる）、está（彼・彼女・それは～にある、usted está）、estamos（私たちは～にいる）、estáis（君たちは～にいる）、están（彼らは～にいる、ustedes están）。estás、está、estáis、están は最後の音節にアクセント記号が付きます。記号がないと esta、estas は別の語（この、これらの）になってしまうので、アクセント記号を書くことが大切です。",
         "estar の第一の用法は場所、つまり人や物や場所がどこにあるかです：Madrid está en el centro de España（マドリードはスペインの中央にあります）、Mis padres están en Sevilla（両親はセビーリャにいます）、¿Dónde estás? Estoy en el trabajo（どこにいるの？ 仕事場だよ）。日本語では「駅はどこですか」「トイレはあそこです」のように場所も「です」で言えるので、「です」＝ ser と考えて es en la calle のように言ってしまいがちです。日本語の「いる・ある」で考え、どこにあるかを言うときは estar を使いましょう。",
         "第二の用法は状態や気持ち、つまり今その人がどんな状態かです：Estoy cansado（私は疲れています）、Elena está enfadada（エレナは怒っています）、Estamos contentos（私たちは満足しています）。あいさつの ¿Cómo estás?（元気？）はこの状態を尋ねていて、答えは Estoy bien, gracias、または単に Bien です。形容詞は人に一致します。男性なら estoy cansado、女性なら estoy cansada、グループなら estamos cansados です。bien と mal は副詞なので変化しません：estamos bien。人を描写するときに ser と estar のどちらを使うかは、もうすぐ別の課で学びます。"
       ],
@@ -3710,7 +3710,7 @@
       "body": [
         "Ir（行く）は現在形で完全に不規則です：voy, vas, va, vamos, vais, van。行き先は a の後に置きます。日本語の「〜に行く」「〜へ行く」の「に・へ」にあたるのが a です：Voy a Madrid. Vamos a la playa. Van a casa（「家に」。冠詞は付けません）。「どこに行くの？」は ¿Adónde vas? または ¿A dónde vas? です。来た場所、つまり「〜から」には de を使います：Vengo de Sevilla. ¿De dónde venís?",
         "a や de が定冠詞 el と出会うと、話すときも書くときも必ず一つになります：a + el = al、de + el = del。Voy al cine, al médico, al trabajo；vengo del trabajo, del centro；la casa del vecino。一つになるのは el だけなので、a la, a los, a las, de la, de los, de las は2語のままです：voy a la oficina, vengo de los Pirineos。代名詞の él は縮約せず（un regalo de él）、地名の一部である El も縮約しません：Vamos a El Escorial。交通手段には en を使います。日本語の「電車で」「車で」の「で」にあたります：en coche, en metro, en tren, en autobús, en avión, en bici。例外は a pie（歩いて）で、日常会話では andando とも言います。",
-        "Vamos は「行こう」という意味にもなります：¡Vamos! 夜の集まりの終わりにだれかが ¿Vamos?（そろそろ行く？）と聞くと、スペインでは Vale（いいよ）と答えます。¿Vamos al cine? Vale. よくある間違いは voy a el cine や voy en pie で、一つ目の対比例 Esta tarde voy al cine が正しい形を示しています。もう一つ、日本語の「に」は「マドリードに行く」にも「マドリードにいる」にも使いますが、スペイン語では行き先が a、いる場所が en と分かれます：Voy a Madrid ですが、Estoy en Madrid です。voy en Madrid とは言いません。二つ目の対比例 Mis padres van a Madrid en tren は、行き先に a、交通手段に en を使う例です。予定を表す ir a + 不定詞は二つ後の課で学びます。"
+        "Vamos は「行こう」という意味にもなります：¡Vamos! 夜の集まりの終わりにだれかが ¿Vamos?（そろそろ行く？）と聞くと、スペインでは Vale（いいよ）と答えます。¿Vamos al cine? Vale. よくある間違いは voy a el cine で、一つ目の対比例 Esta tarde voy al cine が正しい形を示しています。voy a pie を voy en pie と言う間違いもよくあります。もう一つ、日本語の「に」は「マドリードに行く」にも「マドリードにいる」にも使いますが、スペイン語では行き先が a、いる場所が en と分かれます：Voy a Madrid ですが、Estoy en Madrid です。voy en Madrid とは言いません。二つ目の対比例 Mis padres van a Madrid en tren は、行き先に a、交通手段に en を使う例です。予定を表す ir a + 不定詞は二つ後の課で学びます。"
       ],
       "examples": [
         {
@@ -5154,7 +5154,7 @@
       "id": "a2-leismo-de-persona",
       "level": "a2",
       "title": "レイスモ（leísmo）：スペインでは男性に le",
-      "summary": "スペイン中部・北部では、男性を指す直接目的語に lo の代わりに le を使う人が多くいます：¿A Juan? No le conozco。スペイン王立アカデミー（RAE）は男性一人の場合にこれを認めていて、lo も正しいので、男性にはどちらを使っても構いません。女性と物には常に la と lo です。",
+      "summary": "スペイン中部・北部では、男性を指す直接目的語に lo の代わりに le を使う人が多くいます：¿A Juan? No le conozco。スペイン王立アカデミー（RAE）は男性一人の場合にこれを認めていて、lo も正しいので、男性にはどちらを使っても構いません。女性一人には常に la、物には lo か la を使います。",
       "pattern": [
         "男性：Le veo. = Lo veo.（スペインではどちらも正しい）",
         "女性：La veo.（le は不可）／物：¿El libro? Lo tengo yo.（le は不可）",
@@ -6151,7 +6151,7 @@
       ],
       "body": [
         "現在形で語幹母音が変わる -ir 動詞は点過去でも変わりますが、変わるのは él と ellos の形だけで、変わり方も違います。e は i に、o は u になります。pedir：pedí, pediste, pidió, pedimos, pedisteis, pidieron。同じことが sentir（sintió）、preferir（prefirió）、repetir（repitió）、servir（sirvió）、seguir（siguió）、dormir（durmió, durmieron）、morir（murió, murieron）で起こります。現在形で語幹母音が変わる -ar 動詞と -er 動詞は、点過去では規則的です：pensar → pensé, pensó; volver → volví, volvió; empezar → empezó; jugar → jugó。",
-        "leer, creer, caer, oír, construir のように語幹が母音で終わるときは、-ió と -ieron の i が y になります：leyó, leyeron, creyó, cayó, oyó, oyeron, construyó, construyeron。leer, creer, oír のそれ以外の形では、i にアクセント記号がつきます：leí, leíste, leímos, leísteis; oí, oíste。",
+        "leer, creer, caer, oír, construir のように語幹が母音で終わるときは、-ió と -ieron の i が y になります：leyó, leyeron, creyó, cayó, oyó, oyeron, construyó, construyeron。leer, creer, caer, oír のそれ以外の形では、i にアクセント記号がつきます：leí, leíste, leímos, leísteis; oí, oíste。",
         "é の前で音を保つために、yo の形でつづりが変わる動詞があります。c は qu に（buscar → busqué, sacar → saqué, tocar → toqué）、g は gu に（llegar → llegué, pagar → pagué, jugar → jugué）、z は c に（empezar → empecé, cruzar → crucé）なります。変わるのはつづりだけで、音は変わりません：busqué /busˈke/, llegué /ʝeˈɣe/。それ以外の形は規則的です：buscó, llegó, empezó。",
         "これらの形は伝記にしょっちゅう出てきます：Lorca nació en Fuente Vaqueros y murió en 1936。よくある間違いは、現在形の語幹の変化を過去に持ち込むこと（piensó, empiezó, vuelvió）、y を忘れること（leió）、逆に -ir 動詞で必要な変化をせずに規則的な語幹を使うこと（pedió, dormió）です。この課では時制の新しい使い方は出てこず、形だけを学びます。"
       ],
@@ -7480,7 +7480,7 @@
       ],
       "body": [
         "否定命令は、肯定命令の前に no を付けたものではありません。usted の形と同じ反対の母音を、すべての人称で使います。-ar 動詞では no hables（tú）, no habléis（vosotros）, no hable（usted）, no hablen（ustedes）、-er 動詞と -ir 動詞では no comas, no comáis, no coma, no coman; no escribas, no escribáis となります。つまり、半分はもう知っているわけです。usted の形を取り、tú なら -s を、vosotros ならアクセント記号付きの -is を付けます：hable → no hables, no habléis。",
-        "語幹は usted の形と同じで、現在形の yo の形から作ります：venir → no vengas, no vengáis; hacer → no hagas, no hagáis; decir → no digas; salir → no salgas; tener → no tengas; poner → no pongas。ir と ser はここでも不規則です：no vayas, no vayáis; no seas, no seáis。-ar 動詞と -er 動詞では、語幹母音の変化は vosotros 以外のすべての形に残りますが（no vuelvas, no vuelva, no vuelvan; no cierres, no cierre, no cierren）、vosotros ではなくなります（no volváis, no cerréis）。-ir 動詞は vosotros でも小さな変化が残ります：no pidáis, no durmáis。dar はアクセント記号を失います：no des, no deis。",
+        "語幹は usted の形と同じで、現在形の yo の形から作ります：venir → no vengas, no vengáis; hacer → no hagas, no hagáis; decir → no digas; salir → no salgas; tener → no tengas; poner → no pongas。ir と ser はここでも不規則です：no vayas, no vayáis; no seas, no seáis。-ar 動詞と -er 動詞では、語幹母音の変化は vosotros 以外のすべての形に残りますが（no vuelvas, no vuelva, no vuelvan; no cierres, no cierre, no cierren）、vosotros ではなくなります（no volváis, no cerréis）。-ir 動詞は vosotros でも小さな変化が残ります：no pidáis, no durmáis。dar は tú と vosotros の形ではアクセント記号が付きませんが（no des, no deis）、usted の形では付きます：no dé。",
         "肯定命令では後ろに付いた代名詞が、否定では動詞の前に戻り、別々の語として書かれます：dímelo → no me lo digas; siéntate → no te sientes; sentaos → no os sentéis; preocúpate → no te preocupes。語末に何も付かないので、アクセント記号は要りません。比べてみましょう：Cómpralo / No lo compres; Levantaos / No os levantéis todavía。",
         "よくある誤りは3つです。肯定命令や現在形にそのまま no を付ける（no habla, no hablas）、代名詞を後ろに付けたままにする（no dímelo）、vosotros の肯定命令に no を付ける（no hablad, no comed）。-d の形は肯定命令にしかありません。これらの形は B1 で別の使い方とともに再び出てきますが、今は否定命令として覚えておきましょう。"
       ],
@@ -8484,7 +8484,7 @@
     {
       "id": "b1-future-probability",
       "level": "b1",
-      "title": "Estará en el atasco：推量を表す未来",
+      "title": "Estará en un atasco：推量を表す未来",
       "summary": "スペイン語では未来形で現在のことを推量し（estará en un atasco「渋滞にはまっているのだろう」）、未来完了（habré + 過去分詞）で、たった今起きたことを推量したり、未来のある時点までに終わっていることを表したりします。",
       "pattern": [
         "現在の推量：Estará en un atasco. Tendrá unos cuarenta años.",
@@ -9483,7 +9483,7 @@
       ],
       "body": [
         "creer、pensar、parecer、estar seguro de で意見を述べるとき、que の後の動詞は直説法になります。内容を真実として示しているからです：Creo que Marta viene esta noche, Me parece que tienes razón, Estoy seguro de que vais a aprobar. 意見を否定すると、もう真実として示していないので、動詞は接続法になります：No creo que Marta venga esta noche, No pienso que sea tan difícil, No me parece que esta película sea para niños.",
-        "dudar（疑う）は常に接続法をとります：Dudo que sea verdad. 前の課の事実を表す表現を否定した形も同じです：No es verdad que..., No es cierto que los españoles cenen a las once. ¿Crees que vendrá? のような疑問文ではどちらの法も可能で、ふつうは直説法を使います。",
+        "dudar（疑う）は、否定されていなければ常に接続法をとります：Dudo que sea verdad. 前の課の事実を表す表現を否定した形も同じです：No es verdad que..., No es cierto que los españoles cenen a las once. ¿Crees que vendrá? のような疑問文ではどちらの法も可能で、ふつうは直説法を使います。",
         "「もしかすると」を表す語は、スペイン語に三つあります。quizás（quizá とも）と tal vez はどちらの法もとり、接続法なら疑いが強く、直説法なら実現の見込みが高く感じられます（Quizás tengas razón, Quizás tienes razón）。動詞の後に置くと、quizás と tal vez は直説法をとります：Tienes razón, tal vez. スペインでとてもよく使われる a lo mejor は常に直説法をとります：A lo mejor vamos al cine esta tarde. a lo mejor vayamos とは決して言いません。",
         "日本語では「来ないと思う」のように否定を「思う」の前の部分に置くのがふつうなので、creo que no viene と言いたくなるかもしれません。これも正しい言い方ですが、no creo que を使うなら接続法が必要で、no creo que viene は誤りです。逆に、接続法を覚えたばかりの人は no creo que からの類推で creo que の後にも接続法を使いがちです（creo que venga）。肯定の意見には直説法を使います。"
       ],
@@ -9816,7 +9816,7 @@
       "body": [
         "que で始まる関係節は名詞を説明します。実在して分かっているものについて話すときは、その動詞は直説法です：Vivo en un piso que tiene terraza（そのマンションは実在し、私はそこに住んでいる）。Trabajo en una empresa que está en Chamartín. 特定されていないもの、つまり探している・欲しい・必要だけれどまだ見つかっておらず、存在するかどうか分からないものについては接続法になります：Busco un piso que tenga terraza y que no sea muy caro. Necesitamos a alguien que hable inglés. Quiero un trabajo que me guste. スペインの賃貸広告や求人広告はこの形であふれています：Se busca camarero que tenga experiencia. Se alquila habitación a chica que no fume. 同じ文がどちらの形にもなりえます。Busco un piso que tiene terraza（ふつうは busco el piso que tiene terraza）は、その特定の物件をすでに見たことがあり、それをまた探しているという意味です。",
         "nadie, nada, ninguno, no hay のあとで、存在しないものを言うときも接続法を使います：No conozco a nadie que hable ruso. No hay nada que me guste en esta tienda. En mi barrio no hay ningún bar que abra los lunes. そういうものが存在するかどうかを尋ねる疑問文でも同じです：¿Hay alguien que sepa arreglar la lavadora? ¿Conocéis algún restaurante que esté abierto ahora? 実在するものについての文と比べてください：En mi clase hay un chico que habla ruso. lo que に接続法を続けると選択を相手に任せる意味になり、スペインでとてもよく使われます：Haz lo que quieras（好きにしていいよ）、Pide lo que te apetezca. 直説法なら、lo que は分かっている内容を指します：Siempre hago lo que dice mi madre.",
-        "日本語の名詞修飾（「テラスのあるマンション」）には、そのものが実在するかどうかで動詞の形を変える仕組みがありません。そのため日本語話者はどんな場合も直説法を使いがちですが、スペイン語では、まだ見つかっていないマンションには tenga が必要です。人を表す目的語の前の a にも注意しましょう。実在すると分かっている特定の人なら、a と直説法です：Busco a una chica que vive aquí（特定の女の子で、ここに住んでいると知っている）。まだ特定されていない人なら、ふつう a は付かず、動詞は接続法になります：Busco una chica que hable inglés para cuidar a los niños. ただし alguien と nadie の前には必ず a が付きます：Necesito a alguien que me ayude. No conozco a nadie que viva en Sevilla."
+        "日本語の名詞修飾（「テラスのあるマンション」）には、そのものが実在するかどうかで動詞の形を変える仕組みがありません。そのため日本語話者はどんな場合も直説法を使いがちですが、スペイン語では、まだ見つかっていないマンションには tenga が必要です。人を表す目的語の前の a にも注意しましょう。実在すると分かっている特定の人なら、a と直説法です：Busco a una chica que vive aquí（特定の女の子で、ここに住んでいると知っている）。まだ特定されていない人なら、ふつう a は付かず、動詞は接続法になります：Busco una chica que hable inglés para cuidar a los niños. ただし alguien や nadie が目的語のときは、hay の後を除いて、ふつう a が付きます：Necesito a alguien que me ayude. No conozco a nadie que viva en Sevilla."
       ],
       "examples": [
         {
@@ -10271,7 +10271,7 @@
       ],
       "body": [
         "現実的な条件とは、十分に起こりうる条件のことです。si のあとの動詞は現在形で、もう一方は現在、未来または命令法になります：Si llueve, nos quedamos en casa. Si tengo tiempo, te llamo（または te llamaré）。Si vienes a Madrid, avísame. Si queréis, os llevo en coche. si の節はあとに置くこともできます：Avísame si vienes.",
-        "仮定の条件とは、今または将来において起こりそうにない、あるいは不可能な条件です。si のあとの動詞は接続法過去、もう一方は過去未来になります：Si tuviera dinero, me compraría un piso en Madrid（実際にはお金がない）。Si viviera cerca de la playa, iría a nadar todos los días. Si yo fuera tú, no lo haría（スペインでは yo que tú もよく使います）。Si tengo tiempo, voy（ありうること）と Si tuviera tiempo, iría（実際には時間がない）を比べてください。形は過去に見えますが、内容は現在のことです。日本語では「時間があったら行く」と「時間があったら行くのに」のように、条件の部分はどちらも同じ「～たら」で言えますが、スペイン語では動詞の形ではっきり区別します。como si（まるで～のように）のあとは、現在のことでも必ず接続法過去です：Habla como si fuera el jefe. Me tratas como si tuviera cinco años.",
+        "仮定の条件とは、今または将来において起こりそうにない、あるいは不可能な条件です。si のあとの動詞は接続法過去、もう一方は過去未来になります：Si tuviera dinero, me compraría un piso en Madrid（実際にはお金がない）。Si viviera cerca de la playa, iría a nadar todos los días. Si yo fuera tú, no lo haría（スペインでは yo que tú もよく使います）。Si tengo tiempo, voy（ありうること）と Si tuviera tiempo, iría（実際には時間がない）を比べてください。形は過去に見えますが、内容は現在のことです。日本語では「時間があったら行く」と「時間があったら行くのに」のように、条件の部分はどちらも同じ「～たら」で言えますが、スペイン語では動詞の形ではっきり区別します。como si（まるで～のように）のあとは、現在のことを言う場合でも接続法過去です：Habla como si fuera el jefe. Me tratas como si tuviera cinco años.",
         "条件の si のあとには、次の三つの形は決して来ません：過去未来（si tendría ✗）、接続法現在（si tenga ✗）、未来（si vendrás ✗）。日本語の「来るなら」「来たら」は未来のことを表しますが、スペイン語では si のあとは現在形で si vienes、仮定なら接続法過去で si tuviera と言います。スペイン北部の一部では話し言葉で si tendría を耳にしますが、標準的ではありません。スペインの日常会話では、もう一方に線過去を使うのも聞かれます（Si tuviera dinero, me compraba un piso）。聞いて分かれば十分で、自分では過去未来を使いましょう。saber や preguntar などのあとで「～かどうか」を意味する si は別の語で、未来形も使えます：No sé si vendrá. 過去についての仮定（si hubiera sabido...）は次のレベルで学びます。"
       ],
       "examples": [
@@ -10600,7 +10600,7 @@
         "スペイン：ir a por = 取りに・買いに行く：Voy a por pan."
       ],
       "body": [
-        "para には目的や行き先以外の用法もあります。予想されることと比べて「～にしては」を表します：Para ser extranjero, hablas muy bien español. Para enero, hace mucho calor. Para su edad, es muy alto. 期限も表します：¿Para cuándo lo necesitas? — Para el viernes. estar para + 不定詞は「今にも～しようとしている」（El tren está para salir。スペインでは a punto de のほうが一般的です）、否定では「～する気分ではない」を表します：No estoy para bromas.",
+        "para には目的や行き先以外の用法もあります。予想されることと比べて「～にしては」を表します：Para ser extranjero, hablas muy bien español. Para enero, hace mucho calor. Para su edad, es muy alto. 期限も表します：¿Para cuándo lo necesitas? — Para el viernes. estar para + 不定詞は「今にも～しようとしている」（El tren está para salir。スペインでは a punto de のほうが一般的です）を表し、no estar para は多くの場合、名詞を続けて「～する気分ではない」を表します：No estoy para bromas.",
         "por は受動文の行為者を表します：El Quijote fue escrito por Cervantes. また、誰かのために、誰かの代わりに、誰かを思って、という意味になります：Lo hago por ti. Hoy trabajo yo por Marta. おおよその場所や時期も表します：¿Hay una farmacia por aquí? Paseamos por el Retiro. Nos vemos por Navidad. 頻度や割合も表します：dos veces por semana（dos veces a la semana も同じくらいよく使います）、cien euros por persona. estar por + 不定詞は「まだ～されていない」（La cocina está por limpiar）や「～したい気がする」（Estoy por quedarme en casa）を意味します。",
         "スペインでは ir a por が「～を取りに行く、買いに行く」の意味で使われます：Voy a por pan. Ve a por el coche. まったく標準的な言い方で、誰もが使います。中南米では ir por や ir a buscar と言います。前置詞によって意味が変わる組み合わせもあります：Este regalo es para ti（あなたが受け取る）と Lo hago por ti（あなたのために、またはあなたの代わりに）。Compro flores para mi madre（母が受け取る）と Te cambio mi bocadillo por tu zumo（交換）。日本語の「～のために」はどちらにも当たるので、日本語話者は特に迷いがちです。受け取る人や目的なら para、誰かを思っての行為や代わり、交換なら por と考えましょう。お礼の対象や代金も por です：gracias por todo, pagué diez euros por el libro（gracias para ✗, pagué diez euros para el libro ✗）。"
       ],

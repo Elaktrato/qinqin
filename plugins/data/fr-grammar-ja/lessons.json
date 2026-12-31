@@ -34,8 +34,8 @@
       ],
       "body": [
         "フランス語の綴りでは、いくつかの文字の組み合わせで一つの母音を表します。このアプリの読みは、標準的な発音をスラッシュではさんだ IPA（国際音声記号）で示しています。/i/ は日本語の「イ」に近い音で、短く、唇を左右にしっかり引いて発音します：lit（ベッド）/li/。ou と書く /u/ は日本語の「ウ」とは違い、唇を強く丸めて前に突き出し、舌を奥に引いて出す音です：tout（すべて）/tu/。日本語の「ウ」は唇の丸めが弱いので、そのまま使うと ou と u の中間のように聞こえてしまいます。u と書く /y/ は日本語にない音です。「イ」と言いながら、舌を動かさずに唇だけを /u/ のように丸めてください。tu（君）/ty/ と tout /tu/、rue（通り）/ʁy/ と roue（車輪）/ʁu/、dessus（上に）と dessous（下に）は、この違いだけで区別されるので、練習する価値があります。",
-        "e の仲間は、綴りがいちばん頼りになるところです。é はいつも狭い /e/ で、日本語の「エ」より口の開きを小さくし、少し「イ」に近づけた音です：été（夏）/ete/、café /kafe/。è と ê は広い /ɛ/ で、「エ」より口を大きく開き、少し「ア」に近づけます：mère（母）/mɛʁ/、tête（頭）/tɛt/。ai と ei（lait /lɛ/、neige /nɛʒ/）、同じ音節の中で発音される子音の前の e（mer /mɛʁ/、sept /sɛt/）も /ɛ/ です。不定詞の語尾 -er と語尾 -ez は /e/ です（parler、nez）。日本語の「エ」は二つの中間ぐらいの音なので、どちらに寄せるかを意識してください。南フランスや若い世代の多くの話し手は、語末で二つの e を混同します（j'ai と j'aimais）が、このアプリの読みは標準の発音に従っています。",
-        "o は、語末にあるときや au、eau、ô と書かれるときは狭い /o/ です。日本語の「オ」より唇を丸めてすぼめ、口の開きを小さくします：mot（単語）/mo/、beau（美しい）/bo/、chaud（熱い）/ʃo/、côte /kot/。発音される子音の前では、たいてい広い /ɔ/ になり、「オ」より口を大きく開きます：porte（ドア）/pɔʁt/、robe /ʁɔb/。ただし /z/ の音の前では狭いままです：rose /ʁoz/。eu と œu も同じ仕組みです。音節末では狭い /ø/ で、/e/ の舌の形のまま唇を丸めます（deux /dø/、bleu /blø/）。発音される子音の前では広い /œ/ で、/ɛ/ の舌の形のまま唇を丸めます（peur /pœʁ/、sœur /sœʁ/）。ただし /z/ の前は /ø/ です：heureuse /œʁøz/。/ø/ も /œ/ も日本語にない音です。patte /pat/ の a は前寄りの a で、日本語の「ア」に近い音です。辞書では pâte /pɑt/ など少数の語にまだ奥寄りの /ɑ/ が書かれていますが、フランスではいまではほとんどの人がここも /a/ で発音します。",
+        "e の仲間は、綴りがいちばん頼りになるところです。é はほとんどいつも狭い /e/ で、日本語の「エ」より口の開きを小さくし、少し「イ」に近づけた音です：été（夏）/ete/、café /kafe/。è と ê は広い /ɛ/ で、「エ」より口を大きく開き、少し「ア」に近づけます：mère（母）/mɛʁ/、tête（頭）/tɛt/。ai と ei（lait /lɛ/、neige /nɛʒ/）、同じ音節の中で発音される子音の前の e（mer /mɛʁ/、sept /sɛt/）も /ɛ/ です。不定詞の語尾 -er と語尾 -ez は /e/ です（parler、nez）。日本語の「エ」は二つの中間ぐらいの音なので、どちらに寄せるかを意識してください。南フランスや若い世代の多くの話し手は、語末で二つの e を混同します（j'ai と j'aimais）が、このアプリの読みは標準の発音に従っています。",
+        "o は、語末にあるときや eau と書かれるとき、そしてふつうは au や ô と書かれるときも、狭い /o/ です（ただし restaurant と hôpital は /ɔ/ になることがよくあります）。日本語の「オ」より唇を丸めてすぼめ、口の開きを小さくします：mot（単語）/mo/、beau（美しい）/bo/、chaud（熱い）/ʃo/、côte /kot/。発音される子音の前では、たいてい広い /ɔ/ になり、「オ」より口を大きく開きます：porte（ドア）/pɔʁt/、robe /ʁɔb/。ただし /z/ の音の前では狭いままです：rose /ʁoz/。eu と œu も同じ仕組みです。音節末ではふつう狭い /ø/ で、/e/ の舌の形のまま唇を丸めます（deux /dø/、bleu /blø/）。発音される子音の前では広い /œ/ で、/ɛ/ の舌の形のまま唇を丸めます（peur /pœʁ/、sœur /sœʁ/）。ただし /z/ の前（heureuse /œʁøz/ の二つ目の eu。一つ目は広い音です）と、neutre /nøtʁ/ など少数の語では /ø/ です。/ø/ も /œ/ も日本語にない音です。patte /pat/ の a は前寄りの a で、日本語の「ア」に近い音です。辞書では pâte /pɑt/ など少数の語にまだ奥寄りの /ɑ/ が書かれていますが、フランスではいまではほとんどの人がここも /a/ で発音します。",
         "アクサン記号のない e は「無音の e」（e muet、e caduc とも呼ばれます）です。語末では発音しません：table /tabl/、porte /pɔʁt/。語の中や、le、je、de、ce のような短い語では、短く唇を軽く丸めた /ə/ になり、peur の /œ/ に近い音です：petit（小さい）/pəti/、le /lə/。日常の会話ではよく脱落します（いつ落ちるかはリズムの課で扱います）。この /ə/ は日本語の「ウ」ではないので、カタカナの「ル」「プ」のような読み方は避けてください。一方、日本語の母音は二重母音にならない純粋な母音なので、その点はそのまま生かせます：beau は /bo/ で、café は純粋な /e/ で終わり、後に「イ」が付きません。注意したいのは日本語の母音の無声化です。日本語では「です」の「す」のように、無声子音にはさまれた「イ」「ウ」がほとんど聞こえなくなることがありますが、フランス語では無音の e 以外のどの母音もはっきり発音します。"
       ],
       "examples": [
@@ -156,7 +156,7 @@
       "id": "sounds-nasal-vowels",
       "level": "sounds",
       "title": "4つの鼻母音：an/en、in/ain/un、on",
-      "summary": "同じ音節の中で母音の後に n か m が来ると、その母音は鼻母音になります。息が鼻にも抜け、n は発音しません。an と en は /ɑ̃/、on は /ɔ̃/、in、ain、ein は /ɛ̃/、un は /œ̃/（いまは多くの人が /ɛ̃/）です。母音や二つ目の n、m の前では鼻母音になりません：bon /bɔ̃/、bonne /bɔn/。",
+      "summary": "同じ音節の中で母音の後に n か m が来ると、その母音は鼻母音になります。息が鼻にも抜け、n や m は発音しません。an と en は /ɑ̃/、on は /ɔ̃/、in、ain、ein は /ɛ̃/、un は /œ̃/（いまは多くの人が /ɛ̃/）です。母音や二つ目の n、m の前では鼻母音になりません：bon /bɔ̃/、bonne /bɔn/。",
       "pattern": [
         "an, am, en, em /ɑ̃/（enfant）；on, om /ɔ̃/（bon）；in, im, ain, ein /ɛ̃/（vin, pain, plein）；un /œ̃/（brun）",
         "鼻母音は子音の前か語末だけ：bon /bɔ̃/、しかし bonne /bɔn/、une /yn/、fine /fin/",
@@ -165,7 +165,7 @@
       "body": [
         "フランス語には鼻母音があります。軟口蓋（口の天井の奥のやわらかい部分）を下げて母音を発音するので、息が口と鼻から同時に出て、その後に n や m の音は続きません。綴りの n や m は鼻母音のしるしにすぎません。an、am、en、em と書く /ɑ̃/ は、奥寄りの「ア」を鼻に響かせた音です：enfant（子ども）/ɑ̃fɑ̃/、chambre（寝室）/ʃɑ̃bʁ/、temps /tɑ̃/。on、om と書く /ɔ̃/ は、丸めた「オ」を鼻に響かせた音です：bon（よい）/bɔ̃/、nom /nɔ̃/。in、im、ain、aim、ein、yn と書く /ɛ̃/ は、広い「エ」を鼻に響かせた音です：vin（ワイン）/vɛ̃/、pain（パン）/pɛ̃/、plein /plɛ̃/。語尾 -ien は /jɛ̃/（bien、chien）、-éen は /eɛ̃/（européen）で、ほかにも少数の語で en が /ɛ̃/ になります（examen /ɛɡzamɛ̃/）。",
         "4つ目の鼻母音 /œ̃/ は un、um と書き、/ɛ̃/ を唇を丸めて言う音です：un /œ̃/、brun、parfum。辞書はこの音を残しており、このアプリの読みも /œ̃/ と書きますが、フランスでは現在ほとんどの人が代わりに /ɛ̃/ と言うので、brin と brun は同じに聞こえます。南フランスやベルギーではまだ区別されます。学習者にとって大切なのは、残りの3つを区別することです：vent /vɑ̃/（風）、vont /vɔ̃/（彼らは行く）、vin /vɛ̃/（ワイン）は3つの別の語です。カタカナでは vin も vent も「ヴァン」と書かれがちなので注意してください。日本語の「ン」は、「本屋」「原因」のように母音や半母音の前では舌がどこにも付かず、鼻に抜ける音になります。この感覚は鼻母音をつかむ手がかりになります。ただし「パン」「ワイン」のように言い終わりで「ン」と言うと、舌の奥が上あごに付いて閉じた音になりがちです。フランス語の鼻母音は、舌をどこにも付けないまま母音だけで終えてください。",
-        "鼻母音になるのは、n か m が同じ音節にあるとき、つまり別の子音の前か語末にあるときだけです。n や m の後に母音が来るとき、または n や m が二つ重なるときは、母音は鼻母音にならず、n を発音します：bon /bɔ̃/ と bonne /bɔn/、an /ɑ̃/ と âne /ɑn/、fin /fɛ̃/ と fine /fin/、un /œ̃/ と une /yn/。例外は emm- や enn- で始まる少数の語で、鼻母音を保ちます：emmener /ɑ̃mne/、ennui /ɑ̃nɥi/。多くの女性形で鼻母音が消えるのはこのためです：italien /italjɛ̃/、italienne /italjɛn/。p と b の前では、綴りは n の代わりに m を書きます：chambre、impossible、nombre、ensemble。リエゾンでは n が聞こえ、母音はたいてい鼻母音のままです：un‿ami /œ̃n‿ami/、mon‿enfant /mɔ̃n‿ɑ̃fɑ̃/。少数の形容詞は、女性形と同じように鼻母音を失います：bon‿ami /bɔn‿ami/、prochain‿arrêt /pʁɔʃɛn‿aʁɛ/。"
+        "鼻母音になるのは、n か m が同じ音節にあるとき、つまり別の子音の前か語末にあるときだけです。n や m の後に母音が来るとき、または n や m が二つ重なるときは、母音は鼻母音にならず、n や m を発音します：bon /bɔ̃/ と bonne /bɔn/、an /ɑ̃/ と âne /ɑn/、fin /fɛ̃/ と fine /fin/、un /œ̃/ と une /yn/。主な例外は emm- や enn- で始まる少数の語で、鼻母音を保ちます：emmener /ɑ̃mne/、ennui /ɑ̃nɥi/（ただし ennemi は /ɛnmi/）。また、film /film/ や amen など少数の語では、語末の m や n を発音し、母音は鼻母音になりません。多くの女性形で鼻母音が消えるのは、この音節の規則のためです：italien /italjɛ̃/、italienne /italjɛn/。p と b の前では、綴りは n の代わりに m を書きます：chambre、impossible、nombre、ensemble。リエゾンでは n が聞こえ、母音はたいてい鼻母音のままです：un‿ami /œ̃n‿ami/、mon‿enfant /mɔ̃n‿ɑ̃fɑ̃/。少数の形容詞は、女性形と同じように鼻母音を失います：bon‿ami /bɔn‿ami/、prochain‿arrêt /pʁɔʃɛn‿aʁɛ/。"
       ],
       "examples": [
         {
@@ -423,7 +423,7 @@
         "読みで /ʁ/ と書くフランス語の r は、口の奥で作ります。舌の奥をのどひこ（口蓋垂）に近づけ、そのすき間で息をこすらせる音で、軽いうがいの音に少し似ています。日本語のラ行は舌先で歯ぐきを弾く音で、これとはまったく別の音なので、カタカナの「ル」「リ」で代用しないでください。ガ行の /ɡ/ を言うつもりで舌の奥を完全には閉じず、ゆるめて息をこすらせると出しやすくなります：rue（通り）/ʁy/、Paris /paʁi/、merci /mɛʁsi/。r は母音の後や語末でもはっきり発音します：mer /mɛʁ/、pour /puʁ/、porte /pɔʁt/。カタカナ語の「メール」「プール」のように母音を伸ばすだけにしないでください。一部の地方や古い歌では舌先を震わせる r も聞かれ、通じはしますが標準ではありません。なお l は、舌先を上の歯ぐきにしっかり付けたまま舌の両脇から息を出す音で、r ともラ行とも区別します。",
         "j は /ʒ/ で、e、i、y の前の g も同じ音です：je /ʒə/、jus（ジュース）/ʒy/、rouge /ʁuʒ/、gilet /ʒilɛ/。日本語の「ジ」「ジュ」は、とくに語頭で舌先がいったん上に付く「ヂ」のような音になりやすいのですが、フランス語の /ʒ/ は舌をどこにも付けず、唇を少し丸めて摩擦だけで出す音で、前に /d/ が入ることはありません。ch は /ʃ/ です：chat（猫）/ʃa/、chercher /ʃɛʁʃe/。日本語の「シ」に近いですが同じではなく、唇を丸めて少し突き出し、舌の位置をやや後ろにします。「チ」の音ではありません（その音は Tchèque のように tch と書きます）。ギリシャ語由来の少数の語では ch は /k/ です：chœur、orchestre。",
         "gn は /ɲ/ で、日本語の「ニャ」「ニョ」の子音に近い一つの音です：montagne（山）/mɔ̃taɲ/、champagne、Espagne。montagne は /ɲ/ で終わり、後に母音を足しません。ill の組み合わせはふつう半母音 /j/ を表し、日本語のヤ行の子音に近い音です。母音の後（travailler /tʁavaje/、feuille。母音の後の語末の il も同じで、travail、soleil）と、i に ll が続くとき（fille /fij/、famille、juillet）がそうです。よくある例外は /il/ と読みます：ville（町）/vil/、mille、tranquille と、その派生語（village、million）。fille と ville の混同は典型的な間違いです。",
-        "h は決して発音しません：homme /ɔm/、hôtel /otɛl/、thé /te/。ph と th の h は、ギリシャ語由来の語であることを示すだけです：photo /foto/、théâtre /teatʁ/。カタカナ語の「ホテル」につられて hôtel の h を発音しないよう注意してください。h で始まる語の中には、エリジオンとリエゾンを妨げるものがあります（le héros、les haricots）。これはリエゾンの課で扱います。qu は /k/ で、ふつうの語では w の音は入りません：qui /ki/、quatre /katʁ/。p、t、k は語頭でも息をほとんど伴わずに発音します。日本語の語頭の「パ」「タ」「カ」には軽く息が混じるので、それよりさらに息を抑えてください。toi や pas と言うとき、口の前に手をかざしてもほとんど息を感じないのが目安です。"
+        "h は決して発音しません：homme /ɔm/、hôtel /otɛl/、thé /te/。ph と th の h は、たいていギリシャ語由来の語であることを示します：photo /foto/、théâtre /teatʁ/。カタカナ語の「ホテル」につられて hôtel の h を発音しないよう注意してください。h で始まる語の中には、エリジオンとリエゾンを妨げるものがあります（le héros、les haricots）。これはリエゾンの課で扱います。qu は /k/ で、ふつうの語では w の音は入りません：qui /ki/、quatre /katʁ/。p、t、k は語頭でも息をほとんど伴わずに発音します。日本語の語頭の「パ」「タ」「カ」には軽く息が混じるので、それよりさらに息を抑えてください。toi や pas と言うとき、口の前に手をかざしてもほとんど息を感じないのが目安です。"
       ],
       "examples": [
         {
@@ -543,16 +543,16 @@
       "id": "sounds-c-g",
       "level": "sounds",
       "title": "c と g：硬い音と柔らかい音、セディーユ ç、ge と gu",
-      "summary": "c は a、o、u と子音の前では硬い /k/、e、i、y の前では柔らかい /s/ です。g も同じ規則で硬い /ɡ/ か柔らかい /ʒ/ になります。a、o、u の前で柔らかい音を保つには ç や ge と書き（ça、garçon、mangeons）、e、i の前で硬い g を保つには gu と書きます（guerre、guide）。",
+      "summary": "c は a、o、u とほとんどの子音の前では硬い /k/、e、i、y の前では柔らかい /s/ です。g も同じ規則で硬い /ɡ/ か柔らかい /ʒ/ になります。a、o、u の前で柔らかい音を保つには ç や ge と書き（ça、garçon、mangeons）、e、i の前で硬い g を保つには gu と書きます（guerre、guide）。",
       "pattern": [
-        "a, o, u、子音の前の c = /k/（café, cours, classe）；e, i, y の前 = /s/（ce, merci, cycle）",
-        "ç は a, o, u の前で /s/：ça, garçon, reçu；e, i, y の前の g = /ʒ/（gilet）、それ以外は /ɡ/（gare）",
+        "a, o, u、h 以外の子音の前の c = /k/（café, cours, classe）；e, i, y の前 = /s/（ce, merci, cycle）",
+        "ç は a, o, u の前で /s/：ça, garçon, reçu；e, i, y の前の g = /ʒ/（gilet）、それ以外は /ɡ/（gare）、ただし gn は別",
         "ge は a, o の前で /ʒ/：mangeons；gu は e, i の前で /ɡ/：guerre, guide；qu = /k/"
       ],
       "body": [
-        "c と g にはそれぞれ二つの音があり、次の文字によってどちらになるかが決まります。a、o、u または子音の前では硬い音です。c は /k/（café /kafe/、cours /kuʁ/、classe /klas/）、g は /ɡ/（gare /ɡaʁ/、goût /ɡu/、grand /ɡʁɑ̃/）。e、i、y の前では柔らかい音です。c は /s/（ce /sə/、merci /mɛʁsi/、cinéma /sinema/）、g は /ʒ/（gilet /ʒilɛ/、âge /ɑʒ/、gymnase）。e や i の前の c はいつも /s/ です。ci は日本語の「シ」ではなく /si/ なので、cinéma や merci の ci は、あえてカタカナで書けば「スィ」に近い音です（あくまで目安です）。柔らかい g は /ʒ/ で、/dʒ/ ではありません。",
-        "綴りには、次の文字で音が変わってしまう場合に、もとの音を保つ工夫があります。セディーユ（ç）は、a、o、u の前で c を /s/ にします：ça /sa/、garçon（男の子）/ɡaʁsɔ̃/、leçon、reçu。セディーユがなければ、garcon は /ɡaʁkɔ̃/ と読まれてしまいます。g の後の発音しない e は、a と o の前で g を柔らかいままにします：nous mangeons /mɑ̃ʒɔ̃/、je mangeais、Georges /ʒɔʁʒ/。g の後の発音しない u は、e と i の前で g を硬いままにします：guerre /ɡɛʁ/、guide /ɡid/、langue /lɑ̃ɡ/。u がなければ、gide は /ʒid/ と読まれます。",
-        "これがいちばん効いてくるのは動詞です。語尾によって次の母音が変わるからです。-cer で終わる動詞は、a と o の前で ç と書きます：commencer、nous commençons、je commençais。-ger で終わる動詞は、a と o の前で e を残します：manger、nous mangeons、il mangeait。-guer で終わる動詞は、どの形でも u を残します：nous fatiguons。規則は逆向きにも働きます。cœur のような語では、次の文字が o なので c は硬い音です。qu はいつも /k/ で（qui、quand）、k は外来語にしか使いません（kilo）。そのため、e や i の前の硬い c の音は qu と書きます：Afrique、musique。"
+        "c と g にはそれぞれ二つの音があり、次の文字によってどちらになるかが決まります。a、o、u または子音の前では硬い音です。c は /k/（café /kafe/、cours /kuʁ/、classe /klas/）、g は /ɡ/（gare /ɡaʁ/、goût /ɡu/、grand /ɡʁɑ̃/）。ch と gn だけは独自の音になります（chat、montagne）。e、i、y の前では柔らかい音です。c は /s/（ce /sə/、merci /mɛʁsi/、cinéma /sinema/）、g は /ʒ/（gilet /ʒilɛ/、âge /ɑʒ/、gymnase）。e や i の前の c はいつも /s/ です。ci は日本語の「シ」ではなく /si/ なので、cinéma や merci の ci は、あえてカタカナで書けば「スィ」に近い音です（あくまで目安です）。柔らかい g は /ʒ/ で、/dʒ/ ではありません。",
+        "綴りには、次の文字で音が変わってしまう場合に、もとの音を保つ工夫があります。セディーユ（ç）は、a、o、u の前で c を /s/ にします：ça /sa/、garçon（男の子）/ɡaʁsɔ̃/、leçon、reçu。セディーユがなければ、garcon は /ɡaʁkɔ̃/ と読まれてしまいます。g の後の発音しない e は、a と o の前で g を柔らかいままにします：nous mangeons /mɑ̃ʒɔ̃/、je mangeais、Georges /ʒɔʁʒ/。g の後の発音しない u は、e と i の前で g を硬いままにします：guerre /ɡɛʁ/、guide /ɡid/、langue /lɑ̃ɡ/（aiguille など、u を発音する語も少しあります）。u がなければ、gide は /ʒid/ と読まれます。",
+        "これがいちばん効いてくるのは動詞です。語尾によって次の母音が変わるからです。-cer で終わる動詞は、a と o の前で ç と書きます：commencer、nous commençons、je commençais。-ger で終わる動詞は、a と o の前で e を残します：manger、nous mangeons、il mangeait。-guer で終わる動詞は、どの形でも u を残します：nous fatiguons。規則は逆向きにも働きます。cœur のような語では、次の文字が o なので c は硬い音です。qu はほとんどいつも /k/ で（qui、quand。ただし aquarium では /kw/）、k は外来語にしか使いません（kilo）。そのため、e や i の前の硬い c の音は qu と書きます：Afrique、musique。"
       ],
       "examples": [
         {
@@ -679,8 +679,8 @@
         "ë, ï：母音を分けて読む（Noël, maïs）；ç：c を /s/ と読む（français）；大文字にも付ける：À, É"
       ],
       "body": [
-        "フランス語には5種類の記号がありますが、どれも強勢を示すものではありません。「アクサン」という名前でも、日本語の高低アクセントとも関係ありません。アクサン・テギュは e にだけ付き、é はいつも狭い /e/ です：été（夏）/ete/、café、répéter。アクサン・グラーヴの付いた è は広い /ɛ/ です：mère /mɛʁ/、père /pɛʁ/、très /tʁɛ/。子音字と無音の e が後に続く e には、この記号が付きます（mère、achète）。アクサン・シルコンフレックスの付いた ê も /ɛ/ です：fête /fɛt/、tête、forêt。記号のない e は母音の課で見たとおりで、音節末では /ə/ になるかまったく発音されず、同じ音節の中の子音の前では /ɛ/ か /e/ です。",
-        "a、i、o、u の上では、記号は音をほとんど、あるいはまったく変えません。それでも省略はできません。記号のない語は綴りの誤りになり、記号だけで区別される語の組もあります。a（持つ）と à（〜へ、〜で）、ou（または）と où（どこ）、la（定冠詞）と là（そこ）、du（部分冠詞）と dû（devoir の過去分詞）、sur（〜の上に）と sûr（確かな）は同じ発音で、書いたときにしか区別できません。a と u にアクサン・グラーヴが付くのは、こうした語だけです（à、là、déjà、où）。アクサン・シルコンフレックスは消えた s のしるしであることが多く、英語を知っていれば、英語の feast、forest、hospital、isle にその s が残っているのがわかります：fête、forêt、hôpital、île。ô は狭い /o/ になり（côte /kot/、hôtel）、辞書では â は奥寄りの /ɑ/ ですが（pâte /pɑt/）、この区別をする人はいまではほとんどいません。",
+        "フランス語には5種類の記号がありますが、どれも強勢を示すものではありません。「アクサン」という名前でも、日本語の高低アクセントとも関係ありません。アクサン・テギュは e にだけ付き、é はほとんどいつも狭い /e/ です（例外の一つは événement /evɛnmɑ̃/）：été（夏）/ete/、café、répéter。アクサン・グラーヴの付いた è は広い /ɛ/ です：mère /mɛʁ/、père /pɛʁ/、très /tʁɛ/。子音字と無音の e が後に続く e には、この記号が付きます（mère、achète）。アクサン・シルコンフレックスの付いた ê も /ɛ/ です：fête /fɛt/、tête、forêt。記号のない e は母音の課で見たとおりで、音節末では /ə/ になるかまったく発音されず、同じ音節の中の子音の前では /ɛ/ か /e/ です。",
+        "a、i、o、u の上では、記号は音をほとんど、あるいはまったく変えません。それでも省略はできません。記号のない語は綴りの誤りになり、記号だけで区別される語の組もあります。a（持つ）と à（〜へ、〜で）、ou（または）と où（どこ）、la（定冠詞）と là（そこ）、du（部分冠詞）と dû（devoir の過去分詞）、sur（〜の上に）と sûr（確かな）は同じ発音で、書いたときにしか区別できません。a と u にアクサン・グラーヴが付くのは、こうした語だけです（à、là、déjà、où）。アクサン・シルコンフレックスは消えた s のしるしであることが多く、英語を知っていれば、英語の feast、forest、hospital、isle にその s が残っているのがわかります：fête、forêt、hôpital、île。ô はふつう狭い /o/ になり（côte /kot/、hôtel。ただし hôpital は /ɔ/ のことがよくあります）、辞書では â は奥寄りの /ɑ/ ですが（pâte /pɑt/）、この区別をする人はいまではほとんどいません。",
         "トレマは二つ並んだ母音の二つ目に付き、二つを別々に発音することを示します：Noël /nɔɛl/、maïs（トウモロコシ）/mais/ と mais（しかし）/mɛ/、naïf。セディーユ（ç）は、a、o、u の前で c を /s/ のままにします：ça、français、leçon。きちんとした書き言葉では、大文字にも記号を付けます：À bientôt、État、Égypte。古いキーボードの事情で省かれることも多いのですが、標準ではありません。ë と ï は母音そのものの音を変えず、前の母音から切り離すだけです。",
         "単語を覚えるときは、フランスの子どもたちと同じように、記号もいっしょに覚えてください。いちばん役立つ目安はこうです。語末で /e/ と聞こえる e は é と書き（または -er、-ez）、発音しない語末の e の前で /ɛ/ と聞こえる e は è と書きます（mère、problème）。ただし子音字が二つ重なる場合は記号を付けません（belle、terre）。ê の付く語は一つずつ覚えるのがいちばんです。"
       ],
@@ -942,7 +942,7 @@
         "フランス語は、短い語をはさんで母音どうしがぶつかるのを避けます。le、la、je、me、te、se、de、ne、que と、動詞 être の前の ce は、母音か無音の h で始まる語の前で母音を落とし、アポストロフでそれを示します：l'ami /lami/、l'école /lekɔl/、l'homme、j'aime /ʒɛm/、j'habite、il m'appelle、d'eau、je n'ai pas、qu'il、c'est。これは任意でもくだけた言い方でもありません。la école や je aime は、話すときも書くときも単なる間違いです。二つの語は区切らずに一語のように発音します：l'ami は la-mi の2音節です。",
         "lorsque、puisque（lorsqu'il、puisqu'on）、jusque（jusqu'à）も同じです。si（もし）は特別で、il と ils の前でだけエリジオンします。s'il vous plaît、s'ils viennent となりますが、si elle vient、si on part です。presque と quelque がエリジオンするのは、一部の決まった語だけです（presqu'île、quelqu'un）。代名詞 tu は省略せずに書きます（tu as、tu es）。くだけた会話ではよく t'as、t'es と発音されますが、そう書くのはくだけた文章に限られます。",
         "エリジオンを妨げる語には2種類あります。有音の h で始まる語は、h を発音しないのに子音のようにふるまうので、冠詞は完全な形のままです：le héros /lə eʁo/、la Hollande、le haricot、le huit。辞書では、h の前にアステリスクやアポストロフを付けて示すことが多いので、よく使う語は出会ったときに覚えておくとよいでしょう。y で始まる一部の語と oui、onze の前でも完全な形を保ちます：le yaourt、le oui、le onze。なお、命令法の動詞の後に置かれた代名詞 le、la はエリジオンしません（fais-le entrer）。",
-        "フランス語のエリジオンは、くだけた話し方ではなく文法なので、確認は簡単です。le、la、je、de、ne、que が母音の前にあれば、必ず l'、j'、d'、n'、qu' になります。英語を学んだことのある人への注意を一つ：フランス語のアポストロフが所有を表すことはありません。「友人の家」は la maison de l'ami です。"
+        "フランス語のエリジオンは、くだけた話し方ではなく文法なので、確認は簡単です。上で見た場合を除いて、le、la、je、de、ne、que が母音の前にあれば、必ず l'、j'、d'、n'、qu' になります。英語を学んだことのある人への注意を一つ：フランス語のアポストロフが所有を表すことはありません。「友人の家」は la maison de l'ami です。"
       ],
       "examples": [
         {
@@ -1070,7 +1070,7 @@
       ],
       "body": [
         "フランス語では、語と語がとても強くつながります。アンシェヌマンでは、語末でいつも発音される子音が、後に母音が続くと次の音節の頭に移ります：elle arrive（彼女は着く）は /ɛ.la.ʁiv/、つまり e-la-rive と発音し、une amie は /y.na.mi/ です。この課の読みの一部では、音節の区切りを点で示しています。リエゾンとは違い、無音の文字が復活するのではなく、ある音の位置が変わるだけです。その結果、フランス語の音節はほとんどが母音で終わり、聞き手には語の切れ目のない流れとして聞こえます。初めはフランス語が速く聞こえるのはこのためです。日本語でもほとんどの拍が母音で終わるので、子音を次の母音と一つにまとめて言う感覚はつかみやすいでしょう。",
-        "無音の e（/ə/）は発音されないことがよくあります。語の中で子音一つの後にあるときは、ふつう脱落します：samedi /samdi/、appartement /apaʁtmɑ̃/、maintenant、tellement。小さな語が続くときは、一つおきに落ちます：je ne sais pas はふつうの会話では /ʒən sɛ pa/、je te le dis は /ʒət lə di/ です。目安として、落とすと子音が三つ並んでしまう場合は残り（vendredi /vɑ̃dʁədi/、une petite table）、二つ続けて落ちることはありません。速いくだけた会話ではもっと落ち、ne も省いた je sais pas を /ʃɛ pa/ と言うこともあります。この課の読みは、日常でふつうに起こる脱落を示しています。書き言葉ではすべての e を書きます。ここでも、子音の後に「ウ」や「オ」を足さないことが大切です。samedi を「サムディ」と言うと、/m/ の後に余計な母音が入ってしまいます。",
+        "無音の e（/ə/）は発音されないことがよくあります。語の中で子音一つの後にあるときは、ふつう脱落します：samedi /samdi/、maintenant、tellement。appartement /apaʁtmɑ̃/ では、前に子音が二つありますが、やはり落とす人が多くいます。小さな語が続くときは、一つおきに落ちます：je ne sais pas はふつうの会話では /ʒən sɛ pa/、je te le dis は /ʒət lə di/ です。目安として、落とすと子音が三つ並んでしまう場合はふつう残り（vendredi /vɑ̃dʁədi/、une petite table）、二つ続けて落ちることはありません。速いくだけた会話ではもっと落ち、ne も省いた je sais pas を /ʃɛ pa/ と言うこともあります。この課の読みは、日常でふつうに起こる脱落を示しています。書き言葉ではすべての e を書きます。ここでも、子音の後に「ウ」や「オ」を足さないことが大切です。samedi を「サムディ」と言うと、/m/ の後に余計な母音が入ってしまいます。",
         "フランス語には、単語ごとの強勢がありません。日本語のような、単語ごとに決まった高低アクセントもありません。すべての音節がほぼ同じ長さと強さで発音され、リズムグループ（意味のうえでまとまった数語）の最後の音節だけが少し長くなり、メロディーの上がり下がりを担います：un pro-blème、mon ap-par-te-ment、mon ap-par-te-ment est pe-tit。そのため、単語の中で長くなる音節はまとまりによって変わります。petit だけなら2つ目の音節が長くなりますが、petit-déjeuner ではそうなりません。カタカナ語のアクセントを持ち込まず（「カフェ」の「カ」を高くするなど）、どの音節にも母音をしっかり与え、タイプライターのように一定の拍で進めて、最後の音節だけを伸ばしてください。日本語の拍（モーラ）も一つ一つの長さがそろっているので、この均等なリズムは日本語話者には比較的なじみやすいものです。ただし、日本語では長音や「ン」「ッ」がそれだけで一拍に数えられますが、フランス語ではそれに当たる音が独立した拍にはならず、音節の一部にすぎません。"
       ],
       "examples": [
@@ -1317,14 +1317,14 @@
       "id": "a1-subject-pronouns",
       "level": "a1",
       "title": "主語人称代名詞：je, tu, il, elle, on, nous, vous, ils, elles／tu と vous",
-      "summary": "フランス語では主語を必ず言います。je parle と言い、parle だけでは文になりません。相手が一人なら tu（親しい相手）か vous（改まった相手）、複数なら必ず vous です。on は「人は一般に」、話し言葉では「私たち」の意味です。ils は男性や男女混合のグループ、elles は全員が女性のグループにだけ使います。",
+      "summary": "フランス語の平叙文と疑問文では、主語を必ず言います。je parle と言い、parle だけにはしません。相手が一人なら tu（親しい相手）か vous（改まった相手）、複数なら必ず vous です。on は「人は一般に」、話し言葉では「私たち」の意味です。ils は男性や男女混合のグループ、elles は全員が女性のグループにだけ使います。",
       "pattern": [
         "je (j'), tu, il / elle / on, nous, vous, ils / elles",
         "相手が一人：tu（親しい）または vous（改まった）／複数：vous",
-        "Je suis anglais.（代名詞は決して省略しない）"
+        "Je suis anglais.（平叙文では代名詞は決して省略しない）"
       ],
       "body": [
-        "主語人称代名詞は je（私）、tu（君）、il（彼）、elle（彼女）、on（人は、人々、私たち）、nous（私たち）、vous（あなた、あなたたち）、ils と elles（彼ら、彼女ら）です。je は母音または無音の h の前で j' になります：j'aime, j'habite。日本語では「パリに住んでいます」のように主語を言わないのが普通ですが、フランス語では主語代名詞を省略しません。多くの動詞の形が同じ発音だからです。je parle, tu parles, il parle, ils parlent はどれも /paʁl/ で、誰が話しているかを示すのは代名詞だけです。il と elle は物も指し、その名詞の性で選びます：le livre → il est sur la table、la voiture → elle est rouge。物だけを指す中性の人称代名詞はなく、物も il か elle で受けます。",
+        "主語人称代名詞は je（私）、tu（君）、il（彼）、elle（彼女）、on（人は、人々、私たち）、nous（私たち）、vous（あなた、あなたたち）、ils と elles（彼ら、彼女ら）です。je は母音または無音の h の前で j' になります：j'aime, j'habite。日本語では「パリに住んでいます」のように主語を言わないのが普通ですが、フランス語の平叙文と疑問文では主語代名詞を省略しません。多くの動詞の形が同じ発音だからです。je parle, tu parles, il parle, ils parlent はどれも /paʁl/ で、誰が話しているかを示すのは代名詞だけです。il と elle は物も指し、その名詞の性で選びます：le livre → il est sur la table、la voiture → elle est rouge。物だけを指す中性の人称代名詞はなく、物も il か elle で受けます。",
         "ils は男性、男女混合のグループ（女性十人の中に男性が一人いるだけでも ils）、男性名詞の物に使います。elles は全員が女性のグループと女性名詞の物だけに使います：Marie et Sophie? Elles sont au travail. 速い会話では、子音の前の il と ils はしばしば /i/ のように聞こえます（il vient /i vjɛ̃/）が、書くときは省略せずに書きます。",
         "相手が一人のときは、tu と vous のどちらかを選びます。tu は家族、友人、子ども、動物、若者同士、そして多くの同僚に使います。vous は知らない大人、店員、役所の人、医者、年上の隣人、大学の先生などに使います。相手が複数なら、改まった場面でもそうでなくても vous が正しい形です：Vous venez, les enfants? vous は一人に対して使っても動詞は複数の形ですが（vous êtes）、形容詞は実際の相手に一致させます：Vous êtes prêt, monsieur? Vous êtes prête, madame? tu で話すことを tutoyer、vous で話すことを vouvoyer と言い、切り替えは普通、年上の人や上司のほうから持ちかけます：On se tutoie? 日本語の丁寧語とくだけた話し方の使い分けに似ていますが、日本語のように名前や肩書きで呼んで代名詞を避けることはできず、相手に向けた文ではほぼ必ず tu か vous のどちらかを選ぶことになります。",
         "on は動詞の il の形をとります。一般論では「人は」「人々は」の意味です：En France, on dîne tard. 日常会話では、ほとんどの場面で nous の代わりに使われます：On va au cinéma ce soir?（今夜、映画に行く？）動詞は単数のままで、on est と言い、on sommes とは決して言いません。書き言葉や改まった話し方では、今も nous が標準です。代名詞を単独で使うときや強調するときは moi, toi, lui を使います：Qui parle allemand? Moi! 「私です」は C'est moi で、C'est je とは言いません（強勢形の人称代名詞の課を参照）。"
@@ -1687,7 +1687,7 @@
       "body": [
         "定冠詞には単数形が三つ、複数形が一つあります。le は男性名詞（le livre）、la は女性名詞（la table）につき、どちらも母音または無音の h の前では l' になります：l'ami, l'amie, l'école, l'hôtel, l'heure。les はそのすべての複数形です：les livres, les tables, les écoles。h で始まる語の中には、エリジオンもリエゾンもしないものが少しあります。いわゆる有音の h です：le héros, le haricot, la honte, les héros /le eʁo/。辞書には印がついていて、このレベルではそれほど多くありません。",
         "名詞の複数の -s は発音しないので、耳に聞こえる違いは冠詞だけということがよくあります：le livre /lə livʁ/, les livres /le livʁ/。le は短く軽い /ə/ で、les ははっきりした /e/ で発音しましょう。母音の前では les はリエゾンします：les‿enfants /lez‿ɑ̃fɑ̃/。à と de のあとでは、le と les は縮約して au, aux, du, des になります（縮約の課を参照）。",
-        "フランス語では、日本語なら何もつけないところで le, la, les を使います。物事を一般的に言うとき：Le sucre est mauvais pour la santé. Les Français aiment le pain. 好き嫌いを表す動詞のあと：J'aime le café, je déteste les épinards。j'aime café とは決して言いません。言語名や国名：Le français est beau. La Suisse est petite. 体の部分：Il a les yeux bleus（彼は青い目をしている）。肩書きとともに：le docteur Martin。曜日につくと「毎週〜」の意味になります：le lundi（毎週月曜日に）。日本語には冠詞がないので、冠詞を落としてしまう間違いが起きやすいところです。フランス語ではここに冠詞が必要です。",
+        "フランス語では、日本語なら何もつけないところで le, la, les を使います。物事を一般的に言うとき：Le sucre est mauvais pour la santé. Les Français aiment le pain. 好き嫌いを表す動詞のあと：J'aime le café, je déteste les épinards。j'aime café とは決して言いません。言語名や国名：Le français est beau. La Suisse est petite. 体の部分：Il a les yeux bleus（彼は青い目をしている）。肩書きとともに：le docteur Martin。曜日につくとふつう「毎週〜」の意味になります：le lundi（毎週月曜日に）。日本語には冠詞がないので、冠詞を落としてしまう間違いが起きやすいところです。フランス語ではここに冠詞が必要です。",
         "parler と言語名の組み合わせでは、ふつう冠詞を省きます：je parle français。一般的な意味の le と、部分冠詞の du（いくらかの）を混同しないようにしましょう：j'aime le pain（パン全般が好き）、一方 j'achète du pain（パンを買う）。"
       ],
       "examples": [
@@ -2716,7 +2716,7 @@
       "id": "a1-question-words",
       "level": "a1",
       "title": "疑問詞：qui, que / quoi, où, quand, comment, combien, pourquoi",
-      "summary": "疑問詞は est-ce que や倒置とともに文頭に置くか（Où est-ce que tu habites ? Où habites-tu ?）、話し言葉ではしばしば文末に置きます（Tu habites où ?）。「何」は文頭では qu'est-ce que、文末では quoi です：Tu fais quoi ? pourquoi には parce que で答えます。",
+      "summary": "疑問詞は est-ce que や倒置とともに文頭に置くか（Où est-ce que tu habites ? Où habites-tu ?）、話し言葉ではしばしば文末に置きます（Tu habites où ?）。「何」はふつう、文頭では qu'est-ce que、文末では quoi です：Tu fais quoi ? pourquoi には parce que で答えます。",
       "pattern": [
         "qui（誰）, que / quoi（何）, où（どこ）, quand（いつ）, comment（どのように）, combien（いくつ、いくら）, pourquoi（なぜ）",
         "Où est-ce que tu habites ? / Où habites-tu ? / Tu habites où ?",
@@ -2725,7 +2725,7 @@
       "body": [
         "疑問詞は qui（誰）、que と quoi（何）、où（どこ）、quand（いつ）、comment（どのように）、combien（いくつ、いくら）、pourquoi（なぜ）です。combien は名詞の前で de をとります：Combien de frères avez-vous? Combien ça coûte? pourquoi には parce que（なぜなら）で答えます：Pourquoi tu ris? Parce que c'est drôle. où にはアクサン・グラーヴがつきます。つかない ou は「または」の意味です。Comment? だけで言うと聞き返しになりますが、Pardon? のほうが丁寧です。",
         "疑問詞の使い方は、はい・いいえの疑問文と同じく三通りです。中立：疑問詞 + est-ce que + ふつうの語順（Où est-ce que tu habites? Quand est-ce que le train arrive?）。改まった言い方：疑問詞 + 倒置（Où habites-tu? Quand arrive le train?）。日常会話：ふつうの語順のまま疑問詞を文末に置くか（Tu habites où? Tu pars quand?）、est-ce que なしで文頭に置きます（Où tu habites?）。疑問詞を文末に置く形は、語順を変えずに疑問詞を入れる日本語（「どこに住んでるの？」）と発想が近く、なじみやすいでしょう。疑問詞のあとに主語の名詞だけが続くときは、どの文体でも単純な倒置が普通です：Où est la gare? Comment va ta mère?",
-        "「何」にはいくつかの形があります。文頭では qu'est-ce que（Qu'est-ce que tu fais?）、倒置なら que（Que fais-tu?）です。文末や前置詞のあとでは quoi になります：Tu fais quoi? De quoi tu parles? Quoi? だけだとぶっきらぼうに聞こえます。「誰」はどこでも qui です：Qui est-ce? Qui parle? Tu cherches qui? 「どの〜」「何の〜」のように名詞と組み合わせるときは quel を使います：Quelle heure est-il?（A2 の quel の課を参照）。",
+        "「何」にはいくつかの形があります。文頭では、目的語なら qu'est-ce que（Qu'est-ce que tu fais?）、主語なら qu'est-ce qui（Qu'est-ce qui se passe?）、倒置なら que（Que fais-tu?）です。文末や前置詞のあとでは quoi になります：Tu fais quoi? De quoi tu parles? Quoi? だけだとぶっきらぼうに聞こえます。「誰」はどこでも qui です：Qui est-ce? Qui parle? Tu cherches qui? 「どの〜」「何の〜」のように名詞と組み合わせるときは quel を使います：Quelle heure est-il?（A2 の quel の課を参照）。",
         "疑問詞を使った疑問文でも、主語は省略しません。日本語の「どこで働いてるの？」につられて主語を落とさず、Où est-ce que tu travailles? のように主語代名詞を必ず入れましょう。"
       ],
       "examples": [
@@ -3543,10 +3543,10 @@
         "準助動詞＋不定詞（前置詞なし）：je peux entrer ? je dois partir；je voudrais un café"
       ],
       "body": [
-        "三つの準助動詞は不規則なので、ひとまとまりで覚えましょう。pouvoir：je peux, tu peux, il peut, nous pouvons, vous pouvez, ils peuvent。vouloir：je veux, tu veux, il veut, nous voulons, vous voulez, ils veulent。devoir：je dois, tu dois, il doit, nous devons, vous devez, ils doivent。単数形の語尾は -x, -x, -t（devoir は -s, -s, -t）で、ils の形では母音が変わります：peuvent, veulent, doivent。三つとも前置詞を挟まずに直接不定詞が続きます：「Je peux ouvrir la fenêtre ?」「Nous voulons apprendre l'allemand.」je veux de manger や je dois à partir は誤りです。",
+        "三つの準助動詞は不規則なので、ひとまとまりで覚えましょう。pouvoir：je peux, tu peux, il peut, nous pouvons, vous pouvez, ils peuvent。vouloir：je veux, tu veux, il veut, nous voulons, vous voulez, ils veulent。devoir：je dois, tu dois, il doit, nous devons, vous devez, ils doivent。単数形の語尾は -x, -x, -t（devoir は -s, -s, -t）で、ils の形の母音のつづりは、nous や vous の形ではなく単数形と同じです：peuvent, veulent, doivent。三つとも前置詞を挟まずに直接不定詞が続きます：「Je peux ouvrir la fenêtre ?」「Nous voulons apprendre l'allemand.」je veux de manger や je dois à partir は誤りです。",
         "pouvoir は「〜する能力がある」と「〜してもよい（許可）」の両方を表します：Je ne peux pas venir ce soir（今晩は行けません）、Je peux entrer ?（入ってもいいですか）。vouloir は名詞をとることもできます：Je veux un café。ただし、お店やカフェ、知らない人に対して je veux と言うと、ぶっきらぼうに聞こえます。フランス人はこういう場面で vouloir の条件法 je voudrais（〜をいただきたいのですが）を使います：「Je voudrais un verre d'eau, s'il vous plaît.」今は je voudrais を決まり文句として覚えておきましょう。条件法そのものは A2 で学びます。devoir は「〜しなければならない」という意味です：Je dois travailler demain。義務を言うときはふつう devoir を使います。avoir à＋不定詞という言い方もありますが、使われることは少なく、改まった響きがあります。",
         "泳ぐ、運転する、字を読む、楽器を弾くなど、習って身につけた技能には pouvoir ではなく savoir を使います：Je sais nager（私は泳げます）、Ma fille sait déjà lire（娘はもう字が読めます）。日本語ではどちらも「できる」なので、特に注意が必要です。Je peux nager は「今は泳ぐのを妨げるものがない」という意味で、プールが開いている、医者が許可した、といった場面で使います。また savoir と connaître も区別しましょう。connaître は人や場所を「知っている」という意味で、不定詞が続くことはありません：je connais nager は誤りです。",
-        "疑問文は、話し言葉ではイントネーションを上げるだけです：「Tu peux m'aider ?」「Vous pouvez répéter ?」倒置形の「Pouvez-vous répéter ?」はより改まった言い方です。とても丁寧な「Puis-je entrer ?」の puis は je peux の古い形で、この倒置疑問にだけ残っています。対比の例文では、技能を表す savoir（Ma fille sait déjà nager）と、je veux の代わりに使う丁寧な je voudrais を示しています。"
+        "疑問文は、話し言葉ではイントネーションを上げるだけです：「Tu peux m'aider ?」「Vous pouvez répéter ?」倒置形の「Pouvez-vous répéter ?」はより改まった言い方です。とても丁寧な「Puis-je entrer ?」の puis は je peux の古い形で、主にこの倒置疑問に残っています。対比の例文では、技能を表す savoir（Ma fille sait déjà nager）と、je veux の代わりに使う丁寧な je voudrais を示しています。"
       ],
       "examples": [
         {
@@ -3667,7 +3667,7 @@
       "body": [
         "前置詞 à（〜へ、〜で、〜に）と de（〜の、〜から）は、定冠詞 le と les の前にそのまま置くことができず、一語に縮約されます。à + le は au、à + les は aux、de + le は du、de + les は des になります：Je vais au cinéma（映画館へ行く）、Elle parle aux enfants（子どもたちに話す）、le livre du professeur（先生の本）、le prix des billets（切符の値段）。名詞の前の à le, à les, de le, de les という形は常に誤りです。",
         "女性形の la とエリジオンした l' は縮約しません：à la gare, à la plage, de la poste；à l'école, à l'hôpital, de l'aéroport。l' は性に関係なく母音字や無音の h の前で使うので、男性名詞の hôtel や hôpital も à l' になります：au hôpital は誤りです。複数では性の区別がありません：aux enfants, aux filles, des garçons, des villes。母音の前の aux と des はリエゾンします：aux‿enfants /oz‿ɑ̃fɑ̃/。",
-        "この縮約はいたるところに出てきます：jouer au tennis, jouer aux cartes, aller au marché, revenir du travail, la fin du film, les clés de la voiture。des には二つの役割があることに注意しましょう。de + les の縮約形（le prix des billets）であると同時に、複数の不定冠詞でもあります（j'ai des amis、私には友だちがいます）。縮約は任意ではなく、名詞の前で à le と言うことはフランス語では決してありません。",
+        "この縮約はいたるところに出てきます：jouer au tennis, jouer aux cartes, aller au marché, revenir du travail, la fin du film（ただし les clés de la voiture は縮約しません）。des には二つの役割があることに注意しましょう。de + les の縮約形（le prix des billets）であると同時に、複数の不定冠詞でもあります（j'ai des amis、私には友だちがいます）。縮約は任意ではなく、名詞の前で à le と言うことはフランス語では決してありません。",
         "日本語には冠詞がないので、まず名詞に冠詞を付けること自体を忘れがちです。そのうえ前置詞と冠詞を別々の二語として考えていると、縮約も忘れてしまいます。まず名詞の性と数を確かめ、それから au, à la, à l', aux（または du, de la, de l', des）を選びましょう。対比の例文では、la と l' が縮約しないことを示しています：「Il revient de la gare.」「Nous allons à l'hôpital.」"
       ],
       "examples": [
@@ -3781,15 +3781,15 @@
       "id": "a1-prepositions-place",
       "level": "a1",
       "title": "à Paris, en France, au Japon, chez Paul：場所を表す前置詞",
-      "summary": "都市には à：à Paris。女性名詞の国（多くは -e で終わる）には en：en France, en Italie。男性名詞の国には au：au Japon。複数の国には aux：aux États-Unis。「〜から」は de Paris, de France, du Japon。「（人）の家で」は chez：chez Paul。",
+      "summary": "都市には à：à Paris。女性名詞の国（多くは -e で終わる）には en：en France, en Italie。男性名詞の国の多くには au：au Japon。複数の国には aux：aux États-Unis。「〜から」は de Paris, de France, du Japon。「（人）の家で」は chez：chez Paul。",
       "pattern": [
-        "à＋都市：à Paris, à Lyon, à Berlin；en＋女性名詞の国・母音で始まる国：en France, en Iran",
+        "à＋都市：à Paris, à Lyon, à Berlin；en＋女性名詞の国・母音で始まる単数の国：en France, en Iran",
         "au＋男性名詞の国：au Canada, au Japon, au Mexique；aux＋複数：aux États-Unis, aux Pays-Bas",
         "〜から：de Paris, d'Italie, de France, du Japon, des États-Unis；chez＋人：chez Paul, chez moi, chez le médecin"
       ],
       "body": [
-        "フランス語では、場所について「〜に（いる）」と「〜へ（行く）」を区別せず、一つの前置詞で両方を表します。J'habite à Paris（パリに住んでいる）も Je vais à Paris（パリへ行く）も à です。日本語の「に」が「パリに住む」「パリに行く」の両方に使えるのと似ています。都市の規則は簡単で、冠詞なしで à＋都市名です：à Lyon, à Londres, à Berlin。国の場合は、その国名の性で決まります。-e で終わる国の多くは女性名詞で、en を使います：en France, en Italie, en Espagne, en Allemagne, en Chine。母音で始まる国は性に関係なく en です：en Iran, en Irak。",
-        "男性名詞の国には au を使います：au Japon, au Canada, au Brésil, au Portugal, au Maroc。いくつかの国は -e で終わるのに男性名詞なので、au になります：le Mexique, le Cambodge, le Mozambique。例：「Ma cousine habite au Mexique.」複数の国には aux を使います：aux États-Unis, aux Pays-Bas。「〜から」は、都市と女性名詞の国には de（de Paris, de France, d'Italie）、男性名詞の国には du（du Japon, du Canada）、複数の国には des（des États-Unis）を使います：「Je viens d'Italie.」「Il revient du Brésil.」",
+        "フランス語では、場所について「〜に（いる）」と「〜へ（行く）」を区別せず、一つの前置詞で両方を表します。J'habite à Paris（パリに住んでいる）も Je vais à Paris（パリへ行く）も à です。日本語の「に」が「パリに住む」「パリに行く」の両方に使えるのと似ています。都市の規則は簡単で、冠詞なしで à＋都市名です：à Lyon, à Londres, à Berlin。国の場合は、その国名の性で決まります。-e で終わる国の多くは女性名詞で、en を使います：en France, en Italie, en Espagne, en Allemagne, en Chine。母音で始まる単数の国は性に関係なく en です：en Iran, en Irak。",
+        "それ以外の男性名詞の国には au を使います：au Japon, au Canada, au Brésil, au Portugal, au Maroc。いくつかの国は -e で終わるのに男性名詞なので、au になります：le Mexique, le Cambodge, le Mozambique。例：「Ma cousine habite au Mexique.」複数の国には aux を使います：aux États-Unis, aux Pays-Bas。「〜から」は、都市と女性名詞の国には de（de Paris, de France, d'Italie）、男性名詞の国には du（du Japon, du Canada。ただし母音の前では d'：d'Iran）、複数の国には des（des États-Unis）を使います：「Je viens d'Italie.」「Il revient du Brésil.」",
         "chez は「（人）の家で」「（人）の店で」という意味です：chez Paul（ポールの家で）、chez moi（私の家で、自宅で）、chez mes parents、chez le médecin（医者のところで）、chez le boulanger（パン屋さんで）。いる場所にも行き先にも使えます：「Ce soir, on dîne chez Paul.」「Je vais chez le coiffeur.」chez の後には必ず人が来て、場所は来ません：chez la boulangerie は誤りで、à la boulangerie と言います。",
         "「〜の中に」のつもりで町や国に dans を使い、dans Paris や dans France と言ってしまう学習者がいます。dans は冠詞の付いた名詞と一緒に使うもので（dans la cuisine, dans le train）、町や国に「いる」「行く」と言うためのものではありません。dans Paris は「パリの市内で」という意味に限られます：se promener dans Paris（パリの街なかを散歩する）。対比の例文では男性名詞の国を示しています：au Japon、そして語末が -e なのに au を使う au Mexique です。"
       ],
@@ -4395,7 +4395,7 @@
       "id": "a1-days-dates",
       "level": "a1",
       "title": "曜日・月・日付：lundi, le lundi, le 3 mai, en août",
-      "summary": "曜日と月は小文字で書きます。lundi だけなら「今度の（またはこの前の）月曜日」、le lundi は「毎週月曜日」です。日付は le＋基数（le trois mai）ですが、1日だけは le premier mai と言います。「〜月に」「〜年に」は en：en août, en 2027。",
+      "summary": "曜日と月は小文字で書きます。lundi だけなら「今度の（またはこの前の）月曜日」、le lundi はふつう「毎週月曜日」です。日付は le＋基数（le trois mai）ですが、1日だけは le premier mai と言います。「〜月に」「〜年に」は en：en août, en 2027。",
       "pattern": [
         "曜日：lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche；samedi（今度の土曜日）、le samedi（毎週土曜日）",
         "le＋数＋月：le trois mai, le vingt juillet；ただし le premier mai（le 1er mai）",
@@ -4403,9 +4403,9 @@
       ],
       "body": [
         "曜日は lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche、月は janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre です。どれも男性名詞で、英語と違って小文字で書きます：le lundi, en août。août は /ut/ または /u/ と発音します。",
-        "曜日は冠詞の有無で意味が変わります。冠詞のない曜日は、いちばん近い（次の、またはこの前の）その曜日を指します：On se voit samedi ?（土曜日に会う？）。le を付けると「毎週〜曜日」の意味になります：Je travaille le lundi（毎週月曜日は仕事です）、「Le dimanche, nous allons chez mes parents.」日本語の「〜曜日に」の「に」に当たる前置詞は付けません：en samedi や au samedi は誤りです。曜日を尋ねるには Quel jour sommes-nous ? と言い、くだけた言い方では On est quel jour ? と言います。答えは Nous sommes mardi または On est mardi です。",
+        "曜日は冠詞の有無で意味が変わります。冠詞のない曜日は、いちばん近い（次の、またはこの前の）その曜日を指します：On se voit samedi ?（土曜日に会う？）。日付なしで le を付けると、ふつう「毎週〜曜日」の意味になります：Je travaille le lundi（毎週月曜日は仕事です）、「Le dimanche, nous allons chez mes parents.」日本語の「〜曜日に」の「に」に当たる前置詞は付けません：en samedi や au samedi は誤りです。曜日を尋ねるには Quel jour sommes-nous ? と言い、くだけた言い方では On est quel jour ? と言います。答えは Nous sommes mardi または On est mardi です。",
         "日付は le＋基数＋月で表します：le trois mai, le quatorze juillet, le vingt-cinq décembre。唯一の例外は月の1日で、序数の premier を使います：le premier mai、書くときは le 1er mai。le troisième mai は誤りです。曜日まで含めた日付は le samedi 14 juillet となります。月や年には en を使います：en août, en mai, en 2027（en deux mille vingt-sept）。au mois d'août とも言えます。数字で書くとき、1日（1er）以外の日にちには何も付けず、le 3 mai と書きます。",
-        "季節も男性名詞です：le printemps, l'été, l'automne, l'hiver。そのうち三つは母音で始まるので en を使います：en été, en automne, en hiver。子音で始まる le printemps だけは au を使います：au printemps。対比の例文では、習慣を表す le lundi と、月の1日を表す le premier を示しています。"
+        "季節も男性名詞です：le printemps, l'été, l'automne, l'hiver。そのうち三つは母音の音で始まるので en を使います：en été, en automne, en hiver。子音で始まる le printemps だけは au を使います：au printemps。対比の例文では、習慣を表す le lundi と、月の1日を表す le premier を示しています。"
       ],
       "examples": [
         {
@@ -4651,7 +4651,7 @@
       "body": [
         "代名動詞には、主語自身を指す再帰代名詞が付きます。辞書では se と一緒に載っています：se lever（起きる）、se réveiller（目を覚ます）、se laver（体を洗う）、s'habiller（服を着る）、se coucher（寝る）、se reposer（休む）、s'appeler（〜という名前である）。現在形では、代名詞が主語に合わせて変わり、動詞の前に置かれます：je me lève, tu te lèves, il se lève, nous nous levons, vous vous levez, ils se lèvent。母音字や無音の h の前では me, te, se の母音が落ちます：je m'appelle, tu t'habilles, elle s'habille。",
         "日本語の「起きる」「目を覚ます」「寝る」は目的語をとらない自動詞ですが、フランス語ではこうした動作を「自分を起こす」「自分を寝かせる」のように、他動詞と再帰代名詞で表します。そのため代名詞を省くことはできません：je lève だけでは「（何かを）持ち上げる」という意味になります。s'appeler と se lever の活用に注意しましょう。préférer と同じところで語幹が変わります：je m'appelle（l が二つ）、nous nous appelons（l が一つ）；je me lève（è）、nous nous levons（e）。",
-        "否定文では ne を代名詞の前に、pas を動詞の後に置きます：「Je ne me réveille pas avant huit heures.」代名詞は常に動詞の直前にとどまります。aller や準助動詞の後など、不定詞とともに使うときは、代名詞を不定詞の前に置き、やはり主語に合わせます：「Demain, je vais me lever tôt.」「Tu dois te reposer.」je vais se lever は誤りです。",
+        "否定文では ne を代名詞の前に、pas を動詞の後に置きます：「Je ne me réveille pas avant huit heures.」代名詞は、肯定命令（Lève-toi !）を除いて、常に動詞の直前にとどまります。aller や準助動詞の後など、不定詞とともに使うときは、代名詞を不定詞の前に置き、やはり主語に合わせます：「Demain, je vais me lever tôt.」「Tu dois te reposer.」je vais se lever は誤りです。",
         "体の部分については、所有形容詞ではなく、代名動詞と定冠詞を使います：Je me lave les mains（手を洗う）、Les enfants se brossent les dents（子どもたちは歯を磨く）。誰の歯かは代名詞がすでに示しているので、ここで leurs dents とするのは誤りです。日本語でも「自分の手を洗う」とは言わず「手を洗う」と言うので、感覚的にはわかりやすいでしょう。対比の例文では、代名詞が主語をくり返す nous nous（Nous nous levons à sept heures）と、体の部分に付く定冠詞を示しています。"
       ],
       "examples": [
@@ -4774,7 +4774,7 @@
       ],
       "body": [
         "命令、依頼、助言を表すには命令法を使います。形は三つあり、現在形の tu, nous, vous の形から主語代名詞を取ったものです：「Finis ton assiette !」（お皿のものを全部食べなさい）、「Venez ici !」（ここに来てください）、「Partons !」（出発しよう）。nous の形は「〜しよう」という意味になります：「Allons au parc !」tu と vous はほかの文とまったく同じように選び、文全体で統一します：「Parle plus fort, s'il te plaît.」に対して「Parlez plus fort, s'il vous plaît.」",
-        "-er 動詞と aller は、tu の形の -s を落とします。tu parles は Parle !、tu manges は Mange !、tu vas は Va ! になります。-s が戻るのは、発音のために代名詞 y と en の前に来るときだけです：「Vas-y !」（さあ、どうぞ）、「Manges-en !」。ほかの動詞は tu の形をそのまま使います：Viens ! Finis ! Prends ! 独自の命令形をもつ動詞が四つあります：être（sois, soyons, soyez）、avoir（aie, ayons, ayez）、savoir（sache, sachons, sachez）、vouloir（veuillez、改まった手紙で使う）。Soyez patients はよく使われる頼み方です。",
+        "-er 動詞と aller は、tu の形の -s を落とします。tu parles は Parle !、tu manges は Mange !、tu vas は Va ! になります。-s が戻るのは、発音のために代名詞 y と en の前に来るときだけです：「Vas-y !」（さあ、どうぞ）、「Manges-en !」。ouvrir や offrir のように現在形で -er 動詞と同じ語尾をとる動詞も -s を落とします：Ouvre ! ほかの動詞の多くは tu の形をそのまま使います：Viens ! Finis ! Prends ! 独自の命令形をもつ動詞が四つあります：être（sois, soyons, soyez）、avoir（aie, ayons, ayez）、savoir（sache, sachons, sachez）、vouloir（veuillez、改まった手紙で使う）。Soyez patients はよく使われる頼み方です。",
         "代名動詞の肯定命令では、代名詞が動詞の後にハイフンでつながり、te は toi になります：「Lève-toi !」（起きなさい）、「Levons-nous !」、「Asseyez-vous !」（お座りください）、「Repose-toi.」。否定命令では、代名詞は動詞の前に戻り、普通の形になります：「Ne te lève pas !」「Ne vous asseyez pas ici.」否定そのものはいつもどおり動詞を挟みます：「Ne mange pas trop vite.」",
         "書くときに tu parles の -s を残してしまう間違いや、主語を付けて（Tu viens !）命令を平叙文に変えてしまう間違いがよく見られます。話し言葉では、s'il te plaît や s'il vous plaît を添えたり、pouvoir を使った疑問文にしたりして命令を和らげます：「Tu peux fermer la porte ?」日本語で「閉めて」より「閉めてくれる？」のほうが柔らかく聞こえるのと同じです。対比の例文では、-s のない -er 動詞の命令形（Parle plus fort）と、動詞の後に来る toi（Lève-toi）を示しています。"
       ],
@@ -4897,7 +4897,7 @@
         "強調と短い答え：Moi, je reste. Lui, il est médecin. Moi aussi. Et toi ?"
       ],
       "body": [
-        "フランス語には人称代名詞のもう一つの系列、強勢形があります：moi, toi, lui, elle, nous, vous, eux, elles。nous, vous, elle は主語の形と同じですが、moi, toi, lui, eux は別の語です。強勢形は、代名詞が動詞の主語や目的語としてではなく、動詞から離れて立つところで使います。いちばん多いのは前置詞の後です：avec moi, pour toi, chez lui, sans elle, devant nous, à côté d'eux。tu viens avec je や chez ils は誤りです。",
+        "フランス語には人称代名詞のもう一つの系列、強勢形があります：moi, toi, lui, elle, nous, vous, eux, elles。nous, vous, elle, elles は主語の形と同じですが、moi, toi, lui, eux は別の語です。強勢形は、代名詞が動詞の主語や目的語としてではなく、動詞から離れて立つところで使います。いちばん多いのは前置詞の後です：avec moi, pour toi, chez lui, sans elle, devant nous, à côté d'eux。tu viens avec je や chez ils は誤りです。",
         "強勢形は c'est の後にも来ます：C'est moi（私です）、「C'est toi, Paul ?」、C'est lui。また、単独で、あるいは一語を添えて短い答えにも使います：Et toi ?（君は？）、Moi aussi（私も）。Moi non plus（私も〜ない）は否定文への答えです：「Je n'aime pas le froid.」「Moi non plus.」肯定文には aussi を使います：「Tu as faim ?」「Moi aussi.」日本語の「私も」は肯定にも否定にも使えますが、フランス語では否定文に対して aussi ではなく non plus を使うので注意しましょう。",
         "強勢形は文頭や文末に置いて主語を際立たせることができます。そのとき主語は普通の主語代名詞でくり返します：Moi, je préfère le thé（私はね、紅茶のほうがいい）、Lui, il est médecin、Je reste ici, moi。日本語なら「私は」の「は」や声の調子で対比を示せますが、フランス語の je, tu, il は強めて発音することができないので、強勢形を加える必要があります：Je, je préfère は誤りです。",
         "eux は男性複数で、男女が混じったグループにも使います。elles は女性だけ、または女性名詞だけを指します：「Les filles ? Je pars en vacances avec elles.」強勢形の lui を主語の il と、eux を ils と混同しないようにしましょう：chez eux であって、chez ils ではありません。対比の例文では、前置詞の後の eux（chez eux）と、il の前で強調に使う lui を示しています。"
@@ -5381,16 +5381,16 @@
       "id": "a2-passe-compose-etre",
       "level": "a2",
       "title": "être を使う複合過去：elle est partie, nous nous sommes levés",
-      "summary": "移動や状態の変化を表す約20の動詞と、すべての代名動詞は être を助動詞にして複合過去を作ります：je suis allé、elle est née、ils se sont levés。être を使うとき、過去分詞は形容詞のように主語と性数一致します：parti, partie, partis, parties。",
+      "summary": "移動や状態の変化を表す約20の動詞と、すべての代名動詞は être を助動詞にして複合過去を作ります：je suis allé、elle est née、ils se sont levés。être を使うとき、過去分詞はふつう形容詞のように主語と性数一致します：parti, partie, partis, parties。",
       "pattern": [
         "je suis, tu es, il est, nous sommes, vous êtes, ils sont ＋ 過去分詞",
         "il est parti, elle est partie, ils sont partis, elles sont parties",
         "代名動詞：je me suis levé(e), elle s'est assise, nous nous sommes promenés"
       ],
       "body": [
-        "一部の動詞は avoir ではなく être を助動詞にします。その多くはある場所から別の場所への移動や状態の変化を表し、対になっています：aller / venir、arriver / partir、entrer / sortir、monter / descendre、naître / mourir。さらに rester、tomber、passer、retourner と、複合語の devenir、revenir、rentrer があります。フランス語の学習者は「être の家」の絵を使って覚えることがよくあります。自分に合った覚え方を使いましょう。過去分詞は venir → venu、naître → né、mourir → mort 以外は規則的です。",
+        "一部の動詞は avoir ではなく être を助動詞にします。その多くはある場所から別の場所への移動や状態の変化を表し、対になっています：aller / venir、arriver / partir、entrer / sortir、monter / descendre、naître / mourir。さらに rester、tomber、passer、retourner と、複合語の devenir、revenir、rentrer があります。フランス語の学習者は「être の家」の絵を使って覚えることがよくあります。自分に合った覚え方を使いましょう。過去分詞は venir → venu（devenu、revenu も同じ）、naître → né、mourir → mort 以外は規則的です。",
         "第二のグループはすべての代名動詞です：se lever、s'appeler、se promener、s'asseoir。再帰代名詞は助動詞の前に残ります：je me suis levé、tu t'es trompé、elle s'est assise、nous nous sommes promenés、ils se sont couchés。否定では ne... pas が代名詞と助動詞をまとめて挟みます：je ne me suis pas réveillé。",
-        "être を使うとき、過去分詞は形容詞と同じように主語と性数一致します：Paul est arrivé、Julie est arrivée、les garçons sont arrivés、les filles sont arrivées。男女混合のグループは男性複数になります。女性は je suis allée と書き、一人の相手に対する vous では、その人の性に合わせます：Madame, vous êtes arrivée hier ? 話し言葉ではたいてい違いが聞こえません。arrivé、arrivée、arrivés はどれも /aʁive/ だからです。子音で終わる過去分詞だけは音が変わります：il est mort /mɔʁ/、elle est morte /mɔʁt/、elle s'est assise /asiz/。代名動詞の一致には、あとで学ぶ例外が一つあります：elle s'est lavé les mains では -e を付けません。les mains が直接目的補語だからです。",
+        "être を使うとき、過去分詞は形容詞と同じように主語と性数一致します：Paul est arrivé、Julie est arrivée、les garçons sont arrivés、les filles sont arrivées。男女混合のグループは男性複数になります。女性は je suis allée と書き、一人の相手に対する vous では、その人の性に合わせます：Madame, vous êtes arrivée hier ? 話し言葉ではたいてい違いが聞こえません。arrivé、arrivée、arrivés はどれも /aʁive/ だからです。子音で終わる過去分詞だけは音が変わります：il est mort /mɔʁ/、elle est morte /mɔʁt/、elle s'est assise /asiz/。代名動詞の一致には、あとで学ぶ例外があります。たとえば elle s'est lavé les mains では -e を付けません。les mains が直接目的補語だからです。",
         "日本語の「た」には助動詞の使い分けがないので、どの動詞が être を取るかは一つずつ覚えるしかありません。「行った」は je suis allé で、j'ai allé とは決して言いません。もう一つ注意点があります。sortir、monter、descendre、rentrer、passer、retourner は直接目的補語を取るときは avoir を使います。elle est montée は「彼女は上がった」ですが、elle a monté les valises は「彼女はスーツケースを上に運んだ」という意味です。"
       ],
       "examples": [
@@ -5735,7 +5735,7 @@
         "直接目的補語の代名詞は me（私を）、te（君を）、le（彼を、それを）、la（彼女を、それを）、nous（私たちを）、vous（あなた・あなたたちを）、les（彼らを、それらを）です。フランス語には中性の「それ」がないので、名詞の性によって le か la を選びます。Le gâteau ? Je le coupe. La voiture ? Je la prends. Les clés ? Je les ai. 母音や無音の h の前では、me、te、le、la は母音を落とします：je t'aime、je l'écoute、il m'attend。le は考え全体を受けることもできます：je le sais（知っています）、je ne le savais pas（それは知らなかった）。",
         "代名詞は活用した動詞の前に置き、ne はその代名詞の前に置きます：je la connais、je ne la connais pas。動詞の後に不定詞が続くときは、代名詞はそれを目的語とする不定詞の前に置きます：je vais l'appeler、tu peux les prendre、je veux le voir。複合過去では avoir の前です：je l'ai vu、nous les avons invités。肯定命令文のときだけは動詞の後にハイフンでつなぎます：Prends-le ! Regarde-moi ! これは二つ後の課で詳しく扱います。",
         "複合過去では、前に置かれた直接目的補語の代名詞に過去分詞が一致します：Tu as vu Marie ? Oui, je l'ai vue. Les chaussures ? Je les ai achetées hier. 音で聞こえるのは子音で終わる過去分詞のとき（je l'ai prise、je l'ai faite）だけですが、綴りでは必ず一致させます。完全な規則は A2 の後半で学びます。",
-        "日本語でも目的語は動詞の前に来るので、代名詞を動詞の前に置く語順は自然に感じられるでしょう。英語の I know him につられて je connais le と言うのは誤りで、je le connais です。また日本語では「クレール、知ってる？」「うん、知ってる」と目的語を省けますが、フランス語では省かずに je la connais と代名詞を入れます。動詞の後に置けるのは強勢形 lui、elle、eux だけで、それも特別な場合に限ります。どの動詞が直接目的補語を取るかも確認しましょう。attendre（～を待つ）、chercher（～を探す）、écouter（～を聞く）、regarder（～を見る）、appeler（～を呼ぶ、～に電話する）は直接目的補語を取るので、je l'attends、je les cherche、je vais l'appeler となります。日本語で「～に電話する」と言うからといって je lui appelle とは決して言いません。"
+        "日本語でも目的語は動詞の前に来るので、代名詞を動詞の前に置く語順は自然に感じられるでしょう。英語の I know him につられて je connais le と言うのは誤りで、je le connais です。また日本語では「クレール、知ってる？」「うん、知ってる」と目的語を省けますが、フランス語では省かずに je la connais と代名詞を入れます。肯定命令（Prends-le !）を除けば、動詞の後に置けるのは強勢形 lui、elle、eux だけで、それも特別な場合に限ります。どの動詞が直接目的補語を取るかも確認しましょう。attendre（～を待つ）、chercher（～を探す）、écouter（～を聞く）、regarder（～を見る）、appeler（～を呼ぶ、～に電話する）は直接目的補語を取るので、je l'attends、je les cherche、je vais l'appeler となります。日本語で「～に電話する」と言うからといって je lui appelle とは決して言いません。"
       ],
       "examples": [
         {
@@ -6085,7 +6085,7 @@
       "body": [
         "中性代名詞 y には二つの役割があります。一つは、à、en、dans、chez、sur、sous で導かれる、すでに話に出た場所の代わりです：Tu vas à la piscine ? Oui, j'y vais. Elle est chez elle ? Oui, elle y est. Nous sommes allés en Italie et nous voulons y retourner. 日本語では「プールに行く？」「うん、行く」と場所を言わずに答えられますが、フランス語では場所についての質問に答えるとき j'y vais と言います。je vais だけでは言いかけのように聞こえます。",
         "もう一つは、à を取る動詞の後の「à ＋ もの・考え」の代わりです：penser à、réfléchir à、répondre à、s'habituer à、participer à、faire attention à。Tu as répondu à son message ? Oui, j'y ai répondu. Ton examen ? N'y pense plus. 人にはこれが使えません。「à ＋ 人」は lui、leur になる（je lui réponds）か、penser à などいくつかの動詞の後では「à ＋ 強勢形」になります：je pense à lui、je pense à elle。",
-        "y の位置はほかの目的語の代名詞と同じです。活用した動詞の前（j'y vais、je n'y vais pas）、不定詞の前（je vais y aller）、avoir の前（j'y suis allé）、そして肯定命令文では動詞の後にハイフンでつなぎます。このとき -er 動詞と aller の tu の形は、リエゾンのために s を取り戻します：vas-y /vaz‿i/、penses-y。aller の単純未来と条件法では、i の音が二つ続くのを避けるために y を省きます：Tu iras ? Oui, j'irai.",
+        "y の位置はほかの目的語の代名詞と同じです。活用した動詞の前（j'y vais、je n'y vais pas）、不定詞の前（je vais y aller）、avoir や être の前（j'y ai répondu、j'y suis allé）、そして肯定命令文では動詞の後にハイフンでつなぎます。このとき -er 動詞と aller の tu の形は、リエゾンのために s を取り戻します：vas-y /vaz‿i/、penses-y。aller の単純未来と条件法では、i の音が二つ続くのを避けるために y を省きます：Tu iras ? Oui, j'irai.",
         "よく使う表現の中には、y がもう意味を持たないものがいくつかあります：il y a（～がある）、on y va（さあ行こう）、ça y est（よし、できた）、allez-y（どうぞ、さあ）、je n'y peux rien（私にはどうしようもない）、je m'y connais（それには詳しい）。まとまった表現として覚えましょう。発音では y は /i/ だけで、前の語とつながります：on‿y va /ɔ̃n‿i va/、nous‿y allons /nuz‿i alɔ̃/。"
       ],
       "examples": [
@@ -6553,7 +6553,7 @@
         "最上級は、比較級の plus、moins に定冠詞を付けて作ります：le plus grand、la moins chère、les plus beaux。定冠詞と形容詞は名詞に性数一致します：la plus grande、les plus grands。比べる範囲はふつう de で導きます：le plus jeune de la famille、la plus haute montagne d'Europe、le meilleur restaurant du quartier。日本語の「家族の中で」につられて dans を使いたくなりますが、ここでの dans はせいぜい口語的な言い方です。de を使いましょう。",
         "形容詞はふだんの位置を保ちます。ふつう名詞の前に置く形容詞なら、最上級も前です：le plus beau jour、la plus petite chambre。ふつう後に置く形容詞なら最上級も後で、定冠詞が二回出てきます：la ville la plus touristique、les chaussures les moins chères、l'exercice le plus difficile。二つ目の定冠詞を忘れる（la ville plus touristique）のが最も多い間違いで、意味が比較級に変わってしまいます。",
         "bon と bien は比較級と同じく不規則です。bon は le meilleur、la meilleure、les meilleurs、les meilleures になります：c'est la meilleure pizza de la ville。bien は le mieux で、形は変わりません：c'est elle qui danse le mieux。動詞とともに使う le plus、le moins も変化しません：c'est Marc qui travaille le plus。名詞には le plus de を使います：c'est lui qui a le plus d'amis。",
-        "日本語では「いちばん」を付けるだけで済みますが（いちばん高い、いちばん上手に）、フランス語では形容詞の前に必ず定冠詞が要り、名詞の性数に合わせます。「いちばん高い」は le plus cher、la plus chère です。動詞の後では形の変わらない le plus、le mieux を使います。また le pire（最悪）と le moindre（ほんのわずかな）も覚えておきましょう。le pire, c'est que... や je n'en ai pas la moindre idée のような決まった表現で出てきます。"
+        "日本語では「いちばん」を付けるだけで済みますが（いちばん高い、いちばん上手に）、フランス語では形容詞の前に定冠詞が要り、名詞の性数に合わせます。「いちばん高い」は le plus cher、la plus chère です。定冠詞の代わりに所有形容詞が来ることもあります：mon plus beau souvenir。動詞の後では形の変わらない le plus、le mieux を使います。また le pire（最悪）と le moindre（ほんのわずかな）も覚えておきましょう。le pire, c'est que... や je n'en ai pas la moindre idée のような決まった表現で出てきます。"
       ],
       "examples": [
         {
@@ -6654,14 +6654,14 @@
       "id": "a2-adverbs-ment",
       "level": "a2",
       "title": "-ment の副詞とその位置：lentement, vraiment, évidemment",
-      "summary": "様態の副詞の多くは、形容詞の女性形に -ment を付けて作ります：lente → lentement、heureuse → heureusement。母音で終わる形容詞は男性形に付けます：vrai → vraiment。-ant と -ent は -amment と -emment になります。副詞は活用した動詞の後に置き、主語と動詞の間には決して入れません。",
+      "summary": "様態の副詞の多くは、形容詞の女性形に -ment を付けて作ります：lente → lentement、heureuse → heureusement。母音で終わる形容詞はふつう男性形に付けます：vrai → vraiment。-ant と -ent は -amment と -emment になります。副詞は活用した動詞の後に置き、主語と動詞の間には決して入れません。",
       "pattern": [
         "女性形 ＋ -ment：lent → lentement, doux → doucement, heureux → heureusement",
         "母音 ＋ -ment：vrai → vraiment, poli → poliment；-ant → -amment, -ent → -emment",
         "動詞 ＋ 副詞：il parle lentement; j'ai vraiment aimé; il a répondu poliment"
       ],
       "body": [
-        "フランス語では、形容詞に語尾 -ment を付けて様態の副詞を作ります。日本語で「静かな」から「静かに」を作るのに似ています。規則では女性形から出発します：lent → lente → lentement（ゆっくりと）、doux → douce → doucement、heureux → heureuse → heureusement、sérieux → sérieusement、dernier → dernière → dernièrement。男性形の形容詞が母音で終わるときは、男性形に語尾を付けます：vrai → vraiment、poli → poliment、absolu → absolument、facile → facilement。",
+        "フランス語では、形容詞に語尾 -ment を付けて様態の副詞を作ります。日本語で「静かな」から「静かに」を作るのに似ています。規則では女性形から出発します：lent → lente → lentement（ゆっくりと）、doux → douce → doucement、heureux → heureuse → heureusement、sérieux → sérieusement、dernier → dernière → dernièrement。男性形の形容詞が母音で終わるときは、ふつう男性形に語尾を付けます：vrai → vraiment、poli → poliment、absolu → absolument、facile → facilement（ただし nouveau → nouvelle → nouvellement、fou → folle → follement）。",
         "-ant と -ent で終わる形容詞は、その語尾を -amment、-emment に変えます。どちらも発音は /amɑ̃/ です：courant → couramment、constant → constamment、évident → évidemment、récent → récemment。lent は例外で lentement になります。-ément になる副詞もいくつかあります：précis → précisément、énorme → énormément、profond → profondément。gentil は gentiment、bref は brièvement になり、bon と mauvais の副詞は bonnement や mauvaisement ではなく bien と mal です。",
         "副詞は活用した動詞の後に置きます：elle parle couramment trois langues、je regarde rarement la télévision。複合過去では、短くてよく使う副詞は助動詞と過去分詞の間に入り（j'ai bien dormi、j'ai vraiment aimé、il a beaucoup travaillé、j'ai déjà mangé）、長めの様態の副詞はふつう過去分詞の後に置きます：il a répondu poliment、elle a conduit prudemment。heureusement、malheureusement、évidemment、finalement のように文全体について述べる副詞は、文頭に置いてコンマで区切ることがよくあります。",
         "日本語では副詞を動詞の前に置きます（本当に好き、よく行く、すぐに答えた）。英語でも I really like のように主語と動詞の間に入れます。しかしフランス語では、副詞を主語と活用した動詞の間に入れることは決してありません：j'aime vraiment、je vais souvent、il a répondu rapidement。je vraiment aime は最もよくある間違いです。また、形容詞をそのまま副詞として使わないでください：il roule lentement、elle chante bien で、il roule lent ではありません。男性形の形容詞を副詞として使うのは少数の決まった表現だけで、表現ごと覚えます：ça coûte cher、parler fort、travailler dur、sentir bon。"
@@ -6883,7 +6883,7 @@
         "所有：un ami dont la mère est médecin（母親が医者である友人）"
       ],
       "body": [
-        "関係代名詞 où は場所についての節を導きます：la ville où je suis né、le restaurant où nous avons dîné、la maison où ils habitent。「à、en、dans、chez ＋ 場所」の代わりをします。où は時の関係代名詞でもあり、日本語なら「～した日」「～した年」「～したとき」となるところに使います：le jour où nous nous sommes rencontrés、l'année où je suis arrivé en France、au moment où il est sorti。時を表す名詞の後に quand は使えません。日本語の「とき」や英語の the day when につられて le jour quand と言うのは誤りです。",
+        "関係代名詞 où は場所についての節を導きます：la ville où je suis né、le restaurant où nous avons dîné、la maison où ils habitent。「à、en、dans ＋ 場所」の代わりをします。où は時の関係代名詞でもあり、日本語なら「～した日」「～した年」「～したとき」となるところに使います：le jour où nous nous sommes rencontrés、l'année où je suis arrivé en France、au moment où il est sorti。時を表す名詞の後に quand は使えません。日本語の「とき」や英語の the day when につられて le jour quand と言うのは誤りです。",
         "dont は、それが指す名詞を含む「de ＋ 名詞」の代わりをします。de を取る動詞で必要になります：parler de、avoir besoin de、avoir envie de、avoir peur de、se souvenir de、s'occuper de。Voici le livre dont je t'ai parlé（je t'ai parlé de ce livre）。C'est l'outil dont j'ai besoin（j'ai besoin de cet outil）。de を取る形容詞とも使います：un projet dont elle est fière（fière de）、un résultat dont nous sommes contents。",
         "dont は所有も表します。日本語なら「お兄さんがパイロットをしている友だち」のように言うところです：j'ai une amie dont le frère est pilote（その友だちの兄）、c'est un écrivain dont j'adore les livres。dont の後の名詞は定冠詞（le frère、les livres）を保ち、所有形容詞は加えません。dont son frère は誤りです。語順にも注意してください。「dont ＋ 主語 ＋ 動詞 ＋ 目的語」なので、un écrivain dont j'adore les livres であって、dont les livres j'adore ではありません。",
         "よくある間違いは、動詞が de を必要とするのに que を使うことです。l'outil que j'ai besoin は耳にしますが、avoir besoin は de を取るので、標準的なフランス語では誤りです。選ぶ前に、節を完全な文にして言ってみましょう。j'ai besoin de l'outil なので dont、j'ai acheté l'outil なので que、je travaille dans ce bureau なので où です。ce dont（～なもの、～なこと）も同じ考え方です：ce dont j'ai besoin, c'est de repos（私に必要なのは休息です）。"
@@ -6995,7 +6995,7 @@
       ],
       "body": [
         "ne... pas は、同じしくみで働く否定表現の一つにすぎません。ne（母音の前では n'）を動詞の前に置き、もう一つの語を動詞の後に置きます。ne... jamais は「決して〜ない、一度も〜ない」：Il ne boit jamais d'alcool. ne... rien は「何も〜ない」：Je ne comprends rien. ne... personne は「誰も〜ない」：Je ne connais personne ici. ne... plus は「もう〜ない」：Elle n'habite plus à Lyon. 2つ目の語は pas の代わりに入るもので、pas と一緒には使いません。「もうタバコを吸わない」のつもりで je ne fume pas plus と言うのは誤りです。目的語の代名詞は、pas のときと同じく ne と動詞の間に置きます：Je ne le vois jamais.",
-        "複合過去では、jamais、rien、plus は pas とまったく同じように助動詞と過去分詞の間に入ります：Je n'ai jamais mangé d'escargots、Il n'a rien dit、Nous ne sommes plus retournés là-bas. 例外は personne で、名詞の目的語が来る位置、つまり過去分詞の後に置きます：Je n'ai vu personne、Elle n'a invité personne. jamais と plus の後では、pas の後と同じく、un, une, du, de la, des が de になります：Je n'ai plus de pain、Il ne mange jamais de viande.",
+        "複合過去では、jamais、rien、plus は pas とまったく同じように助動詞と過去分詞の間に入ります：Je n'ai jamais mangé d'escargots、Il n'a rien dit、Nous ne sommes plus retournés là-bas. 例外は personne で、名詞の目的語が来る位置、つまり過去分詞の後に置きます：Je n'ai vu personne、Elle n'a invité personne. jamais と plus の後では、pas の後と同じく、un, une, du, de la, des が de になります：Je n'ai plus de pain、Il ne mange jamais de viande. ただし être の後では変わりません：Ce n'est plus un problème.",
         "rien と personne は主語にもなれます。その場合は文頭に来て、動詞の前には ne が残り、pas は使いません：Rien ne change、Personne n'a téléphoné. これらの語は組み合わせることもでき、その場合も pas は付けません：Je ne vois plus rien（もう何も見えない）、On ne dit jamais rien（誰も一度も何も言わない）。単独で質問の答えにもなります：Qui est là ? Personne.（誰がいるの？――誰も。）Qu'est-ce que tu veux ? Rien.（何がほしいの？――何も。）日常の話し言葉では ne がよく落ちます（J'ai rien vu, Je fume plus）。否定の意味は2つ目の語が担っています。ただし書くときは ne を書きましょう。ne... que は形が似ていますが「〜しか…ない」という意味で、このレベルの別の課で扱います。",
         "日本語でも「誰も来なかった」「何も見えない」のように、否定は「誰も・何も」と動詞の「ない」の2つで表します。フランス語の ne... personne、ne... rien も同じように、ne と personne・rien の2語で否定が完結します。そこにさらに pas を加えてはいけません：Je n'ai vu personne が正しく、je n'ai pas vu personne は誤りです。複合過去での personne の位置（je n'ai vu personne であり、je n'ai personne vu ではない）に注意し、rien や personne が主語のときも ne を忘れないようにしましょう。jamais と plus の後では de にすることも覚えておきましょう：Je ne bois plus de café."
       ],
@@ -7479,7 +7479,7 @@
       "body": [
         "quelque chose は「何か」の意味です：Tu veux quelque chose ? quelqu'un は「誰か」です：Quelqu'un a appelé ? どちらも男性単数扱いで、後に形容詞を続けるときは de でつなぎます：quelque chose de bon, quelque chose d'important, quelqu'un de sympathique, quelqu'un d'intelligent. これらの否定の相手は、否定の課で学んだ ne... rien と ne... personne です。日本語の「何か」と「何も」、「誰か」と「誰も」の関係と同じです：Tu as vu quelqu'un ? Non, je n'ai vu personne.",
         "chaque は「それぞれの、毎〜」の意味です。単数名詞の前に置き、形は変わりません：chaque jour, chaque semaine, chaque élève. 複数形はないので、chaques という形は存在しません。名詞を省くときは代名詞 chacun（女性名詞なら chacune）を使います：Chacun apporte quelque chose（みんなそれぞれ何かを持ってくる）、Les chambres ont chacune une salle de bains. chacun の後の動詞は単数形です。",
-        "tout は名詞と一致し、後に冠詞が続きます：tout le temps, toute la journée, tous les jours, toutes les semaines. tous les jours と chaque jour はどちらも「毎日」ですが、toute la journée は「一日中」です。tout le monde は「みんな」の意味で、動詞は単数形です：Tout le monde est là. 単独の tout は「すべて」です：J'ai tout compris. tous と toutes は代名詞として「みんな、全部」の意味にもなります：Mes amis sont tous venus. 代名詞の tous は s を発音して /tus/、名詞の前の tous は /tu/ です：tous les jours /tu le ʒuʁ/, ils sont tous là /il sɔ̃ tus la/.",
+        "tout は名詞と一致し、後に冠詞が続きます：tout le temps, toute la journée, tous les jours, toutes les semaines. 冠詞の代わりに mon や ce のような語が来ることもあります：tous mes amis. tous les jours と chaque jour はどちらも「毎日」ですが、toute la journée は「一日中」です。tout le monde は「みんな」の意味で、動詞は単数形です：Tout le monde est là. 単独の tout は「すべて」です：J'ai tout compris. tous と toutes は代名詞として「みんな、全部」の意味にもなります：Mes amis sont tous venus. 代名詞の tous は s を発音して /tus/、名詞の前の tous は /tu/ です：tous les jours /tu le ʒuʁ/, ils sont tous là /il sɔ̃ tus la/.",
         "日本語では「何かおいしいもの」「誰か面白い人」のように形容詞を「もの」「人」の前に置きますが、フランス語では形容詞を quelque chose や quelqu'un の後に置き、間に de が必要です：quelque chose d'intéressant であり、quelque chose intéressant とは言いません。「みんな」は tout le monde で、動詞は単数です（tout le monde sont は誤り）。意味が「みんな」なので複数の動詞を使いたくなりますが、tout le monde も chacun も単数扱いです。「毎日」は複数名詞の tous les jours か、単数名詞の chaque jour です。"
       ],
       "examples": [
@@ -7967,7 +7967,7 @@
         "falloir は非人称の il とだけ使います：il faut, il fallait, il a fallu, il faudra, il faudrait. il faut + 不定詞は、誰がするかを言わずに、一般的に必要なことを表します：Il faut réserver pour ce restaurant、Il faut parler plus fort. 主語を言わない日本語の「〜しなければならない」に近い感覚です。名詞が続くと「〜が必要だ、〜かかる」の意味になります：Il faut quatre œufs pour cette recette、Il faut trois heures pour aller à Marseille. 人を明示して節で言うには il faut que と接続法を使いますが、これは次のレベルで学びます。",
         "devoir は人称変化する不規則動詞です：je dois, tu dois, il doit, nous devons, vous devez, ils doivent、複合過去は j'ai dû. 不定詞が続くと「〜しなければならない」の意味です：Je dois partir, mon train est à huit heures. 強い推量も表し、日本語の「〜にちがいない」にあたります：Elle doit être fatiguée（彼女は疲れているにちがいない）。名詞が続くと「〜を借りている」の意味になります：Je te dois dix euros.",
         "avoir besoin de は、名詞や不定詞の前に置いて、必要なものを表します：J'ai besoin d'un nouveau téléphone、Nous avons besoin de dormir. 一般的な意味の名詞の前では de の後に冠詞を付けません：J'ai besoin d'aide, d'argent, de temps. 否定には注意が必要です。il ne faut pas と tu ne dois pas は「〜してはいけない、禁止だ」の意味です（Il ne faut pas toucher les tableaux）。「〜しなくてもいい」は tu n'es pas obligé de、ce n'est pas la peine de、pas besoin de で表します：Tu n'es pas obligé de venir.",
-        "「必要とする」を辞書で引くと nécessiter が出てきますが、これは硬い語で、ふつうは合いません。avoir besoin de か il faut を使いましょう。否定に注意してください。il faut や devoir を否定すると、日本語の「〜しなくてもいい」ではなく「〜してはいけない」になります：il ne faut pas、tu ne dois pas は禁止です。また il faut の主語は決して変わりません。je faut や nous faut という形はないので、je dois か il faut que je（後で学びます）を使います。il faut は話し言葉でもとてもよく使われ、「〜しなきゃ」「〜する必要がある」の意味で気軽に使えます。"
+        "「必要とする」を辞書で引くと nécessiter が出てきますが、これは硬い語で、ふつうは合いません。avoir besoin de か il faut を使いましょう。否定に注意してください。il faut や devoir を否定すると、日本語の「〜しなくてもいい」ではなく「〜してはいけない」になります：il ne faut pas、tu ne dois pas は禁止です。また il faut の主語は決して変わりません。je faut や tu faut という形はないので、je dois か il faut que je（後で学びます）を使います。il faut は話し言葉でもとてもよく使われ、「〜しなきゃ」「〜する必要がある」の意味で気軽に使えます。"
       ],
       "examples": [
         {
@@ -8086,7 +8086,7 @@
       ],
       "body": [
         "何かをするのが大切だ、難しい、可能だと言うとき、フランス語では il est + 形容詞 + de + 不定詞を使います：Il est important de boire beaucoup d'eau、Il est difficile de trouver un appartement. この il は非人称で、特定の人や物を指しません。日常の話し言葉では il est の代わりに c'est を使い、de はそのままです：C'est difficile de trouver un appartement à Paris. 形容詞が単独で、すでに話に出たことを指すときは c'est を使います：Trouver un appartement ? C'est difficile. c'est の後の形容詞は、何を指していても常に男性単数形です：La mer ? C'est beau !",
-        "簡単だったり難しかったりする対象が主語になるときは、不定詞の前に à を置きます：Ce texte est facile à comprendre、C'est facile à faire（すでに話に出たものについて、それはするのが簡単だ）。Il est facile de comprendre ce texte（de、目的語は後ろ）と Ce texte est facile à comprendre（à、目的語が主語になっている）を比べてみましょう。よく使う形容詞は facile, difficile, important, possible, impossible, nécessaire, agréable, intéressant です。",
+        "簡単だったり難しかったりする対象が主語になるときは、不定詞の前に à を置きます：Ce texte est facile à comprendre、C'est facile à faire（すでに話に出たものについて、それはするのが簡単だ）。Il est facile de comprendre ce texte（de、目的語は後ろ）と Ce texte est facile à comprendre（à、目的語が主語になっている）を比べてみましょう。il est の後で de とともによく使う形容詞は facile, difficile, important, possible, impossible, nécessaire, agréable, intéressant です。",
         "人や物について言うときは、後に何が来るかで決まります。il est、elle est の後には、形容詞か、職業・国籍・宗教を表す無冠詞の名詞が来ます：Il est médecin、Elle est italienne. c'est（複数は ce sont）の後には、限定詞の付いた名詞、固有名詞、強勢形の代名詞が来ます：C'est un très bon médecin、C'est mon voisin、C'est Paul、C'est moi. 名詞に冠詞や形容詞が付いたら、すぐに c'est に切り替えます：Il est médecin ですが、C'est un médecin、C'est un bon médecin です。",
         "日本語には冠詞がないので、冠詞の有無で il est と c'est を使い分けるには慣れが必要です。「彼は医者です」の「彼は」から il est un médecin と言ってしまいがちですが、il est の後では冠詞を付けず、冠詞を付けるなら c'est を使います。また c'est difficile à trouver un appartement も誤りです。不定詞の後に目的語が来るときは、前置詞は de です。"
       ],
@@ -8825,7 +8825,7 @@
         "接続法（subjonctif）は、特定の動詞や接続詞に続く que の節で使われる「法」です。どんな場合に使うかは次の課以降で見ていきます。まずは形ですが、見た目ほど不規則ではありません。直説法現在の ils の形から -ent を取り、-e, -es, -e, -ions, -iez, -ent をつけます。Finir なら ils finissent なので、que je finisse, que tu finisses, qu'il finisse, que nous finissions, que vous finissiez, qu'ils finissent となります。Partir：ils partent → que je parte。Attendre：ils attendent → que j'attende。Écrire：ils écrivent → que j'écrive。Connaître：que je connaisse。文法書では必ず que をつけた形で示されます。覚えるときも que ごと覚えるのがいちばんです。",
         "直説法現在で語幹が2つある動詞は、接続法でもその2つを使い分けます。je, tu, il, ils は ils の語幹、nous と vous は nous の語幹をとり、半過去とまったく同じ形になります。Venir：qu'ils viennent → que je vienne、ただし que nous venions, que vous veniez。Prendre：que je prenne, que nous prenions。Boire：que je boive, que nous buvions。devoir（doive, devions）、recevoir（reçoive, recevions）、voir（voie, voyions）、croire（croie, croyions）も同様です。nous と vous の語尾 -ions, -iez は、être と avoir を除くすべての動詞で接続法のしるしになります。",
         "次の7つの動詞は暗記してください。Être：que je sois, tu sois, il soit, nous soyons, vous soyez, ils soient。Avoir：que j'aie, tu aies, il ait, nous ayons, vous ayez, ils aient。Aller：que j'aille, nous allions, ils aillent。Faire：que je fasse, nous fassions。Pouvoir：que je puisse, nous puissions。Savoir：que je sache, nous sachions。Vouloir：que je veuille, nous voulions, ils veuillent。これに非人称の qu'il faille（falloir）と qu'il pleuve（pleuvoir）を加えます。つづりに注意しましょう。soyons と ayons は y のあとに i がありません。soyions はよくある誤りです。",
-        "-er 動詞では、単数と ils の形は直説法現在と発音もつづりも同じです。que je parle は je parle と変わりません。違いが見えるのはほかの動詞で、語末の子音が発音されます：il part /paʁ/ に対して qu'il parte /paʁt/、il attend に対して qu'il attende、il finit に対して qu'il finisse。日本語には接続法にあたる動詞の活用がないので、que のあとでもつい直説法を使いがちです。que のあとに来る動詞の形には、いつも注意を払いましょう。"
+        "-er 動詞（aller を除く）では、単数と ils の形は直説法現在と発音もつづりも同じです。que je parle は je parle と変わりません。違いが見えるのはほかの動詞で、語末の子音が発音されます：il part /paʁ/ に対して qu'il parte /paʁt/、il attend に対して qu'il attende、il finit に対して qu'il finisse。日本語には接続法にあたる動詞の活用がないので、que のあとでもつい直説法を使いがちです。que のあとに来る動詞の形には、いつも注意を払いましょう。"
       ],
       "examples": [
         {
@@ -8952,7 +8952,7 @@
       "body": [
         "接続法は、内容を事実として述べるのではなく、必要・意志・感情を通して見るときの節の法です。第1のグループは必要です：il faut que, il est nécessaire que, il est important que, il vaut mieux que。Il faut que je parte は「私は行かなければならない」で、特定の人について言う言い方です。一般的な決まりとして言うときは不定詞を使います：il faut partir（もう行かなくては）。第2のグループは意志です：vouloir, souhaiter, aimer（j'aimerais que）, préférer, demander, exiger, accepter, refuser, attendre que。Je voudrais que tu m'aides；le directeur exige que tout soit prêt lundi。",
         "第3のグループは感情で、どんな感情でもかまいません：être content, heureux, ravi, triste, désolé, surpris que、avoir peur que、regretter que、c'est dommage que、ça m'étonne que。Je suis désolé que tu sois malade。内容がまったくの事実（相手が病気なのは本当）であっても、話し手の感情を通して示されているので、それだけで接続法になります。avoir peur que と craindre que のあとには、改まった書きことばで、何も否定しない ne が入ります：j'ai peur qu'il ne pleuve。これは読んでわかれば十分で、話しことばでは省かれます。",
-        "接続法を使うには、2つの節の主語が違っている必要があります。望んだり感じたりする人と行動する人が同じなら、不定詞を使います：je veux partir（je veux que je parte とは決して言いません）、je suis content d'être ici、j'ai peur de me tromper、je regrette de ne pas être venu。感情の表現は不定詞の前に de をとり（content de, avoir peur de, regretter de）、vouloir, aimer, préférer, souhaiter は不定詞を直接続けます。espérer には注意してください。これは直説法、ふつうは単純未来をとります：j'espère que tu viendras, j'espère qu'il fera beau。",
+        "意志や感情を表す動詞のあとで接続法を使うには、2つの節の主語が違っている必要があります。望んだり感じたりする人と行動する人が同じなら、不定詞を使います：je veux partir（je veux que je parte とは決して言いません）、je suis content d'être ici、j'ai peur de me tromper、je regrette de ne pas être venu。感情の表現は不定詞の前に de をとり（content de, avoir peur de, regretter de）、vouloir, aimer, préférer, souhaiter は不定詞を直接続けます。espérer には注意してください。これは直説法、ふつうは単純未来をとります：j'espère que tu viendras, j'espère qu'il fera beau。",
         "日本語では「君に来てほしい」「手伝ってほしい」のように、相手を「に」で示して動詞を続けるだけで言えます。フランス語では「相手 + 不定詞」の形は使えず（英語の I want you to come をまねた je veux toi venir は誤り）、que + 接続法が必要です：je veux que tu viennes。「〜してもらいたい」「彼に〜してもらう必要がある」「彼らが〜するのを待っている」なども同じです。学習者がいちばんよくする誤りは、il faut que のあとで接続法を忘れることです。フランス語の話し手はこの表現を1日に何度も使います。"
       ],
       "examples": [
@@ -9080,7 +9080,7 @@
       "body": [
         "意見や確信を表す動詞は、肯定では直説法をとります：penser, croire, trouver, être sûr, être certain, il me semble que, il est clair, évident, vrai, probable que。Je crois qu'elle est partie；je trouve que ce film est trop long；il est probable qu'il pleuvra demain。話し手は内容を真実として、少なくとも自分が信じていることとして示すので、事実の法である直説法がふさわしいのです。接続法を習ったばかりの学習者は、que のあとならどこにでも接続法を入れがちです。je pense qu'il soit は典型的な誤りです。",
         "意見が否定されると、内容はもう真実としては示されないので、フランス語ではふつう接続法に切り替わります：je ne pense pas qu'il ait raison, je ne crois pas que ce soit une bonne idée, je ne suis pas sûr qu'elle puisse venir。倒置による疑問文でも同じことが起こります。倒置は改まったフランス語の言い方です：Crois-tu qu'il soit trop tard ? 日常の、イントネーションだけの疑問文では直説法がふつうです：Tu crois qu'il est trop tard ? 話しことばでは、話し手が事実に確信をもっているときや未来のことを話すとき、否定のあとでも直説法が聞かれます（je ne pense pas qu'il viendra）。接続法が安全な選択で、書くときは接続法を使いましょう。",
-        "疑い・可能性・不可能を表す表現は、肯定でも否定でも接続法をとります：je doute que, il est possible que, il est impossible que, il se peut que, il semble que。Il se peut qu'il y ait du monde。似ている組に注意してください。il est possible que + 接続法ですが、il est probable que + 直説法です。il semble que はふつう接続法ですが、il me semble que は直説法です。確実なことは直説法、可能性は接続法で、「おそらく」程度の確率はほぼ確実の側に数えられます。",
+        "疑い・可能性・不可能を表す表現は、肯定でも否定でも接続法をとります：je doute que, il est possible que, il est impossible que, il se peut que。Il se peut qu'il y ait du monde。似ている組に注意してください。il est possible que + 接続法ですが、il est probable que + 直説法です。il semble que はふつう接続法ですが、il me semble que は直説法です。確実なことは直説法、可能性は接続法で、「おそらく」程度の確率はほぼ確実の側に数えられます。",
         "日本語では「彼は正しいと思う」「彼が正しいとは思わない」のように、否定しても「正しい」の形は変わりません。そのためこの切り替えは、反射的にできるよう身につける必要があります。肯定の意見なら直説法、否定の意見や疑いなら接続法です。簡単なテストがあります。節のあとに c'est vrai（それは本当だ）を加えても矛盾しなければ、直説法を使います。"
       ],
       "examples": [
@@ -9454,7 +9454,7 @@
         "déjà, jamais, pas encore は助動詞と過去分詞の間：je n'avais jamais vu la mer"
       ],
       "body": [
-        "大過去は、複合過去を一段階過去へずらしたものです。複合過去で使う助動詞を半過去にして、過去分詞をつけます：j'avais, tu avais, il avait, nous avions, vous aviez, ils avaient + fini；j'étais, tu étais, il était, nous étions, vous étiez, ils étaient + parti。複合過去の規則はそのまま当てはまります。aller, venir, partir, arriver, rester, naître などの動詞とすべての代名動詞は être をとり、過去分詞は主語に一致します：elles étaient sorties, je m'étais trompée。avoir の場合、過去分詞は前に置かれた直接目的語に一致します：la lettre qu'il avait écrite。",
+        "大過去は、複合過去を一段階過去へずらしたものです。複合過去で使う助動詞を半過去にして、過去分詞をつけます：j'avais, tu avais, il avait, nous avions, vous aviez, ils avaient + fini；j'étais, tu étais, il était, nous étions, vous étiez, ils étaient + parti。複合過去の規則はそのまま当てはまります。aller, venir, partir, arriver, rester, naître などの動詞とすべての代名動詞は être をとり、過去分詞はふつう主語に一致します：elles étaient sorties, je m'étais trompée。avoir の場合、過去分詞は前に置かれた直接目的語に一致します：la lettre qu'il avait écrite。",
         "話題にしている過去の時点で、すでに終わっていた出来事に使います。Quand nous sommes arrivés, le film avait déjà commencé は、まず映画が始まり、そのあと私たちが着いたということです。quand nous sommes arrivés, le film a commencé と比べてください。こちらは私たちが着いてから映画が始まります。大過去はほかに、過去の状況の理由（j'étais épuisée parce que je n'avais pas dormi）、初めての経験（je n'avais jamais vu la mer avant ce voyage）、以前の出来事について人が言ったこと（il m'a dit qu'il avait perdu ses clés）、si seulement を使った後悔（si seulement j'avais su !）も表します。",
         "短い副詞は、複合過去と同じく助動詞と過去分詞の間に入ります：j'avais déjà mangé, il n'était pas encore rentré, je n'avais jamais entendu ça, elle avait bien dormi。代名詞は助動詞の前です：je l'avais déjà vu, nous y étions allés l'année précédente。小説では前過去（passé antérieur）il eut fini, elle fut partie にも出会います。これは quand, lorsque, dès que, après que のあとで、単純過去とともに使われます。読んでわかれば十分です。",
         "日本語では「財布を忘れたことに気づいた」のように、どちらの出来事も「た」で言え、前後関係は文脈に任せられます。フランス語ではそうはいかず、複合過去のままでは出来事の順序がぼやけてしまいます：je me suis rendu compte que j'avais oublié mon portefeuille。また助動詞の選び方にも注意してください。j'avais nagé, j'avais couru ですが、j'étais parti です。助動詞は複合過去と同じように選びます。"
@@ -10078,10 +10078,10 @@
         "話しことば：on + 能動の動詞：On m'a volé mon portefeuille. On m'a demandé de venir."
       ],
       "body": [
-        "受動態は、必要な時制の être と過去分詞で作り、過去分詞は主語に性数一致します：le musée est fermé le lundi, l'église a été construite au douzième siècle, les résultats seront publiés lundi, la route était bloquée。時制は être が担います。a été construite は過去の出来事、sera construite は未来の出来事です。受動態にできるのは直接目的語をとる動詞だけです：on a arrêté le voleur は le voleur a été arrêté になります。",
+        "受動態は、必要な時制の être と過去分詞で作り、過去分詞は主語に性数一致します：le musée est fermé le lundi, l'église a été construite au douzième siècle, les résultats seront publiés lundi, la route était bloquée。時制は être が担います。a été construite は過去の出来事、sera construite は未来の出来事です。受動態にできるのは、ふつう直接目的語をとる動詞だけです：on a arrêté le voleur は le voleur a été arrêté になります。",
         "動作主、つまり行為をする人は par で導きます：le voleur a été arrêté par la police。感情や描写の動詞のあとでは de がふつうです：il est aimé de tous, respecté de ses élèves, connu de tout le monde；le sommet était couvert de neige, la maison est entourée d'arbres, il était accompagné de sa femme。これらの動詞でも、とくに一回限りの具体的な行為なら par も使えます。受動文の大部分は動作主を示しません。動作主を言わずにすむことが、受動態を選ぶ理由であることが多いのです。",
         "話しことばのフランス語は、受動態をあまり使いません。もっともよく使われる代わりは、on と能動の動詞です：on a volé mon vélo, on parle français ici, on a annulé la réunion。代名動詞が受動の意味をもつこともあります（ça se vend bien, ce mot ne se dit plus；代名動詞の課を参照）。また se faire + 不定詞は、主語の身に起こることを表します：il s'est fait renverser par une voiture。",
-        "日本語では「自転車を盗まれた」「書類の記入を頼まれた」「賞を与えられた」のように、被害を受けた人や頼まれた人を主語にした受身がとても自然です。フランス語ではこれができません。受け手は間接目的語のままで、文は on を使って作ります：on m'a demandé de remplir ce formulaire, on lui a donné un prix, on nous a dit d'attendre。j'ai été demandé とは決して言いません。「自転車を盗まれた」も on m'a volé mon vélo です。また、フランス語では動作にも状態にも être を使い、時制で区別します：la porte a été fermée à minuit（真夜中に閉められた）、la porte est fermée（閉まっている）。"
+        "日本語では「自転車を盗まれた」「書類の記入を頼まれた」「賞を与えられた」のように、被害を受けた人や頼まれた人を主語にした受身がとても自然です。フランス語ではふつうこれができません。受け手は間接目的語のままで、文は on を使って作ります：on m'a demandé de remplir ce formulaire, on lui a donné un prix, on nous a dit d'attendre。j'ai été demandé とは決して言いません。「自転車を盗まれた」も on m'a volé mon vélo です。また、フランス語では動作にも状態にも être を使い、時制で区別します：la porte a été fermée à minuit（真夜中に閉められた）、la porte est fermée（閉まっている）。"
       ],
       "examples": [
         {
@@ -10695,12 +10695,12 @@
       "pattern": [
         "相互：nous nous voyons, ils s'écrivent, elles se sont rencontrées",
         "受動的意味：Ça se dit. Ce plat se mange chaud. Ça ne se fait pas.",
-        "複合過去は être；一致するのは se が直接目的補語のときだけ"
+        "複合過去は être；se が間接目的補語なら一致しない"
       ],
       "body": [
         "se laver, se lever のように、行為が主語自身に返ってくる再帰的な代名動詞はもう知っていますね。主語が複数なら、同じ形で「お互いに〜する」を表せます：Ils se téléphonent tous les soirs（毎晩電話をかけ合う）、Nous nous voyons le samedi, Marc et Julie s'aiment。意味があいまいになりそうなときは l'un l'autre や mutuellement を添えます：Ils se regardent l'un l'autre。日本語の「〜合う」（助け合う、話し合う）にあたるものを、フランス語は代名詞だけで表すわけです。人を直接、または à を介して目的語にとる動詞の多くがこの使い方をします：s'aider, se comprendre, se quitter, se rencontrer, se téléphoner。",
         "主語がものの場合、代名動詞は動作主を言わない受動のように働き、一般にそうされること、そうであることを表します：Ce mot ne se dit plus（もう言わない）、Ce vin se boit frais, Les billets se vendent en ligne, Ça ne se fait pas（それはしてはいけないことだ）。日本語なら「このワインは冷やして飲むものだ」「チケットはネットで売られている」のように言うところです。この受動的用法は説明書、規則、習慣の説明でとてもよく使われ、être＋過去分詞より自然なことが多いです（Ce vin est bu frais は不自然に聞こえます）。動詞はものの方に一致します：les billets se vendent であって、se vend ではありません。",
-        "複合過去では、代名動詞はすべて être をとります：Nous nous sommes rencontrés à Lyon。nous nous avons rencontrés とは言いません。過去分詞が se に一致するのは、se が直接目的補語のときだけです。se rencontrer, se voir, s'aimer は直接目的補語をとる動詞（rencontrer quelqu'un）なので、elles se sont rencontrées, ils se sont vus となります。一方 écrire, parler, téléphoner, dire は à＋人をとるので se は間接目的補語で、一致しません：Elles se sont écrit, Ils se sont parlé, Nous nous sommes téléphoné。受動的な意味の場合、日本語では受け身や「〜ものだ」で訳すとよいでしょう（ça ne se dit pas：そうは言わないものだ）。"
+        "複合過去では、代名動詞はすべて être をとります：Nous nous sommes rencontrés à Lyon。nous nous avons rencontrés とは言いません。se が目的補語のとき、過去分詞が se に一致するのは、se が直接目的補語の場合だけです。se rencontrer, se voir, s'aimer は直接目的補語をとる動詞（rencontrer quelqu'un）なので、elles se sont rencontrées, ils se sont vus となります。一方 écrire, parler, téléphoner, dire は à＋人をとるので se は間接目的補語で、一致しません：Elles se sont écrit, Ils se sont parlé, Nous nous sommes téléphoné。受動的な意味の場合や、se souvenir のように se に独立した意味がない動詞では、過去分詞は主語に一致します：Les billets se sont bien vendus, Elle s'est souvenue de moi。受動的な意味の場合、日本語では受け身や「〜ものだ」で訳すとよいでしょう（ça ne se dit pas：そうは言わないものだ）。"
       ],
       "examples": [
         {
@@ -11182,7 +11182,7 @@
       "id": "b1-time-clauses",
       "level": "b1",
       "title": "時の節：quand, dès que, avant que, après que",
-      "summary": "quand, lorsque, dès que は、未来のことなら節の中も単純未来にします（Quand tu arriveras, appelle-moi）。avant que と jusqu'à ce que は接続法、après que は直説法をとります。主語が一つなら avant de と après＋不定詞を使います。",
+      "summary": "quand, lorsque, dès que は、未来のことなら節の中も単純未来にします（Quand tu arriveras, appelle-moi）。avant que と jusqu'à ce que は接続法、après que は直説法をとります。主語が一つなら avant de＋不定詞と après＋複合不定詞を使います。",
       "pattern": [
         "quand / lorsque / dès que / aussitôt que＋未来のことには単純未来",
         "avant que, jusqu'à ce que, en attendant que＋接続法",
@@ -11308,12 +11308,12 @@
       "pattern": [
         "faire＋不定詞：Je fais réparer ma voiture. Il fait lire les élèves.",
         "se faire＋不定詞：Elle s'est fait couper les cheveux.",
-        "代名詞は faire の前：Je les fais entrer. Je leur ai fait visiter la ville."
+        "代名詞はふつう faire の前：Je les fais entrer. Je leur ai fait visiter la ville."
       ],
       "body": [
         "日本語の「車を修理してもらう」「家を建ててもらう」を、フランス語では faire＋不定詞で表します：Je fais réparer ma voiture, Nous allons faire construire une maison, Tu devrais faire vérifier tes freins。同じ構文で「人に〜させる」も表せ、日本語の使役「〜させる」に対応します：Ce film m'a fait pleurer, Le professeur fait lire les élèves。faire と不定詞はひとかたまりで、名詞は両方の後に来ます：je fais réparer ma voiture であり、je fais ma voiture réparer とは言いません。faire faire もまったく正しい言い方です：Je fais faire une robe（ドレスを仕立ててもらう）。",
-        "自分自身に対してしてもらうことには se faire を使います：Elle s'est fait couper les cheveux（髪を切ってもらった）、Je me suis fait voler mon portable（携帯を盗まれた）。後の例のように、日本語の迷惑の受け身「〜される」にあたることもあります。目的語代名詞は不定詞の前ではなく faire の前に置きます：Je les fais entrer, Je l'ai fait réparer。不定詞がすでに自分の目的語を持っている場合、その行為をする人は à で示す間接目的補語になり、代名詞なら lui, leur になります：J'ai fait visiter la ville à mes parents → Je leur ai fait visiter la ville。日本語の「両親に町を案内した」の「に」と似ています。",
-        "不定詞が続く過去分詞 fait は決して一致しません：elle s'est fait couper, les fleurs que j'ai fait pousser, je les ai fait entrer。これはネイティブでもよくする書き間違いです（s'est faite couper）。「〜させておく、〜するのを許す」の laisser＋不定詞も同じ組み立てです：Laisse-moi parler, Je les ai laissé partir（fait と違い、ここでは laissé は一致してもかまいません。laissés が伝統的なつづり、laissé が1990年以降推奨されているつづりです）。日本語の「させる」は強制にも許可にも使えますが、フランス語では「させる・してもらう」が faire、「させておく・許す」が laisser と分かれます。"
+        "自分自身に対してしてもらうことには se faire を使います：Elle s'est fait couper les cheveux（髪を切ってもらった）、Je me suis fait voler mon portable（携帯を盗まれた）。後の例のように、日本語の迷惑の受け身「〜される」にあたることもあります。目的語代名詞は不定詞の前ではなく faire の前に置きます：Je les fais entrer, Je l'ai fait réparer。肯定命令のときだけは、Fais-les entrer ! のように faire の後に置きます。不定詞がすでに自分の目的語を持っている場合、その行為をする人は à で示す間接目的補語になり、代名詞なら lui, leur になります：J'ai fait visiter la ville à mes parents → Je leur ai fait visiter la ville。日本語の「両親に町を案内した」の「に」と似ています。",
+        "不定詞が続く過去分詞 fait は決して一致しません：elle s'est fait couper, les fleurs que j'ai fait pousser, je les ai fait entrer。これはネイティブでもよくする書き間違いです（s'est faite couper）。「〜させておく、〜するのを許す」の laisser＋不定詞もほぼ同じ組み立てですが、名詞は不定詞の前にも置けます（laisser jouer les enfants または laisser les enfants jouer）：Laisse-moi parler, Je les ai laissé partir（fait と違い、ここでは laissé は一致してもかまいません。laissés が伝統的なつづり、laissé が1990年以降推奨されているつづりです）。日本語の「させる」は強制にも許可にも使えますが、フランス語では「させる・してもらう」が faire、「させておく・許す」が laisser と分かれます。"
       ],
       "examples": [
         {
@@ -11425,14 +11425,14 @@
       "id": "b1-mise-en-relief",
       "level": "b1",
       "title": "強調：c'est moi qui..., moi, je...",
-      "summary": "フランス語は語を声ではなく文の形で強調します。主語には c'est... qui（C'est moi qui ai payé）、それ以外には c'est... que（C'est demain que je pars）、または前や後ろに出して代名詞で受け直します（Ce film, je l'ai vu）。",
+      "summary": "フランス語はふつう、語を声ではなく文の形で強調します。主語には c'est... qui（C'est moi qui ai payé）、それ以外には c'est... que（C'est demain que je pars）、または前や後ろに出して代名詞で受け直します（Ce film, je l'ai vu）。",
       "pattern": [
         "c'est＋主語＋qui＋その主語に一致した動詞：C'est nous qui avons gagné.",
         "c'est＋それ以外の要素＋que：C'est à Paris qu'ils se sont rencontrés.",
         "転位：Moi, je... · Ce film, je l'ai déjà vu. · Je l'ai vu, ce film."
       ],
       "body": [
-        "フランス語の強勢は語のまとまりの最後に来るため、一つの語だけを声で目立たせることがあまりできません。そこで文の形を変えます。強調構文 c'est... qui は主語を取り出します：C'est moi qui ai payé（払ったのは私です）。日本語の「払ったのは私だ」や「私が払った」の「が」にあたる働きです。qui の後の動詞は c'est ではなく、取り出された人に一致します：c'est moi qui ai, c'est toi qui as, c'est nous qui avons, c'est vous qui êtes。eux と elles の場合、改まったフランス語では ce sont を使います：Ce sont eux qui ont raison（話し言葉では c'est eux が普通です）。",
+        "フランス語の強勢はふつう語のまとまりの最後に来るため、一つの語だけを声で目立たせることがあまりできません。そこで、ふつうは文の形を変えます。強調構文 c'est... qui は主語を取り出します：C'est moi qui ai payé（払ったのは私です）。日本語の「払ったのは私だ」や「私が払った」の「が」にあたる働きです。qui の後の動詞は c'est ではなく、取り出された人に一致します：c'est moi qui ai, c'est toi qui as, c'est nous qui avons, c'est vous qui êtes。eux と elles の場合、改まったフランス語では ce sont を使います：Ce sont eux qui ont raison（話し言葉では c'est eux が普通です）。",
         "主語以外のものはすべて c'est... que で取り出します。目的語（C'est ce livre que je veux）、時（C'est demain que je pars）、場所（C'est à Paris qu'ils se sont rencontrés）、理由（C'est pour toi que je le fais）などです。前置詞は強調する部分の中に残します。場所や時の後に où を使う言い方（c'est demain où...）も耳にしますが、標準的ではありません。que と書きましょう。文頭の ce qui, ce que も似た働きをします：Ce qui me plaît, c'est le calme。",
         "もう一つの大切な手段が転位で、特に話し言葉で使います。要素を文の前か後ろに出し、文の中で代名詞を使ってもう一度受け直します：Moi, je préfère le thé. Lui, il ne dit jamais rien. Ce film, je l'ai déjà vu. Je l'ai déjà vu, ce film。強勢形の代名詞は moi, toi, lui, elle, nous, vous, eux, elles で、je, il, le は単独では使えません。転位はだらしないフランス語ではなく、会話やくだけた書き言葉ではごく自然です。日本語の「この映画は、もう見た」の「は」と同じく話題を先に出す方法ですが、日本語と違ってフランス語では文の中に代名詞 l' がどうしても必要です。"
       ],
@@ -11793,7 +11793,7 @@
       "body": [
         "aucun は「ひとつの〜もない」という強い否定で、ふつう単数で使い、名詞に性数一致します：Je n'ai aucune idée, Il n'y a aucun problème。personne や rien と同じく、動詞の前に ne が必要で、pas の代わりになります。ne... pas aucun とは決して言いません。主語になるときは文頭に来て、やはり ne を伴います：Aucun élève n'a répondu（一人の生徒も答えなかった）。名詞なしで代名詞として単独でも使えます：Aucun de mes amis n'est venu. – Tu as des questions ? – Aucune。複数形 aucuns は複数でしか使わない少数の名詞に限られるので（aucuns frais）、使うことはまずないでしょう。",
         "nul は aucun と同じ意味ですが、改まった、または文学的な語です：nul ne sait（誰も知らない）、sans nul doute。日常の話し言葉では nul は「だめな、ひどい」という意味の形容詞になります：Ce film est nul, Je suis nul en maths。nulle part は「どこにも〜ない」の意味で、これも ne が必要です：Je ne l'ai vu nulle part。話し言葉では ne が落ちますが（J'ai aucune idée）、書き言葉では必須で、試験の作文で抜かすと誤りとされます。",
-        "n'importe＋疑問詞は「どんな〜でも、どれでもかまわない」の意味です：n'importe qui（誰でも）、n'importe quoi（何でも）、n'importe où（どこでも）、n'importe quand（いつでも）、n'importe comment（どんなやり方でも）、n'importe lequel（どれでも）。日本語の「疑問詞＋でも」とよく対応していますが、評価を含むことが多い点に注意しましょう：Il dit n'importe quoi（でたらめばかり言う）、Ne parle pas à n'importe qui（誰とでも話すんじゃない）、C'est fait n'importe comment（いい加減な仕上がりだ）。これらは否定語ではないので、ne なしで使います。"
+        "n'importe＋疑問詞は「どんな〜でも、どれでもかまわない」の意味です：n'importe qui（誰でも）、n'importe quoi（何でも）、n'importe où（どこでも）、n'importe quand（いつでも）、n'importe comment（どんなやり方でも）、n'importe lequel（どれでも）。日本語の「疑問詞＋でも」とよく対応していますが、評価を含むことが多い点に注意しましょう：Il dit n'importe quoi（でたらめばかり言う）、Ne parle pas à n'importe qui（誰とでも話すんじゃない）、C'est fait n'importe comment（いい加減な仕上がりだ）。これらは否定語ではないので、そのために ne を加える必要はありません。Ne parle pas à n'importe qui の ne は pas と組になっているものです。"
       ],
       "examples": [
         {

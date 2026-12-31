@@ -166,7 +166,7 @@
 				"id": "a2-passe-compose-etre",
 				"level": "a2",
 				"title": "être를 쓰는 passé composé: elle est partie, nous nous sommes levés",
-				"summary": "이동이나 상태 변화를 나타내는 스무 개 정도의 동사와 모든 재귀 동사는 être로 passé composé(복합 과거)를 만들어요: je suis allé, elle est née, ils se sont levés. être를 쓰면 과거분사가 형용사처럼 주어에 일치해요: parti, partie, partis, parties.",
+				"summary": "이동이나 상태 변화를 나타내는 스무 개 정도의 동사와 모든 재귀 동사는 être로 passé composé(복합 과거)를 만들어요: je suis allé, elle est née, ils se sont levés. être를 쓰면 과거분사가 보통 형용사처럼 주어에 일치해요: parti, partie, partis, parties.",
 				"pattern": [
 					"je suis, tu es, il est, nous sommes, vous êtes, ils sont + 과거분사",
 					"il est parti, elle est partie, ils sont partis, elles sont parties",
@@ -2180,7 +2180,7 @@
 					"소유: un ami dont la mère est médecin (어머니가 의사인 친구)"
 				],
 				"body": [
-					"관계대명사 où는 장소를 설명하는 절을 이끌어요: la ville où je suis né(제가 태어난 도시), le restaurant où nous avons dîné(우리가 저녁을 먹은 식당), la maison où ils habitent(그들이 사는 집). à, en, dans, chez + 장소를 대신해요. 때를 나타내는 명사 뒤에서도 où를 써요: le jour où nous nous sommes rencontrés(우리가 만난 날), l'année où je suis arrivé en France(제가 프랑스에 온 해), au moment où il est sorti(그가 나간 순간에). 때를 나타내는 명사 뒤에는 quand을 쓸 수 없어요. le jour quand은 영어의 the day when을 그대로 옮긴 실수예요.",
+					"관계대명사 où는 장소를 설명하는 절을 이끌어요: la ville où je suis né(제가 태어난 도시), le restaurant où nous avons dîné(우리가 저녁을 먹은 식당), la maison où ils habitent(그들이 사는 집). à, en, dans + 장소를 대신해요. 때를 나타내는 명사 뒤에서도 où를 써요: le jour où nous nous sommes rencontrés(우리가 만난 날), l'année où je suis arrivé en France(제가 프랑스에 온 해), au moment où il est sorti(그가 나간 순간에). 때를 나타내는 명사 뒤에는 quand을 쓸 수 없어요. le jour quand은 영어의 the day when을 그대로 옮긴 실수예요.",
 					"dont은 de + 가리키는 명사를 대신해요. de와 함께 쓰는 동사에 필요해요: parler de(…에 대해 말하다), avoir besoin de(…이 필요하다), avoir envie de(…을 원하다), avoir peur de(…을 무서워하다), se souvenir de(…을 기억하다), s'occuper de(…을 맡다, 돌보다). Voici le livre dont je t'ai parlé(이게 내가 너에게 말한 책이야. je t'ai parlé de ce livre). C'est l'outil dont j'ai besoin(그게 제가 필요한 도구예요. j'ai besoin de cet outil). de와 함께 쓰는 형용사에도 써요: un projet dont elle est fière(그녀가 자랑스러워하는 프로젝트. fière de), un résultat dont nous sommes contents(우리가 만족하는 결과).",
 					"dont은 소유도 나타내요: j'ai une amie dont le frère est pilote(저는 오빠가 조종사인 친구가 있어요. 그 친구의 오빠예요), c'est un écrivain dont j'adore les livres(제가 책을 아주 좋아하는 작가예요. 그 작가의 책이에요). dont 뒤의 명사는 정관사를 그대로 쓰고(le frère, les livres), 소유 형용사는 붙이지 않아요. dont son frère는 틀려요. 어순도 조심하세요. dont + 주어 + 동사 + 목적어예요. 그래서 un écrivain dont j'adore les livres이고, dont les livres j'adore가 아니에요.",
 					"흔한 실수는 동사에 de가 필요한데 que를 쓰는 거예요. l'outil que j'ai besoin도 들리지만, avoir besoin은 de를 쓰므로 표준 프랑스어에서는 틀려요. 한국어로는 ‘제가 필요한 도구’도 ‘제가 산 도구’도 어미로만 꾸며서 이 차이가 보이지 않아요. 고르기 전에 관계절을 온전한 문장으로 말해 보세요. j'ai besoin de l'outil(그 도구가 필요해요)이니까 dont, j'ai acheté l'outil(그 도구를 샀어요)이니까 que, je travaille dans ce bureau(이 사무실에서 일해요)이니까 où예요. ce dont(…하는 것)도 같은 원리예요: ce dont j'ai besoin, c'est de repos(제가 필요한 건 휴식이에요)."

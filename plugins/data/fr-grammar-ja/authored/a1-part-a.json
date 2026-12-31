@@ -10,14 +10,14 @@
 				"id": "a1-subject-pronouns",
 				"level": "a1",
 				"title": "主語人称代名詞：je, tu, il, elle, on, nous, vous, ils, elles／tu と vous",
-				"summary": "フランス語では主語を必ず言います。je parle と言い、parle だけでは文になりません。相手が一人なら tu（親しい相手）か vous（改まった相手）、複数なら必ず vous です。on は「人は一般に」、話し言葉では「私たち」の意味です。ils は男性や男女混合のグループ、elles は全員が女性のグループにだけ使います。",
+				"summary": "フランス語の平叙文と疑問文では、主語を必ず言います。je parle と言い、parle だけにはしません。相手が一人なら tu（親しい相手）か vous（改まった相手）、複数なら必ず vous です。on は「人は一般に」、話し言葉では「私たち」の意味です。ils は男性や男女混合のグループ、elles は全員が女性のグループにだけ使います。",
 				"pattern": [
 					"je (j'), tu, il / elle / on, nous, vous, ils / elles",
 					"相手が一人：tu（親しい）または vous（改まった）／複数：vous",
-					"Je suis anglais.（代名詞は決して省略しない）"
+					"Je suis anglais.（平叙文では代名詞は決して省略しない）"
 				],
 				"body": [
-					"主語人称代名詞は je（私）、tu（君）、il（彼）、elle（彼女）、on（人は、人々、私たち）、nous（私たち）、vous（あなた、あなたたち）、ils と elles（彼ら、彼女ら）です。je は母音または無音の h の前で j' になります：j'aime, j'habite。日本語では「パリに住んでいます」のように主語を言わないのが普通ですが、フランス語では主語代名詞を省略しません。多くの動詞の形が同じ発音だからです。je parle, tu parles, il parle, ils parlent はどれも /paʁl/ で、誰が話しているかを示すのは代名詞だけです。il と elle は物も指し、その名詞の性で選びます：le livre → il est sur la table、la voiture → elle est rouge。物だけを指す中性の人称代名詞はなく、物も il か elle で受けます。",
+					"主語人称代名詞は je（私）、tu（君）、il（彼）、elle（彼女）、on（人は、人々、私たち）、nous（私たち）、vous（あなた、あなたたち）、ils と elles（彼ら、彼女ら）です。je は母音または無音の h の前で j' になります：j'aime, j'habite。日本語では「パリに住んでいます」のように主語を言わないのが普通ですが、フランス語の平叙文と疑問文では主語代名詞を省略しません。多くの動詞の形が同じ発音だからです。je parle, tu parles, il parle, ils parlent はどれも /paʁl/ で、誰が話しているかを示すのは代名詞だけです。il と elle は物も指し、その名詞の性で選びます：le livre → il est sur la table、la voiture → elle est rouge。物だけを指す中性の人称代名詞はなく、物も il か elle で受けます。",
 					"ils は男性、男女混合のグループ（女性十人の中に男性が一人いるだけでも ils）、男性名詞の物に使います。elles は全員が女性のグループと女性名詞の物だけに使います：Marie et Sophie? Elles sont au travail. 速い会話では、子音の前の il と ils はしばしば /i/ のように聞こえます（il vient /i vjɛ̃/）が、書くときは省略せずに書きます。",
 					"相手が一人のときは、tu と vous のどちらかを選びます。tu は家族、友人、子ども、動物、若者同士、そして多くの同僚に使います。vous は知らない大人、店員、役所の人、医者、年上の隣人、大学の先生などに使います。相手が複数なら、改まった場面でもそうでなくても vous が正しい形です：Vous venez, les enfants? vous は一人に対して使っても動詞は複数の形ですが（vous êtes）、形容詞は実際の相手に一致させます：Vous êtes prêt, monsieur? Vous êtes prête, madame? tu で話すことを tutoyer、vous で話すことを vouvoyer と言い、切り替えは普通、年上の人や上司のほうから持ちかけます：On se tutoie? 日本語の丁寧語とくだけた話し方の使い分けに似ていますが、日本語のように名前や肩書きで呼んで代名詞を避けることはできず、相手に向けた文ではほぼ必ず tu か vous のどちらかを選ぶことになります。",
 					"on は動詞の il の形をとります。一般論では「人は」「人々は」の意味です：En France, on dîne tard. 日常会話では、ほとんどの場面で nous の代わりに使われます：On va au cinéma ce soir?（今夜、映画に行く？）動詞は単数のままで、on est と言い、on sommes とは決して言いません。書き言葉や改まった話し方では、今も nous が標準です。代名詞を単独で使うときや強調するときは moi, toi, lui を使います：Qui parle allemand? Moi! 「私です」は C'est moi で、C'est je とは言いません（強勢形の人称代名詞の課を参照）。"
@@ -512,7 +512,7 @@
 				"body": [
 					"定冠詞には単数形が三つ、複数形が一つあります。le は男性名詞（le livre）、la は女性名詞（la table）につき、どちらも母音または無音の h の前では l' になります：l'ami, l'amie, l'école, l'hôtel, l'heure。les はそのすべての複数形です：les livres, les tables, les écoles。h で始まる語の中には、エリジオンもリエゾンもしないものが少しあります。いわゆる有音の h です：le héros, le haricot, la honte, les héros /le eʁo/。辞書には印がついていて、このレベルではそれほど多くありません。",
 					"名詞の複数の -s は発音しないので、耳に聞こえる違いは冠詞だけということがよくあります：le livre /lə livʁ/, les livres /le livʁ/。le は短く軽い /ə/ で、les ははっきりした /e/ で発音しましょう。母音の前では les はリエゾンします：les‿enfants /lez‿ɑ̃fɑ̃/。à と de のあとでは、le と les は縮約して au, aux, du, des になります（縮約の課を参照）。",
-					"フランス語では、日本語なら何もつけないところで le, la, les を使います。物事を一般的に言うとき：Le sucre est mauvais pour la santé. Les Français aiment le pain. 好き嫌いを表す動詞のあと：J'aime le café, je déteste les épinards。j'aime café とは決して言いません。言語名や国名：Le français est beau. La Suisse est petite. 体の部分：Il a les yeux bleus（彼は青い目をしている）。肩書きとともに：le docteur Martin。曜日につくと「毎週〜」の意味になります：le lundi（毎週月曜日に）。日本語には冠詞がないので、冠詞を落としてしまう間違いが起きやすいところです。フランス語ではここに冠詞が必要です。",
+					"フランス語では、日本語なら何もつけないところで le, la, les を使います。物事を一般的に言うとき：Le sucre est mauvais pour la santé. Les Français aiment le pain. 好き嫌いを表す動詞のあと：J'aime le café, je déteste les épinards。j'aime café とは決して言いません。言語名や国名：Le français est beau. La Suisse est petite. 体の部分：Il a les yeux bleus（彼は青い目をしている）。肩書きとともに：le docteur Martin。曜日につくとふつう「毎週〜」の意味になります：le lundi（毎週月曜日に）。日本語には冠詞がないので、冠詞を落としてしまう間違いが起きやすいところです。フランス語ではここに冠詞が必要です。",
 					"parler と言語名の組み合わせでは、ふつう冠詞を省きます：je parle français。一般的な意味の le と、部分冠詞の du（いくらかの）を混同しないようにしましょう：j'aime le pain（パン全般が好き）、一方 j'achète du pain（パンを買う）。"
 				],
 				"examples": [
@@ -1937,7 +1937,7 @@
 				"id": "a1-question-words",
 				"level": "a1",
 				"title": "疑問詞：qui, que / quoi, où, quand, comment, combien, pourquoi",
-				"summary": "疑問詞は est-ce que や倒置とともに文頭に置くか（Où est-ce que tu habites ? Où habites-tu ?）、話し言葉ではしばしば文末に置きます（Tu habites où ?）。「何」は文頭では qu'est-ce que、文末では quoi です：Tu fais quoi ? pourquoi には parce que で答えます。",
+				"summary": "疑問詞は est-ce que や倒置とともに文頭に置くか（Où est-ce que tu habites ? Où habites-tu ?）、話し言葉ではしばしば文末に置きます（Tu habites où ?）。「何」はふつう、文頭では qu'est-ce que、文末では quoi です：Tu fais quoi ? pourquoi には parce que で答えます。",
 				"pattern": [
 					"qui（誰）, que / quoi（何）, où（どこ）, quand（いつ）, comment（どのように）, combien（いくつ、いくら）, pourquoi（なぜ）",
 					"Où est-ce que tu habites ? / Où habites-tu ? / Tu habites où ?",
@@ -1946,7 +1946,7 @@
 				"body": [
 					"疑問詞は qui（誰）、que と quoi（何）、où（どこ）、quand（いつ）、comment（どのように）、combien（いくつ、いくら）、pourquoi（なぜ）です。combien は名詞の前で de をとります：Combien de frères avez-vous? Combien ça coûte? pourquoi には parce que（なぜなら）で答えます：Pourquoi tu ris? Parce que c'est drôle. où にはアクサン・グラーヴがつきます。つかない ou は「または」の意味です。Comment? だけで言うと聞き返しになりますが、Pardon? のほうが丁寧です。",
 					"疑問詞の使い方は、はい・いいえの疑問文と同じく三通りです。中立：疑問詞 + est-ce que + ふつうの語順（Où est-ce que tu habites? Quand est-ce que le train arrive?）。改まった言い方：疑問詞 + 倒置（Où habites-tu? Quand arrive le train?）。日常会話：ふつうの語順のまま疑問詞を文末に置くか（Tu habites où? Tu pars quand?）、est-ce que なしで文頭に置きます（Où tu habites?）。疑問詞を文末に置く形は、語順を変えずに疑問詞を入れる日本語（「どこに住んでるの？」）と発想が近く、なじみやすいでしょう。疑問詞のあとに主語の名詞だけが続くときは、どの文体でも単純な倒置が普通です：Où est la gare? Comment va ta mère?",
-					"「何」にはいくつかの形があります。文頭では qu'est-ce que（Qu'est-ce que tu fais?）、倒置なら que（Que fais-tu?）です。文末や前置詞のあとでは quoi になります：Tu fais quoi? De quoi tu parles? Quoi? だけだとぶっきらぼうに聞こえます。「誰」はどこでも qui です：Qui est-ce? Qui parle? Tu cherches qui? 「どの〜」「何の〜」のように名詞と組み合わせるときは quel を使います：Quelle heure est-il?（A2 の quel の課を参照）。",
+					"「何」にはいくつかの形があります。文頭では、目的語なら qu'est-ce que（Qu'est-ce que tu fais?）、主語なら qu'est-ce qui（Qu'est-ce qui se passe?）、倒置なら que（Que fais-tu?）です。文末や前置詞のあとでは quoi になります：Tu fais quoi? De quoi tu parles? Quoi? だけだとぶっきらぼうに聞こえます。「誰」はどこでも qui です：Qui est-ce? Qui parle? Tu cherches qui? 「どの〜」「何の〜」のように名詞と組み合わせるときは quel を使います：Quelle heure est-il?（A2 の quel の課を参照）。",
 					"疑問詞を使った疑問文でも、主語は省略しません。日本語の「どこで働いてるの？」につられて主語を落とさず、Où est-ce que tu travailles? のように主語代名詞を必ず入れましょう。"
 				],
 				"examples": [

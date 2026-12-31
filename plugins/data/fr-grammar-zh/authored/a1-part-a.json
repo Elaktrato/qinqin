@@ -10,14 +10,14 @@
 				"id": "a1-subject-pronouns",
 				"level": "a1",
 				"title": "主语代词：je, tu, il, elle, on, nous, vous, ils, elles；用 tu 还是 vous",
-				"summary": "法语句子总要说出主语：je parle，不能只说 parle。对一个人说话时用 tu（非正式）或 vous（正式）；对几个人一律用 vous。on 表示泛指的“人们”，口语中也表示“我们”。ils 指男性和男女混合的群体，elles 只指全是女性的群体。",
+				"summary": "法语的陈述句和疑问句都要说出主语：je parle，不能只说 parle。对一个人说话时用 tu（非正式）或 vous（正式）；对几个人一律用 vous。on 表示泛指的“人们”，口语中也表示“我们”。ils 指男性和男女混合的群体，elles 只指全是女性的群体。",
 				"pattern": [
 					"je (j'), tu, il / elle / on, nous, vous, ils / elles",
 					"对一个人：tu（非正式）或 vous（正式）；对几个人：vous",
-					"Je suis anglais.（代词绝不能省略）"
+					"Je suis anglais.（陈述句里代词绝不能省略）"
 				],
 				"body": [
-					"主语代词有：je（我）、tu（你）、il（他）、elle（她）、on（人们，泛指；口语中也指“我们”）、nous（我们）、vous（你们，您）以及 ils、elles（他们，她们）。je 在元音或哑音 h 前变成 j'：j'aime, j'habite。中文常常省略主语（“去吗？”“在家呢。”），法语却绝不能省略主语代词，因为很多动词形式读音相同：je parle、tu parles、il parle 和 ils parlent 都读 /paʁl/，只有代词告诉你是谁在说话。il 和 elle 也可以指物，按名词的阴阳性选择：le livre → il est sur la table；la voiture → elle est rouge。法语没有专门相当于中文“它”的代词。另外，中文口语里“他、她、它”读音相同，法语的 il 和 elle 却读音不同，一听就知道是阳性还是阴性。",
+					"主语代词有：je（我）、tu（你）、il（他）、elle（她）、on（人们，泛指；口语中也指“我们”）、nous（我们）、vous（你们，您）以及 ils、elles（他们，她们）。je 在元音或哑音 h 前变成 j'：j'aime, j'habite。中文常常省略主语（“去吗？”“在家呢。”），法语的陈述句和疑问句却绝不能省略主语代词，因为很多动词形式读音相同：je parle、tu parles、il parle 和 ils parlent 都读 /paʁl/，只有代词告诉你是谁在说话。il 和 elle 也可以指物，按名词的阴阳性选择：le livre → il est sur la table；la voiture → elle est rouge。法语没有专门相当于中文“它”的代词。另外，中文口语里“他、她、它”读音相同，法语的 il 和 elle 却读音不同，一听就知道是阳性还是阴性。",
 					"ils 用于男性、男女混合的群体（十个女人中只要有一个男人就够了）以及阳性的物；elles 只用于全是女性的群体：Marie et Sophie? Elles sont au travail. 在快速口语中，il 和 ils 在辅音前常常听起来像 /i/（il vient /i vjɛ̃/），书写时要写完整。",
 					"对一个人说话时，要在 tu 和 vous 之间选择，这和中文“你”和“您”的区别很像。tu 用于家人、朋友、孩子、动物，年轻人之间以及许多同事之间也用 tu。vous 用于不认识的成年人、店员、公务人员、医生、年长的邻居、大学老师。不过法语的 vous 比中文的“您”用得广：对不认识的成年人，即使年龄相仿，一般也用 vous。对几个人说话时，不管正式与否，vous 都是对的：Vous venez, les enfants? vous 即使只指一个人，动词也用复数形式（vous êtes），但形容词要和实际的那个人一致：Vous êtes prêt, monsieur? Vous êtes prête, madame? 法国人把用 tu 相称叫作 tutoyer，用 vous 相称叫作 vouvoyer；通常由年长的一方或上司提出改用 tu：On se tutoie?",
 					"on 后面的动词用 il 的形式。在泛指的陈述中，它表示“人们”：En France, on dîne tard.（在法国，人们晚饭吃得晚。）在日常口语中，它几乎处处代替 nous：On va au cinéma ce soir?（我们今晚去看电影？）动词仍用单数：on est，绝不能说 on sommes。在书面语和正式的口语中，nous 仍是规范用法。单独使用或需要强调的代词，法语用 moi、toi、lui：Qui parle allemand? Moi! “是我”说 C'est moi，绝不说 C'est je（见重读人称代词一课）。"
@@ -512,7 +512,7 @@
 				"body": [
 					"定冠词单数有三种形式，复数只有一种。le 用于阳性名词（le livre），la 用于阴性名词（la table），两者在元音或哑音 h 前都变成 l'：l'ami, l'amie, l'école, l'hôtel, l'heure。les 是它们共同的复数：les livres, les tables, les écoles。有少数以 h 开头的词不允许省音和连诵，这就是所谓的嘘音 h：le héros, le haricot, la honte, les héros /le eʁo/。词典会标出这些词；这个阶段遇到的不多。",
 					"名词复数的 -s 不发音，所以往往只有冠词让你听出单复数：le livre /lə livʁ/, les livres /le livʁ/。le 中的 /ə/ 要读得短而轻，les 则是清楚的 /e/。les 在元音前要连诵：les‿enfants /lez‿ɑ̃fɑ̃/。le 和 les 与 à、de 连用时要缩合：au, aux, du, des（见缩合冠词一课）。",
-					"中文没有冠词，所以中国学习者最常见的错误就是漏掉冠词。法语在以下情况都要用 le, la, les。泛指事物：Le sucre est mauvais pour la santé. Les Français aiment le pain. 表示喜欢和不喜欢的动词之后：J'aime le café, je déteste les épinards，绝不能说 j'aime café。语言和国名前：Le français est beau. La Suisse est petite. 身体部位前：Il a les yeux bleus（他的眼睛是蓝色的）。头衔前：le docteur Martin。用在星期名称前表示“每逢”：le lundi（每逢星期一）。中文在这些地方什么都不加，法语却必须加冠词。",
+					"中文没有冠词，所以中国学习者最常见的错误就是漏掉冠词。法语在以下情况都要用 le, la, les。泛指事物：Le sucre est mauvais pour la santé. Les Français aiment le pain. 表示喜欢和不喜欢的动词之后：J'aime le café, je déteste les épinards，绝不能说 j'aime café。语言和国名前：Le français est beau. La Suisse est petite. 身体部位前：Il a les yeux bleus（他的眼睛是蓝色的）。头衔前：le docteur Martin。用在星期名称前通常表示“每逢”：le lundi（每逢星期一）。中文在这些地方什么都不加，法语却必须加冠词。",
 					"parler 后面接语言时，通常不加冠词：je parle français。不要把泛指的 le 和部分冠词 du（一些）混淆：j'aime le pain（泛指面包），但 j'achète du pain（买一些面包）。"
 				],
 				"examples": [
@@ -1145,7 +1145,7 @@
 				],
 				"body": [
 					"法语中形容词通常跟在名词后面：une voiture rouge, une table ronde, un homme fatigué, la cuisine française, un film intéressant。颜色、形状、国籍和过去分词总是放在后面，大多数长形容词也是。中文把形容词放在名词前（红色的车），所以中国学习者容易说成 une rouge voiture：这是错的。",
-					"有一小批非常常用的形容词放在名词前面。可以按“美丑、年龄、好坏、大小”四类来记：beau 和 joli；jeune, vieux 和 nouveau；bon 和 mauvais；grand, petit 和 gros。所以说：une jolie maison, un vieux monsieur, un bon restaurant, une grande ville, un petit appartement。在元音前，它们与名词连诵：un petit‿appartement /pətit‿apaʁtəmɑ̃/, un grand‿homme /ɡʁɑ̃t‿ɔm/。一个名词可以前后各带一个形容词：une belle voiture rouge, une jolie petite maison。",
+					"有一小批非常常用的形容词放在名词前面。可以按“美丑、年龄、好坏、大小”四类来记：beau 和 joli；jeune, vieux 和 nouveau；bon 和 mauvais；grand, petit 和 gros。所以说：une jolie maison, un vieux monsieur, un bon restaurant, une grande ville, un petit appartement。在元音前，它们与名词连诵：un petit‿appartement /pətit‿apaʁtəmɑ̃/, un grand‿homme /ɡʁɑ̃t‿ɔm/。一个名词可以前后各带一个形容词：une belle voiture rouge；也可以在前面带两个短形容词：une jolie petite maison。",
 					"beau, nouveau 和 vieux 还有第二个阳性单数形式，用在元音或哑音 h 前，使词与词连读：un bel appartement, un nouvel ami, un vieil homme。bel, nouvel 和 vieil 的读音与阴性的 belle, nouvelle 和 vieille 相同。复数是规则的：de beaux appartements, de nouveaux amis, de vieux amis。在规范的书面法语中，形容词放在名词前时，des 变成 de：de beaux jardins；口语里你也会听到 des beaux jardins。",
 					"少数形容词的意思随位置而变。un grand homme 是伟人，un homme grand 是高个子男人；mon ancien professeur 是我以前的老师，une maison ancienne 是一座古老的房子；un pauvre homme 是一个可怜的人，un homme pauvre 是一个没钱的人。在这个阶段，先遵守基本规则，把这几个当作成对的说法来记。"
 				],
@@ -1937,7 +1937,7 @@
 				"id": "a1-question-words",
 				"level": "a1",
 				"title": "疑问词：qui, que / quoi, où, quand, comment, combien, pourquoi",
-				"summary": "疑问词可以放在句首，后接 est-ce que 或倒装（Où est-ce que tu habites ? Où habites-tu ?），口语中也常放在句末（Tu habites où ?）。“什么”在句首说 qu'est-ce que，在句末说 quoi：Tu fais quoi ? 回答 pourquoi 用 parce que。",
+				"summary": "疑问词可以放在句首，后接 est-ce que 或倒装（Où est-ce que tu habites ? Où habites-tu ?），口语中也常放在句末（Tu habites où ?）。“什么”在句首通常说 qu'est-ce que，在句末说 quoi：Tu fais quoi ? 回答 pourquoi 用 parce que。",
 				"pattern": [
 					"qui（谁）、que / quoi（什么）、où（哪里）、quand（什么时候）、comment（怎么）、combien（多少）、pourquoi（为什么）",
 					"Où est-ce que tu habites ? / Où habites-tu ? / Tu habites où ?",
@@ -1946,7 +1946,7 @@
 				"body": [
 					"疑问词有 qui（谁）、que 和 quoi（什么）、où（哪里）、quand（什么时候）、comment（怎么、怎么样）、combien（多少）和 pourquoi（为什么）。combien 在名词前要加 de：Combien de frères avez-vous? Combien ça coûte? 回答 pourquoi 用 parce que（因为）：Pourquoi tu ris? Parce que c'est drôle. où 带开音符；没有开音符的 ou 意思是“或者”。单独说 Comment? 是请对方再说一遍；Pardon? 更礼貌。",
 					"疑问词和一般疑问句一样，有三种用法。中性：疑问词 + est-ce que + 正常语序：Où est-ce que tu habites? Quand est-ce que le train arrive? 正式：疑问词 + 倒装：Où habites-tu? Quand arrive le train? 日常口语：正常语序，疑问词放在句末，如 Tu habites où? Tu pars quand?，或者放在句首但不加 est-ce que，如 Où tu habites? 句末的说法和中文“你住哪儿？”“你什么时候走？”一样，疑问词留在原位，中国学习者用起来最顺手。如果疑问词后面只有一个名词主语，简单的倒装在任何语体中都很自然：Où est la gare? Comment va ta mère?",
-					"“什么”有几种形式。在句首是 qu'est-ce que（Qu'est-ce que tu fais?），倒装时是 que（Que fais-tu?）。在句末和介词后面变成 quoi：Tu fais quoi? De quoi tu parles? 单独说 Quoi? 听起来很生硬。“谁”在任何位置都是 qui：Qui est-ce? Qui parle? Tu cherches qui? 表示“哪个、什么 + 名词”时，法语用 quel：Quelle heure est-il?（见 A2 关于 quel 的一课）。",
+					"“什么”有几种形式。在句首作宾语时是 qu'est-ce que（Qu'est-ce que tu fais?），作主语时是 qu'est-ce qui（Qu'est-ce qui se passe?），倒装时是 que（Que fais-tu?）。在句末和介词后面变成 quoi：Tu fais quoi? De quoi tu parles? 单独说 Quoi? 听起来很生硬。“谁”在任何位置都是 qui：Qui est-ce? Qui parle? Tu cherches qui? 表示“哪个、什么 + 名词”时，法语用 quel：Quelle heure est-il?（见 A2 关于 quel 的一课）。",
 					"疑问词留在句末只是口语的说法。写作或正式场合要把疑问词放到句首，再用 est-ce que 或倒装：Où est-ce que tu travailles? Où travailles-tu?（你在哪儿工作？）"
 				],
 				"examples": [

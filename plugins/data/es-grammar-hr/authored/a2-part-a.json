@@ -423,7 +423,7 @@
 				"id": "a2-leismo-de-persona",
 				"level": "a2",
 				"title": "Leísmo: le za muškarca u Španjolskoj",
-				"summary": "U središnjoj i sjevernoj Španjolskoj mnogi za muškarca kao izravni objekt koriste le umjesto lo: ¿A Juan? No le conozco. RAE to prihvaća za jednu mušku osobu, a ispravno je i lo, pa za muškarce koristi bilo koje. Za žene i stvari uvijek je la i lo.",
+				"summary": "U središnjoj i sjevernoj Španjolskoj mnogi za muškarca kao izravni objekt koriste le umjesto lo: ¿A Juan? No le conozco. RAE to prihvaća za jednu mušku osobu, a ispravno je i lo, pa za muškarce koristi bilo koje. Za ženu je uvijek la, a za stvari lo ili la.",
 				"pattern": [
 					"muškarac: Le veo. = Lo veo. (oboje ispravno u Španjolskoj)",
 					"žena: La veo. (nikad le) / stvar: ¿El libro? Lo tengo yo. (nikad le)",
@@ -1781,7 +1781,7 @@
 				],
 				"body": [
 					"Glagoli na -ir koji mijenjaju osnovu u prezentu mijenjaju je i u indefinidu, ali samo u oblicima za él i ellos, i to drukčije: e postaje i, a o postaje u. Pedir: pedí, pediste, pidió, pedimos, pedisteis, pidieron. Isto vrijedi za sentir (sintió), preferir (prefirió), repetir (repitió), servir (sirvió), seguir (siguió), dormir (durmió, durmieron) i morir (murió, murieron). Glagoli na -ar i -er koji mijenjaju osnovu u prezentu ovdje su pravilni: pensar → pensé, pensó; volver → volví, volvió; empezar → empezó; jugar → jugó.",
-					"Kad osnova završava na samoglasnik, kao kod leer, creer, caer, oír i construir, slovo i u nastavcima -ió i -ieron postaje y: leyó, leyeron, creyó, cayó, oyó, oyeron, construyó, construyeron. Ostali oblici glagola leer, creer i oír imaju naglasni znak na i: leí, leíste, leímos, leísteis; oí, oíste.",
+					"Kad osnova završava na samoglasnik, kao kod leer, creer, caer, oír i construir, slovo i u nastavcima -ió i -ieron postaje y: leyó, leyeron, creyó, cayó, oyó, oyeron, construyó, construyeron. Ostali oblici glagola leer, creer, caer i oír imaju naglasni znak na i: leí, leíste, leímos, leísteis; oí, oíste.",
 					"Neki glagoli u obliku za yo mijenjaju pravopis da ispred é zadrže izgovor: c postaje qu (buscar → busqué, sacar → saqué, tocar → toqué), g postaje gu (llegar → llegué, pagar → pagué, jugar → jugué), a z postaje c (empezar → empecé, cruzar → crucé). Mijenja se samo pisanje, izgovor ostaje: busqué /busˈke/, llegué /ʝeˈɣe/. Ostali su oblici pravilni: buscó, llegó, empezó.",
 					"Ti se oblici stalno pojavljuju u životopisima: Lorca nació en Fuente Vaqueros y murió en 1936. Učenici prenose promjenu iz prezenta u prošlost (piensó, empiezó, vuelvió) ili zaborave y (leió); drugi zadrže pravilnu osnovu ondje gdje glagoli na -ir traže promjenu (pedió, dormió). Ova lekcija ne donosi nove uporabe vremena, samo te oblike."
 				],

@@ -1244,7 +1244,7 @@
 					"主語なし：è importante dormire（di なし）/ 確実さ：è vero che + 直説法"
 				],
 				"body": [
-					"非人称表現で始まる文はたくさんあります：bisogna, occorre, è necessario, è importante, è meglio, è possibile, è probabile, può darsi（〜かもしれない）, è un peccato（残念だ）, è strano, è normale, basta（〜さえすればいい）。特定の人について言うときは、che + 接続法が続きます：Bisogna che tu dorma di più; È meglio che partiate presto, c'è traffico; È possibile che stasera nevichi; Può darsi che abbia ragione tu; È un peccato che non restiate a cena; Basta che tu mi avvisi prima。",
+					"非人称表現で始まる文はたくさんあります：bisogna, occorre, è necessario, è importante, è meglio, è possibile, è probabile, può darsi（〜かもしれない）, è un peccato（残念だ）, è strano, è normale, basta（〜さえすればいい）。特定の人や出来事について言うときは、che + 接続法が続きます：Bisogna che tu dorma di più; È meglio che partiate presto, c'è traffico; È possibile che stasera nevichi; Può darsi che abbia ragione tu; È un peccato che non restiate a cena; Basta che tu mi avvisi prima。",
 					"一般的なことで誰も指さないときは不定詞を使い、これらの表現では不定詞の前に前置詞をつけません：È importante dormire bene prima di un esame; Bisogna studiare; È meglio partire presto。È importante di dormire は誤りです。è + 形容詞の形では、人を間接目的語の代名詞で示して不定詞を残すこともできます（Mi è impossibile venire）が、日常的には che + 接続法がふつうです。",
 					"確実さを表す表現は逆で、事実を示すので直説法をとります：è vero che, è chiaro che, è evidente che, è certo che。È vero che Marco si è trasferito a Milano。これを否定したり疑ったりすると接続法になります：Non è vero che sia partito。このような対は「直説法か接続法か」の課にもっと出てきます。",
 					"日本語では「君はもっと寝る必要がある」「早く出たほうがいい」のように、動詞は普通の形のままです。そのまま移すと è importante che dormi になりがちですが、これは誤りで、è importante che tu dorma と言います。特に bisogna che に注意してください。「〜する必要がある」という意味で、早口の会話でも後には接続法が来ます。ここに直説法を置くと、イタリア人の耳にははっきり間違いに聞こえます。"
@@ -1397,15 +1397,15 @@
 				"id": "b1-subjunctive-conjunctions",
 				"level": "b1",
 				"title": "接続詞の後の接続法：benché, affinché, prima che, senza che, a patto che",
-				"summary": "いくつかの接続詞は必ず接続法をとります：benché と sebbene（〜だけれども）、affinché（〜するように）、prima che、senza che、a patto che と purché（〜という条件で）、a meno che（〜でない限り）。anche se は直説法をとります。",
+				"summary": "いくつかの接続詞は必ず接続法をとります：benché と sebbene（〜だけれども）、affinché（〜するように）、prima che、senza che、a patto che と purché（〜という条件で）、a meno che（〜でない限り）。anche se はふつう直説法をとります。",
 				"pattern": [
-					"benché, sebbene, nonostante + 接続法 / anche se + 直説法",
+					"benché, sebbene, nonostante + 接続法 / anche se + 直説法（ふつう）",
 					"affinché, prima che, senza che, a patto che, purché, a meno che non + 接続法",
 					"主語が同じ：prima di partire, senza dire niente（不定詞）"
 				],
 				"body": [
 					"主節の動詞に関係なく、接続法を伴う接続詞があります。譲歩：benché, sebbene, nonostante（〜だけれども、〜にもかかわらず）：Benché sia stanca, stasera esco con le amiche。目的：affinché、および「〜するように」の意味の perché：Te lo ripeto affinché tu lo capisca bene。「〜する前に」：prima che：Torniamo a casa prima che cominci a piovere。「〜せずに」：senza che：Esco di casa senza che i miei genitori se ne accorgano。条件：a patto che, a condizione che, purché（〜という条件で、〜さえすれば）：Ti presto la macchina a patto che tu me la riporti stasera。そして a meno che（〜でない限り）。ふつう non が加わりますが、この non は否定の意味をもちません：Domani vengo, a meno che non ci sia uno sciopero dei treni。",
-					"anche se（たとえ〜でも、〜だけれども）は benché の日常的な言い換えで、直説法をとります：Anche se piove, andiamo al mare。この二つを混同するのが典型的な間違いで、benché è も anche se sia も誤りです。perché は一語で二役をこなします。直説法なら「〜なので」（Resto a casa perché sono stanco）、接続法なら「〜するように」（Parlo piano perché il bambino dorma）です。dopo che と quando は直説法をとります。",
+					"anche se（たとえ〜でも、〜だけれども）は benché の日常的な言い換えで、現実のことや起こりうることには直説法をとります：Anche se piove, andiamo al mare。接続法をとるのは想像上のことを言うときだけで、接続法半過去を使います（後で学びます）：Anche se piovesse, andremmo al mare（仮に雨が降ったとしても、海に行くだろう）。benché と anche se を混同するのが典型的な間違いで、benché è も anche se sia も誤りです。perché は一語で二役をこなします。直説法なら「〜なので」（Resto a casa perché sono stanco）、接続法なら「〜するように」（Parlo piano perché il bambino dorma）です。dopo che と quando は直説法をとります。",
 					"prima che と senza che には、二つの異なる主語が必要です。主語が同じなら prima di、senza + 不定詞を使います：Prima di partire, chiudi bene le finestre; È uscito senza dire niente。Prima che tu parta が使えるのは、主節の動作を別の人がするときだけです：Ti chiamo prima che tu parta。",
 					"日本語の「〜けれども」「〜前に」「〜という条件で」の前では動詞の形が変わらないので、接続法を忘れがちです。「雨が降っているけれど」は benché piova です。接続詞は動詞とセットで覚えましょう：prima che cominci, a patto che tu riporti。もう一つよくある間違いは、prima di partire のつもりで prima che partire と言ってしまうことです。覚え方のこつ：これらの接続詞が語るのは、まだ現実になっていないこと、望まれていること、あるいは事実に反してでも成り立つことです。"
 				],
@@ -1884,9 +1884,9 @@
 					"quello che, ciò che, tutto quello che =「〜すること」「〜するものすべて」"
 				],
 				"body": [
-					"il quale は性と数を示す関係代名詞で、前に定冠詞をつけます：il quale, la quale, i quali, le quali。前置詞の後では cui の代わりになり、定冠詞は di, a, da, in, su と結合します（del quale, alla quale）：la ditta per la quale lavoro（= per cui lavoro）、i ragazzi con i quali vai in vacanza、il libro del quale ti ho parlato。主語として che の代わりにもなりますが、主に書き言葉です。che では何を指すか曖昧になるときに便利です：La sorella di Marco, la quale vive a Londra, viene a trovarci a Natale と言えば、ロンドンに住んでいるのはマルコではなく姉のほうだと分かります。日常の会話では che と cui のほうが自然です。",
+					"il quale は性と数を示す関係代名詞で、前に定冠詞をつけます：il quale, la quale, i quali, le quali。前置詞の後では cui の代わりになり、定冠詞は di, a, da, in, su と結合します（del quale, alla quale）：la ditta per la quale lavoro（= per cui lavoro）、i ragazzi con i quali vai in vacanza、il libro del quale ti ho parlato。主語として che の代わりにもなりますが、コンマで区切った節に限られ、主に書き言葉です。che では何を指すか曖昧になるときに便利です：La sorella di Marco, la quale vive a Londra, viene a trovarci a Natale と言えば、ロンドンに住んでいるのはマルコではなく姉のほうだと分かります。日常の会話では che と cui のほうが自然です。",
 					"chi は「〜する人」「〜する人は誰でも」という意味です。先行詞を自分の中に含んでいるので、前に名詞を置きません。そして、多くの人を指していても動詞は必ず単数です：Chi trova un amico trova un tesoro; Chi vuole venire in gita deve iscriversi entro venerdì; Chi ha finito può uscire。疑問詞と混同しないように：Chi è? は「誰？」と尋ねる文ですが、ここでの chi は二つの動詞をつなぐ働きをしています。",
-					"「〜すること」「〜するもの」の意味には quello che、書き言葉では ciò che を使います：Non ho capito quello che hai detto; Ciò che conta è la salute。tutto と一緒なら tutto quello che, tutto ciò che です：Puoi prendere tutto quello che vuoi。間接疑問では che cosa や cosa も使えます（non so cosa vuoi）が、文の主語や目的語になれるのは quello che と ciò che だけです：Quello che mi piace è il mare。",
+					"「〜すること」「〜するもの」の意味には quello che、書き言葉では ciò che を使います：Non ho capito quello che hai detto; Ciò che conta è la salute。tutto と一緒なら tutto quello che, tutto ciò che です：Puoi prendere tutto quello che vuoi。間接疑問では che cosa や cosa も使えます（non so cosa vuoi）が、文の主語や目的語になれるのは quello che と ciò che（または quel che、より改まった quanto）だけです：Quello che mi piace è il mare。",
 					"日本語には関係代名詞がなく、「君が言ったこと」「大事なのは」のように、修飾する部分を名詞の前に置き、「こと」「の」でまとめます。イタリア語でこの「こと」「もの」にあたるのが quello の部分なので、省かないようにしましょう：「君が言ったこと」は quello che hai detto で、che hai detto ではありません。「欲しいものは全部」は tutto quello che vuoi で、tutto che vuoi は誤りです。chi が「〜する人たち」という複数の意味のときでも、動詞は単数のままで、chi vogliono とは言いません。il quale は話し言葉では控えめに使いましょう。che で済むところで使うと、堅苦しく、お役所的に聞こえます。"
 				],
 				"examples": [

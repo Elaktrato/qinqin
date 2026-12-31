@@ -87,3 +87,5 @@ every point, in a reference where it found one: 21 fixed, 0 rejected. A fresh ag
 5 more fixes (1 blocking), which were not reviewed again. Only explanation text changed; the examples, answers and readings are the same, and the lessons
 explained in other languages were not changed. Each decision with its source, and what could only be judged from an agent's own
 knowledge: `docs/superpowers/reviews/2026-12-31-romance-grammar-source-fixes/`.
+
+The reading of *porque* in `a1-question-words` example 7 was corrected afterwards in every Spanish pack: unstressed, /poɾke/.

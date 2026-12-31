@@ -166,16 +166,16 @@
 				"id": "a2-passe-compose-etre",
 				"level": "a2",
 				"title": "être を使う複合過去：elle est partie, nous nous sommes levés",
-				"summary": "移動や状態の変化を表す約20の動詞と、すべての代名動詞は être を助動詞にして複合過去を作ります：je suis allé、elle est née、ils se sont levés。être を使うとき、過去分詞は形容詞のように主語と性数一致します：parti, partie, partis, parties。",
+				"summary": "移動や状態の変化を表す約20の動詞と、すべての代名動詞は être を助動詞にして複合過去を作ります：je suis allé、elle est née、ils se sont levés。être を使うとき、過去分詞はふつう形容詞のように主語と性数一致します：parti, partie, partis, parties。",
 				"pattern": [
 					"je suis, tu es, il est, nous sommes, vous êtes, ils sont ＋ 過去分詞",
 					"il est parti, elle est partie, ils sont partis, elles sont parties",
 					"代名動詞：je me suis levé(e), elle s'est assise, nous nous sommes promenés"
 				],
 				"body": [
-					"一部の動詞は avoir ではなく être を助動詞にします。その多くはある場所から別の場所への移動や状態の変化を表し、対になっています：aller / venir、arriver / partir、entrer / sortir、monter / descendre、naître / mourir。さらに rester、tomber、passer、retourner と、複合語の devenir、revenir、rentrer があります。フランス語の学習者は「être の家」の絵を使って覚えることがよくあります。自分に合った覚え方を使いましょう。過去分詞は venir → venu、naître → né、mourir → mort 以外は規則的です。",
+					"一部の動詞は avoir ではなく être を助動詞にします。その多くはある場所から別の場所への移動や状態の変化を表し、対になっています：aller / venir、arriver / partir、entrer / sortir、monter / descendre、naître / mourir。さらに rester、tomber、passer、retourner と、複合語の devenir、revenir、rentrer があります。フランス語の学習者は「être の家」の絵を使って覚えることがよくあります。自分に合った覚え方を使いましょう。過去分詞は venir → venu（devenu、revenu も同じ）、naître → né、mourir → mort 以外は規則的です。",
 					"第二のグループはすべての代名動詞です：se lever、s'appeler、se promener、s'asseoir。再帰代名詞は助動詞の前に残ります：je me suis levé、tu t'es trompé、elle s'est assise、nous nous sommes promenés、ils se sont couchés。否定では ne... pas が代名詞と助動詞をまとめて挟みます：je ne me suis pas réveillé。",
-					"être を使うとき、過去分詞は形容詞と同じように主語と性数一致します：Paul est arrivé、Julie est arrivée、les garçons sont arrivés、les filles sont arrivées。男女混合のグループは男性複数になります。女性は je suis allée と書き、一人の相手に対する vous では、その人の性に合わせます：Madame, vous êtes arrivée hier ? 話し言葉ではたいてい違いが聞こえません。arrivé、arrivée、arrivés はどれも /aʁive/ だからです。子音で終わる過去分詞だけは音が変わります：il est mort /mɔʁ/、elle est morte /mɔʁt/、elle s'est assise /asiz/。代名動詞の一致には、あとで学ぶ例外が一つあります：elle s'est lavé les mains では -e を付けません。les mains が直接目的補語だからです。",
+					"être を使うとき、過去分詞は形容詞と同じように主語と性数一致します：Paul est arrivé、Julie est arrivée、les garçons sont arrivés、les filles sont arrivées。男女混合のグループは男性複数になります。女性は je suis allée と書き、一人の相手に対する vous では、その人の性に合わせます：Madame, vous êtes arrivée hier ? 話し言葉ではたいてい違いが聞こえません。arrivé、arrivée、arrivés はどれも /aʁive/ だからです。子音で終わる過去分詞だけは音が変わります：il est mort /mɔʁ/、elle est morte /mɔʁt/、elle s'est assise /asiz/。代名動詞の一致には、あとで学ぶ例外があります。たとえば elle s'est lavé les mains では -e を付けません。les mains が直接目的補語だからです。",
 					"日本語の「た」には助動詞の使い分けがないので、どの動詞が être を取るかは一つずつ覚えるしかありません。「行った」は je suis allé で、j'ai allé とは決して言いません。もう一つ注意点があります。sortir、monter、descendre、rentrer、passer、retourner は直接目的補語を取るときは avoir を使います。elle est montée は「彼女は上がった」ですが、elle a monté les valises は「彼女はスーツケースを上に運んだ」という意味です。"
 				],
 				"examples": [
@@ -637,7 +637,7 @@
 					"直接目的補語の代名詞は me（私を）、te（君を）、le（彼を、それを）、la（彼女を、それを）、nous（私たちを）、vous（あなた・あなたたちを）、les（彼らを、それらを）です。フランス語には中性の「それ」がないので、名詞の性によって le か la を選びます。Le gâteau ? Je le coupe. La voiture ? Je la prends. Les clés ? Je les ai. 母音や無音の h の前では、me、te、le、la は母音を落とします：je t'aime、je l'écoute、il m'attend。le は考え全体を受けることもできます：je le sais（知っています）、je ne le savais pas（それは知らなかった）。",
 					"代名詞は活用した動詞の前に置き、ne はその代名詞の前に置きます：je la connais、je ne la connais pas。動詞の後に不定詞が続くときは、代名詞はそれを目的語とする不定詞の前に置きます：je vais l'appeler、tu peux les prendre、je veux le voir。複合過去では avoir の前です：je l'ai vu、nous les avons invités。肯定命令文のときだけは動詞の後にハイフンでつなぎます：Prends-le ! Regarde-moi ! これは二つ後の課で詳しく扱います。",
 					"複合過去では、前に置かれた直接目的補語の代名詞に過去分詞が一致します：Tu as vu Marie ? Oui, je l'ai vue. Les chaussures ? Je les ai achetées hier. 音で聞こえるのは子音で終わる過去分詞のとき（je l'ai prise、je l'ai faite）だけですが、綴りでは必ず一致させます。完全な規則は A2 の後半で学びます。",
-					"日本語でも目的語は動詞の前に来るので、代名詞を動詞の前に置く語順は自然に感じられるでしょう。英語の I know him につられて je connais le と言うのは誤りで、je le connais です。また日本語では「クレール、知ってる？」「うん、知ってる」と目的語を省けますが、フランス語では省かずに je la connais と代名詞を入れます。動詞の後に置けるのは強勢形 lui、elle、eux だけで、それも特別な場合に限ります。どの動詞が直接目的補語を取るかも確認しましょう。attendre（～を待つ）、chercher（～を探す）、écouter（～を聞く）、regarder（～を見る）、appeler（～を呼ぶ、～に電話する）は直接目的補語を取るので、je l'attends、je les cherche、je vais l'appeler となります。日本語で「～に電話する」と言うからといって je lui appelle とは決して言いません。"
+					"日本語でも目的語は動詞の前に来るので、代名詞を動詞の前に置く語順は自然に感じられるでしょう。英語の I know him につられて je connais le と言うのは誤りで、je le connais です。また日本語では「クレール、知ってる？」「うん、知ってる」と目的語を省けますが、フランス語では省かずに je la connais と代名詞を入れます。肯定命令（Prends-le !）を除けば、動詞の後に置けるのは強勢形 lui、elle、eux だけで、それも特別な場合に限ります。どの動詞が直接目的補語を取るかも確認しましょう。attendre（～を待つ）、chercher（～を探す）、écouter（～を聞く）、regarder（～を見る）、appeler（～を呼ぶ、～に電話する）は直接目的補語を取るので、je l'attends、je les cherche、je vais l'appeler となります。日本語で「～に電話する」と言うからといって je lui appelle とは決して言いません。"
 				],
 				"examples": [
 					{
@@ -1104,7 +1104,7 @@
 				"body": [
 					"中性代名詞 y には二つの役割があります。一つは、à、en、dans、chez、sur、sous で導かれる、すでに話に出た場所の代わりです：Tu vas à la piscine ? Oui, j'y vais. Elle est chez elle ? Oui, elle y est. Nous sommes allés en Italie et nous voulons y retourner. 日本語では「プールに行く？」「うん、行く」と場所を言わずに答えられますが、フランス語では場所についての質問に答えるとき j'y vais と言います。je vais だけでは言いかけのように聞こえます。",
 					"もう一つは、à を取る動詞の後の「à ＋ もの・考え」の代わりです：penser à、réfléchir à、répondre à、s'habituer à、participer à、faire attention à。Tu as répondu à son message ? Oui, j'y ai répondu. Ton examen ? N'y pense plus. 人にはこれが使えません。「à ＋ 人」は lui、leur になる（je lui réponds）か、penser à などいくつかの動詞の後では「à ＋ 強勢形」になります：je pense à lui、je pense à elle。",
-					"y の位置はほかの目的語の代名詞と同じです。活用した動詞の前（j'y vais、je n'y vais pas）、不定詞の前（je vais y aller）、avoir の前（j'y suis allé）、そして肯定命令文では動詞の後にハイフンでつなぎます。このとき -er 動詞と aller の tu の形は、リエゾンのために s を取り戻します：vas-y /vaz‿i/、penses-y。aller の単純未来と条件法では、i の音が二つ続くのを避けるために y を省きます：Tu iras ? Oui, j'irai.",
+					"y の位置はほかの目的語の代名詞と同じです。活用した動詞の前（j'y vais、je n'y vais pas）、不定詞の前（je vais y aller）、avoir や être の前（j'y ai répondu、j'y suis allé）、そして肯定命令文では動詞の後にハイフンでつなぎます。このとき -er 動詞と aller の tu の形は、リエゾンのために s を取り戻します：vas-y /vaz‿i/、penses-y。aller の単純未来と条件法では、i の音が二つ続くのを避けるために y を省きます：Tu iras ? Oui, j'irai.",
 					"よく使う表現の中には、y がもう意味を持たないものがいくつかあります：il y a（～がある）、on y va（さあ行こう）、ça y est（よし、できた）、allez-y（どうぞ、さあ）、je n'y peux rien（私にはどうしようもない）、je m'y connais（それには詳しい）。まとまった表現として覚えましょう。発音では y は /i/ だけで、前の語とつながります：on‿y va /ɔ̃n‿i va/、nous‿y allons /nuz‿i alɔ̃/。"
 				],
 				"examples": [
@@ -1733,7 +1733,7 @@
 					"最上級は、比較級の plus、moins に定冠詞を付けて作ります：le plus grand、la moins chère、les plus beaux。定冠詞と形容詞は名詞に性数一致します：la plus grande、les plus grands。比べる範囲はふつう de で導きます：le plus jeune de la famille、la plus haute montagne d'Europe、le meilleur restaurant du quartier。日本語の「家族の中で」につられて dans を使いたくなりますが、ここでの dans はせいぜい口語的な言い方です。de を使いましょう。",
 					"形容詞はふだんの位置を保ちます。ふつう名詞の前に置く形容詞なら、最上級も前です：le plus beau jour、la plus petite chambre。ふつう後に置く形容詞なら最上級も後で、定冠詞が二回出てきます：la ville la plus touristique、les chaussures les moins chères、l'exercice le plus difficile。二つ目の定冠詞を忘れる（la ville plus touristique）のが最も多い間違いで、意味が比較級に変わってしまいます。",
 					"bon と bien は比較級と同じく不規則です。bon は le meilleur、la meilleure、les meilleurs、les meilleures になります：c'est la meilleure pizza de la ville。bien は le mieux で、形は変わりません：c'est elle qui danse le mieux。動詞とともに使う le plus、le moins も変化しません：c'est Marc qui travaille le plus。名詞には le plus de を使います：c'est lui qui a le plus d'amis。",
-					"日本語では「いちばん」を付けるだけで済みますが（いちばん高い、いちばん上手に）、フランス語では形容詞の前に必ず定冠詞が要り、名詞の性数に合わせます。「いちばん高い」は le plus cher、la plus chère です。動詞の後では形の変わらない le plus、le mieux を使います。また le pire（最悪）と le moindre（ほんのわずかな）も覚えておきましょう。le pire, c'est que... や je n'en ai pas la moindre idée のような決まった表現で出てきます。"
+					"日本語では「いちばん」を付けるだけで済みますが（いちばん高い、いちばん上手に）、フランス語では形容詞の前に定冠詞が要り、名詞の性数に合わせます。「いちばん高い」は le plus cher、la plus chère です。定冠詞の代わりに所有形容詞が来ることもあります：mon plus beau souvenir。動詞の後では形の変わらない le plus、le mieux を使います。また le pire（最悪）と le moindre（ほんのわずかな）も覚えておきましょう。le pire, c'est que... や je n'en ai pas la moindre idée のような決まった表現で出てきます。"
 				],
 				"examples": [
 					{
@@ -1873,14 +1873,14 @@
 				"id": "a2-adverbs-ment",
 				"level": "a2",
 				"title": "-ment の副詞とその位置：lentement, vraiment, évidemment",
-				"summary": "様態の副詞の多くは、形容詞の女性形に -ment を付けて作ります：lente → lentement、heureuse → heureusement。母音で終わる形容詞は男性形に付けます：vrai → vraiment。-ant と -ent は -amment と -emment になります。副詞は活用した動詞の後に置き、主語と動詞の間には決して入れません。",
+				"summary": "様態の副詞の多くは、形容詞の女性形に -ment を付けて作ります：lente → lentement、heureuse → heureusement。母音で終わる形容詞はふつう男性形に付けます：vrai → vraiment。-ant と -ent は -amment と -emment になります。副詞は活用した動詞の後に置き、主語と動詞の間には決して入れません。",
 				"pattern": [
 					"女性形 ＋ -ment：lent → lentement, doux → doucement, heureux → heureusement",
 					"母音 ＋ -ment：vrai → vraiment, poli → poliment；-ant → -amment, -ent → -emment",
 					"動詞 ＋ 副詞：il parle lentement; j'ai vraiment aimé; il a répondu poliment"
 				],
 				"body": [
-					"フランス語では、形容詞に語尾 -ment を付けて様態の副詞を作ります。日本語で「静かな」から「静かに」を作るのに似ています。規則では女性形から出発します：lent → lente → lentement（ゆっくりと）、doux → douce → doucement、heureux → heureuse → heureusement、sérieux → sérieusement、dernier → dernière → dernièrement。男性形の形容詞が母音で終わるときは、男性形に語尾を付けます：vrai → vraiment、poli → poliment、absolu → absolument、facile → facilement。",
+					"フランス語では、形容詞に語尾 -ment を付けて様態の副詞を作ります。日本語で「静かな」から「静かに」を作るのに似ています。規則では女性形から出発します：lent → lente → lentement（ゆっくりと）、doux → douce → doucement、heureux → heureuse → heureusement、sérieux → sérieusement、dernier → dernière → dernièrement。男性形の形容詞が母音で終わるときは、ふつう男性形に語尾を付けます：vrai → vraiment、poli → poliment、absolu → absolument、facile → facilement（ただし nouveau → nouvelle → nouvellement、fou → folle → follement）。",
 					"-ant と -ent で終わる形容詞は、その語尾を -amment、-emment に変えます。どちらも発音は /amɑ̃/ です：courant → couramment、constant → constamment、évident → évidemment、récent → récemment。lent は例外で lentement になります。-ément になる副詞もいくつかあります：précis → précisément、énorme → énormément、profond → profondément。gentil は gentiment、bref は brièvement になり、bon と mauvais の副詞は bonnement や mauvaisement ではなく bien と mal です。",
 					"副詞は活用した動詞の後に置きます：elle parle couramment trois langues、je regarde rarement la télévision。複合過去では、短くてよく使う副詞は助動詞と過去分詞の間に入り（j'ai bien dormi、j'ai vraiment aimé、il a beaucoup travaillé、j'ai déjà mangé）、長めの様態の副詞はふつう過去分詞の後に置きます：il a répondu poliment、elle a conduit prudemment。heureusement、malheureusement、évidemment、finalement のように文全体について述べる副詞は、文頭に置いてコンマで区切ることがよくあります。",
 					"日本語では副詞を動詞の前に置きます（本当に好き、よく行く、すぐに答えた）。英語でも I really like のように主語と動詞の間に入れます。しかしフランス語では、副詞を主語と活用した動詞の間に入れることは決してありません：j'aime vraiment、je vais souvent、il a répondu rapidement。je vraiment aime は最もよくある間違いです。また、形容詞をそのまま副詞として使わないでください：il roule lentement、elle chante bien で、il roule lent ではありません。男性形の形容詞を副詞として使うのは少数の決まった表現だけで、表現ごと覚えます：ça coûte cher、parler fort、travailler dur、sentir bon。"
@@ -2180,7 +2180,7 @@
 					"所有：un ami dont la mère est médecin（母親が医者である友人）"
 				],
 				"body": [
-					"関係代名詞 où は場所についての節を導きます：la ville où je suis né、le restaurant où nous avons dîné、la maison où ils habitent。「à、en、dans、chez ＋ 場所」の代わりをします。où は時の関係代名詞でもあり、日本語なら「～した日」「～した年」「～したとき」となるところに使います：le jour où nous nous sommes rencontrés、l'année où je suis arrivé en France、au moment où il est sorti。時を表す名詞の後に quand は使えません。日本語の「とき」や英語の the day when につられて le jour quand と言うのは誤りです。",
+					"関係代名詞 où は場所についての節を導きます：la ville où je suis né、le restaurant où nous avons dîné、la maison où ils habitent。「à、en、dans ＋ 場所」の代わりをします。où は時の関係代名詞でもあり、日本語なら「～した日」「～した年」「～したとき」となるところに使います：le jour où nous nous sommes rencontrés、l'année où je suis arrivé en France、au moment où il est sorti。時を表す名詞の後に quand は使えません。日本語の「とき」や英語の the day when につられて le jour quand と言うのは誤りです。",
 					"dont は、それが指す名詞を含む「de ＋ 名詞」の代わりをします。de を取る動詞で必要になります：parler de、avoir besoin de、avoir envie de、avoir peur de、se souvenir de、s'occuper de。Voici le livre dont je t'ai parlé（je t'ai parlé de ce livre）。C'est l'outil dont j'ai besoin（j'ai besoin de cet outil）。de を取る形容詞とも使います：un projet dont elle est fière（fière de）、un résultat dont nous sommes contents。",
 					"dont は所有も表します。日本語なら「お兄さんがパイロットをしている友だち」のように言うところです：j'ai une amie dont le frère est pilote（その友だちの兄）、c'est un écrivain dont j'adore les livres。dont の後の名詞は定冠詞（le frère、les livres）を保ち、所有形容詞は加えません。dont son frère は誤りです。語順にも注意してください。「dont ＋ 主語 ＋ 動詞 ＋ 目的語」なので、un écrivain dont j'adore les livres であって、dont les livres j'adore ではありません。",
 					"よくある間違いは、動詞が de を必要とするのに que を使うことです。l'outil que j'ai besoin は耳にしますが、avoir besoin は de を取るので、標準的なフランス語では誤りです。選ぶ前に、節を完全な文にして言ってみましょう。j'ai besoin de l'outil なので dont、j'ai acheté l'outil なので que、je travaille dans ce bureau なので où です。ce dont（～なもの、～なこと）も同じ考え方です：ce dont j'ai besoin, c'est de repos（私に必要なのは休息です）。"

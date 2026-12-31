@@ -144,7 +144,7 @@
       "id": "sounds-stress",
       "level": "sounds",
       "title": "강세의 위치: parole piane, sdrucciole, tronche",
-      "summary": "이탈리아어 단어는 대부분 끝에서 두 번째 음절에 강세가 있어요(parlo). 끝에서 세 번째에 있는 단어도 많고(tavolo, parlano), 마지막 음절에 있는 두 음절 이상의 단어에는 강세 부호를 적어요(città). 단어 중간에는 부호를 쓰지 않으니 강세를 단어와 함께 외우세요.",
+      "summary": "이탈리아어 단어는 대부분 끝에서 두 번째 음절에 강세가 있어요(parlo). 끝에서 세 번째에 있는 단어도 많고(tavolo, parlano), 마지막 음절에 있고 모음으로 끝나는 두 음절 이상의 단어에는 강세 부호를 적어요(città). 단어 중간에는 부호를 쓰지 않으니 강세를 단어와 함께 외우세요.",
       "pattern": [
         "piana, 끝에서 두 번째 음절에 강세(대부분의 단어): parlo, amico, ragazza",
         "sdrucciola, 끝에서 세 번째: tavolo, telefono, macchina; parla → parlano, abita → abitano",
@@ -152,7 +152,7 @@
       ],
       "body": [
         "이탈리아어에는 모든 단어에 통하는 강세 규칙은 없지만 뚜렷한 경향이 있어요. 단어 대부분은 끝에서 두 번째 음절에 강세가 있는 parole piane예요: parlo(나는 말한다) /ˈparlo/, amico(친구) /aˈmiko/, ragazza(여자아이) /raˈɡatt͡sa/. 자주 쓰는 단어 중에는 끝에서 세 번째 음절에 강세가 있는 parole sdrucciole도 많아요: tavolo(탁자) /ˈtavolo/, telefono(전화) /teˈlɛfono/, macchina(자동차) /ˈmakkina/, piccolo(작은) /ˈpikkolo/. parole tronche는 마지막 음절에 강세가 있어요. 두 음절 이상이고 모음으로 끝나는 tronca에는 언제나 강세 부호를 적어요: città(도시) /t͡ʃitˈta/, perché(왜), caffè(커피), lunedì(월요일) /luneˈdi/. 동사 현재형에서 loro(그들) 형태는 단수형의 강세 자리를 그대로 지켜요. 그래서 강세가 끝에서 한 음절 더 멀어져요: parla(그는/그녀는 말한다) /ˈparla/와 parlano(그들은 말한다) /ˈparlano/, abita(그는/그녀는 산다)와 abitano(그들은 산다) /ˈabitano/. telefona(그는/그녀는 전화한다)의 loro 형태 telefonano /teˈlɛfonano/는 강세가 끝에서 네 번째 음절에 있어요.",
-        "스페인어와 달리 이탈리아어는 단어 중간에 강세 부호를 쓰지 않아요. tavolo, telefono, macchina를 부호 없이 쓰고, 강세 자리는 이탈리아 사람들처럼 단어와 함께 익혀요. 사전에는 강세가 표시되어 있어요. 문맥만으로 두 단어가 구별되지 않을 때는 글쓴이가 부호를 붙이기도 해요: àncora(닻) /ˈankora/와 ancora(다시, 아직) /anˈkora/, prìncipi(왕자들)와 princìpi(원칙들). 하지만 일상적인 글에서는 이런 단어도 부호 없이 써요. 반면 강세 있는 끝 모음의 부호는 철자의 일부라서 뺄 수 없어요. citta는 틀린 철자이고, città가 맞는 단어예요.",
+        "스페인어와 달리 이탈리아어는 단어 중간에 강세 부호를 쓰지 않아요. tavolo, telefono, macchina를 부호 없이 쓰고, 강세 자리는 이탈리아 사람들처럼 단어와 함께 익혀요. 사전에는 강세가 표시되어 있어요. 문맥만으로 두 단어가 구별되지 않을 때는 글쓴이가 부호를 붙이기도 해요: àncora(닻) /ˈankora/와 ancora(다시, 아직) /anˈkora/, prìncipi(왕자들)와 princìpi(원칙들). 하지만 일상적인 글에서는 이런 단어도 부호 없이 써요. 반면 parola tronca의 끝 모음에 붙는 부호는 철자의 일부라서 뺄 수 없어요. citta는 틀린 철자이고, città가 맞는 단어예요.",
         "한국어 표준어에는 단어의 뜻을 가르는 강세가 없어서, 한국어 화자는 모든 음절을 비슷한 세기로 읽기 쉬워요. 영어를 먼저 배운 사람은 강세를 영어의 자리로 옮기기도 해요. telefono의 강세는 영어 telephone과 달라서 te-LE-fo-no예요. Milano(밀라노)는 MI-lan-o가 아니라 mi-LA-no이고, Napoli(나폴리)는 NA-po-li예요. 가장 흔한 실수는 동사의 loro 형태에서 나와요. parlano, abitano, lavorano(그들은 일한다)의 강세는 parlo, abito, lavoro와 같은 자리에 있어요. parLAno나 abiTAno라고 하면 안 돼요. 강세에 따라 단어가 달라지기도 해요: papa(교황) /ˈpapa/와 papà(아빠) /paˈpa/, parlo(나는 말한다)와 parlò(그는/그녀는 말했다, 주로 글에서 쓰는 과거 시제), ancora와 àncora. 강세 없는 모음도 제소리를 온전히 지키니까, 강세는 다른 모음을 삼켜서 만드는 것이 아니라 강세 있는 모음을 더 길고 크고 높게 내서 만들어요."
       ],
       "examples": [
@@ -387,7 +387,7 @@
       ],
       "body": [
         "gli는 한 소리 /ʎ/를 나타내요. 혀를 센입천장에 넓게 붙이고 공기를 혀 양옆으로 내보내는 소리예요. ‘빨리’에서 ‘ㅣ’ 앞에 이어지는 ㄹㄹ 소리와 비슷해요. 관사이자 대명사인 gli /ʎi/, figlio(아들) /ˈfiʎʎo/, famiglia(가족) /faˈmiʎʎa/, aglio(마늘) /ˈaʎʎo/에서 들을 수 있어요. 다른 모음 앞에서 i는 철자일 뿐이라서 figlio는 fi-glio 두 음절이에요. i가 없으면 gl은 보통의 g와 l이에요: gloria(영광) /ˈɡlɔrja/, inglese(영어, 영국의) /iŋˈɡlese/. glicine(등나무) 같은 몇몇 학술적인 단어에서는 i 앞에서도 /ɡl/로 소리 나요.",
-        "gn은 /ɲ/이고, 스페인어의 ñ이나 프랑스어 champagne의 gn과 같은 소리예요. ‘어머니’의 ‘니’나 ‘뉴스’의 ‘뉴’를 말할 때처럼 혀 가운데를 입천장에 대고 한 번에 내요: bagno(욕실, 화장실) /ˈbaɲɲo/, signora(부인) /siɲˈɲora/, montagna(산) /monˈtaɲɲa/, gnocchi(뇨키) /ˈɲɔkki/. 영어 signal처럼 g와 n을 차례로 발음하지 마세요. e나 i 앞의 sc는 /ʃ/예요. ‘시’나 ‘셰’의 ‘ㅅ’과 비슷하지만 혀를 조금 더 뒤에 두고 입술을 살짝 내밀어요: pesce(생선) /ˈpeʃʃe/, scena(장면) /ˈʃɛna/, uscire(나가다) /uʃˈʃire/. a, o, u 앞에서는 소리 나지 않는 i를 넣어 적어요: sciarpa(목도리) /ˈʃarpa/, lasciare(두다, 떠나다) /laʃˈʃare/. 그 밖의 sc는 s 뒤에 k가 이어지는 소리예요: scuola(학교) /ˈskwɔla/, scala(계단). e와 i 앞에서는 h를 넣어 적어요: schiena(등, 허리) /ˈskjɛna/, scherzo(농담) /ˈskert͡so/.",
+        "gn은 /ɲ/이고, 스페인어의 ñ이나 프랑스어 champagne의 gn과 같은 소리예요. ‘어머니’의 ‘니’나 ‘뉴스’의 ‘뉴’를 말할 때처럼 혀 가운데를 입천장에 대고 한 번에 내요: bagno(욕실, 화장실) /ˈbaɲɲo/, signora(부인) /siɲˈɲora/, montagna(산) /monˈtaɲɲa/, gnocchi(뇨키) /ˈɲɔkki/. 영어 signal처럼 g와 n을 차례로 발음하지 마세요. e나 i 앞의 sc는 /ʃ/예요. ‘시’나 ‘셰’의 ‘ㅅ’과 비슷하지만 혀를 조금 더 뒤에 두고 입술을 살짝 내밀어요: pesce(생선) /ˈpeʃʃe/, scena(장면) /ˈʃɛna/, uscire(나가다) /uʃˈʃire/. a, o, u 앞에서는 소리 나지 않는 i를 넣어 적어요: sciarpa(목도리) /ˈʃarpa/, lasciare(두다, 떠나다) /laʃˈʃare/. 다만 sci에서 온 sciare(스키를 타다)에서는 i가 들려요. 그 밖의 sc는 s 뒤에 k가 이어지는 소리예요: scuola(학교) /ˈskwɔla/, scala(계단). e와 i 앞에서는 h를 넣어 적어요: schiena(등, 허리) /ˈskjɛna/, scherzo(농담) /ˈskert͡so/.",
         "이탈리아어의 sch는 /ʃ/가 아니에요. schiena는 /sk/로 시작해요. 메뉴에서 자주 보는 bruschetta(브루스케타)도 /bruˈsketta/이고, /ʃ/가 아니라 /sk/로 발음해요. 이때 s와 k 사이에 ‘ㅡ’를 넣지 마세요. gli와 gn도 한 소리로 내야 해요. famiglia를 fa-mig-lia로 끊으면 안 되고, lasagne(라자냐)는 /ɲe/로 끝나요.",
         "모음 사이에서 이 세 소리는 언제나 길어요. 글자 묶음은 하나뿐이지만 다른 홑자음보다 잠깐 더 끌어요. 발음 표기에서는 겹쳐서 적어요: /ˈfiʎʎo/, /ˈbaɲɲo/, /ˈpeʃʃe/. 북부 일부에서는 짧게 말하는데, 이것은 지역 발음이에요."
       ],
@@ -858,7 +858,7 @@
       "body": [
         "글자 h는 이탈리아어에서 발음하지 않아요. h가 하는 일은 세 가지예요. 첫째, ch와 gh에서 c와 g를 단단하게 유지해요(chi(누구), ghiaccio(얼음)). 둘째, avere(가지다)의 네 형태를 글에서 다른 단어와 구별해 줘요. ho(나는 가지고 있다) /ɔ/, hai(너는 가지고 있다) /ai/, ha(그는/그녀는 가지고 있다) /a/, hanno(그들은 가지고 있다) /ˈanno/는 o(또는), ai(~에, 전치사 a와 관사 i가 합쳐진 말), a(~에), anno(해, 년)처럼 들려요. h가 더하는 소리는 없어요(표준 발음에서 ho의 o는 열린 소리, o(또는)의 o는 닫힌 소리예요). 셋째, 감탄사(ah, oh, eh, ahi)와 hotel(호텔) /oˈtɛl/, hobby(취미) 같은 외래어에 나오는데, 외래어에서도 이탈리아 사람들은 대부분 h를 발음하지 않아요. 한국어 화자는 ‘호텔’의 ‘ㅎ’에 익숙하고 영어에서도 h를 발음하기 때문에 h를 소리 내기 쉬워요. hanno나 ho에서 h를 발음하면 바로 외국인의 말투로 들려요. ho는 열린 o 하나일 뿐이에요.",
         "글에서 ha와 a를 헷갈리는 것은 이탈리아 초등학생도 자주 빠지는 함정이에요. ha는 동사이고(Lei ha un cane, 그녀에게는 개가 한 마리 있어요), a는 전치사예요(Vado a Roma, 저는 로마에 가요). 그 자리에 aveva(가지고 있었다)를 넣을 수 있으면 ha, 넣을 수 없으면 a를 쓰세요. hanno(그들은 가지고 있다)와 anno(해, 년), ho(나는 가지고 있다)와 o(또는)도 같은 방법으로 구별해요.",
-        "이탈리아어 단어에서 q 뒤에는 언제나 u가 오고, qu는 영어 quick에서처럼 /kw/예요: quando(언제) /ˈkwando/, quattro(넷) /ˈkwattro/, questo(이것), qui(여기) /kwi/. 입술을 둥글게 했다가 바로 다음 모음으로 넘어가세요. quando의 ua는 ‘ㅘ’와 비슷해요. quello(저것)의 u를 v로 발음하면 안 돼요. 스페인어나 프랑스어를 배운 사람은 qu를 /k/로만 읽는 일이 많은데(que, qui), 이탈리아어에서는 u가 들려야 해요. qui는 /ki/가 아니라 /kwi/예요. 자주 쓰는 단어 몇 개는 같은 /kw/를 cu로 적고, 대개 cuo의 형태예요: cuore(심장) /ˈkwɔre/, cuoco(요리사), scuola(학교), cuocere(익히다). quore와 squola는 전형적인 철자 실수예요. 긴 /kkw/는 cqu로 적어요: acqua(물) /ˈakkwa/, acquistare(구입하다), nacque(그는/그녀는 태어났다). qq로 적는 일상 단어는 soqquadro(난장판)뿐이에요. acqua를 라틴어 철자인 aqua로 쓰지 않도록 조심하세요.",
+        "이탈리아어 단어에서 q 뒤에는 거의 언제나 u가 오고, qu는 영어 quick에서처럼 /kw/예요: quando(언제) /ˈkwando/, quattro(넷) /ˈkwattro/, questo(이것), qui(여기) /kwi/. 입술을 둥글게 했다가 바로 다음 모음으로 넘어가세요. quando의 ua는 ‘ㅘ’와 비슷해요. quello(저것)의 u를 v로 발음하면 안 돼요. 스페인어나 프랑스어를 배운 사람은 qu를 /k/로만 읽는 일이 많은데(que, qui), 이탈리아어에서는 u가 들려야 해요. qui는 /ki/가 아니라 /kwi/예요. 자주 쓰는 단어 몇 개는 같은 /kw/를 cu로 적고, 대개 cuo의 형태예요: cuore(심장) /ˈkwɔre/, cuoco(요리사), scuola(학교), cuocere(익히다). quore와 squola는 전형적인 철자 실수예요. 긴 /kkw/는 cqu로 적어요: acqua(물) /ˈakkwa/, acquistare(구입하다), nacque(그는/그녀는 태어났다). qq로 적는 일상 단어는 soqquadro(난장판)뿐이에요. acqua를 라틴어 철자인 aqua로 쓰지 않도록 조심하세요.",
         "qual è(무엇이다, 어느 것이다)는 아포스트로피 없이 써요. qual은 모음 앞에서만 생기는 생략형이 아니라 자음 앞에도 쓰는 짧은 형태예요(qual buon vento, 무슨 좋은 바람이 불어서). qual'è는 이탈리아어 글에서 가장 자주 보이는 실수 가운데 하나예요."
       ],
       "examples": [
@@ -1323,7 +1323,7 @@
       "body": [
         "이탈리아어에는 남성과 여성, 두 가지 성이 있고, 사물이나 개념을 나타내는 것까지 모든 명사에 성이 있어요. 한국어 명사에는 이런 문법적인 성이 없어서 처음에는 낯설 거예요. 보통은 어미를 보면 알 수 있어요. -o로 끝나는 명사는 남성이고(il libro 책, il tavolo 탁자, il vino 와인), -a로 끝나는 명사는 여성이에요(la casa 집, la pizza 피자, la lingua 언어). -e로 끝나는 명사는 어느 쪽도 될 수 있어요. il pane(빵), il mare(바다), il fiore(꽃), il nome(이름)는 남성이지만, la notte(밤), la chiave(열쇠), la classe(반), la gente(사람들, 이탈리아어에서는 단수)는 여성이에요. 이런 명사는 관사와 함께 외우세요. 도움이 되는 어미도 있어요. -ione로 끝나는 명사는 거의 언제나 여성이고(la stazione 역, la lezione 수업, la televisione 텔레비전), -ore로 끝나는 명사는 남성이며(il colore 색, il dottore 의사, l'errore 실수), -tà와 -tù로 끝나는 명사는 여성이에요(la città 도시, l'università 대학교, la virtù 미덕).",
         "아주 자주 쓰는 단어 중에 규칙을 벗어나는 것이 있어요. la mano(손)는 -o로 끝나지만 여성이에요. la foto(사진), la moto(오토바이), l'auto(자동차)는 la fotografia, la motocicletta, l'automobile를 줄인 말이라서 그대로 여성이고, la radio(라디오)도 여성이에요. 그리스어에서 온 -a 명사 가운데 많은 수는 남성이에요: il problema(문제), il programma(프로그램), il sistema(체계), il tema(주제), il clima(기후). il cinema(영화관)는 il cinematografo를 줄인 말이고, il papà(아빠)는 당연히 남성이에요. 다른 언어에서 들어온 단어는 대부분 남성이에요: il bar(바), lo sport(스포츠), il computer(컴퓨터), il weekend(주말), il film(영화).",
-        "사람을 가리키는 명사는 어미가 성별을 따르는 일이 많아요: il ragazzo(남자아이), la ragazza(여자아이); l'amico(남자인 친구), l'amica(여자인 친구); il signore(신사), la signora(부인). 형태가 하나이고 관사만 바뀌는 명사도 있어요: il cantante, la cantante(가수); il turista, la turista(관광객, -ista로 끝나는 명사는 모두 이래요). 여성형이 따로 있는 명사도 있어요: lo studente, la studentessa(학생); il dottore, la dottoressa(의사). 뜻만 보고 성을 짐작하지 마세요. il sole(해), la luna(달), il tavolo(탁자)는 관사와 함께 외워야 해요. 형용사도 명사에 맞추기 때문에 성은 문장 전체에 드러나요: la mano fredda(차가운 손), il problema nuovo(새로운 문제)."
+        "사람을 가리키는 명사는 어미가 성별을 따르는 일이 많아요: il ragazzo(남자아이), la ragazza(여자아이); l'amico(남자인 친구), l'amica(여자인 친구); il signore(신사), la signora(부인). 형태가 하나이고 관사만 바뀌는 명사도 있어요: il cantante, la cantante(가수); il turista, la turista(관광객, -ista로 끝나는 명사는 모두 이래요). 여성형이 따로 있는 명사도 있어요: lo studente, la studentessa(학생); il dottore, la dottoressa(의사). 사물을 가리키는 명사는 뜻만 보고 성을 짐작하지 마세요. il sole(해), la luna(달), il tavolo(탁자)는 관사와 함께 외워야 해요. 형용사도 명사에 맞추기 때문에 성은 문장 전체에 드러나요: la mano fredda(차가운 손), il problema nuovo(새로운 문제)."
       ],
       "examples": [
         {
@@ -2099,7 +2099,7 @@
       "id": "a1-present-ere-ire",
       "level": "a1",
       "title": "현재형: -ere, -ire 동사(prendo, prendi, prende; dormo, dormi, dorme)",
-      "summary": "-ere와 -ire 동사는 -o, -i, -e, -iamo를 붙이고, 그다음 -ete나 -ite, 그리고 -ono를 붙여요: prendo, prendete, prendono; dormo, dormite, dormono. 두 무리는 voi 형태만 달라요. 어간은 소리가 바뀌어도 철자가 그대로예요: leggo, leggi.",
+      "summary": "-ere와 -ire 동사는 -o, -i, -e, -iamo를 붙이고, 그다음 -ete나 -ite, 그리고 -ono를 붙여요: prendo, prendete, prendono; dormo, dormite, dormono. 두 무리는 voi 형태만 달라요. 규칙 동사의 어간은 소리가 바뀌어도 철자가 그대로예요: leggo, leggi.",
       "pattern": [
         "prendere: prendo, prendi, prende, prendiamo, prendete, prendono",
         "dormire: dormo, dormi, dorme, dormiamo, dormite, dormono",
@@ -2454,7 +2454,7 @@
       ],
       "body": [
         "non은 동사 바로 앞에 와요: Non parlo tedesco(저는 독일어를 못해요), Marco non lavora oggi(마르코는 오늘 일하지 않아요). 목적어 대명사는 non과 동사 사이에 들어가요: Non lo so(모르겠어요), Non mi piace(마음에 안 들어요). no는 질문에 대답하는 말이고(No, grazie 아니요, 괜찮아요) 동사 앞에는 오지 않아요. 그래서 No parlo는 틀린 말이에요. 영어의 No나 스페인어의 no를 떠올리면 하기 쉬운 실수예요. 이탈리아어에는 부정문에 쓰는 영어의 do 같은 말이 없어요. ‘이해가 안 돼요’는 Non capisco예요.",
-        "부정어 mai(한 번도, 절대), niente나 nulla(아무것도), nessuno(아무도), più(더 이상)를 쓸 때는 동사 앞에 non을 두고 부정어를 동사 뒤에 둬요: Non mangio mai carne(저는 고기를 절대 안 먹어요), Non c'è niente nel frigo(냉장고에 아무것도 없어요), Non conosco nessuno(저는 아무도 몰라요), Paolo non lavora più qui(파올로는 이제 여기에서 일하지 않아요). 영어에서 부정어를 두 번 쓰면 틀린다고 배웠더라도, 이탈리아어에서 부정어가 동사 뒤에 올 때는 non... mai, non... niente만 맞고 Mangio mai carne는 틀려요. 한국어의 ‘아무도 안 봐요’를 떠올려 보세요. ‘아무도’가 있어도 ‘안’을 넣지요. 영어의 I see nobody처럼 부정어를 하나만 쓰지 말고 non도 꼭 넣으세요: Non vedo nessuno(저는 아무도 안 보여요).",
+        "부정어 mai(한 번도, 절대), niente나 nulla(아무것도), nessuno(아무도), più(더 이상)를 쓸 때는 동사 앞에 non을 두고 부정어를 동사 뒤에 둬요: Non mangio mai carne(저는 고기를 절대 안 먹어요), Non c'è niente nel frigo(냉장고에 아무것도 없어요), Non conosco nessuno(저는 아무도 몰라요), Paolo non lavora più qui(파올로는 이제 여기에서 일하지 않아요). 영어에서 부정어를 두 번 쓰면 틀린다고 배웠더라도, 이탈리아어 평서문에서 부정어가 동사 뒤에 올 때는 non... mai, non... niente만 맞고 Mangio mai carne는 틀려요. 한국어의 ‘아무도 안 봐요’를 떠올려 보세요. ‘아무도’가 있어도 ‘안’을 넣지요. 영어의 I see nobody처럼 부정어를 하나만 쓰지 말고 non도 꼭 넣으세요: Non vedo nessuno(저는 아무도 안 보여요).",
         "부정어가 동사 앞에 오면 non을 쓰지 않아요: Nessuno parla inglese qui(여기에서는 아무도 영어를 못해요), Niente è impossibile(불가능한 것은 없어요). 한국어 ‘아무도 영어를 못해요’에는 ‘못’이 있지만, 이때 이탈리아어에는 non을 넣지 않으니 조심하세요. 명사 앞에 쓰는 nessuno는 형용사이고, 복수형이 없으며, 부정관사 un처럼 바뀌어요: nessun problema(아무 문제도), nessuno studente(어떤 학생도), nessuna idea(아무 생각도). Non ho nessuna idea(전혀 모르겠어요)처럼 써요. mai, niente, nessuno는 대답으로 혼자 쓸 수도 있어요: Mai!(절대로!) Niente(아무것도). Nessuno(아무도)."
       ],
       "examples": [
@@ -2553,7 +2553,7 @@
       "id": "a1-numbers",
       "level": "a1",
       "title": "숫자: 0부터 100까지와 그 이상(ventuno, ventotto; cento, mille, duemila)",
-      "summary": "이탈리아어 숫자는 한국어처럼 십의 자리를 먼저, 일의 자리를 나중에 말해요: ventidue(22). venti, trenta 같은 십 단위는 uno와 otto 앞에서 마지막 모음이 떨어져요: ventuno, ventotto. cento에는 un을 붙이지 않고, mille는 복수에서 -mila가 되고(duemila), 긴 숫자도 한 단어로 붙여 써요.",
+      "summary": "이탈리아어 숫자는 한국어처럼 십의 자리를 먼저, 일의 자리를 나중에 말해요: ventidue(22). venti, trenta 같은 십 단위는 uno와 otto 앞에서 마지막 모음이 떨어져요: ventuno, ventotto. cento에는 un을 붙이지 않고, mille는 복수에서 -mila가 되고(duemila), 백만보다 작은 수는 길어도 한 단어로 붙여 써요.",
       "pattern": [
         "venti, ventuno, ventidue, ventitré... ventotto, ventinove, trenta",
         "cento, duecento; mille, duemila; un milione, due milioni di",
@@ -3702,9 +3702,9 @@
       "id": "a1-days-dates",
       "level": "a1",
       "title": "요일, 달, 날짜, 연도: lunedì, il 3 maggio, nel 2025",
-      "summary": "요일과 달은 소문자로 써요. lunedì만 쓰면 이번 월요일, il lunedì는 월요일마다예요. 날짜는 di 없이 il + 숫자 + 달이에요: il tre maggio. 그러나 1일은 il primo예요. 연도에는 관사를 써요: nel 1990, il 2025.",
+      "summary": "요일과 달은 소문자로 써요. lunedì만 쓰면 어느 한 월요일, il lunedì는 월요일마다예요. 날짜는 di 없이 il + 숫자 + 달이에요: il tre maggio. 그러나 1일은 il primo예요. 연도에는 관사를 써요: nel 1990, il 2025.",
       "pattern": [
-        "lunedì, martedì, mercoledì, giovedì, venerdì, sabato, domenica; lunedì(이번 월요일에), il lunedì(월요일마다)",
+        "lunedì, martedì, mercoledì, giovedì, venerdì, sabato, domenica; lunedì(어느 한 월요일에), il lunedì(월요일마다)",
         "il + 숫자 + 달: il tre maggio, l'otto marzo, l'undici settembre; il primo gennaio",
         "in 또는 a + 달: in agosto, ad agosto; nel + 연도: nel 1990, nel duemilaventicinque"
       ],
@@ -4031,7 +4031,7 @@
       ],
       "body": [
         "‘항상’부터 ‘전혀’까지 주요 낱말은 sempre(항상), quasi sempre(거의 항상), di solito(보통), spesso(자주), a volte나 qualche volta(가끔), raramente(드물게), quasi mai(거의 ~ 않다), mai(한 번도, 전혀 ~ 않다)예요. 한 단어로 된 동사 형태와 쓸 때는 보통 동사 바로 뒤에 와요: Vado spesso in palestra(저는 헬스장에 자주 가요). Luca arriva sempre in ritardo(루카는 항상 늦게 와요). di solito, a volte, qualche volta는 문장 맨 앞에도 흔히 와요: Di solito prendo l'autobus(저는 보통 버스를 타요). A volte guardo un film la sera(저는 가끔 저녁에 영화를 봐요). spesso도 문장을 시작할 수 있어요. sempre를 맨 앞에 두면 강조하는 말이 되니, 처음에는 피하는 것이 좋아요.",
-        "mai는 niente(아무것도), nessuno(아무도) 같은 다른 부정어처럼 써요. 동사 앞에 non이 필요하고 mai는 동사 뒤에 와요: Non bevo mai il caffè(저는 커피를 전혀 안 마셔요). Mia nonna non usa quasi mai il telefono(저희 할머니는 전화를 거의 안 쓰세요). 한국어로 ‘전혀 안 마셔요’라고 할 때 ‘전혀’와 ‘안’이 함께 오는 것과 비슷해요. 이 뜻으로 쓰면서 non을 빼면 틀린 문장이에요. mai가 혼자 동사 앞에 오는 것은 강조하거나 문학적인 문체예요. 한마디로 대답할 때는 mai만 써요: Vai in discoteca? Mai!(너 클럽에 가? 전혀!) 영어 I never drink를 떠올려 non 없이 mai bevo나 bevo mai라고 하지 마세요. 대조 예문 Non bevo mai il caffè는 non + 동사 + mai라는 틀을 보여 줘요.",
+        "mai는 niente(아무것도), nessuno(아무도) 같은 다른 부정어처럼 써요. 평서문에서는 동사 앞에 non이 필요하고 mai는 동사 뒤에 와요: Non bevo mai il caffè(저는 커피를 전혀 안 마셔요). Mia nonna non usa quasi mai il telefono(저희 할머니는 전화를 거의 안 쓰세요). 한국어로 ‘전혀 안 마셔요’라고 할 때 ‘전혀’와 ‘안’이 함께 오는 것과 비슷해요. 이 뜻으로 쓰면서 non을 빼면 틀린 문장이에요. mai가 혼자 동사 앞에 오는 것은 강조하거나 문학적인 문체예요. 한마디로 대답할 때는 mai만 써요: Vai in discoteca? Mai!(너 클럽에 가? 전혀!) 영어 I never drink를 떠올려 non 없이 mai bevo나 bevo mai라고 하지 마세요. 대조 예문 Non bevo mai il caffè는 non + 동사 + mai라는 틀을 보여 줘요.",
         "횟수를 셀 때는 volta(번)와 a를 써요. a는 관사와 합쳐지기도 해요: una volta alla settimana 또는 una volta a settimana(일주일에 한 번), due volte al mese(한 달에 두 번), tre volte all'anno(일 년에 세 번). 여기에 tempo는 쓰지 마세요. tempo는 양으로서의 시간이나 날씨를 뜻해요. ‘매일’은 ogni giorno나 tutti i giorni예요. tutto il giorno는 ‘하루 종일’이라는 뜻이니 조심하세요. 한국어에서는 ‘항상 늦게 와요’처럼 부사가 동사보다 앞에 오기 때문에 Luca sempre arriva in ritardo라고 하기 쉬워요. 두 번째 대조 예문은 이탈리아어의 보통 어순인 arriva sempre를 보여 줘요."
       ],
       "examples": [
@@ -4259,7 +4259,7 @@
       ],
       "body": [
         "진행형은 stare의 현재형 + gerundio(제룬디오)예요. stare는 불규칙이에요: sto, stai, sta, stiamo, state, stanno. 제룬디오는 -are 동사에서 -ando로 끝나고(parlare 말하다, parlando; guidare 운전하다, guidando), -ere와 -ire 동사에서 -endo로 끝나요(leggere 읽다, leggendo; dormire 자다, dormendo; finire 끝내다, finendo). 자주 쓰는 세 동사는 옛 어간으로 만들어요: fare(하다)는 facendo, bere(마시다)는 bevendo, dire(말하다)는 dicendo예요. 제룬디오는 모양이 바뀌지 않아요: Mia sorella sta studiando(제 여동생은 공부하고 있어요), I bambini stanno dormendo(아이들이 자고 있어요). 대명사는 stare 앞에 오거나 제룬디오에 붙어요. Lo sto facendo와 Sto facendolo(저는 그것을 하고 있어요) 가운데 앞의 것이 더 흔해요.",
-        "이탈리아어의 단순 현재는 지금 하고 있는 일도 나타낼 수 있어요. Cosa fai?(너 뭐 해?) Leggo un libro(나 책 읽어)는 아주 자연스러워요. 한국어 ‘뭐 해?’, ‘책 읽어’와 같아요. stare + 제룬디오는 바로 이 순간 동작이 진행 중임을 강조하고, 이유를 설명할 때 자주 써요: Non posso parlare, sto guidando(통화 못 해요, 운전하고 있어요). essere로 만들지는 않아요. sono guidando는 영어 I am driving을 그대로 옮긴 실수예요. 이 형태를 배우고 나면 너무 많이 쓰기 쉬워요. 지금 진행 중인 동작에 쓰는 형태라는 것을 기억하세요.",
+        "이탈리아어의 단순 현재는 지금 하고 있는 일도 나타낼 수 있어요. Cosa fai?(너 뭐 해?) Leggo un libro(나 책 읽어)는 아주 자연스러워요. 한국어 ‘뭐 해?’, ‘책 읽어’와 같아요. stare + 제룬디오는 바로 이 순간 동작이 진행 중임을 강조하고, 이유를 설명할 때 자주 써요: Non posso parlare, sto guidando(통화 못 해요, 운전하고 있어요). essere로 만들지는 않아요. sono guidando는 영어 I am driving을 그대로 옮긴 실수예요. 이 형태를 배우고 나면 너무 많이 쓰기 쉬워요. 지금 이 순간이나 요즘 진행 중인 동작에 쓰는 형태라는 것을 기억하세요(In questi giorni sto leggendo un romanzo 요즘 저는 소설을 한 권 읽고 있어요).",
         "한국어 ‘-고 있다’는 ‘로마에 살고 있어요’처럼 계속되는 상태에도 쓰지만, 이탈리아어에서는 상태와 습관에 단순 현재를 써요: Abito a Roma(저는 로마에 살고 있어요), Ogni giorno lavoro fino alle sei(저는 매일 여섯 시까지 일해요). 앞으로의 계획에도 이 형태를 쓰지 않아요. 영어 I'm leaving tomorrow를 떠올리지 말고, 한국어 ‘내일 떠나요’처럼 단순 현재를 쓰세요: Domani parto per Londra(저는 내일 런던으로 떠나요). Domani sto partendo는 이탈리아 사람에게 틀린 말로 들려요. 이탈리아 중부에서는 sto guidando 대신 sto a guidare, 또는 sto a mangià 같은 말도 들을 수 있는데, 지역적인 말이고 표준은 아니에요. 대조 예문 Non posso parlare, sto guidando와 Domani parto per Londra는 이 형태가 맞는 곳과 맞지 않는 곳을 보여 줘요."
       ],
       "examples": [
@@ -4676,7 +4676,7 @@
         "동사 앞, non 뒤: non ci vado, non ne ho; 동사 원형에 붙여서: devo andarci, vado a comprarne"
       ],
       "body": [
-        "ci는 방금 말한 장소를 대신해요. 보통 a, in, da와 함께 나온 장소예요: Vai spesso in piscina? Sì, ci vado ogni martedì(수영장에 자주 가? 응, 화요일마다 가). Roma è bellissima, ci torno ogni anno(로마는 정말 아름다워서 저는 해마다 다시 가요). ci는 활용한 동사 앞, non 뒤에 와요: No, non ci vengo(아니, 난 안 가). 동사 원형과 쓸 때는 끝에 붙고, 이때 동사 원형 끝의 -e가 없어져요: Devo andarci domani 또는 Ci devo andare domani(저는 내일 거기에 가야 해요). c'è와 ci sono(~이/가 있다)에서 본 바로 그 ci예요. 한국어로는 ‘화요일마다 가’처럼 ‘거기’를 말하지 않아도 자연스럽지만, 이탈리아어에서는 이런 대답에 ci를 넣는 것이 보통이에요.",
+        "ci는 방금 말한 장소를 대신해요. 보통 a, in, da와 함께 나온 장소예요: Vai spesso in piscina? Sì, ci vado ogni martedì(수영장에 자주 가? 응, 화요일마다 가). Roma è bellissima, ci torno ogni anno(로마는 정말 아름다워서 저는 해마다 다시 가요). ci는 보통 활용한 동사 앞, non 뒤에 와요: No, non ci vengo(아니, 난 안 가). 동사 원형과 쓸 때는 끝에 붙고, 이때 동사 원형 끝의 -e가 없어져요: Devo andarci domani 또는 Ci devo andare domani(저는 내일 거기에 가야 해요). c'è와 ci sono(~이/가 있다)에서 본 바로 그 ci예요. 한국어로는 ‘화요일마다 가’처럼 ‘거기’를 말하지 않아도 자연스럽지만, 이탈리아어에서는 이런 대답에 ci를 넣는 것이 보통이에요.",
         "ne는 숫자나 수량 표현과 함께 쓰는 명사를 대신해요. 명사는 없어지고 숫자는 남아요: Quanti fratelli hai? Ne ho due(형제자매가 몇 명이야? 두 명 있어). Vorrei delle mele. Ne prendo un chilo(사과를 사고 싶어요. 1킬로 살게요). Quante pizze ordiniamo? Ne ordiniamo tre(우리 피자 몇 판 시킬까? 세 판 시키자). 한국어는 ‘두 명 있어’라고만 해도 되지만, 이탈리아어에서 이 대답을 ho due라고만 하면 틀려요. ne가 꼭 필요해요. 하나도 없다고 할 때는 non ne ho예요: Hai delle sigarette? No, non ne ho(담배 있어? 아니, 하나도 없어). 여기에 lo, la, li, le를 쓰지 마세요. 이 말들은 이미 아는 것 전체를 가리켜요(Il caffè? Lo bevo amaro 커피요? 저는 설탕 없이 마셔요). ne는 그중 일부나 몇 개를 말할 때 써요.",
         "ne의 자리는 ci와 같아요. 동사 앞, non 뒤에 오고, 동사 원형에는 뒤에 붙어요: Il pane è finito, vado a comprarne un po'(빵이 다 떨어졌어요. 제가 가서 조금 사 올게요). 입말에서는 ho 대신 c'ho라고 하는 것을 들을 수 있어요(c'ho fame 배고파). 아주 흔하지만 표준 이탈리아어에서는 그렇게 쓰지 않아요. ci와 ne에는 다른 쓰임도 많은데(ci penso, ne parliamo, ce l'ho), A2와 B1에서 배워요. 대조 예문 Ne ho due와 No, non ne ho는 한국어에 해당하는 말이 없어서 빠뜨리기 쉬운 ne를 보여 줘요."
       ],
@@ -7061,7 +7061,7 @@
       ],
       "body": [
         "장소를 나타내는 ci(ci vado, 거기 가요)와 수량을 나타내는 ne(ne voglio due, 그거 두 개 주세요)는 이미 써 봤어요. ci는 pensare a(-을/를 생각하다), credere a(-을/를 믿다), riuscire a(-아/어 내다), provare a(-아/어 보다), tenere a(-을/를 소중히 여기다) 같은 동사 뒤에서 a + 사물이나 생각도 대신해요: Pensi alle vacanze? Sì, ci penso spesso(휴가 생각해? 응, 자주 생각해). Ci credi?(그걸 믿어?) Ho provato ad aprire la porta, ma non ci riesco(문을 열어 보려고 했는데 안 돼요). 사람에 대해서는 표준 이탈리아어에서 a lui나 a lei를 써요: Penso a Maria는 Penso a lei가 돼요(사람에게 ci를 쓰는 것은 편한 대화에서 들리지만 피하세요). ci는 아주 흔한 동사 표현의 일부이기도 해요: Ci vuole un'ora, ci vogliono due ore(한 시간 걸려요, 두 시간 걸려요); Ci metto dieci minuti(저는 10분 걸려요); Che c'entra?(그게 무슨 상관이에요?).",
-        "ne는 parlare di(-에 대해 말하다), avere bisogno di(-이/가 필요하다), avere voglia di(-고 싶다), avere paura di(-을/를 무서워하다), essere sicuro di(-을/를 확신하다), 그리고 의견을 묻는 pensare di 같은 동사와 표현 뒤에서 di + 사물도 대신해요: Ne parliamo domani(그건 내일 이야기해요); Hai bisogno della macchina? No, non ne ho bisogno(차 필요해? 아니, 필요 없어); Sei sicuro? Sì, ne sono sicuro(확실해? 응, 확실해); Che ne pensi?(어떻게 생각해?). ci와 마찬가지로 인칭에 따라 변한 동사 앞에 오고, 동사 원형이나 명령형에는 뒤에 붙어요: Vorrei parlarne con te(너와 그 이야기를 하고 싶어); Parliamone!(그 이야기를 하자!).",
+        "ne는 parlare di(-에 대해 말하다), avere bisogno di(-이/가 필요하다), avere voglia di(-고 싶다), avere paura di(-을/를 무서워하다), essere sicuro di(-을/를 확신하다), 그리고 의견을 묻는 pensare di 같은 동사와 표현 뒤에서 di + 사물도 대신해요: Ne parliamo domani(그건 내일 이야기해요); Hai bisogno della macchina? No, non ne ho bisogno(차 필요해? 아니, 필요 없어); Sei sicuro? Sì, ne sono sicuro(확실해? 응, 확실해); Che ne pensi?(어떻게 생각해?). ci와 마찬가지로 인칭에 따라 변한 동사 앞에 오고, 동사 원형이나 tu, noi, voi의 긍정 명령형에는 뒤에 붙어요: Vorrei parlarne con te(너와 그 이야기를 하고 싶어); Parliamone!(그 이야기를 하자!).",
         "말할 때 ‘가지고 있다’는 뜻의 avere를 lo, la, li, le와 함께 쓰면 거의 항상 ci가 들어가는데, 이 ci는 대명사 앞에서 ce가 돼요: Hai la patente? Sì, ce l'ho(운전면허 있어? 응, 있어). Hai le chiavi? No, non ce le ho(열쇠 있어? 아니, 없어). lo와 la는 ho, hai, ha, hanno 앞에서 모음이 줄고(ce l'ho, ce l'hai), li와 le는 줄지 않아요(ce li ho, ce le ho). 통째로 외워 둘 만한 굳은 표현도 있어요: Ce la faccio(할 수 있어요), Non ce la faccio più(더는 못 하겠어요), Non ne posso più(더는 못 참겠어요, 지긋지긋해요), Ne vale la pena(그럴 만한 가치가 있어요).",
         "한국어에서는 ‘응, 생각해’, ‘응, 있어’처럼 앞에 나온 것을 생략할 수 있어서 ci와 ne를 빠뜨리기 쉬워요. Sì, penso는 완전한 대답이 아니에요(‘응, 그거 생각해’는 Sì, ci penso이고, ‘그런 것 같아’는 Penso di sì예요). ‘그거 있어?’라는 질문에 Ho만으로는 대답할 수 없어요(Ce l'ho라고 하세요). 반대로 사람에게 ci를 지나치게 쓰는 실수도 있어요(사람을 생각한다는 뜻으로 ci penso라고 하는 것인데, 신경 써서 하는 이탈리아어에서는 penso a lui나 a lei예요). c'e l'ho나 ce lo ho라고 쓰는 실수도 있는데, 표준 철자는 ce l'ho예요."
       ],
@@ -7871,7 +7871,7 @@
         "방식을 나타내는 부사는 형용사의 여성 단수형에 -mente를 붙여 만들어요: lenta(느린)는 lentamente(천천히), vera(참된)는 veramente(정말로), tranquilla(조용한)는 tranquillamente(조용히), sicura(확실한)는 sicuramente(확실히)가 돼요. -e로 끝나는 형용사는 그대로 붙여요: veloce(빠른)는 velocemente(빨리), forte(강한)는 fortemente(강하게)가 돼요. 모음 뒤에 -le나 -re로 끝나는 형용사는 -e가 빠져요: facile(쉬운)는 facilmente, gentile(친절한)는 gentilmente, probabile(있을 법한)는 probabilmente, regolare(규칙적인)는 regolarmente, particolare(특별한)는 particolarmente가 돼요. 특별한 것도 몇 개 있어요: buono(좋은)는 bene(잘), cattivo(나쁜)는 male(나쁘게), leggero(가벼운)는 leggermente(가볍게)예요. -mente 부사의 강세는 men에 있어요: lentaMENte.",
         "흔히 쓰는 부사 가운데는 -mente로 끝나지 않는 것도 많아요: bene(잘), male(잘못, 나쁘게), presto(일찍, 곧), tardi(늦게), già(벌써, 이미), ancora(아직), sempre(항상), mai(한 번도), spesso(자주), subito(바로), piano(천천히, 조용히), forte(세게), molto(아주, 많이), poco(조금밖에). 일상 이탈리아어에서는 형용사를 형태를 바꾸지 않고 부사로 쓰기도 해요: parla piano(조용히 말해), va' forte(빨리 달려), lavora sodo(열심히 일해), vedere chiaro(분명하게 보다).",
         "부사는 보통 동사 바로 뒤에 와요: Parli molto bene l'italiano(이탈리아어를 아주 잘하는구나); Mangio sempre a casa(저는 항상 집에서 먹어요); Vado spesso al cinema(영화관에 자주 가요). 복합 시제에서 짧은 부사 già, sempre, mai, ancora, appena(방금), più(더는), anche(-도)는 보통 조동사와 과거분사 사이에 와요: Ho già mangiato(벌써 먹었어요); Non sono mai stato a Venezia(베네치아에 가 본 적이 없어요); Hai sempre lavorato qui?(항상 여기서 일했어?). bene, male, presto, tardi와 -mente 부사는 보통 과거분사 뒤에 와요: Ho dormito bene(잘 잤어요); Ha risposto gentilmente(그 사람은 친절하게 대답했어요). probabilmente(아마), sicuramente(틀림없이), fortunatamente(다행히), purtroppo(안타깝게도)처럼 문장 전체에 대한 생각을 나타내는 부사는 문장 맨 앞에 올 수 있어요: Probabilmente arriva domani(아마 내일 도착할 거예요); Fortunatamente nessuno si è fatto male(다행히 아무도 다치지 않았어요).",
-        "한국어에서는 ‘항상 집에서 먹어요’처럼 부사가 보통 동사보다 앞에 오기 때문에 io sempre mangio a casa라고 하기 쉬운데, 틀린 말이에요. mangio sempre a casa라고 하세요. ho mangiato già라고도 하지 말고 già를 과거분사 앞에 두세요. ‘좋은’과 ‘잘’을 혼동해서 Parli buono l'italiano라고 하는 것도 틀려요. parli bene예요. -mente나 다른 낱말이 필요한 곳에 형용사를 그대로 쓰는 실수도 있어요: guida lentamente(천천히 운전해), parla bene라고 하고 parla buono라고 하지 않아요. -le로 끝나는 형용사의 철자에도 주의하세요: facilemente가 아니라 facilmente예요."
+        "한국어에서는 ‘항상 집에서 먹어요’처럼 부사가 보통 동사보다 앞에 오기 때문에 io sempre mangio a casa라고 하기 쉬운데, 틀린 말이에요. mangio sempre a casa라고 하세요. ho mangiato già라는 말도 들리지만, già의 보통 자리는 과거분사 앞이에요. ‘좋은’과 ‘잘’을 혼동해서 Parli buono l'italiano라고 하는 것도 틀려요. parli bene예요. -mente나 다른 낱말이 필요한 곳에 형용사를 그대로 쓰는 실수도 있어요: guida lentamente(천천히 운전해), parla bene라고 하고 parla buono라고 하지 않아요. -le로 끝나는 형용사의 철자에도 주의하세요: facilemente가 아니라 facilmente예요."
       ],
       "examples": [
         {
@@ -9099,7 +9099,7 @@
       "title": "접속사 뒤의 congiuntivo(접속법): benché, affinché, prima che, senza che, a patto che",
       "summary": "어떤 접속사들은 언제나 congiuntivo와 함께 써요: benché와 sebbene(비록 ~지만), affinché(~하도록), prima che(~하기 전에), senza che(~하지 않게), a patto che와 purché(~한다는 조건으로), a meno che(~하지 않는 한). 실제 일이나 있을 법한 일을 말하는 anche se는 직설법과 함께 써요.",
       "pattern": [
-        "benché, sebbene, nonostante + congiuntivo / anche se + indicativo(직설법)",
+        "benché, sebbene, nonostante + congiuntivo / anche se + 보통 indicativo(직설법)",
         "affinché, prima che, senza che, a patto che, purché, a meno che non + congiuntivo",
         "같은 주어: prima di partire, senza dire niente (동사 원형)"
       ],
@@ -9454,7 +9454,7 @@
       "body": [
         "il quale는 성과 수를 보여 주는 관계사이고 앞에 정관사가 붙어요: il quale, la quale, i quali, le quali. 전치사 뒤에서 cui를 대신하고, 이때 관사는 di, a, da, in, su와 합쳐져요(del quale, alla quale): la ditta per la quale lavoro(내가 일하는 회사, per cui lavoro와 같아요), i ragazzi con i quali vai in vacanza(네가 함께 휴가를 가는 친구들), il libro del quale ti ho parlato(내가 너한테 이야기한 책). 쉼표 뒤에서 덧붙이는 절에서는 주어로서 che를 대신할 수도 있어요. 주로 글에서 쓰고, che를 쓰면 누구인지 헷갈릴 때 쓸모가 있어요: La sorella di Marco, la quale vive a Londra, viene a trovarci a Natale(마르코의 여동생은 런던에 사는데, 크리스마스에 우리를 보러 와요). la quale가 여성이라서 런던에 사는 사람이 여동생이라는 것을 알 수 있어요. 일상 대화에서는 che와 cui가 더 자연스러워요.",
         "chi는 ‘~하는 사람, ~하는 사람은 누구나’라는 뜻이에요. 선행사가 chi 안에 이미 들어 있어서 앞에 명사가 없고, 여러 사람을 가리켜도 동사는 언제나 단수예요: Chi trova un amico trova un tesoro(친구를 찾는 사람은 보물을 찾는 것이다); Chi vuole venire in gita deve iscriversi entro venerdì(소풍에 가고 싶은 사람은 금요일까지 신청해야 해요); Chi ha finito può uscire(다 한 사람은 나가도 돼요). 의문사와 헷갈리지 마세요. Chi è?(누구예요?)는 누구인지 묻는 말이고, 여기의 chi는 두 동사를 이어 줘요.",
-        "‘~하는 것’이라고 할 때는 quello che를 쓰고, 글에서는 ciò che도 써요: Non ho capito quello che hai detto(네가 한 말을 이해하지 못했어); Ciò che conta è la salute(중요한 것은 건강이에요). tutto(모든 것)와 함께 쓰면 tutto quello che, tutto ciò che예요: Puoi prendere tutto quello che vuoi(원하는 것은 다 가져가도 돼). 간접 의문문에서는 che cosa와 cosa도 써요(non so cosa vuoi, 네가 뭘 원하는지 모르겠어). 하지만 문장의 주어나 목적어로 ‘~하는 것’을 말할 때는 cosa가 아니라 quello che나 ciò che를 써야 해요: Quello che mi piace è il mare(내가 좋아하는 것은 바다예요).",
+        "‘~하는 것’이라고 할 때는 quello che를 쓰고, 글에서는 ciò che도 써요: Non ho capito quello che hai detto(네가 한 말을 이해하지 못했어); Ciò che conta è la salute(중요한 것은 건강이에요). tutto(모든 것)와 함께 쓰면 tutto quello che, tutto ciò che예요: Puoi prendere tutto quello che vuoi(원하는 것은 다 가져가도 돼). 간접 의문문에서는 che cosa와 cosa도 써요(non so cosa vuoi, 네가 뭘 원하는지 모르겠어). 하지만 문장의 주어나 목적어로 ‘~하는 것’을 말할 때는 cosa가 아니라 quello che나 ciò che(또는 quel che, 더 격식 있는 말로는 quanto)를 써야 해요: Quello che mi piace è il mare(내가 좋아하는 것은 바다예요).",
         "“네가 한 말”, “원하는 모든 것”을 옮길 때 che hai detto나 tutto che vuoi라고 하기 쉬워요. 한국어의 ‘말’이나 ‘것’ 자리에 오는 quello를 빼먹은 거예요. 이탈리아어에는 quello che와 tutto quello che가 필요해요. “네게 필요한 것”도 quello che ti serve이고, che만으로는 안 돼요. chi에서는 ‘~하는 사람들’이라는 뜻만 생각하고 chi vogliono라고 쓰기 쉬운데, 동사는 단수 그대로예요: chi vuole. 말할 때 il quale는 아껴 쓰세요. che로 충분한 자리에 쓰면 격식을 차린, 거의 관공서 문서 같은 느낌이 나요."
       ],
       "examples": [
@@ -10709,7 +10709,7 @@
       ],
       "body": [
         "fare 바로 뒤에 전치사 없이 동사 원형이 오면, 다른 사람에게 일을 맡겨 하게 하거나 누가 무엇을 하게 만든다는 뜻이에요: Domani faccio riparare la macchina(내일 차 수리를 맡겨요: 수리는 정비사가 해요); Ho fatto venire l'idraulico(배관공을 불렀어요); Il film mi ha fatto ridere(그 영화는 나를 웃게 했어요). fare와 동사 원형은 한 덩어리예요. 목적어는 동사 원형 뒤에 오고 두 동사 사이에는 절대로 오지 않아요(짧은 부사만 사이에 올 수 있어요: mi fa sempre ridere 그는 항상 나를 웃겨요). 대명사는 fare와 함께 가요(farmi sapere 나에게 알려 주다). 동사 원형 앞에서 fare는 끝의 e가 자주 떨어져요: far vedere(보여 주다), far sapere(알려 주다). 자기를 위해 남에게 시키는 일에는 재귀형 farsi를 쓰고, 복합 시제에서는 essere를 써요: Mi faccio tagliare i capelli(미용실에서 머리를 잘라요); Mi sono fatta tagliare i capelli(머리를 잘랐어요: 여자가 하는 말); Si è fatto fare un vestito(그는 옷을 한 벌 맞췄어요).",
-        "행동을 하는 사람은 동사 원형에 자기 목적어가 없으면 직접 목적어예요(L'ho fatto venire 나는 그를 오게 했어요; Li faccio entrare 나는 그들을 들어오게 해요). 동사 원형에 목적어가 있으면 a가 붙는 간접 목적어예요: Ho fatto vedere le foto a Maria(마리아에게 사진을 보여 줬어요) → Le ho fatto vedere le foto. 목적어 대명사는 fare 앞에 오거나, 동사 원형과 명령법에서는 fare 뒤에 붙어요. 둘째 동사에는 절대로 붙지 않아요: Glielo faccio vedere subito(그에게 그것을 바로 보여 줄게요); Puoi farmi sapere quando arrivi?(언제 도착하는지 나한테 알려 줄 수 있어?) Fammi vedere!(나 좀 보여 줘!) lasciare + 동사 원형은 시킨다는 뜻이 아니라 하도록 놓아두거나 허락한다는 뜻이에요: Non mi lasciano uscire la sera(그들은 내가 저녁에 나가는 것을 허락하지 않아요); Lasciami dormire!(나 좀 자게 해 줘!)",
+        "행동을 하는 사람은 동사 원형에 자기 목적어가 없으면 직접 목적어예요(L'ho fatto venire 나는 그를 오게 했어요; Li faccio entrare 나는 그들을 들어오게 해요). 동사 원형에 목적어가 있으면 a가 붙는 간접 목적어예요: Ho fatto vedere le foto a Maria(마리아에게 사진을 보여 줬어요) → Le ho fatto vedere le foto. 목적어 대명사는 fare 앞에 오거나, 동사 원형과 tu, noi, voi의 긍정 명령법에서는 fare 뒤에 붙어요. 둘째 동사에는 절대로 붙지 않아요: Glielo faccio vedere subito(그에게 그것을 바로 보여 줄게요); Puoi farmi sapere quando arrivi?(언제 도착하는지 나한테 알려 줄 수 있어?) Fammi vedere!(나 좀 보여 줘!) lasciare + 동사 원형은 시킨다는 뜻이 아니라 하도록 놓아두거나 허락한다는 뜻이에요: Non mi lasciano uscire la sera(그들은 내가 저녁에 나가는 것을 허락하지 않아요); Lasciami dormire!(나 좀 자게 해 줘!)",
         "한국어로는 미용사가 잘라 줘도 “머리를 잘랐어요”라고 하지만, 이탈리아어의 표준 표현은 mi sono fatto(여자는 fatta) tagliare i capelli예요. 영어의 I had my hair cut을 그대로 옮긴 ho avuto i capelli tagliati는 이탈리아어가 아니에요. 일상 대화에서는 미용실에 다녀왔을 때 mi sono tagliato(여자는 tagliata) i capelli라고도 아주 흔히 말해요. 한국어의 -게 하다는 시키는 것과 허락하는 것을 모두 나타낼 수 있지만, 이탈리아어는 둘을 구별해요. 차 수리를 맡기는 것은 faccio riparare la macchina(시킴), 나를 자게 해 달라는 것은 lasciami dormire(허락)예요. 대명사를 동사 원형에 붙이는 실수도 조심하세요(faccio vederlo ✗). 대명사는 fare와 함께 가요: lo faccio vedere."
       ],
       "examples": [
