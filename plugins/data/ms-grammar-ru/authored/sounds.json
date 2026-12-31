@@ -1,0 +1,1013 @@
+{
+	"level": {
+		"id": "sounds"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Reading Malay: letters and their sounds",
+			"lesson": {
+				"id": "sounds-letters",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Чтение по-малайски: буквы и звуки",
+				"summary": "Малайский в письме руми (латиница) пишется почти так же, как звучит. Вы узнаете, какие буквы требуют внимания (c, j, y и sy), как читать транскрипцию МФА в этом приложении и почему в малайском нет тонов и долгих гласных.",
+				"pattern": [
+					"c → /t͡ʃ/: cari, kucing; j → /d͡ʒ/: jalan, baju; y → /j/: saya, ayam; sy → /ʃ/: syukur",
+					"ng → /ŋ/: bunga; ny → /ɲ/: banyak; k на конце → /ʔ/: anak; ai, au → /aj/, /aw/: pantai, pulau",
+					"нет тонов и долгих гласных; -a на конце часто звучит как /ə/: saya /ˈsajə/; ˈ стоит перед ударным слогом"
+				],
+				"body": [
+					"У малайского языка две письменности: руми, то есть латинский алфавит, которым пользуются в повседневной жизни, и джави, письмо на арабской основе, которое встречается на вывесках и в религиозных текстах. В этом приложении используется руми. Орфография руми очень последовательна: если знать, что обозначает каждая буква, можно прочитать вслух почти любое слово и записать почти любое услышанное. Двух трудностей, которых многие ждут, здесь просто нет. В малайском нет тонов: в отличие от китайского или тайского, высота голоса не меняет значения слова. Нет и долгих гласных: гласные, которые пишутся буквами a, e, i, o и u, краткие и чистые, а две гласные подряд на письме никогда не обозначают один долгий звук. Русскоязычным важно другое: не ослаблять o и a без ударения, как в слове «молоко». Малайское o остаётся o.",
+					"Большинство согласных трудностей не вызывает, но несколько букв требуют внимания. Буква c всегда читается примерно как русское ч: cari (искать) /ˈt͡ʃari/, kucing (кошка) /ˈkut͡ʃiŋ/; это никогда не к и не с. Буква j – слитное дж, как в слове «джинсы»: jalan (дорога; идти пешком) /ˈd͡ʒalan/, baju (рубашка) /ˈbad͡ʒu/. Буква y – всегда согласный й: saya (я) /ˈsajə/, ayam (курица) /ˈajam/. Сочетание sy похоже на русское ш, только мягче: syukur (благодарность) /ˈʃukur/. Буква g всегда читается как твёрдое г в слове «год»: guru (учитель) /ˈɡuru/. Звуки p, t и k произносятся без придыхания, как и в русском, а r – это быстрый одиночный удар или лёгкая вибрация кончика языка, слабее раскатистого русского р. Сочетания ai и au произносятся в один слог, как ай в слове «май» и как краткое ау: pantai (пляж) /ˈpantaj/, pulau (остров) /ˈpulaw/.",
+					"У каждого примера на этом уровне показано произношение в знаках МФА, Международного фонетического алфавита, между косыми чертами. Большинство знаков – обычные буквы, но некоторые стоит выучить. /t͡ʃ/ и /d͡ʒ/ – это звуки ч и дж; знак /j/ в МФА обозначает й, а не малайскую букву j. /ʃ/ – это ш, /ŋ/ – носовой звук из английского слова singer (пишется ng), в русском такого отдельного звука нет. /ɲ/ близок к нь в слове «каньон» (пишется ny), а /ʔ/ – короткая смычка в горле, как в середине разговорного «не-а». Именно так звучит k на конце слова: anak (ребёнок) /ˈanaʔ/. /ə/ – слабый гласный, как первое о в слове «молоко», а /e/ похож на э в слове «эти». Буква e может обозначать и тот, и другой звук, об этом рассказывает урок о двух звуках e. Маленький знак ˈ стоит прямо перед ударным слогом, но ударение в малайском лёгкое, поэтому не выделяйте его так сильно, как в русском.",
+					"Транскрипция передаёт произношение Малайзии, каким его можно услышать в Куала-Лумпуре. Одна особенность малайзийской речи встречается постоянно: a в самом конце слова обычно звучит как слабое /ə/, примерно как последний гласный в слове «мама». Поэтому saya звучит как /ˈsajə/, а apa (что) – как /ˈapə/. В тщательной или официальной речи, в некоторых регионах и в Индонезии вы услышите полное /a/; оба варианта понятны везде. Кроме того, многие произносят i и u перед конечным согласным немного похоже на e и o, так что cantik (красивый) может звучать почти как «чантек», но всё с той же смычкой /ʔ/ в конце. В транскрипции здесь сохраняются /i/ и /u/, и оба произношения правильны. Пользуйтесь транскрипцией вместе с кнопкой озвучивания."
+				],
+				"examples": [
+					{
+						"id": "sounds-letters-1",
+						"text": "Saya cari kunci.",
+						"reading": "/ˈsajə ˈt͡ʃari ˈkunt͡ʃi/",
+						"translation": "Я ищу ключ.",
+						"focus": "cari",
+						"distractors": [
+							"kari",
+							"chari"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-letters-2",
+						"text": "Jalan ini sesak.",
+						"reading": "/ˈd͡ʒalan ˈini səˈsaʔ/",
+						"translation": "Эта дорога забита машинами.",
+						"focus": "Jalan",
+						"distractors": [
+							"Yalan",
+							"Djalan"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-letters-3",
+						"text": "Kucing saya gemuk.",
+						"reading": "/ˈkut͡ʃiŋ ˈsajə ɡəˈmuʔ/",
+						"translation": "Моя кошка толстая.",
+						"focus": "Kucing",
+						"distractors": [
+							"Kuching",
+							"Kusing"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-letters-4",
+						"text": "Saya suka baju ini.",
+						"reading": "/ˈsajə ˈsukə ˈbad͡ʒu ˈini/",
+						"translation": "Мне нравится эта рубашка.",
+						"focus": "baju",
+						"distractors": [
+							"badju",
+							"bachu"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-letters-5",
+						"text": "Anak saya suka ayam.",
+						"reading": "/ˈanaʔ ˈsajə ˈsukə ˈajam/",
+						"translation": "Мой ребёнок любит курицу.",
+						"focus": "ayam",
+						"distractors": [
+							"ajam",
+							"aiam"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-letters-6",
+						"text": "Kami bersyukur kepada Tuhan.",
+						"reading": "/ˈkami bərˈʃukur kəˈpadə ˈtuhan/",
+						"translation": "Мы благодарны Богу.",
+						"focus": "bersyukur",
+						"distractors": [
+							"bershukur",
+							"bersjukur"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-letters-7",
+						"text": "Kami bercuti di sebuah pulau.",
+						"reading": "/ˈkami bərˈt͡ʃuti di səˈbuah ˈpulaw/",
+						"translation": "Мы проводим отпуск на острове.",
+						"focus": "pulau",
+						"distractors": [
+							"pulaw",
+							"pulao"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"cari",
+					"jalan",
+					"kucing",
+					"baju",
+					"saya",
+					"ayam",
+					"syukur",
+					"pulau",
+					"pantai"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "The two e sounds: pepet and taling",
+			"lesson": {
+				"id": "sounds-two-e",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Два звука e: пепет /ə/ и талинг /e/",
+				"summary": "Буква e обозначает два разных звука: слабый e pepet /ə/, как в besar, и ясный e taling /e/, как в meja. По написанию не видно, какой из них в слове, но вам помогут несколько подсказок и транскрипция.",
+				"pattern": [
+					"e pepet → /ə/, чаще всего: emak /əˈmaʔ/, besar /bəˈsar/, sebab /səˈbab/; e в приставках: ber-, me-, se-",
+					"e taling → /e/: enak /ˈenaʔ/, meja /ˈmed͡ʒə/, sewa /ˈsewə/, merah /ˈmerah/",
+					"оба в одном слове: kereta /kəˈretə/; -e на конце – талинг: sate /ˈsate/, tempe /ˈtempe/ (но ke /kə/)"
+				],
+				"body": [
+					"В малайском одна буква e, но два звука e, и это единственная настоящая ловушка малайской орфографии. Первый звук называется e pepet (пепет). Это краткий слабый гласный, как первое о в слове «молоко» или последнее а в слове «мама»; в транскрипции он пишется /ə/. Он встречается гораздо чаще: emak (мама) /əˈmaʔ/, besar (большой) /bəˈsar/, sebab (потому что) /səˈbab/. Второй называется e taling (талинг). Это ясный гласный, похожий на э в слове «эти», и пишется он /e/: enak (вкусный; немного книжное слово, в разговоре говорят sedap) /ˈenaʔ/, meja (стол) /ˈmed͡ʒə/, sewa (аренда) /ˈsewə/. В некоторых учебных словарях талинг обозначают буквой é, но в обычном письме оба звука – просто e, поэтому besar и meja на странице выглядят одинаково.",
+					"Раз написание не подсказывает, звук e приходится запоминать вместе со словом, как место ударения в русском. Несколько подсказок облегчают дело. Во-первых, e в приставке – всегда пепет: в ber-, me-, mem-, men-, pe-, per-, se-, ke- и ter- звучит /ə/, поэтому bermain (играть) и sebuah (один, о предметах) начинаются с /bə/ и /sə/. Приставки встречаются очень часто, так что это уже большая доля всех e, которые вы прочтёте. Во-вторых, в новом слове предполагайте пепет: чаще всего вы угадаете. В-третьих, в слове могут быть оба звука: kereta (машина) – это /kəˈretə/, сначала пепет, потом талинг.",
+					"Слова, которые оканчиваются на букву e, – небольшая и лёгкая группа: в них талинг, и в основном это заимствования или названия еды, например sate (сатай, шашлычки) /ˈsate/, tempe (темпе) /ˈtempe/ и kafe (кафе) /ˈkafe/. Единственное частое исключение – словечко ke (в, к), которое произносится /kə/, с пепетом. Не путайте это с концом слов saya и meja: там стоит буква a, а слабое /ə/, которое вы слышите, – малайзийское произношение конечного a, как объясняет урок о чтении по-малайски.",
+					"Почему это важно? От пепета зависит и место лёгкого ударения: пепет в предпоследнем слоге пропускается, поэтому в besar ударение на последнем слоге, /bəˈsar/, а в meja, где стоит талинг, – на первом, /ˈmed͡ʒə/. Если перепутать два звука e, вас почти всегда всё равно поймут, но правильный выбор – один из самых заметных признаков хорошего малайского произношения. Если сомневаетесь, посмотрите транскрипцию или нажмите кнопку озвучивания."
+				],
+				"examples": [
+					{
+						"id": "sounds-two-e-1",
+						"text": "Rumah itu besar.",
+						"reading": "/ˈrumah ˈitu bəˈsar/",
+						"translation": "Тот дом большой.",
+						"focus": "besar",
+						"distractors": [
+							"basar",
+							"bisar"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-two-e-2",
+						"text": "Emak saya di dapur.",
+						"reading": "/əˈmaʔ ˈsajə di ˈdapur/",
+						"translation": "Моя мама на кухне.",
+						"focus": "Emak",
+						"distractors": [
+							"Amak",
+							"Imak"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-two-e-3",
+						"text": "Saya lambat sebab hujan.",
+						"reading": "/ˈsajə ˈlambat səˈbab ˈhud͡ʒan/",
+						"translation": "Я опоздал из-за дождя.",
+						"focus": "sebab",
+						"distractors": [
+							"sabab",
+							"sibab"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-two-e-4",
+						"text": "Nasi lemak di kedai itu sangat enak.",
+						"reading": "/ˈnasi ləˈmaʔ di kəˈdaj ˈitu ˈsaŋat ˈenaʔ/",
+						"translation": "Наси-лемак в том заведении очень вкусный.",
+						"focus": "enak",
+						"distractors": [
+							"inak",
+							"einak"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-two-e-5",
+						"text": "Buku itu di atas meja.",
+						"reading": "/ˈbuku ˈitu di ˈatas ˈmed͡ʒə/",
+						"translation": "Книга на столе.",
+						"focus": "meja",
+						"distractors": [
+							"mija",
+							"meija"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-two-e-6",
+						"text": "Sewa rumah ini mahal.",
+						"reading": "/ˈsewə ˈrumah ˈini ˈmahal/",
+						"translation": "Аренда этого дома стоит дорого.",
+						"focus": "Sewa",
+						"distractors": [
+							"Sowa",
+							"Seiwa"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-two-e-7",
+						"text": "Saya suka sate ayam.",
+						"reading": "/ˈsajə ˈsukə ˈsate ˈajam/",
+						"translation": "Я люблю сатай из курицы.",
+						"focus": "sate",
+						"distractors": [
+							"satay",
+							"sati"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-two-e-8",
+						"text": "Kereta saya merah.",
+						"reading": "/kəˈretə ˈsajə ˈmerah/",
+						"translation": "Моя машина красная.",
+						"focus": "merah",
+						"distractors": [
+							"mirah",
+							"meirah"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"emak",
+					"besar",
+					"sebab",
+					"enak",
+					"meja",
+					"sewa",
+					"kereta",
+					"merah",
+					"sate",
+					"tempe"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "ng, ny, kh, gh and sy",
+			"lesson": {
+				"id": "sounds-ng-ny",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "ng, ny, kh, gh и sy: две буквы, один звук",
+				"summary": "Некоторые пары букв обозначают один звук: ng /ŋ/, как в английском singer, ny /ɲ/, почти как нь в слове «каньон», а также kh /x/, gh /ɣ/ и sy /ʃ/ в заимствованиях. Научитесь различать на слух bunga, bungkus и tangga.",
+				"pattern": [
+					"ng → только /ŋ/, даже между гласными: bunga /ˈbuŋə/; ngg → /ŋɡ/, с отдельным г: tangga /ˈtaŋɡə/",
+					"ngk → /ŋk/: bungkus /ˈbuŋkus/; ny → /ɲ/, почти нь, и в начале слова: nyanyi /ˈɲaɲi/, banyak /ˈbaɲaʔ/",
+					"kh → /x/: khabar /ˈxabar/; gh → /ɣ/: loghat /ˈloɣat/; sy → /ʃ/: syarikat /ʃaˈrikat/"
+				],
+				"body": [
+					"Сочетание ng – это один звук /ŋ/, как в английском singer, и в середине слова он тоже остаётся одним звуком, без г после него. В русском такого отдельного звука нет, и по привычке хочется сказать «нг», но bunga (цветок) – это /ˈbuŋə/, а не «бунга». Чтобы получить /ŋ/, поставьте язык как для г, но пустите воздух через нос. С этого звука может даже начинаться слово или слог, что сначала непривычно: протяните /ŋ/ и сразу перейдите к гласному. Если нужен звук с г, /ŋɡ/, по-малайски пишут ngg: tangga (лестница) /ˈtaŋɡə/, minggu (неделя) /ˈmiŋɡu/. Перед k пишется ngk и произносится /ŋk/, как в английском bank, без лишнего г: bungkus (заворачивать; взять еду с собой) /ˈbuŋkus/. Итак, bunga, bungkus и tangga показывают три случая: только ng, ng плюс k и ng плюс g.",
+					"Сочетание ny – тоже один звук, /ɲ/, близкий к русскому нь в словах «няня» и «каньон» или к испанскому ñ. Это единый звук: средняя часть языка прижимается к нёбу; это не н, за которым следует й. Он часто стоит в середине слова, как в banyak (много) /ˈbaɲaʔ/ и tanya (спрашивать) /ˈtaɲə/, а может и начинать слово, как в nyanyi (петь) /ˈɲaɲi/ и nyamuk (комар) /ˈɲamuʔ/. Он часто появляется с приставкой meN-, которая превращает начальное s в ny: sapu (мести) → menyapu /məˈɲapu/. Если корень уже начинается с ny, приставка просто me-: menyanyi (петь) /məˈɲaɲi/.",
+					"Ещё три сочетания встречаются в основном в словах, заимствованных из арабского. Сочетание kh – это /x/, русское х: khabar (новость) /ˈxabar/, как в приветствии Apa khabar? (как дела?), и akhir (конец) /ˈaxir/. Сочетание gh – это /ɣ/, тот же звук, но с голосом, как г в междометии «ага» или в южнорусском говоре: loghat (акцент, говор) /ˈloɣat/, ghaib (исчезнувший, невидимый) /ˈɣa.ib/. В непринуждённой речи многие малайзийцы произносят kh как k или h, а gh как g, и вас поймут в любом случае. В индонезийском в этих словах часто пишут просто k и g (kabar, logat), поэтому в малайзийском варианте не теряйте h на письме. Наконец, sy – это /ʃ/, похожее на ш, но мягче: syarikat (компания) /ʃaˈrikat/, masyarakat (общество) /maʃaˈrakat/."
+				],
+				"examples": [
+					{
+						"id": "sounds-ng-ny-1",
+						"text": "Bunga ini cantik.",
+						"reading": "/ˈbuŋə ˈini ˈt͡ʃantiʔ/",
+						"translation": "Этот цветок красивый.",
+						"focus": "Bunga",
+						"distractors": [
+							"Bungga",
+							"Buna"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ng-ny-2",
+						"text": "Hati-hati di tangga.",
+						"reading": "/ˈhati ˈhati di ˈtaŋɡə/",
+						"translation": "Осторожно на лестнице.",
+						"focus": "tangga",
+						"distractors": [
+							"tanga",
+							"tangka"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ng-ny-3",
+						"text": "Tolong bungkus nasi ini.",
+						"reading": "/ˈtoloŋ ˈbuŋkus ˈnasi ˈini/",
+						"translation": "Заверните, пожалуйста, этот рис с собой.",
+						"focus": "bungkus",
+						"distractors": [
+							"bunggus",
+							"bungus"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ng-ny-4",
+						"text": "Adik saya suka menyanyi.",
+						"reading": "/ˈadiʔ ˈsajə ˈsukə məˈɲaɲi/",
+						"translation": "Мой младший брат любит петь.",
+						"focus": "menyanyi",
+						"distractors": [
+							"meniani",
+							"menyani"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ng-ny-5",
+						"text": "Ada banyak nyamuk di sini.",
+						"reading": "/ˈadə ˈbaɲaʔ ˈɲamuʔ di ˈsini/",
+						"translation": "Здесь много комаров.",
+						"focus": "nyamuk",
+						"distractors": [
+							"niamuk",
+							"namuk"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ng-ny-6",
+						"text": "Apa khabar, Encik Ali?",
+						"reading": "/ˈapə ˈxabar ənˈt͡ʃiʔ ˈali/",
+						"translation": "Как дела, господин Али?",
+						"focus": "khabar",
+						"distractors": [
+							"kabar",
+							"habar"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ng-ny-7",
+						"text": "Abang saya ada syarikat sendiri.",
+						"reading": "/ˈabaŋ ˈsajə ˈadə ʃaˈrikat sənˈdiri/",
+						"translation": "У моего старшего брата своя компания.",
+						"focus": "syarikat",
+						"distractors": [
+							"sharikat",
+							"siarikat"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ng-ny-8",
+						"text": "Loghat Kelantan susah difahami.",
+						"reading": "/ˈloɣat kəˈlantan ˈsusah difaˈhami/",
+						"translation": "Келантанский говор трудно понять.",
+						"focus": "Loghat",
+						"distractors": [
+							"Lokhat",
+							"Lohat"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"bunga",
+					"tangga",
+					"bungkus",
+					"nyanyi",
+					"banyak",
+					"nyamuk",
+					"khabar",
+					"ghaib",
+					"loghat",
+					"syarikat"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Final k, h and r",
+			"lesson": {
+				"id": "sounds-final-k",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "k, h и r на конце слова",
+				"summary": "Конечное k – обычно гортанная смычка, как в «не-а»: anak /ˈanaʔ/. Конечное h всегда слышно как выдох, поэтому muda и mudah различаются. Конечное r в речи Малайзии слабое. А две гласные подряд в арабских словах, как в Jumaat, скрывают смычку.",
+				"pattern": [
+					"k на конце → гортанная смычка /ʔ/: anak /ˈanaʔ/, budak, tidak; перед гласной снова k: masak /ˈmasaʔ/, masakan",
+					"h на конце – слышный выдох: rumah /ˈrumah/, murah; muda (молодой) ≠ mudah (лёгкий)",
+					"r на конце слабое или выпадает: pasar, besar; aa в заимствованиях → /aʔa/: Jumaat /d͡ʒuˈmaʔat/, maaf /ˈmaʔaf/"
+				],
+				"body": [
+					"Буква k на конце малайского слова обычно не читается как полное к. Это гортанная смычка, которая пишется /ʔ/: короткая задержка воздуха в горле, как в середине разговорного «не-а». Поэтому anak (ребёнок) – это /ˈanaʔ/, budak (ребёнок, малыш) – /ˈbudaʔ/, а tidak (не, нет) – /ˈtidaʔ/. То же может происходить с k, которое закрывает слог внутри слова, как в rakyat (народ) /ˈraʔjat/. В некоторых заимствованиях, например в teksi (такси), слышно обычное k. Если сказать полное к в словах вроде anak, вас поймут, но это звучит по-иностранному. Когда суффикс ставит после k гласную, k уже не закрывает слог и снова становится настоящим k: masak (готовить) – /ˈmasaʔ/, но masakan (стряпня, блюдо) – /maˈsakan/. Конечные p и t тоже звучат слабо: губы или язык смыкаются, но выдоха после них нет.",
+					"Конечное h всегда произносится: это лёгкий выдох после гласной. В русском такого звука нет, и его легко либо пропустить, либо заменить на х. Не делайте ни того, ни другого: h гораздо слабее и без шума. Rumah (дом) – это /ˈrumah/, а murah (дешёвый) – /ˈmurah/. Не теряйте h, потому что иногда только оно и различает два слова: muda (молодой) /ˈmudə/ и mudah (лёгкий) /ˈmudah/ или tua (старый) и tuah (удача). Заметьте также, что a перед конечным h остаётся полным /a/; до /ə/ ослабевает только a в самом конце слова.",
+					"С конечным r всё наоборот: в тщательной речи это лёгкий удар языка, но в повседневной речи Малайзии он часто очень слабый или совсем выпадает, а гласный перед ним может звучать чуть дольше. Поэтому pasar (рынок) часто звучит как pasa, а besar (большой) – как besa. Транскрипция в этом приложении сохраняет r, как и орфография, и вы можете произносить его легко, без раскатистого русского р. Просто не удивляйтесь, если его не слышно. На письме r не пропускайте никогда.",
+					"В некоторых словах, заимствованных из арабского, стоят две гласные подряд, как в Jumaat (пятница) /d͡ʒuˈmaʔat/, saat (секунда) /ˈsaʔat/ и maaf (извините) /ˈmaʔaf/. Это не долгий гласный, а два кратких с гортанной смычкой между ними: ma-af. В старой орфографии смычку обозначали апострофом (ma'af, Juma'at), но сегодня в Малайзии пишут просто две гласные. В индонезийском некоторые из этих слов пишутся иначе, например Jumat."
+				],
+				"examples": [
+					{
+						"id": "sounds-final-k-1",
+						"text": "Anak saya tidur.",
+						"reading": "/ˈanaʔ ˈsajə ˈtidur/",
+						"translation": "Мой ребёнок спит.",
+						"focus": "Anak",
+						"distractors": [
+							"Ana",
+							"Anag"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-final-k-2",
+						"text": "Saya tidak tahu.",
+						"reading": "/ˈsajə ˈtidaʔ ˈtahu/",
+						"translation": "Я не знаю.",
+						"focus": "tidak",
+						"distractors": [
+							"tida",
+							"tidag"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-final-k-3",
+						"text": "Budak itu pandai.",
+						"reading": "/ˈbudaʔ ˈitu ˈpandaj/",
+						"translation": "Тот ребёнок умный.",
+						"focus": "Budak",
+						"distractors": [
+							"Buda",
+							"Budag"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-final-k-4",
+						"text": "Rumah ini murah.",
+						"reading": "/ˈrumah ˈini ˈmurah/",
+						"translation": "Этот дом дешёвый.",
+						"focus": "murah",
+						"distractors": [
+							"mura",
+							"murak"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-final-k-5",
+						"text": "Soalan ini mudah.",
+						"reading": "/soˈalan ˈini ˈmudah/",
+						"translation": "Этот вопрос лёгкий.",
+						"focus": "mudah",
+						"distractors": [
+							"muda",
+							"mudak"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-final-k-6",
+						"text": "Kami ke pasar setiap pagi.",
+						"reading": "/ˈkami kə ˈpasar səˈtiap ˈpaɡi/",
+						"translation": "Мы ходим на рынок каждое утро.",
+						"focus": "pasar",
+						"distractors": [
+							"pasa",
+							"pasal"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-final-k-7",
+						"text": "Kedai itu tutup pada hari Jumaat.",
+						"reading": "/kəˈdaj ˈitu ˈtutup ˈpadə ˈhari d͡ʒuˈmaʔat/",
+						"translation": "Тот магазин по пятницам закрыт.",
+						"focus": "Jumaat",
+						"distractors": [
+							"Jumat",
+							"Juma'at"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-final-k-8",
+						"text": "Maaf, saya lambat.",
+						"reading": "/ˈmaʔaf ˈsajə ˈlambat/",
+						"translation": "Извините, я опоздал.",
+						"focus": "Maaf",
+						"distractors": [
+							"Ma'af",
+							"Maf"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"anak",
+					"budak",
+					"tidak",
+					"masak",
+					"rumah",
+					"murah",
+					"muda",
+					"mudah",
+					"pasar",
+					"saat",
+					"maaf"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Stress and rhythm",
+			"lesson": {
+				"id": "sounds-stress",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Ударение и ритм: легко и ровно",
+				"summary": "Ударение в малайском лёгкое и обычно падает на предпоследний слог, а если в нём /ə/, то на последний. Оно не меняет значения слова и не падает на приставки, а в общих вопросах голос в конце повышается.",
+				"pattern": [
+					"лёгкое ударение на предпоследнем слоге: makan /ˈmakan/, rumah /ˈrumah/, kereta /kəˈretə/",
+					"в предпоследнем /ə/ → последний слог: besar /bəˈsar/, sedap /səˈdap/; приставки всегда безударны",
+					"суффикс сдвигает его: makan /ˈmakan/ → makanan /maˈkanan/; в общем вопросе тон вверх: Awak sudah makan?"
+				],
+				"body": [
+					"В русском ударный слог сильный и долгий, а безударные гласные ослабевают: сравните «дом» и «домовой». В малайском ничего подобного нет. Ударение лёгкое, все слоги длятся примерно одинаково, и ни один полный гласный не проглатывается, поэтому речь звучит ровно и плавно. Если вы будете держать слоги ровными и откажетесь от сильного русского ударения, ваша речь сразу станет гораздо естественнее. В транскрипции ударный слог отмечен знаком ˈ для ориентира, но это лишь небольшой подъём, а не удар.",
+					"Обычное правило из учебников простое, и это скорее ориентир, чем закон: малайское ударение настолько слабое, что даже фонетисты описывают его по-разному. Чаще всего ударение падает на предпоследний слог: makan (есть, кушать) /ˈmakan/, rumah (дом) /ˈrumah/, kereta (машина) /kəˈretə/. Но если в этом слоге слабый гласный /ə/, то есть e pepet, ударение переходит на последний слог, потому что пепет слишком слаб, чтобы его нести: besar (большой) /bəˈsar/, sedap (вкусный) /səˈdap/, emak (мама) /əˈmaʔ/. Ударение никогда не меняет значения слова, поэтому вам не встретятся два слова, которые различаются только ударением, как русские «за́мок» и «замо́к». Ошибка в ударении выдаёт иностранца, но вряд ли помешает вас понять.",
+					"Приставки, например me-, ber- и di-, никогда не принимают ударение; оно остаётся внутри корня: memasak (готовить) /məˈmasaʔ/. Суффикс, например -an, удлиняет слово на один слог, и ударение сдвигается вместе с ним, чтобы остаться на предпоследнем слоге: makan (есть, кушать) /ˈmakan/, но makanan (еда) /maˈkanan/. Сам суффикс безударный.",
+					"Интонация важнее словесного ударения. Утверждение заканчивается плавным понижением. Общий вопрос (ответ «да» или «нет») в повседневной речи – часто то же утверждение, но с повышением в конце: в Awak sudah makan? (ты уже поел?) голос поднимается на последнем слове, а в Saya sudah makan. (я уже поел) опускается. В русском голос обычно поднимается на том слове, о котором спрашивают, где бы оно ни стояло, поэтому следите за концом фразы. В официальном малайском вместо этого можно добавить вопросительную частицу -kah, как показывает урок о вопросах. Вопросам с вопросительным словом, например apa (что) или mana (где), повышение обычно не нужно."
+				],
+				"examples": [
+					{
+						"id": "sounds-stress-1",
+						"text": "Saya makan nasi.",
+						"reading": "/ˈsajə ˈmakan ˈnasi/",
+						"translation": "Я ем рис.",
+						"focus": "makan",
+						"distractors": [
+							"makkan",
+							"maakan"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-2",
+						"text": "Makanan di sini sedap.",
+						"reading": "/maˈkanan di ˈsini səˈdap/",
+						"translation": "Еда здесь вкусная.",
+						"focus": "Makanan",
+						"distractors": [
+							"Makkanan",
+							"Makaanan"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-3",
+						"text": "Kereta itu besar.",
+						"reading": "/kəˈretə ˈitu bəˈsar/",
+						"translation": "Та машина большая.",
+						"focus": "besar",
+						"distractors": [
+							"bessar",
+							"besaar"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-4",
+						"text": "Emak sedang memasak.",
+						"reading": "/əˈmaʔ səˈdaŋ məˈmasaʔ/",
+						"translation": "Мама готовит еду.",
+						"focus": "memasak",
+						"distractors": [
+							"memmasak",
+							"memasaak"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-5",
+						"text": "Awak sudah makan?",
+						"reading": "/ˈawaʔ ˈsudah ˈmakan/",
+						"translation": "Ты уже поел?",
+						"focus": "sudah",
+						"distractors": [
+							"suddah",
+							"sudaah"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-6",
+						"text": "Ya, saya sudah makan.",
+						"reading": "/ja ˈsajə ˈsudah ˈmakan/",
+						"translation": "Да, я уже поел.",
+						"focus": "sudah",
+						"distractors": [
+							"suda",
+							"suddah"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-7",
+						"text": "Ini rumah kami.",
+						"reading": "/ˈini ˈrumah ˈkami/",
+						"translation": "Это наш дом.",
+						"focus": "rumah",
+						"distractors": [
+							"rummah",
+							"rumaah"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"makan",
+					"rumah",
+					"kereta",
+					"besar",
+					"sedap",
+					"emak",
+					"masak",
+					"sudah"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Spelling: the 1972 system, loanwords and Malaysian vs Indonesian spelling",
+			"lesson": {
+				"id": "sounds-spelling",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Орфография: система 1972 года, заимствования, малайзийский и индонезийский варианты",
+				"summary": "С 1972 года у Малайзии и Индонезии общая орфография, но некоторые слова пишутся по-разному. В уроке: запись английских заимствований, малайзийские wang и baharu, прописные буквы, дефис в удвоенных словах, слитное и раздельное di.",
+				"pattern": [
+					"ejaan baharu 1972 года, общая с Индонезией: c, j, y, sy, ny, kh; старых ch, sh, dj, tj больше нет",
+					"заимствования по звучанию: teksi, polis, stesen, universiti, kualiti; в Малайзии wang (не uang), baharu",
+					"buku-buku через дефис; di rumah раздельно (дома), dijual слитно (продаётся); с прописной: Isnin, Melaka"
+				],
+				"body": [
+					"Малайский и индонезийский пишутся по одной системе, принятой в 1972 году; в Малайзии её называют ejaan baharu (новая орфография). До неё в Малайзии писали ch вместо c и sh вместо sy (chakap вместо cakap, говорить), а в Индонезии – tj, dj и j вместо c, j и y (tjari, djalan, saja). Старые написания до сих пор встречаются в географических названиях и личных именах, например Johor Bahru, Kota Bharu и Kuching, и в старых книгах, но в обычных словах сегодня их не используйте.",
+					"Английские заимствования пишутся по-малайски, по звучанию: teksi (такси), polis (полиция), bas (автобус), stesen (станция), televisyen (телевидение). Английские окончания -ty и -tion обычно превращаются в -ti и -si: universiti (университет), kualiti (качество), organisasi (организация). Здесь малайзийский и индонезийский часто расходятся, потому что в индонезийский многие слова пришли через нидерландский: по-индонезийски пишут taksi, stasiun, televisi, universitas и kualitas. Будьте внимательны: индонезийские taksi и stasiun ближе к русским словам, но в Малайзии так не пишут. Английскому -isation в обоих вариантах соответствует -isasi, но основы разные: малайзийское modenisasi, индонезийское modernisasi. Различаются и некоторые исконные слова: малайзийское wang (деньги) – это индонезийское uang, а в официальных текстах Малайзии пишут baharu (новый) там, где в Индонезии baru. В Малайзии baru – повседневное слово, а в официальном письме оно значит «только что» или «недавно». В слове polisi разница меняет даже значение: в Индонезии это полиция, а в Малайзии – политика, то есть курс действий, полиция же – polis.",
+					"С прописной буквы, как и в русском, пишут начало предложения, имена людей и географические названия. Но, в отличие от русского, с прописной пишутся и дни недели, месяцы, религии и народы. При этом общее слово перед названием остаётся со строчной: hari Isnin (понедельник), bulan Mei (май), bahasa Melayu (малайский язык). Обращение или титул при имени тоже пишется с прописной: Encik Ali (господин Али), Puan Siti (госпожа Сити). А saya (я) в середине предложения всегда пишется со строчной, как и русское «я».",
+					"Удвоенные слова всегда пишутся через дефис: buku-buku (книги), kanak-kanak (дети). В коротких сообщениях можно увидеть buku2, но это только неформальное письмо. Словечко di пишется двояко. Как предлог со значением «в, на» оно стоит отдельно: di rumah (дома), di Melaka (в Малакке). Как приставка пассива оно пишется слитно с глаголом: dijual (продаётся), dimakan (съеден). Быстрая проверка: если дальше идёт место, пишите раздельно, если глагол – слитно. Так же ведут себя предлог ke (в, к) и приставка ke-: ke sekolah (в школу), но kedua (второй)."
+				],
+				"examples": [
+					{
+						"id": "sounds-spelling-1",
+						"text": "Saya naik teksi ke pejabat.",
+						"reading": "/ˈsajə ˈna.iʔ ˈteksi kə pəˈd͡ʒabat/",
+						"translation": "Я поехал в офис на такси.",
+						"focus": "teksi",
+						"distractors": [
+							"taksi",
+							"taxi"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-spelling-2",
+						"text": "Cepat, panggil polis!",
+						"reading": "/t͡ʃəˈpat ˈpaŋɡil ˈpolis/",
+						"translation": "Быстрее, вызовите полицию!",
+						"focus": "polis",
+						"distractors": [
+							"polisi",
+							"polic"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-spelling-3",
+						"text": "Saya tidak ada wang tunai.",
+						"reading": "/ˈsajə ˈtidaʔ ˈadə ˈwaŋ ˈtunaj/",
+						"translation": "У меня нет наличных денег.",
+						"focus": "wang",
+						"distractors": [
+							"uang",
+							"wan"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-spelling-4",
+						"text": "Selamat Tahun Baharu!",
+						"reading": "/səˈlamat ˈtahun baˈharu/",
+						"translation": "С Новым годом!",
+						"focus": "Baharu",
+						"distractors": [
+							"Bahru",
+							"Bharu"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-spelling-5",
+						"text": "Kanak-kanak bermain di taman.",
+						"reading": "/ˈkanaʔ ˈkanaʔ bərˈma.in di ˈtaman/",
+						"translation": "Дети играют в парке.",
+						"focus": "Kanak-kanak",
+						"distractors": [
+							"Kanak kanak",
+							"Kanak2"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-spelling-6",
+						"text": "Rumah itu dijual.",
+						"reading": "/ˈrumah ˈitu diˈd͡ʒual/",
+						"translation": "Тот дом продаётся.",
+						"focus": "dijual",
+						"distractors": [
+							"di jual",
+							"di-jual"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-spelling-7",
+						"text": "Kakak saya tinggal di Melaka.",
+						"reading": "/ˈkakaʔ ˈsajə ˈtiŋɡal di məˈlakə/",
+						"translation": "Моя старшая сестра живёт в Малакке.",
+						"focus": "Melaka",
+						"distractors": [
+							"melaka",
+							"Malacca"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-spelling-8",
+						"text": "Saya belajar bahasa Melayu pada hari Isnin.",
+						"reading": "/ˈsajə bəˈlad͡ʒar baˈhasə məˈlaju ˈpadə ˈhari ˈisnin/",
+						"translation": "Я занимаюсь малайским языком по понедельникам.",
+						"focus": "Isnin",
+						"distractors": [
+							"isnin",
+							"Isnen"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"teksi",
+					"polis",
+					"wang",
+					"baharu",
+					"baru",
+					"buku",
+					"kanak-kanak",
+					"jual",
+					"bahasa"
+				]
+			}
+		}
+	]
+}

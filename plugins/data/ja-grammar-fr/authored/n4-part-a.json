@@ -691,7 +691,7 @@
 						"id": "n4-tsumori-yotei-4",
 						"text": "会議は三時に始まる予定です。",
 						"reading": "かいぎはさんじにはじまるよていです。",
-						"translation": "La réunion est prévue pour commencer à trois heures.",
+						"translation": "Il est prévu que la réunion commence à trois heures.",
 						"focus": "予定",
 						"distractors": [
 							"つもり",
@@ -1592,7 +1592,7 @@
 					"V-た + ら、B (passé) : quand j’ai fait A, j’ai constaté B"
 				],
 				"body": [
-					"Chaque mot variable a une forme en たら, car c’est simplement le passé neutre suivi de ら : 降った → 降ったら, 暑かった → 暑かったら, 休みだった → 休みだったら. N’ajoutez pas たら à la forme du dictionnaire : 降るたら est faux.",
+					"Les verbes, les adjectifs et les noms ont tous une forme en たら, car c’est simplement le passé neutre suivi de ら : 降った → 降ったら, 暑かった → 暑かったら, 休みだった → 休みだったら. N’ajoutez pas たら à la forme du dictionnaire : 降るたら est faux.",
 					"たら est le conditionnel à l’emploi le plus large. Il convient pour une hypothèse (もし百万円あったら), pour quelque chose qui se produira certainement d’abord (家に帰ったら、すぐ手を洗います : une fois rentré) et devant une demande ou un souhait (暑かったら、窓を開けてください). Avec une principale au passé, il rapporte une découverte : 箱を開けたら、ケーキが入っていました. Le français choisit entre « si » et « quand » ; たら couvre les deux, et c’est le contexte (ou もし) qui tranche.",
 					"L’exemple de contraste emploie ば : もっと練習すれば, qui insiste sur la condition (à condition de s’exercer davantage). Une erreur fréquente avec les noms est 休みかったら ; les noms et les adjectifs en な prennent だったら."
 				],
@@ -1875,7 +1875,7 @@
 						"id": "n4-temo-2",
 						"text": "薬を飲んでも、熱が下がりません。",
 						"reading": "くすりをのんでも、ねつがさがりません。",
-						"translation": "Même en prenant des médicaments, ma fièvre ne baisse pas.",
+						"translation": "J’ai beau prendre des médicaments, ma fièvre ne baisse pas.",
 						"focus": "飲んでも",
 						"distractors": [
 							"飲んても",

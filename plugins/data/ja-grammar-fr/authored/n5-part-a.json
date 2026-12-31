@@ -145,7 +145,7 @@
 				],
 				"body": [
 					"La négation de です est ではありません. À l’oral, では se contracte souvent en じゃ : じゃありません, et au style neutre じゃない. Le passé de です est でした, et le passé négatif ではありませんでした. Pour une question, on ajoute か : 学生でしたか.",
-					"Ces formes s’attachent aux noms et aux adjectifs en な (静かではありません). ではありません est poli et passe partout ; じゃない est familier et s’emploie entre amis.",
+					"Ces formes s’attachent aux noms et aux adjectifs en な (静かではありません). ではありません est poli, sans nuance particulière ; じゃない est familier et s’emploie entre amis.",
 					"L’exemple contrastif emploie くない, la négation d’un adjectif en い comme 高い. Les adjectifs en い ne prennent pas ではありません : dites 高くないです, et non 高いではありません. Une erreur fréquente consiste à dire でしません ou à mettre ません directement après un nom."
 				],
 				"examples": [
@@ -187,7 +187,7 @@
 						"id": "n5-dewa-arimasen-3",
 						"text": "昨日は雨でした。",
 						"reading": "きのうはあめでした。",
-						"translation": "Hier, le temps était à la pluie.",
+						"translation": "Hier, c’était un jour de pluie.",
 						"focus": "でした",
 						"distractors": [
 							"ました",
@@ -722,7 +722,7 @@
 						"id": "n5-kore-kono-4",
 						"text": "どの人が山口さんですか。",
 						"reading": "どのひとがやまぐちさんですか。",
-						"translation": "Quelle personne est M. Yamaguchi ?",
+						"translation": "Laquelle de ces personnes est M. Yamaguchi ?",
 						"focus": "どの",
 						"distractors": [
 							"どれ",
@@ -1458,7 +1458,7 @@
 					"N を V-ます / V-ました"
 				],
 				"body": [
-					"を (qui se lit o) vient juste après le nom qui subit l’action : 新聞を読みます, je lis le journal ; 写真を撮りました, j’ai pris une photo. En français, c’est la place après le verbe qui signale l’objet ; en japonais, c’est la particule, et le verbe vient à la fin de la phrase, après son objet.",
+					"を (qui se lit o) vient juste après le nom qui subit l’action : 新聞を読みます, je lis le journal ; 写真を撮りました, j’ai pris une photo. En français, c’est en général la place après le verbe qui signale l’objet (sauf pour les pronoms : je le lis) ; en japonais, c’est la particule, et le verbe vient à la fin de la phrase, après son objet.",
 					"を s’écrit avec un kana qui lui est propre, et non お, bien que la prononciation soit la même. Des mots de temps et de lieu peuvent précéder l’objet, mais を reste toujours attaché à son nom.",
 					"L’exemple contrastif emploie が avec ほしい (時計がほしいです). Les mots qui expriment l’envie, le goût et la capacité, comme ほしい, 好き et 分かる, prennent が, et non を. Une erreur fréquente consiste à mettre が sur l’objet d’un verbe ordinaire, comme dans 水が飲みます."
 				],
@@ -2104,7 +2104,7 @@
 					"A-くなかった です"
 				],
 				"body": [
-					"Un adjectif en い se termine par い et se conjugue lui-même, ce qui surprend en français, où c’est le verbe « être » qui porte le temps. Retirez le い final et ajoutez くない pour la négation (寒くない), かった pour le passé (暑かった) et くなかった pour le passé négatif (難しくなかった). Ajoutez です à la fin pour être poli : 暑かったです.",
+					"Un adjectif en い se termine par い et se conjugue lui-même, ce qui surprend les francophones : en français, c’est le verbe « être » qui porte le temps. Retirez le い final et ajoutez くない pour la négation (寒くない), かった pour le passé (暑かった) et くなかった pour le passé négatif (難しくなかった). Ajoutez です à la fin pour être poli : 暑かったです.",
 					"いい (bon, bien) est irrégulier : ses formes viennent de よい ; le passé est donc よかった et la négation よくない.",
 					"L’exemple contrastif emploie 静か, un adjectif en な, dont le passé est 静かでした. Les adjectifs en な emploient じゃない et でした comme les noms. Une erreur fréquente consiste à traiter un adjectif en い comme un nom, comme dans 暑いでした ou いいでした ; c’est l’adjectif qui porte le passé : 暑かったです."
 				],

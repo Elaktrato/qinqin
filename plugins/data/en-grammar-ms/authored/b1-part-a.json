@@ -1,0 +1,1502 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "I have been waiting for an hour",
+			"lesson": {
+				"id": "b1-perfect-continuous",
+				"level": "b1",
+				"title": "Present perfect continuous: I have been waiting",
+				"summary": "have/has been + -ing menyatakan kegiatan yang bermula pada masa lampau dan berterusan hingga sekarang, atau yang baru sahaja berhenti dan meninggalkan kesan. Bentuk ini sering digunakan dengan for, since dan How long...? Kata sudah atau sedang sahaja tidak menunjukkan bentuk ini.",
+				"pattern": [
+					"have/has + been + kata kerja-ing: I've been waiting, she's been working",
+					"for + tempoh (for an hour), since + titik masa (since ten o'clock); How long have you been...?",
+					"berapa banyak yang siap: I've written ten emails; berapa lama: I've been writing emails all morning"
+				],
+				"body": [
+					"Present perfect continuous dibentuk dengan have atau has, kemudian been dan kata kerja dengan -ing: I have been waiting, ringkasnya I've been waiting (saya sudah lama menunggu, saya menunggu tadi); she has been working, ringkasnya she's been working (dia sudah lama bekerja). Gunakannya untuk kegiatan yang bermula pada masa lampau dan berterusan hingga sekarang. Di sinilah pelajar sering tersilap: dalam bahasa Melayu, kata kerja dalam Saya menunggu sejak pukul sepuluh tidak berubah, maka pelajar mudah memilih bentuk kala kini dalam bahasa Inggeris. I'm waiting since ten o'clock dan I wait since ten o'clock salah; yang betul ialah I've been waiting since ten o'clock. Apabila suatu tempoh berlanjutan hingga sekarang, bahasa Inggeris memerlukan bentuk perfect.",
+					"Bezakan for dengan since. for (selama) diikuti tempoh: for twenty minutes, for two years, for ages (sudah lama sangat). since (sejak) diikuti titik masa: since ten o'clock, since 2019, since Monday, since I was a child. Oleh itu, We've been living in Bristol for two years (kami sudah dua tahun tinggal di Bristol), bukan since two years dan bukan juga from two years. Berhati-hati, kerana dalam bahasa Melayu kita boleh berkata sejak dua tahun lalu; dua tahun ialah tempoh, jadi di sini gunakan for. Soalan yang sesuai ialah How long...? (berapa lama, sejak bila): How long have you been learning English? (sudah berapa lama awak belajar bahasa Inggeris?). Jangan katakan How long do you learn English? untuk maksud ini.",
+					"Bentuk ini juga sesuai apabila kegiatan itu baru sahaja berhenti dan kesannya masih dapat dilihat atau dirasai: I'm hot. I've been running. (saya kepanasan, saya baru lepas berlari), My hands are dirty because I've been working in the garden (tangan saya kotor kerana saya bekerja di kebun tadi). Yang penting di sini ialah kegiatan itu sendiri, bukan hasil yang sudah siap. Sebaliknya, untuk menyatakan berapa banyak atau berapa kali sesuatu telah dibuat, gunakan present perfect biasa: I've written ten emails this morning (saya sudah menulis sepuluh e-mel pagi ini), tetapi I've been writing emails all morning (sepanjang pagi ini saya asyik menulis e-mel). Jadi, dengan bilangan atau jumlah, gunakan have + past participle; dengan tempoh (all morning, for hours), gunakan bentuk continuous.",
+					"Kata kerja keadaan (stative verbs) seperti know (kenal, tahu), like (suka), belong (menjadi milik), believe (percaya), own (memiliki) dan understand (faham) biasanya tidak mempunyai bentuk continuous, begitu juga di sini. Katakan I've known Sarah for ten years (saya sudah sepuluh tahun mengenali Sarah), bukan I've been knowing Sarah, dan jauh sekali I know Sarah since ten years."
+				],
+				"examples": [
+					{
+						"id": "b1-perfect-continuous-1",
+						"text": "I've been waiting for the bus since ten o'clock.",
+						"translation": "Saya sudah menunggu bas sejak pukul sepuluh (dan masih menunggu).",
+						"focus": "I've been waiting",
+						"distractors": [
+							"I'm waiting",
+							"I wait",
+							"I was waiting"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-continuous-2",
+						"text": "How long have you been learning English?",
+						"translation": "Sudah berapa lama awak belajar bahasa Inggeris?",
+						"focus": "have you been learning",
+						"distractors": [
+							"do you learn",
+							"you have been learning",
+							"have you learning"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-continuous-3",
+						"text": "We've been living in Bristol for two years.",
+						"translation": "Kami sudah tinggal di Bristol selama dua tahun.",
+						"focus": "for",
+						"distractors": [
+							"since",
+							"from",
+							"during"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-continuous-4",
+						"text": "She's been working at the hospital since 2019.",
+						"translation": "Dia bekerja di hospital itu sejak tahun 2019.",
+						"focus": "since",
+						"distractors": [
+							"for",
+							"from",
+							"in"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-continuous-5",
+						"text": "It's been raining since lunchtime, so the grass is wet.",
+						"translation": "Hujan turun tidak berhenti-henti sejak tengah hari, jadi rumput basah.",
+						"focus": "It's been raining",
+						"distractors": [
+							"It's raining",
+							"It rains",
+							"It was raining"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-continuous-6",
+						"text": "I've written ten emails this morning.",
+						"translation": "Saya sudah menulis sepuluh e-mel pagi ini.",
+						"focus": "written",
+						"distractors": [
+							"been writing",
+							"wrote",
+							"writing"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-continuous-7",
+						"text": "How many cups of coffee have you drunk today?",
+						"translation": "Sudah berapa cawan kopi yang awak minum hari ini?",
+						"focus": "have you drunk",
+						"distractors": [
+							"have you been drinking",
+							"do you drink",
+							"have you drank"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-continuous-8",
+						"text": "I've known Sarah for ten years.",
+						"translation": "Saya sudah mengenali Sarah selama sepuluh tahun.",
+						"focus": "I've known",
+						"distractors": [
+							"I know",
+							"I've been knowing",
+							"I'm knowing"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"wait",
+					"since",
+					"for",
+					"how",
+					"long",
+					"rain",
+					"know"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Past perfect: I had already left",
+			"lesson": {
+				"id": "b1-past-perfect",
+				"level": "b1",
+				"title": "Past perfect: I had already left",
+				"summary": "had + past participle menunjukkan bahawa sesuatu berlaku sebelum satu titik masa lain pada masa lampau: When we arrived, the film had started. Jika anda menceritakan perbuatan satu demi satu mengikut urutan, past simple sudah memadai.",
+				"pattern": [
+					"had + past participle: I had left, she had already eaten, they hadn't seen it",
+					"When we arrived, the film had already started. By the time..., before, after, already",
+					"had been + -ing (untuk dikenali sahaja): She was tired because she had been working all day."
+				],
+				"body": [
+					"Past perfect dibentuk dengan had dan past participle (bentuk ketiga kata kerja): I had left (saya sudah pergi waktu itu), she had eaten (dia sudah makan waktu itu), ringkasnya I'd left, she'd eaten; bentuk nafi hadn't, bentuk tanya Had you...? had sama untuk semua orang. Bahasa Melayu tidak mempunyai bentuk kata kerja khas untuk hal ini; kita menggunakan sudah atau telah, atau membiarkan konteks menjelaskannya. Dalam bahasa Inggeris, gunakan past perfect apabila anda sedang bercerita tentang masa lampau lalu menoleh kepada sesuatu yang berlaku lebih awal lagi: When we got to the cinema, the film had already started (apabila kami tiba di pawagam, filem itu sudah bermula). Mula-mula filem bermula, kemudian barulah kami tiba. Perhatikan bahawa had sentiasa digunakan, bukan was atau were: Had you ever been to London before you moved there? (pernahkah awak pergi ke London sebelum berpindah ke sana?).",
+					"Bandingkan: When we got to the cinema, the film started (apabila kami tiba, filem itu bermula, iaitu tepat pada saat itu) dengan the film had started (filem itu sudah pun bermula). Kata yang sering mengiringinya ialah already (sudah), by the time (menjelang waktu, apabila), before (sebelum) dan after (selepas): By the time the police arrived, the thieves had escaped (apabila polis tiba, pencuri-pencuri itu sudah melarikan diri); I didn't recognise him because he had grown a beard (saya tidak mengecamnya kerana dia sudah menyimpan janggut).",
+					"Jika anda menceritakan perbuatan mengikut urutan ia berlaku, past perfect tidak diperlukan dan past simple sudah memadai: I got up, had a shower and left the house (saya bangun, mandi lalu keluar dari rumah). Past perfect juga bukan bentuk untuk menjadikan sesuatu kedengaran lebih lama berlalu. Ada pelajar yang berkata I had gone to Spain last summer kerana menyangka had sama dengan telah; tanpa titik masa kedua yang lebih kemudian pada masa lampau, katakan sahaja I went to Spain last summer.",
+					"Selain itu, ada past perfect continuous, had been + -ing, untuk kegiatan yang berterusan hingga satu titik masa pada masa lampau: She was tired because she had been working all day (dia letih kerana sudah bekerja sepanjang hari); I had been waiting for an hour when the bus finally came (saya sudah menunggu selama sejam apabila bas akhirnya tiba). Memadailah jika anda mengenali dan memahami bentuk ini."
+				],
+				"examples": [
+					{
+						"id": "b1-past-perfect-1",
+						"text": "When we got to the cinema, the film had already started.",
+						"translation": "Apabila kami tiba di pawagam, filem itu sudah pun bermula.",
+						"focus": "had",
+						"distractors": [
+							"has",
+							"have",
+							"is"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-perfect-2",
+						"text": "I got up, had a shower and left the house.",
+						"translation": "Saya bangun, mandi lalu keluar dari rumah.",
+						"focus": "left",
+						"distractors": [
+							"had left",
+							"have left",
+							"leave"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-perfect-3",
+						"text": "By the time the police arrived, the thieves had escaped.",
+						"translation": "Apabila polis tiba, pencuri-pencuri itu sudah melarikan diri.",
+						"focus": "had escaped",
+						"distractors": [
+							"have escaped",
+							"has escaped",
+							"escape"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-perfect-4",
+						"text": "I didn't recognise him because he had grown a beard.",
+						"translation": "Saya tidak mengecamnya kerana dia sudah menyimpan janggut.",
+						"focus": "had grown",
+						"distractors": [
+							"had grew",
+							"have grown",
+							"grows"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-perfect-5",
+						"text": "I wasn't hungry because I had already eaten.",
+						"translation": "Saya tidak lapar waktu itu kerana saya sudah makan.",
+						"focus": "eaten",
+						"distractors": [
+							"ate",
+							"eat",
+							"eating"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-perfect-6",
+						"text": "Had you ever been to London before you moved there?",
+						"translation": "Pernahkah awak pergi ke London sebelum awak berpindah ke sana?",
+						"focus": "Had",
+						"distractors": [
+							"Have",
+							"Did",
+							"Were"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-perfect-7",
+						"text": "She was tired because she had been working all day.",
+						"translation": "Dia letih waktu itu kerana sudah bekerja sepanjang hari.",
+						"focus": "had been working",
+						"distractors": [
+							"has been working",
+							"have been working",
+							"is working"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-perfect-8",
+						"text": "I went to Spain last summer.",
+						"translation": "Saya pergi ke Sepanyol pada musim panas lalu.",
+						"focus": "went",
+						"distractors": [
+							"had gone",
+							"have gone",
+							"had been"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"already",
+					"before",
+					"after",
+					"time",
+					"arrive",
+					"start",
+					"escape"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "will be doing and will have done",
+			"lesson": {
+				"id": "b1-future-forms",
+				"level": "b1",
+				"title": "Future continuous dan future perfect: I'll be flying, I'll have finished",
+				"summary": "will be + -ing (future continuous) menyatakan perkara yang sedang berlangsung pada satu waktu pada masa depan, dan digunakan untuk bertanya tentang rancangan dengan sopan. will have + past participle (future perfect) menyatakan perkara yang sudah selesai menjelang satu waktu, selalunya dengan by.",
+				"pattern": [
+					"will be + kata kerja-ing: This time tomorrow I'll be flying. Will you be using the car?",
+					"will have + past participle: By June I'll have finished my course.",
+					"by + titik masa (selewat-lewatnya) berbanding until + titik masa (hingga, sepanjang masa itu)"
+				],
+				"body": [
+					"Future continuous dibentuk dengan will be dan kata kerja dengan -ing: I'll be flying (saya akan sedang dalam penerbangan), we'll be having dinner (kami akan sedang makan malam). Bentuk ini menyatakan kegiatan yang sedang berlangsung pada satu waktu tertentu pada masa depan: This time tomorrow I'll be lying on a beach (waktu begini esok, saya sedang berbaring di pantai); Don't phone at eight, we'll be having dinner (jangan telefon pada pukul lapan, kami sedang makan malam waktu itu). Dalam bahasa Melayu, sedang dengan kata waktu biasanya sudah cukup; bahasa Inggeris memerlukan will bersama bentuk continuous di sini. Bentuk ini juga sesuai untuk tempoh yang lebih panjang: In ten years' time we'll be living in the countryside (sepuluh tahun lagi kami akan tinggal di luar bandar).",
+					"Future continuous sangat kerap digunakan sebagai soalan yang sopan tentang rancangan: Will you be using the car this evening? (awak akan guna kereta malam ini?). Soalan ini kedengaran neutral kerana hanya ingin tahu perkara yang memang sudah dirancang. Sebaliknya, Will you use the car? boleh kedengaran seperti permintaan atau suruhan. Jurujual dan pelayan juga bertanya begini: Will you be paying by card? (encik atau puan hendak bayar dengan kad?).",
+					"Future perfect dibentuk dengan will have dan past participle: I'll have finished (saya sudah selesai menjelang waktu itu). Bentuk ini menyatakan bahawa sesuatu selesai sebelum atau selewat-lewatnya pada satu waktu pada masa depan: By June I'll have finished my course (menjelang bulan Jun, saya sudah menamatkan kursus saya); The film will have started by the time we get there (apabila kita sampai di sana nanti, filem itu sudah bermula). Bentuk ini sangat kerap disertai by + titik masa (selewat-lewatnya, menjelang): by Friday, by the end of the year, by the time we get there.",
+					"Jangan kelirukan by dengan until. by bermaksud selewat-lewatnya atau menjelang, iaitu bila sesuatu selesai: I'll have saved enough money by the end of the year. until (atau till) bermaksud hingga atau sampai, iaitu berapa lama sesuatu berterusan: I'll be working until six (saya akan bekerja hingga pukul enam). I'll have saved enough money until the end of the year salah, kerana ayat itu menyatakan bila wang itu cukup, bukan berapa lama sesuatu berterusan."
+				],
+				"examples": [
+					{
+						"id": "b1-future-forms-1",
+						"text": "This time tomorrow I'll be lying on a beach.",
+						"translation": "Waktu begini esok, saya sedang berbaring di pantai.",
+						"focus": "I'll be lying",
+						"distractors": [
+							"I lie",
+							"I'll lying",
+							"I'll be lie"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-forms-2",
+						"text": "Don't phone at eight – we'll be having dinner.",
+						"translation": "Jangan telefon pada pukul lapan; kami sedang makan malam waktu itu.",
+						"focus": "be having",
+						"distractors": [
+							"having",
+							"be have",
+							"been having"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-forms-3",
+						"text": "Will you be using the car this evening?",
+						"translation": "Awak akan guna kereta malam ini?",
+						"focus": "Will you be using",
+						"distractors": [
+							"Will you using",
+							"Do you use",
+							"Will you be use"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-forms-4",
+						"text": "By June I'll have finished my course.",
+						"translation": "Menjelang bulan Jun, saya sudah menamatkan kursus saya.",
+						"focus": "have finished",
+						"distractors": [
+							"has finished",
+							"finished",
+							"have finish"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-forms-5",
+						"text": "The film will have started by the time we get there.",
+						"translation": "Apabila kita sampai di sana nanti, filem itu sudah bermula.",
+						"focus": "will have started",
+						"distractors": [
+							"has started",
+							"had started",
+							"will has started"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-forms-6",
+						"text": "I'll have saved enough money by the end of the year.",
+						"translation": "Menjelang akhir tahun ini, saya sudah mempunyai simpanan wang yang cukup.",
+						"focus": "by",
+						"distractors": [
+							"until",
+							"till",
+							"since"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-forms-7",
+						"text": "I'll be working until six, so let's meet at seven.",
+						"translation": "Saya akan bekerja hingga pukul enam, jadi mari kita berjumpa pada pukul tujuh.",
+						"focus": "until",
+						"distractors": [
+							"by",
+							"since"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-forms-8",
+						"text": "In ten years' time, we'll be living in the countryside.",
+						"translation": "Sepuluh tahun lagi, kami akan tinggal di luar bandar.",
+						"focus": "we'll be living",
+						"distractors": [
+							"we live",
+							"we'll living",
+							"we're living"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"tomorrow",
+					"by",
+					"until",
+					"finish",
+					"use"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "If I had more time, I would...",
+			"lesson": {
+				"id": "b1-second-conditional",
+				"level": "b1",
+				"title": "Second conditional: If I had more time, I would...",
+				"summary": "if + past simple, kemudian would + bentuk dasar: untuk keadaan yang tidak benar sekarang atau kecil kemungkinannya. If I won the lottery, I'd travel. Dalam klausa if tidak ada would; untuk nasihat, katakan If I were you...",
+				"pattern": [
+					"If + past simple, would + bentuk dasar: If I had more time, I would learn the piano.",
+					"If I were you, I'd... (kalau saya jadi awak, saya akan...); could/might menggantikan would",
+					"mungkin berlaku: If it rains, we'll stay. kecil kemungkinannya: If I won, I'd buy..."
+				],
+				"body": [
+					"Second conditional (ayat syarat jenis kedua) menyatakan keadaan yang tidak benar pada masa kini atau yang kecil kemungkinannya pada masa depan. Ayat ini ada dua bahagian: klausa if (kalau, jika) dengan past simple, dan klausa utama dengan would dan bentuk dasar: If I won the lottery, I'd buy a house by the sea (kalaulah saya menang loteri, saya akan membeli rumah di tepi laut). I'd ialah bentuk ringkas I would. Walaupun kata kerja dalam klausa if kelihatan seperti kala lampau (won, had, knew), maksudnya tentang sekarang atau masa depan: If she had more time, she would learn to play the piano (kalaulah dia ada lebih banyak masa, dia akan belajar bermain piano; tetapi dia tidak ada masa).",
+					"Dalam bahasa Melayu, kata kerja tidak berubah selepas kalau, sama ada syarat itu mungkin berlaku atau hanya bayangan; dalam bahasa Inggeris, bentuk kata kerjalah yang menunjukkan perbezaan itu. Satu kesilapan biasa ialah meletakkan would dalam klausa if: If I would have more time salah. Dalam ayat syarat, would terletak dalam klausa utama, bukan selepas if; would hanya muncul di situ dalam ungkapan sopan seperti if you would like (jika anda mahu). Jadi, I'd help you if I knew the answer (saya akan menolong awak kalau saya tahu jawapannya), bukan if I would know. Susunan kedua-dua bahagian bebas; jika klausa if di hadapan, biasanya ada koma selepasnya. Selain would, klausa utama juga boleh menggunakan could (boleh, dapat) atau might (mungkin akan): If we lived nearer, we could visit you more often (kalau kami tinggal lebih dekat, kami dapat melawat kamu dengan lebih kerap).",
+					"Untuk memberikan nasihat, katakan If I were you, I'd... (kalau saya jadi awak, saya akan...): If I were you, I'd take the job (kalau saya jadi awak, saya akan terima kerja itu). were digunakan di sini untuk semua orang, termasuk selepas I, he, she dan it; dalam bahasa Inggeris lisan anda juga akan mendengar If I was you, tetapi pelajarilah were. Bagaimanakah anda memilih antara first conditional dengan second conditional? Lihat kemungkinannya. If it rains tomorrow, we'll stay at home (jika hujan esok, kami akan duduk di rumah) memang mungkin berlaku, jadi gunakan if + kala kini dan will. If I won the lottery, I'd travel hampir tidak dijangka berlaku, jadi gunakan if + past simple dan would."
+				],
+				"examples": [
+					{
+						"id": "b1-second-conditional-1",
+						"text": "If I won the lottery, I'd buy a house by the sea.",
+						"translation": "Kalaulah saya menang loteri, saya akan membeli rumah di tepi laut.",
+						"focus": "won",
+						"distractors": [
+							"would win",
+							"win",
+							"will win"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-second-conditional-2",
+						"text": "If I were you, I'd take the job.",
+						"translation": "Kalau saya jadi awak, saya akan terima kerja itu.",
+						"focus": "were",
+						"distractors": [
+							"am",
+							"would be",
+							"will be"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-second-conditional-3",
+						"text": "If she had more time, she would learn to play the piano.",
+						"translation": "Kalaulah dia ada lebih banyak masa, dia akan belajar bermain piano.",
+						"focus": "had",
+						"distractors": [
+							"would have",
+							"has",
+							"will have"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-second-conditional-4",
+						"text": "If we lived nearer, we could visit you more often.",
+						"translation": "Kalaulah kami tinggal lebih dekat, kami dapat melawat kamu dengan lebih kerap (tetapi kami tinggal jauh).",
+						"focus": "could",
+						"distractors": [
+							"can",
+							"will"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-second-conditional-5",
+						"text": "What would you do if you lost your job?",
+						"translation": "Apakah yang akan awak buat andai kata awak kehilangan kerja?",
+						"focus": "would you do",
+						"distractors": [
+							"will you do",
+							"do you do",
+							"you would do"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-second-conditional-6",
+						"text": "I'd help you if I knew the answer.",
+						"translation": "Saya akan menolong awak kalau saya tahu jawapannya (tetapi saya tidak tahu).",
+						"focus": "knew",
+						"distractors": [
+							"would know",
+							"know",
+							"will know"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-second-conditional-7",
+						"text": "They'd be happier if they didn't work so much.",
+						"translation": "Mereka akan lebih bahagia kalau mereka tidak bekerja terlalu kuat (tetapi mereka memang bekerja terlalu kuat).",
+						"focus": "didn't work",
+						"distractors": [
+							"wouldn't work",
+							"don't work",
+							"won't work"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-second-conditional-8",
+						"text": "If it rains tomorrow, we'll stay at home.",
+						"translation": "Jika hujan esok, kami akan duduk di rumah.",
+						"focus": "we'll stay",
+						"distractors": [
+							"we'd stay",
+							"we stayed",
+							"we would have stayed"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"if",
+					"would",
+					"could",
+					"might",
+					"lottery",
+					"win"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "If I had known, I would have come",
+			"lesson": {
+				"id": "b1-third-conditional",
+				"level": "b1",
+				"title": "Third conditional: If I had known, I would have come",
+				"summary": "if + past perfect, kemudian would have + past participle: untuk masa lampau yang boleh jadi berbeza, sering dengan rasa kesal. If I had left earlier, I wouldn't have missed the train. Jangan gunakan would have dalam klausa if.",
+				"pattern": [
+					"If + had + past participle, would have + past participle: If I had known, I would have come.",
+					"could have / might have menggantikan would have: She might have passed if she had studied.",
+					"lisan: If I'd known, I'd have come (I'd = I had dalam klausa if, I would dalam klausa utama)"
+				],
+				"body": [
+					"Third conditional (ayat syarat jenis ketiga) menyatakan masa lampau, iaitu sesuatu yang tidak berlaku: kita membayangkan keadaan yang berbeza. Oleh itu, ayat ini sering menyatakan rasa kesal atau teguran. Klausa if menggunakan past perfect (had + past participle), klausa utama menggunakan would have + past participle: If I had left earlier, I wouldn't have missed the train (kalaulah saya bertolak lebih awal, tentu saya tidak terlepas kereta api). Hakikatnya, saya lewat bertolak dan terlepas kereta api. Bahasa Melayu menyatakan maksud ini dengan kata seperti kalaulah, tentu atau sudah tentu, sedangkan kata kerjanya tidak berubah; bahasa Inggeris mesti mengubah kata kerja dalam kedua-dua bahagian. Selepas would sentiasa ada have, dengan semua kata kerja: would have gone (tentu sudah pergi), would have helped (tentu sudah menolong).",
+					"Seperti dalam second conditional, would tidak digunakan dalam klausa if. If he wouldn't have called me salah. Yang betul ialah If he hadn't called me, I would have forgotten (kalau dia tidak menelefon saya, tentu saya terlupa). Dalam klausa utama, would have boleh diganti dengan could have (boleh, dapat, tetapi tidak berlaku) atau might have (mungkin sudah): We could have gone to the beach if it hadn't rained (kami boleh pergi ke pantai kalau hujan tidak turun waktu itu); She might have passed the exam if she had studied harder (mungkin dia lulus peperiksaan itu kalau dia belajar lebih tekun).",
+					"Dalam bahasa Inggeris lisan, hampir semuanya diringkaskan: If I'd known you were coming, I'd have baked a cake (kalaulah saya tahu awak akan datang, tentu saya sudah membakar kek). I'd yang pertama ialah I had, yang kedua I would; sama ada had atau would yang dimaksudkan dapat dilihat pada kata berikutnya: selepas I had ada past participle (known), selepas I would ada have. Bandingkan dengan second conditional, yang menyatakan masa sekarang: If I had more money, I would travel more (kalau saya ada lebih banyak wang, saya akan lebih kerap melancong; tetapi saya tidak ada) berbanding If I had had more money, I would have travelled more (kalau dahulu saya ada lebih banyak wang, tentu saya lebih kerap melancong)."
+				],
+				"examples": [
+					{
+						"id": "b1-third-conditional-1",
+						"text": "If I had left earlier, I wouldn't have missed the train.",
+						"translation": "Kalaulah saya bertolak lebih awal tadi, tentu saya tidak terlepas kereta api.",
+						"focus": "had left",
+						"distractors": [
+							"would have left",
+							"have left",
+							"left"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-third-conditional-2",
+						"text": "If you'd told me, I would have helped you.",
+						"translation": "Kalaulah awak memberitahu saya dahulu, tentu saya sudah menolong awak.",
+						"focus": "would have helped",
+						"distractors": [
+							"will have helped",
+							"had helped",
+							"would helped"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-third-conditional-3",
+						"text": "We could have gone to the beach if it hadn't rained.",
+						"translation": "Kami boleh pergi ke pantai kalau hujan tidak turun waktu itu (tetapi hujan turun).",
+						"focus": "hadn't rained",
+						"distractors": [
+							"wouldn't have rained",
+							"didn't rain",
+							"hasn't rained"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-third-conditional-4",
+						"text": "If I'd known you were coming, I'd have baked a cake.",
+						"translation": "Kalaulah saya tahu awak akan datang, tentu saya sudah membakar kek.",
+						"focus": "I'd known",
+						"distractors": [
+							"I would have known",
+							"I'd know",
+							"I've known"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-third-conditional-5",
+						"text": "She might have passed the exam if she had studied harder.",
+						"translation": "Mungkin dia lulus peperiksaan itu kalau dia belajar lebih tekun dahulu (tetapi dia tidak lulus).",
+						"focus": "might have passed",
+						"distractors": [
+							"might had passed",
+							"might passed",
+							"may passed"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-third-conditional-6",
+						"text": "If he hadn't called me, I would have forgotten.",
+						"translation": "Kalau dia tidak menelefon saya tadi, tentu saya terlupa.",
+						"focus": "hadn't",
+						"distractors": [
+							"wouldn't have",
+							"didn't",
+							"hasn't"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-third-conditional-7",
+						"text": "What would you have done if you had lost your passport?",
+						"translation": "Apakah yang akan awak buat waktu itu kalau pasport awak hilang? (hal ini tidak berlaku)",
+						"focus": "would you have done",
+						"distractors": [
+							"will you have done",
+							"did you do",
+							"had you done"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-third-conditional-8",
+						"text": "If I had more money, I would travel more.",
+						"translation": "Kalaulah saya ada lebih banyak wang sekarang, saya akan lebih kerap melancong.",
+						"focus": "would travel",
+						"distractors": [
+							"will travel",
+							"travel",
+							"would travelled"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"if",
+					"would",
+					"could",
+					"might",
+					"know",
+					"miss"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "unless, in case and the zero conditional",
+			"lesson": {
+				"id": "b1-zero-conditional-unless",
+				"level": "b1",
+				"title": "Zero conditional, unless dan in case",
+				"summary": "if + kala kini, kala kini (zero conditional) untuk kebenaran umum: If you heat ice, it melts. unless bermaksud kecuali jika, in case bermaksud kalau-kalau (sebagai langkah berjaga-jaga), as long as dan provided that bermaksud asalkan, dengan syarat.",
+				"pattern": [
+					"If/When + kala kini, kala kini: If you heat ice, it melts.",
+					"unless = if not: I won't go unless you come. in case = berjaga-jaga: in case it rains",
+					"as long as / provided (that) = asalkan, dengan syarat: as long as you bring it back"
+				],
+				"body": [
+					"Zero conditional (ayat syarat jenis sifar) menyatakan kebenaran umum, hukum alam dan perkara yang sentiasa berlaku begitu: jika satu perkara berlaku, perkara yang lain menyusul. Kedua-dua bahagian ayat menggunakan kala kini: If you heat ice, it melts (jika ais dipanaskan, ais itu mencair). Di sini anda juga boleh menggunakan when (apabila, setiap kali) menggantikan if, tanpa mengubah makna: When you mix red and yellow, you get orange (apabila merah dicampur dengan kuning, hasilnya jingga). Ayat Melayu untuk kebenaran umum juga biasanya tidak memerlukan akan, jadi pola ini mudah. Bezanya daripada first conditional ialah ayat ini bukan tentang satu keadaan tertentu, tetapi tentang sesuatu yang sentiasa benar.",
+					"unless bermaksud if not (jika tidak, kecuali jika): I won't go unless you come with me (saya tidak akan pergi kecuali jika awak ikut). Selepas unless, kata kerja biasanya dalam bentuk positif, kerana makna tidak sudah terkandung dalam unless: You can't come in unless you have a ticket (awak tidak boleh masuk kecuali jika awak ada tiket). Seperti if, unless juga diikuti kala kini untuk masa depan, bukan will.",
+					"in case (kalau-kalau) bukan sinonim if, walaupun kedua-duanya kadang-kadang diterjemahkan dengan kalau. in case menyatakan langkah berjaga-jaga: kita membuat sesuatu sekarang supaya bersedia sekiranya sesuatu berlaku. Take an umbrella in case it rains (bawalah payung, kalau-kalau hujan) bermaksud: bawa payung itu walau apa pun, dari sekarang. Sebaliknya, if bermaksud hanya apabila perkara itu berlaku. I'll call you if I hear anything (saya akan menelefon awak jika saya dengar apa-apa) bermaksud: hanya jika begitu saya akan menelefon. Perhatikan juga bentuknya: in case + ayat (in case it rains), tetapi in case of + kata nama (in case of fire, sekiranya berlaku kebakaran), bukan in case of it rains.",
+					"as long as dan provided (that) bermaksud asalkan, dengan syarat: anda menyatakan syarat yang mesti dipenuhi. You can borrow my bike as long as you bring it back tomorrow (awak boleh pinjam basikal saya asalkan awak memulangkannya esok); We'll do the walk provided that the weather is good (kami akan pergi berjalan kaki dengan syarat cuaca baik). provided that kedengaran sedikit lebih formal, as long as lebih kerap dalam percakapan harian. Selepas kedua-duanya juga gunakan kala kini."
+				],
+				"examples": [
+					{
+						"id": "b1-zero-conditional-unless-1",
+						"text": "If you heat ice, it melts.",
+						"translation": "Jika ais dipanaskan, ais itu mencair.",
+						"focus": "melts",
+						"distractors": [
+							"melted",
+							"would melt",
+							"melting"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-zero-conditional-unless-2",
+						"text": "When you mix red and yellow, you get orange.",
+						"translation": "Apabila merah dicampur dengan kuning, hasilnya jingga.",
+						"focus": "get",
+						"distractors": [
+							"got",
+							"would get",
+							"getting"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-zero-conditional-unless-3",
+						"text": "I won't go unless you come with me.",
+						"translation": "Saya tidak akan pergi kecuali jika awak ikut saya.",
+						"focus": "unless",
+						"distractors": [
+							"except",
+							"without",
+							"if not"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-zero-conditional-unless-4",
+						"text": "You can't come in unless you have a ticket.",
+						"translation": "Awak tidak boleh masuk kecuali jika awak ada tiket.",
+						"focus": "unless",
+						"distractors": [
+							"without",
+							"except",
+							"in case"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-zero-conditional-unless-5",
+						"text": "Take an umbrella in case it rains.",
+						"translation": "Bawalah payung, kalau-kalau hujan nanti.",
+						"focus": "in case",
+						"distractors": [
+							"in case of",
+							"unless",
+							"so that"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-zero-conditional-unless-6",
+						"text": "I'll call you if I hear anything.",
+						"translation": "Saya akan menelefon awak jika saya dengar apa-apa.",
+						"focus": "if",
+						"distractors": [
+							"in case",
+							"in case of",
+							"as long"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-zero-conditional-unless-7",
+						"text": "You can borrow my bike as long as you bring it back tomorrow.",
+						"translation": "Awak boleh pinjam basikal saya asalkan awak memulangkannya esok.",
+						"focus": "as long as",
+						"distractors": [
+							"unless",
+							"in case",
+							"as soon"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-zero-conditional-unless-8",
+						"text": "We'll do the walk provided that the weather is good.",
+						"translation": "Kami akan pergi berjalan kaki dengan syarat cuaca baik.",
+						"focus": "provided that",
+						"distractors": [
+							"unless",
+							"in case",
+							"in case of"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"unless",
+					"case",
+					"provided",
+					"long",
+					"heat",
+					"melt",
+					"umbrella"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "The passive: It was built in 1900",
+			"lesson": {
+				"id": "b1-passive",
+				"level": "b1",
+				"title": "Ayat pasif: It was built in 1900",
+				"summary": "Ayat pasif dibentuk dengan be + past participle: English is spoken here, The bridge was built in 1900. Gunakannya apabila pelaku tidak diketahui, sudah jelas atau tidak penting; by menyebut pelaku hanya jika pelaku itu penting.",
+				"pattern": [
+					"am/is/are + past participle: English is spoken here. was/were + past participle: It was built in 1900.",
+					"by + pelaku, hanya jika penting: This picture was painted by my grandmother.",
+					"Ayat tanya: Where was it made? Are these vegetables grown locally?"
+				],
+				"body": [
+					"Ayat pasif (the passive) dibentuk dengan satu bentuk be dan past participle: English is spoken here (bahasa Inggeris dituturkan di sini), The bridge was built in 1900 (jambatan itu dibina pada tahun 1900). Bahasa Melayu sering menggunakan imbuhan di- pada kata kerja (dibina, dituturkan), manakala bahasa Inggeris memerlukan dua kata. Pelajar sering tertinggal be: The bridge built in 1900 bukan ayat pasif yang lengkap. Bentuk be ialah am, is atau are untuk kala kini, was atau were untuk kala lampau. Kala ditunjukkan oleh be: ayat aktif People speak English here (present simple) menjadi English is spoken here, juga present simple; They built the bridge in 1900 (past simple) menjadi The bridge was built in 1900. Past participle tidak berubah.",
+					"Bilakah ayat pasif digunakan? Apabila perkara yang berlaku lebih penting daripada orang yang melakukannya: kerana pelaku tidak diketahui (My car was stolen last night, kereta saya dicuri malam tadi), kerana pelaku sudah jelas (Breakfast is served from seven to ten, sarapan dihidangkan dari pukul tujuh hingga pukul sepuluh, tentulah oleh pihak hotel) atau kerana pelaku tidak penting. Jika anda mahu menyebut pelaku juga, gunakan by (oleh): This picture was painted by my grandmother (gambar ini dilukis oleh nenek saya). Jangan gunakan from. Dalam bahasa Melayu, oleh kadang-kadang boleh digugurkan (dilukis nenek saya), tetapi by tidak boleh digugurkan. Jika pelaku menjadi tumpuan, ayat aktif lebih wajar: My grandmother painted this picture.",
+					"Untuk ayat tanya, letakkan bentuk be sebelum subjek, tanpa do: Where was your jacket made? (di manakah jaket awak dibuat?), Are these vegetables grown locally? (adakah sayur ini ditanam di kawasan ini?). Dalam ayat nafi, not terletak selepas be: It wasn't built in 1900. Ayat pasif dengan kala lain dan kata kerja modal menyusul dalam pelajaran berikutnya."
+				],
+				"examples": [
+					{
+						"id": "b1-passive-1",
+						"text": "English is spoken all over the world.",
+						"translation": "Bahasa Inggeris dituturkan di seluruh dunia.",
+						"focus": "is spoken",
+						"distractors": [
+							"speaks",
+							"is speaking",
+							"spoke"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-2",
+						"text": "The bridge was built in 1900.",
+						"translation": "Jambatan itu dibina pada tahun 1900.",
+						"focus": "was built",
+						"distractors": [
+							"built",
+							"is built",
+							"was build"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-3",
+						"text": "Where was your jacket made?",
+						"translation": "Di manakah jaket awak dibuat?",
+						"focus": "was",
+						"distractors": [
+							"did",
+							"has",
+							"were"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-4",
+						"text": "This picture was painted by my grandmother.",
+						"translation": "Gambar ini dilukis oleh nenek saya.",
+						"focus": "by",
+						"distractors": [
+							"from",
+							"of",
+							"through"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-5",
+						"text": "My grandmother painted this picture.",
+						"translation": "Nenek saya yang melukis gambar ini.",
+						"focus": "painted",
+						"distractors": [
+							"was painted",
+							"is painted",
+							"painting"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-6",
+						"text": "My car was stolen last night.",
+						"translation": "Kereta saya dicuri malam tadi.",
+						"focus": "was stolen",
+						"distractors": [
+							"stole",
+							"was stealing",
+							"is stolen"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-7",
+						"text": "Breakfast is served from seven to ten.",
+						"translation": "Sarapan dihidangkan dari pukul tujuh hingga pukul sepuluh.",
+						"focus": "is served",
+						"distractors": [
+							"serves",
+							"is serving",
+							"was serve"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-8",
+						"text": "Are these vegetables grown locally?",
+						"translation": "Adakah sayur ini ditanam di kawasan ini?",
+						"focus": "grown",
+						"distractors": [
+							"grow",
+							"growed",
+							"grew"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"build",
+					"speak",
+					"by",
+					"make",
+					"steal",
+					"serve"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "The passive with other tenses and modals",
+			"lesson": {
+				"id": "b1-passive-forms",
+				"level": "b1",
+				"title": "Ayat pasif dengan kala lain dan kata kerja modal",
+				"summary": "Ayat pasif boleh dibentuk dalam pelbagai kala: has been sold, is being repaired, will be finished, must be done, can be seen. Jika ada dua objek, orang biasanya menjadi subjek: I was given a prize. Secara lisan juga get: got stolen. Dan: I was born, bukan I am born.",
+				"pattern": [
+					"has been sold, is being repaired, will be finished, must be done, can be seen",
+					"dua objek: They gave me a prize. menjadi I was given a prize.",
+					"lisan: My bike got stolen. Kelahiran: I was born in 1990."
+				],
+				"body": [
+					"Dalam ayat pasif, kala sentiasa ditunjukkan oleh be, dan selepasnya ada past participle. Dengan cara ini anda dapat membentuk pelbagai kala: present perfect has/have been + past participle (Our house has been sold, rumah kami sudah dijual), present continuous am/is/are being + past participle (My car is being repaired, kereta saya sedang dibaiki), masa depan will be + past participle (The work will be finished by Friday, kerja itu akan disiapkan selewat-lewatnya pada hari Jumaat). Selepas kata kerja modal, be dalam bentuk dasar: must be signed (mesti ditandatangani), can be seen (dapat dilihat), should be done (patut dibuat). Perhatikan bentuk yang hampir serupa: is being repaired dengan being, has been sold dengan been; is been repaired dan has being sold tidak wujud.",
+					"Kata kerja dengan dua objek seperti give (memberi), send (menghantar), offer (menawarkan), show (menunjukkan) dan tell (memberitahu) mempunyai satu ciri khas: biasanya orang yang menjadi subjek ayat pasif. They gave me a prize menjadi I was given a prize (saya diberi hadiah). Bahasa Melayu juga mengenal pola ini, seperti dalam saya diberi hadiah, jadi I was given... tidak sukar; begitu juga She was offered the job (dia ditawari kerja itu). Jangan lupa was: I given a prize salah, dan I gave a prize bermaksud saya yang memberikan hadiah. A prize was given to me juga boleh, tetapi kedengaran lebih formal.",
+					"Dalam bahasa Inggeris lisan, anda sering mendengar get menggantikan be, terutamanya untuk perkara yang tidak dijangka atau tidak menyenangkan: My bike got stolen (basikal saya kena curi), He got hurt (dia tercedera). Dalam percakapan Melayu, kena juga sering digunakan untuk perkara yang tidak menyenangkan. Dalam tulisan, lebih baik gunakan be. Satu lagi bentuk yang sering salah: untuk kelahiran diri sendiri atau orang lain, bahasa Inggeris menggunakan ayat pasif dalam kala lampau, I was born in 1990 (saya dilahirkan pada tahun 1990). I am born dan I born salah; kelahiran ialah peristiwa yang sudah berlalu. Begitu juga Where were you born? (di manakah awak dilahirkan?)."
+				],
+				"examples": [
+					{
+						"id": "b1-passive-forms-1",
+						"text": "Our house has been sold.",
+						"translation": "Rumah kami sudah dijual.",
+						"focus": "has been sold",
+						"distractors": [
+							"is been sold",
+							"has being sold",
+							"have been sold"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-forms-2",
+						"text": "My car is being repaired at the moment.",
+						"translation": "Kereta saya sedang dibaiki sekarang.",
+						"focus": "is being repaired",
+						"distractors": [
+							"is repairing",
+							"is been repaired",
+							"being repaired"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-forms-3",
+						"text": "The work will be finished by Friday.",
+						"translation": "Kerja itu akan disiapkan selewat-lewatnya pada hari Jumaat.",
+						"focus": "will be finished",
+						"distractors": [
+							"will finished",
+							"will being finished",
+							"will be finish"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-forms-4",
+						"text": "This form must be signed by both parents.",
+						"translation": "Borang ini mesti ditandatangani oleh kedua-dua ibu bapa.",
+						"focus": "must be signed",
+						"distractors": [
+							"must signed",
+							"must sign",
+							"must be sign"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-forms-5",
+						"text": "The castle can be seen from the motorway.",
+						"translation": "Istana kota itu dapat dilihat dari lebuh raya.",
+						"focus": "can be seen",
+						"distractors": [
+							"can see",
+							"can be see",
+							"can seen"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-forms-6",
+						"text": "I was given a prize for my essay.",
+						"translation": "Saya diberi hadiah untuk karangan saya.",
+						"focus": "was given",
+						"distractors": [
+							"was gave",
+							"was give",
+							"is given"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-forms-7",
+						"text": "My bike got stolen outside the station.",
+						"translation": "Basikal saya kena curi di luar stesen.",
+						"focus": "got stolen",
+						"distractors": [
+							"got stole",
+							"got stealing",
+							"was steal"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-forms-8",
+						"text": "I was born in 1990.",
+						"translation": "Saya dilahirkan pada tahun 1990.",
+						"focus": "was born",
+						"distractors": [
+							"am born",
+							"have been born",
+							"born"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"sell",
+					"repair",
+					"give",
+					"born",
+					"get",
+					"must"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Reported speech: She said she was tired",
+			"lesson": {
+				"id": "b1-reported-statements",
+				"level": "b1",
+				"title": "Cakap pindah: She said she was tired",
+				"summary": "Dalam cakap pindah, selepas kata kerja kala lampau, kala berundur satu langkah: am menjadi was, will menjadi would, have done menjadi had done, can menjadi could. say tanpa menyebut orang, tell dengan orang: She said that..., She told me that...",
+				"pattern": [
+					"She said (that) she was tired. She told me (that) she was tired.",
+					"am/is menjadi was, will menjadi would, can menjadi could, have done/did menjadi had done",
+					"today menjadi that day, tomorrow menjadi the next day, here menjadi there, this menjadi that"
+				],
+				"body": [
+					"Cakap pindah (reported speech) digunakan untuk menyampaikan kata-kata orang lain. Dua kata kerja yang paling penting ialah say (berkata, mengatakan) dan tell (memberitahu), dan pola ayatnya berbeza. say digunakan tanpa menyebut orang: She said (that) she was tired (dia berkata bahawa dia letih). tell di sini memerlukan orang yang diberitahu: She told me (that) she was tired (dia memberitahu saya bahawa dia letih). She said me dan She told that salah. Jika anda mahu menyebut orang itu juga dengan say, anda memerlukan to: She said to me..., tetapi ini kurang kerap. that (bahawa) boleh digugurkan selepas say dan tell; dalam percakapan, that biasanya digugurkan.",
+					"Dalam bahasa Melayu, kata kerja tidak berubah dalam cakap pindah: Saya letih menjadi dia berkata bahawa dia letih. Bahasa Inggeris pula mengundurkan kala: jika kata kerja yang melaporkan dalam kala lampau (said, told), kala kata-kata yang dilaporkan berundur satu langkah ke masa lampau (backshift). I'm tired menjadi she said she was tired, I will call you menjadi she said she would call me, I can't come menjadi he said he couldn't come, manakala I have lost my keys dan I lost my keys menjadi he said he had lost his keys (dia berkata bahawa kuncinya sudah hilang). Jika perkara yang dikatakan masih benar, kala boleh dikekalkan, terutamanya untuk kebenaran umum: The teacher told us that the Earth goes round the Sun (guru memberitahu kami bahawa Bumi beredar mengelilingi Matahari).",
+					"Oleh sebab masa dan tempat sudah berubah, kata yang menyatakannya juga berubah, seperti dalam bahasa Melayu: today (hari ini) menjadi that day (hari itu), tomorrow (esok) menjadi the next day atau the following day (keesokan harinya), next week (minggu depan) menjadi the following week (minggu berikutnya), yesterday (semalam) menjadi the day before (sehari sebelumnya), here (di sini) menjadi there (di sana), this (ini) menjadi that (itu), now (sekarang) menjadi then (ketika itu). Oleh itu, kata-kata Jack I'm starting a new job next week, apabila dilaporkan sebulan kemudian, menjadi Jack said he was starting a new job the following week."
+				],
+				"examples": [
+					{
+						"id": "b1-reported-statements-1",
+						"text": "She said that she was tired.",
+						"translation": "Dia berkata bahawa dia letih.",
+						"focus": "said",
+						"distractors": [
+							"told",
+							"say",
+							"said me"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-statements-2",
+						"text": "He told me he was leaving the next morning.",
+						"translation": "Dia memberitahu saya bahawa dia akan bertolak pada keesokan paginya.",
+						"focus": "was",
+						"distractors": [
+							"is",
+							"were",
+							"has"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-statements-3",
+						"text": "Anna said she would call me, but she never did.",
+						"translation": "Anna berkata dia akan menelefon saya, tetapi dia tidak pernah berbuat demikian.",
+						"focus": "would",
+						"distractors": [
+							"will",
+							"shall",
+							"can"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-statements-4",
+						"text": "Tom said he had lost his keys the day before.",
+						"translation": "Tom berkata bahawa kuncinya telah hilang sehari sebelumnya.",
+						"focus": "had lost",
+						"distractors": [
+							"has lost",
+							"have lost",
+							"loses"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-statements-5",
+						"text": "Last week Mark told me he couldn't come to the party, but in the end he came.",
+						"translation": "Minggu lalu Mark memberitahu saya bahawa dia tidak dapat datang ke majlis itu, tetapi akhirnya dia datang juga.",
+						"focus": "couldn't",
+						"distractors": [
+							"can't",
+							"won't",
+							"doesn't"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-statements-6",
+						"text": "The teacher told us that the Earth goes round the Sun.",
+						"translation": "Guru memberitahu kami bahawa Bumi beredar mengelilingi Matahari.",
+						"focus": "goes",
+						"distractors": [
+							"go",
+							"going",
+							"gone"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-statements-7",
+						"text": "Last year Jack said he was starting a new job the following week.",
+						"translation": "Tahun lalu Jack berkata bahawa dia akan memulakan kerja baharu pada minggu berikutnya.",
+						"focus": "the following week",
+						"distractors": [
+							"next week",
+							"last week"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-statements-8",
+						"text": "Yesterday Lucy told me that she was moving to Edinburgh.",
+						"translation": "Semalam Lucy memberitahu saya bahawa dia akan berpindah ke Edinburgh.",
+						"focus": "told me",
+						"distractors": [
+							"said me",
+							"told to me"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"say",
+					"tell",
+					"that",
+					"next",
+					"following"
+				]
+			}
+		}
+	]
+}
