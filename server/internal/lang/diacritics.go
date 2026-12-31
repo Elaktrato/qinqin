@@ -45,7 +45,9 @@ var ligatures = map[rune]string{'œ': "oe", 'Œ': "Oe", 'æ': "ae", 'Æ': "Ae"}
 func StripDiacritics(s string) string {
 	var b strings.Builder
 	latin := false // the base letter the next marks belong to is Latin
-	for _, r := range norm.NFD.String(s) {
+	// Invalid UTF-8 first becomes U+FFFD, as in StripStress: NFD leaves the text after an invalid byte as it is, so a
+	// letter there would keep its composed mark (ó) until a second call.
+	for _, r := range norm.NFD.String(strings.ToValidUTF8(s, "\uFFFD")) {
 		if unicode.Is(unicode.Mn, r) {
 			if latin && strippedMark(r) {
 				continue

@@ -66,7 +66,7 @@ func TestDiacriticsFixture(t *testing.T) {
 // form's key has no mark left to strip, and the current spellings are
 // capped and never the query itself.
 func FuzzDiacritics(f *testing.F) {
-	for _, s := range []string{"acção", "café", "cafe\u0301", "óptimo", "ÇÃO", "pacto", "ct", "ещё", "\xff", "acção directa exacta"} {
+	for _, s := range []string{"acção", "café", "cafe\u0301", "óptimo", "ÇÃO", "pacto", "ct", "ещё", "\xff", "\xf7ó", "\xf2Ç", "acção directa exacta"} {
 		f.Add(s)
 	}
 	f.Fuzz(func(t *testing.T, s string) {

@@ -56,7 +56,8 @@ export function markStress(s: string): string {
 		out += markWord(chars.slice(i, j));
 		i = j;
 	}
-	return out;
+	// A stress mark taken out can leave a letter beside another mark it composes with (е, U+0308: ё).
+	return out.normalize('NFC');
 }
 
 /**

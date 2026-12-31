@@ -88,7 +88,7 @@ func TestFoldPlain(t *testing.T) {
 }
 
 func FuzzStress(f *testing.F) {
-	for _, s := range []string{"молоко'", "тво'ро'г", "д'Артаньян", "е\u0308ж", "пя̀тидесятиле́тний", "", "'", "''а", "\xff'"} {
+	for _, s := range []string{"молоко'", "тво'ро'г", "д'Артаньян", "е\u0308ж", "пя̀тидесятиле́тний", "", "'", "''а", "\xff'", "\xf7\u0300", "е'\u03080"} {
 		f.Add(s)
 	}
 	f.Fuzz(func(t *testing.T, s string) {

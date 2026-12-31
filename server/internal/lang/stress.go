@@ -35,7 +35,8 @@ func inWord(r rune) bool {
 // stress), and a vowel marked twice gets one. An apostrophe after anything
 // but a vowel stays (д'Артаньян). The result is NFC.
 func MarkStress(s string) string {
-	runes := []rune(norm.NFC.String(s))
+	// Invalid UTF-8 first becomes U+FFFD (see StripStress).
+	runes := []rune(norm.NFC.String(strings.ToValidUTF8(s, "\uFFFD")))
 	var b strings.Builder
 	for i := 0; i < len(runes); {
 		if !inWord(runes[i]) {
@@ -50,7 +51,8 @@ func MarkStress(s string) string {
 		markWord(&b, runes[i:j])
 		i = j
 	}
-	return b.String()
+	// A stress mark taken out can leave a letter beside another mark it composes with (е, U+0308: ё).
+	return norm.NFC.String(b.String())
 }
 
 // markWord writes one word of MarkStress.
