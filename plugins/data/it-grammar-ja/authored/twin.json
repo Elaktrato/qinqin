@@ -1,0 +1,11 @@
+{
+	"of": "it",
+	"heading": "# Italian grammar explained in Japanese — coverage",
+	"source": "Italian grammar explained in Japanese, for Japanese speakers: the lessons of it-grammar under the same ids, with the same examples. The Italian taught is standard Italian (italiano standard, the pronunciation of the neo-standard with open and\nclosed e and o); regional forms are named as regional, never taught as the norm. The CEFR describes what a learner\ncan do, not which grammar to teach, and no CILS, CELI or PLIDA text is reproduced: the selection and order of\ngrammar points per level are qinqin’s own, and the levels are estimates. Explanations, examples, IPA,\ntranslations and exercises were written by an AI model (Claude, Anthropic) and reviewed by agents acting as\nnative-speaker teachers, not yet by a person (REVIEW.md).",
+	"levels": {
+		"sounds": "音とつづり",
+		"a1": "レベル A1 · はじめての文",
+		"a2": "レベル A2 · 毎日のイタリア語",
+		"b1": "レベル B1 · なめらかに話す"
+	}
+}

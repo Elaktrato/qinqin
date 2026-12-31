@@ -1,0 +1,1754 @@
+{
+	"level": {
+		"id": "sounds"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "五个元音",
+			"lesson": {
+				"id": "sounds-vowels",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "五个元音：/a e i o u/",
+				"summary": "西班牙语只有五个元音，每个元音的音值始终不变：短、清楚、纯正，不论是否重读都一样。在 casa、mesa、piso、todo、luna 里，以及 chocolate 的每个音节里，你都能听到它们完整的发音。",
+				"pattern": [
+					"a /a/：casa；e /e/：mesa；i /i/：piso；o /o/：todo；u /u/：luna",
+					"每个元音都短而纯，不带滑音：se 不读成拼音的 sei，no 不读成 nou",
+					"非重读元音也保持完整的音：chocolate、Barcelona、noche"
+				],
+				"body": [
+					"西班牙语只有五个元音音素，每个书写的元音对应其中一个。本应用的注音标的是马德里的发音，用国际音标写在斜线之间，符号 ˈ 放在重读音节之前。/a/ 是开口的 a，和拼音 a（如“啊”）很接近，但要短：casa（房子）/ˈkasa/。/e/ 在普通话里没有单独对应的音：拼音 e（如“喝”）是另一个音，不能用；比较接近的是拼音 ei 开头的部分，或 ye、xie 里的 e，但舌位要稳住，不要滑向 i：mesa（桌子）/ˈmesa/。/i/ 接近拼音 yi 的 i，但要短：piso（公寓）/ˈpiso/。/o/ 在普通话里也没有完全相同的单元音：拼音 bo、po 里的 o 其实带一个 u 的过渡，ou 又会滑向 u；西语的 o 嘴唇稍圆、放松，从头到尾不变：todo（全部，一切）/ˈtoðo/（/ð/ 是 b、v、d 那一课讲的软 d）。/u/ 接近拼音 wu 的 u，但要短：luna（月亮）/ˈluna/。这就是全部：没有长短元音之分，元音也不会因为重音移动而改变音值。",
+					"中国学习者要注意两个习惯。第一是按拼音读字母。西语字母和拼音字母长得一样，读音却常常不同：e 不是“喝”的 e，o 不要读成“窝”或“欧”，se、no 的结尾不能滑出 i 或 u，mesa 不能读成“mei-sa”。舌头和嘴唇要一直保持不动，直到元音结束。si（如果）里的 i 就是 /i/，不是拼音 si、ci、zi 里那个舌尖元音；u 永远是 /u/，在 j、y 后面也不读成拼音的 ü。第二是弱化。普通话的轻声音节（如“桌子”的“子”、“妈妈”的第二个“妈”）会变短变弱，元音也会含糊；西语没有这种情况：chocolate 是 /t͡ʃokoˈlate/，四个元音都完整清楚；Barcelona 是 /baɾθeˈlona/，非重读的 a、e、a 和重读的 o 一样清楚。",
+					"西语每个音节所占的时间大致相等，这使它的节奏均匀而快速；这一点和普通话一字一音节的节奏有相似之处，你可以利用。但重读元音也要保持短：piso 不是“piiso”。词尾的 e 同样是完整的 /e/，不能读弱或读成“喝”的 e：noche（夜晚）/ˈnot͡ʃe/，nombre（名字）/ˈnombɾe/。如果你会英语，还要防止英语的影响：英语 say、know 的元音会滑动，非重读元音常弱化成含糊的音（如 about 的 a），西语都没有。",
+					"有一条规则对所有学习者都适用：看到的每个元音都要读出来，词尾的也一样。西语词尾没有不发音的元音字母。nube（云）有两个音节 nu-be，calle（街道）也有两个音节。一个词看起来再长，也把每个元音快速、清楚地读出来，就对了。"
+				],
+				"examples": [
+					{
+						"id": "sounds-vowels-1",
+						"text": "la mesa",
+						"reading": "/la ˈmesa/",
+						"translation": "桌子",
+						"focus": "mesa",
+						"distractors": [
+							"meisa",
+							"meesa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-2",
+						"text": "el piso",
+						"reading": "/el ˈpiso/",
+						"translation": "公寓",
+						"focus": "piso",
+						"distractors": [
+							"piiso",
+							"pisu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-3",
+						"text": "todo bien",
+						"reading": "/ˈtoðo βjen/",
+						"translation": "一切都好",
+						"focus": "todo",
+						"distractors": [
+							"toudo",
+							"todu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-4",
+						"text": "la luna",
+						"reading": "/la ˈluna/",
+						"translation": "月亮",
+						"focus": "luna",
+						"distractors": [
+							"loona",
+							"lunah"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-5",
+						"text": "el chocolate",
+						"reading": "/el t͡ʃokoˈlate/",
+						"translation": "巧克力",
+						"focus": "chocolate",
+						"distractors": [
+							"chocolat",
+							"chocolete"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-6",
+						"text": "Barcelona",
+						"reading": "/baɾθeˈlona/",
+						"translation": "巴塞罗那",
+						"focus": "Barcelona",
+						"distractors": [
+							"Barcelone",
+							"Barcilona"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-7",
+						"text": "la noche",
+						"reading": "/la ˈnot͡ʃe/",
+						"translation": "夜晚",
+						"focus": "noche",
+						"distractors": [
+							"noch",
+							"nochi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "重音与重音符号",
+			"lesson": {
+				"id": "sounds-stress-accent",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "重音落在哪里，以及书写重音符号",
+				"summary": "两条简单规则告诉你西语单词的哪个音节重读，凡是不符合规则的词都会标上书写重音符号（tilde）：café、árbol、música、canción。tilde 还能区分 tú 和 tu 这样的短词。",
+				"pattern": [
+					"以元音、n 或 s 结尾 → 重音在倒数第二个音节：casa、hablan、libros",
+					"以其他辅音结尾 → 重音在最后一个音节：hotel、Madrid、hablar",
+					"书写重音符号标出不符合规则的重音：café、árbol、música、canción"
+				],
+				"body": [
+					"西语中两个及以上音节的词都有一个重读音节，读得稍响、稍长。拼写会告诉你是哪一个。以元音、n 或 s 结尾的词，重音在倒数第二个音节：casa（房子）/ˈkasa/，hablan（他们说）/ˈaβlan/，libros（书，复数）/ˈliβɾos/。以其他辅音结尾的词，重音在最后一个音节：hotel /oˈtel/，Madrid /maˈðɾið/，hablar（说）/aˈβlaɾ/。注音中，符号 ˈ 紧挨在重读音节之前。",
+					"不符合这两条规则的词，要在重读元音上写重音符号，即 tilde（´）。café（咖啡）/kaˈfe/ 和 canción（歌曲）/kanˈθjon/ 分别以元音和 n 结尾，重音却在最后一个音节；árbol（树）/ˈaɾβol/ 和 lápiz（铅笔）/ˈlapiθ/ 以其他辅音结尾，重音却在倒数第二个音节。重音在倒数第三个音节的词一律带 tilde：música /ˈmusika/，teléfono /teˈlefono/，sábado（星期六）/ˈsaβaðo/。因为规则看的是最后一个字母，复数可能失去或加上 tilde：canción 但 canciones，joven（年轻的）但 jóvenes。有了 tilde，任何词你第一次见到就能读对。",
+					"tilde 能改变词义。el papa（教皇）/ˈpapa/ 不是 papá（爸爸）/paˈpa/；hablo（我说）/ˈaβlo/ 不是 habló（他或她说了）/aˈβlo/；esta（这个）不是 está（在，是）。有几个短词靠 tilde 区分两个拼写相同的词：带 tilde 的是重读词，不带的不重读，依附在后面的词上。tú（你）和 tu（你的），él（他）和 el（定冠词），sí（是的）和 si（如果），más（更多）和 mas（但是，只见于文学语言）：tú tienes、tu coche；sí, quiero、si quieres。按现行正字法，solo（只）和 este（这个）不写 tilde。",
+					"中国学习者要特别注意两点。第一，tilde 的样子和拼音第二声的声调符号一样，意思却完全不同：它只表示这个音节重读，不表示声调上升。西语没有字调，café 的 fe 不是读成第二声，而是读得更响、更长。第二，不要给每个音节都配上声调，也不要把所有音节读得一样重：每个词只有一个重读音节。会英语的人还容易按英语习惯读，比如把 teléfono 读成像英语 telephone 那样的“TEléfono”。说话前先看有没有 tilde：它从来不是装饰，书写时漏掉就是拼写错误。"
+				],
+				"examples": [
+					{
+						"id": "sounds-stress-accent-1",
+						"text": "el café",
+						"reading": "/el kaˈfe/",
+						"translation": "咖啡",
+						"focus": "café",
+						"distractors": [
+							"cafe",
+							"cáfe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-2",
+						"text": "el árbol",
+						"reading": "/el ˈaɾβol/",
+						"translation": "树",
+						"focus": "árbol",
+						"distractors": [
+							"arbol",
+							"arból"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-3",
+						"text": "la música",
+						"reading": "/la ˈmusika/",
+						"translation": "音乐",
+						"focus": "música",
+						"distractors": [
+							"musica",
+							"musíca"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-4",
+						"text": "la canción",
+						"reading": "/la kanˈθjon/",
+						"translation": "歌曲",
+						"focus": "canción",
+						"distractors": [
+							"cancion",
+							"cánción"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-5",
+						"text": "el teléfono",
+						"reading": "/el teˈlefono/",
+						"translation": "电话",
+						"focus": "teléfono",
+						"distractors": [
+							"telefono",
+							"télefono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-6",
+						"text": "Mi papá trabaja mucho.",
+						"reading": "/mi paˈpa tɾaˈβaxa ˈmut͡ʃo/",
+						"translation": "我爸爸工作很忙。",
+						"focus": "papá",
+						"distractors": [
+							"papa",
+							"pápa"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-7",
+						"text": "Ella habló con Ana.",
+						"reading": "/ˈeʝa aˈβlo kon ˈana/",
+						"translation": "她和安娜谈了话。",
+						"focus": "habló",
+						"distractors": [
+							"hablo",
+							"háblo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-8",
+						"text": "¿Tú tienes coche?",
+						"reading": "/tu ˈtjenes ˈkot͡ʃe/",
+						"translation": "你有车吗？",
+						"focus": "Tú",
+						"distractors": [
+							"Tu",
+							"Te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "b 和 v、d：同一个音，元音间变软",
+			"lesson": {
+				"id": "sounds-b-v-d",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "b 和 v，以及 d：停顿后是硬音，元音之间是软音",
+				"summary": "在西班牙，b 和 v 发同一个音：在停顿之后或 m、n 之后是完整的 b，在元音之间则是双唇没有闭紧的软音。字母 d 的规律相同；在词尾，比如 Madrid，d 很弱，甚至不发音。",
+				"pattern": [
+					"b 和 v → 停顿后或 m、n 后读 /b/：vino、ambos、un vaso；其他位置读软音 /β/：la vaca、uva、el vino",
+					"d → 停顿后或 n、l 后读 /d/：donde、falda、el dedo；其他位置读软音 /ð/：cada、nada、todo",
+					"词尾 d → 很弱，在马德里常常不发音：Madrid、usted、verdad"
+				],
+				"body": [
+					"西语用两个字母写同一个音：b 和 v 读音完全相同。baca（车顶行李架）和 vaca（母牛）读起来一样，一个词用哪个字母只能逐个记。这个音有两种变体。在停顿之后以及 m、n 之后，是双唇闭紧的完整 b：vino（葡萄酒）/ˈbino/，ambos（两者）/ˈambos/，un vaso（一个杯子）/um ˈbaso/（n 在它前面变成 m）。其他位置，尤其是元音之间，双唇靠近但不完全接触，气流不断：uva（葡萄）/ˈuβa/，Cuba /ˈkuβa/，la vaca /la ˈβaka/，el vino /el ˈβino/。语音课里把这个软音写作 /β/。普通话没有 /β/，需要专门练习。",
+					"字母 d 的规律一样。在停顿后、n 后和 l 后，是完整的 d，舌尖抵住上齿背，而不是上齿后面的齿龈：donde（哪里）/ˈdonde/，falda（裙子）/ˈfalda/，el dedo（手指）/el ˈdeðo/。其他位置是软音 /ð/：舌尖轻轻靠近上齿，气流从缝隙中擦过，不形成阻塞；普通话没有这个音，会英语的人可以想想 this 里的 th：cada（每个）/ˈkaða/，nada（什么也没有）/ˈnaða/，todo /ˈtoðo/。在词尾 d 更弱。在马德里它常常几乎听不见或者不发音，有些马德里人会发一个轻的 /θ/：Madrid /maˈðɾið/，usted（您）/usˈteð/，verdad（真相）/beɾˈðað/。在随意的口语里还能听到 cansao 代替 cansado（累的）；听得懂就行，但说和写都用 cansado。",
+					"中国学习者最常见的问题有三个。第一是清浊：普通话的 b、d 是不送气的清音，声带不振动；西语的 /b/、/d/ 是浊音，发音时声带要振动，可以用手摸着喉咙练习。反过来，西语的 p、t 不送气，比拼音的 p、t 更接近拼音的 b、d：说 pero、todo 时不要喷出一股气。第二是 v：西语里从来没有上齿咬下唇的 v 音，学过英语的人不要把 vino 读成英语的 v，也不要读成拼音的 w；vino 开头就是 b。第三，元音之间的 b、d 不要发成完整的塞音，否则 uva、cada 听起来又重又慢：双唇放松发 /β/，舌尖放松发 /ð/。"
+				],
+				"examples": [
+					{
+						"id": "sounds-b-v-d-1",
+						"text": "el vino",
+						"reading": "/el ˈβino/",
+						"translation": "葡萄酒",
+						"focus": "vino",
+						"distractors": [
+							"bino",
+							"wino"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-2",
+						"text": "un vaso de agua",
+						"reading": "/um ˈbaso ðe ˈaɣwa/",
+						"translation": "一杯水",
+						"focus": "vaso",
+						"distractors": [
+							"baso",
+							"fasso"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-3",
+						"text": "la uva",
+						"reading": "/la ˈuβa/",
+						"translation": "葡萄",
+						"focus": "uva",
+						"distractors": [
+							"uba",
+							"ufa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-4",
+						"text": "¿Dónde está?",
+						"reading": "/ˈdonde esˈta/",
+						"translation": "它在哪儿？",
+						"focus": "Dónde",
+						"distractors": [
+							"Donde",
+							"Tónde"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-5",
+						"text": "cada día",
+						"reading": "/ˈkaða ˈðia/",
+						"translation": "每天",
+						"focus": "cada",
+						"distractors": [
+							"cara",
+							"kada"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-6",
+						"text": "¿Es usted de Madrid?",
+						"reading": "/es usˈteð ðe maˈðɾið/",
+						"translation": "您是马德里人吗？",
+						"focus": "usted",
+						"distractors": [
+							"ustedd",
+							"ustet"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-7",
+						"text": "el dedo",
+						"reading": "/el ˈdeðo/",
+						"translation": "手指",
+						"focus": "dedo",
+						"distractors": [
+							"dedho",
+							"deddo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-8",
+						"text": "la verdad",
+						"reading": "/la βeɾˈðað/",
+						"translation": "真相",
+						"focus": "verdad",
+						"distractors": [
+							"verdat",
+							"berdad"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "c、z、s 和 qu：distinción",
+			"lesson": {
+				"id": "sounds-c-z-s",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "c、z、s 和 qu：西班牙的 distinción",
+				"summary": "在西班牙，z 以及 e、i 前的 c 读 /θ/，舌尖放在上下齿之间，普通话没有这个音；s 永远读 s。所以 casa 和 caza、coser 和 cocer 是不同的词。你还会学到 /k/ 的写法，以及 lápiz 为什么变成 lápices。",
+				"pattern": [
+					"z，以及 e、i 前的 c → /θ/（舌尖置于齿间）：zapato、cine、cerveza、gracias",
+					"s → 清音 /s/，从不浊化：casa、mesa、rosa；所以 casa ≠ caza，coser ≠ cocer",
+					"/k/ → ca、que、qui、co、cu：casa、queso、aquí、cosa、cuna；z 在 e 前变 c：lápiz、lápices"
+				],
+				"body": [
+					"西班牙大部分地区有一个让学习者觉得特别的区分：z 以及 e、i 前的 c 读作 /θ/。普通话里没有这个音：舌尖轻放在上下门齿之间，气流从舌齿之间摩擦而出，声带不振动；会英语的人可以想 think 的 th。zapato（鞋）/θaˈpato/，cine（电影院）/ˈθine/，cerveza（啤酒）/θeɾˈβeθa/，gracias（谢谢）/ˈɡɾaθjas/。字母 s 读 /s/。在西班牙中部和北部，s 是舌尖翘起、抵近上齿后面的齿龈发出的（舌尖 s），听起来稍微带一点普通话 sh 的味道，但不要夸张成真正的 sh。因为 /θ/ 和 /s/ 是不同的音，casa（房子）/ˈkasa/ 和 caza（打猎）/ˈkaθa/ 是不同的词，coser（缝）/koˈseɾ/ 和 cocer（煮）/koˈθeɾ/ 也是。",
+					"这种区分叫 distinción。在安达卢西亚大部分地区、加那利群岛和整个拉丁美洲，人们用 seseo：z 和 e、i 前的 c 都读 /s/，于是 casa 和 caza 同音。seseo 是完全正确的西语，但本应用以西班牙中部的 distinción 为准。不要反过来把 s 读成 /θ/：除安达卢西亚少数地区外，这听起来像咬舌。",
+					"/k/ 这个音在 a、o、u 前写 c，在 e、i 前写 qu，其中的 u 不发音：casa、cosa（东西）、cuna（摇篮）、queso（奶酪）/ˈkeso/、aquí（这里）/aˈki/；k 只出现在少数外来词中，如 kilo。/θ/ 这个音在 a、o、u 前写 z，在 e、i 前写 c：zapato、azúcar（糖）、cena（晚饭）、cine。所以以 z 结尾的词加 -es 时，z 变成 c：lápiz（铅笔），lápices；vez（次），veces；luz（光），luces。",
+					"中国学习者最大的陷阱是按拼音读。拼音的 z、c 是“资”“次”的声母，是带阻塞的塞擦音；西语的 z 和 ce、ci 却是齿间擦音 /θ/，舌头不能堵住气流：zapato 不是“匝帕托”，cine 不是“次内”。同样，qu 不是拼音的 qu（“去”）：queso 读 /ˈkeso/，u 不发音。西语的 /k/ 不送气，比拼音 k 更接近拼音 g。s 则是清脆的清音 /s/，在元音之间也不浊化；会英语的人容易把 casa 的 s 读成英语 zoo 的 z，要避免。记住：z 和 ce、ci 用 /θ/，s 用 /s/。"
+				],
+				"examples": [
+					{
+						"id": "sounds-c-z-s-1",
+						"text": "el zapato",
+						"reading": "/el θaˈpato/",
+						"translation": "鞋",
+						"focus": "zapato",
+						"distractors": [
+							"sapato",
+							"tsapato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-2",
+						"text": "el cine",
+						"reading": "/el ˈθine/",
+						"translation": "电影院",
+						"focus": "cine",
+						"distractors": [
+							"sine",
+							"zine"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-3",
+						"text": "una cerveza",
+						"reading": "/ˈuna θeɾˈβeθa/",
+						"translation": "一杯啤酒",
+						"focus": "cerveza",
+						"distractors": [
+							"serveza",
+							"cervesa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-4",
+						"text": "Muchas gracias.",
+						"reading": "/ˈmut͡ʃas ˈɣɾaθjas/",
+						"translation": "非常感谢。",
+						"focus": "gracias",
+						"distractors": [
+							"grasias",
+							"grazias"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-5",
+						"text": "Vivo en una casa.",
+						"reading": "/ˈbiβo en ˈuna ˈkasa/",
+						"translation": "我住在一栋房子里。",
+						"focus": "casa",
+						"distractors": [
+							"caza",
+							"cassa"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-6",
+						"text": "Tengo que coser un botón.",
+						"reading": "/ˈtenɡo ke koˈseɾ um boˈton/",
+						"translation": "我得缝一颗扣子。",
+						"focus": "coser",
+						"distractors": [
+							"cocer",
+							"cozer"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-7",
+						"text": "el queso",
+						"reading": "/el ˈkeso/",
+						"translation": "奶酪",
+						"focus": "queso",
+						"distractors": [
+							"keso",
+							"cueso"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-8",
+						"text": "dos lápices",
+						"reading": "/dos ˈlapiθes/",
+						"translation": "两支铅笔",
+						"focus": "lápices",
+						"distractors": [
+							"lápizes",
+							"lapices"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "g、j 以及 gu、gü",
+			"lesson": {
+				"id": "sounds-g-j",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "g 和 j：jota、软 g、gu 和 gü",
+				"summary": "字母 j，以及 e、i 前的 g，读作 jota：从口腔后部发出的擦音，和拼音 h（如“喝”）很接近，但更靠后、摩擦更强。其他位置的 g 读 g：停顿后或 n 后是硬音，元音之间是软音。gue、gui 和 güe、güi 的写法告诉你 u 读不读。",
+				"pattern": [
+					"j，以及 e、i 前的 g → /x/（接近拼音 h，摩擦更强）：jamón、joven、gente、página",
+					"g + a、o、u 或辅音 → 停顿后或 n 后读硬音 /ɡ/：gato、tengo；其他位置读软音 /ɣ/：agua、lago",
+					"gue、gui：u 不发音（guerra、guitarra）；güe、güi：u 要读（pingüino、vergüenza）"
+				],
+				"body": [
+					"字母 j，以及 e、i 前的 g，代表 jota，写作 /x/：jamón（火腿）/xaˈmon/，joven（年轻的）/ˈxoβen/，gente（人们）/ˈxente/，página（页）/ˈpaxina/。这是中国学习者可以依靠的音：普通话的 h（“喝”“好”的声母）本身就是舌根擦音 /x/。西班牙的 jota 在口腔最后部发出，摩擦明显，比普通话的 h 还要更靠后、更强一些。在加那利群岛、安达卢西亚部分地区和拉丁美洲大部分地区，它较弱，更像一个轻轻的呼气声，但本应用以西班牙中部的强 jota 为准。在 a、o、u 前只能写 j（jamón、joven、jugar）；在 e、i 前两个字母都用，要逐词记：jefe（老板）但 gente，jirafa（长颈鹿）但 girar（转动）。",
+					"在 a、o、u 前和辅音前，g 就读 g。在停顿后和 n 后是硬音 /ɡ/：gato（猫）/ˈɡato/，tengo（我有）/ˈtenɡo/（前面的 n 在口腔后部发音，像拼音 eng 里的 ng；注音写作 n）。注意西语 /ɡ/ 是浊音，声带要振动，而拼音的 g 是不送气清音。其他位置，尤其是元音之间，舌根靠近软腭但不闭合，是软音 /ɣ/，普通话没有这个音：agua（水）/ˈaɣwa/，lago（湖）/ˈlaɣo/，algo（某物）/ˈalɣo/，el gato /el ˈɣato/。",
+					"要在 e、i 前写出硬 g 的音，西语在 g 后加一个不发音的 u：guerra（战争）/ˈɡera/，guitarra（吉他）/ɡiˈtara/，Miguel。如果 u 需要读出来，就加上两点，即 diéresis：pingüino（企鹅）/pinˈɡwino/，vergüenza（羞耻，难为情）/beɾˈɣwenθa/。所以 gui 读 /ɡi/，而 güi 读 /ɡwi/。",
+					"中国学习者的主要风险还是拼音：拼音 j 是“鸡”的声母，所以 jamón 很容易读成“jia-mong”，joven 的 jo 也会读偏；gente 的 ge 不是“哥”，而是 /xe/，和 jamón 开头是同一个后部擦音。学过英语的人也不要把 gente 的 g 读成英语 gentle 的 g。guerra 的 gu 不读成“古”，u 完全不发音。另外，元音之间的 g 不要发成完整的塞音：agua 用完整的 g 读听起来很生硬，要放松舌根发 /ɣ/。"
+				],
+				"examples": [
+					{
+						"id": "sounds-g-j-1",
+						"text": "el jamón",
+						"reading": "/el xaˈmon/",
+						"translation": "火腿",
+						"focus": "jamón",
+						"distractors": [
+							"hamón",
+							"yamón"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-2",
+						"text": "la gente",
+						"reading": "/la ˈxente/",
+						"translation": "人们",
+						"focus": "gente",
+						"distractors": [
+							"jente",
+							"guente"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-3",
+						"text": "la página",
+						"reading": "/la ˈpaxina/",
+						"translation": "页",
+						"focus": "página",
+						"distractors": [
+							"pájina",
+							"páguina"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-4",
+						"text": "el agua",
+						"reading": "/el ˈaɣwa/",
+						"translation": "水",
+						"focus": "agua",
+						"distractors": [
+							"agwa",
+							"ahua"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-5",
+						"text": "Tengo un gato.",
+						"reading": "/ˈtenɡo un ˈɡato/",
+						"translation": "我有一只猫。",
+						"focus": "gato",
+						"distractors": [
+							"gatto",
+							"jato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-6",
+						"text": "la guitarra",
+						"reading": "/la ɣiˈtara/",
+						"translation": "吉他",
+						"focus": "guitarra",
+						"distractors": [
+							"gitarra",
+							"güitarra"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-7",
+						"text": "el pingüino",
+						"reading": "/el pinˈɡwino/",
+						"translation": "企鹅",
+						"focus": "pingüino",
+						"distractors": [
+							"pinguino",
+							"pingüíno"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-8",
+						"text": "la guerra",
+						"reading": "/la ˈɣera/",
+						"translation": "战争",
+						"focus": "guerra",
+						"distractors": [
+							"gerra",
+							"güerra"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "ll 和 y：yeísmo",
+			"lesson": {
+				"id": "sounds-ll-y",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "ll 和 y：同一个音（yeísmo）",
+				"summary": "如今在西班牙大部分地区，ll 和 y 发音相同，像拼音的 y，但摩擦更明显：calle、llamar、yo、playa。单独的 y 表示“和”，读元音 i（tú y yo）；在词尾，y 是结束双元音的短 i：hoy、muy。",
+				"pattern": [
+					"ll，以及元音前的 y → 同一个 /ʝ/（yeísmo）：calle、llamar、yo、playa",
+					"n、l 之后或强调时，/ʝ/ 带一点塞音，接近英语 jam 的 j：cónyuge、el yate、¡yo!",
+					"y 表示“和” → 元音 /i/：tú y yo；词尾的 y → 滑音 /j/：hoy、rey、muy"
+				],
+				"body": [
+					"如今西班牙大多数人把 ll 和元音前的 y 读成同一个音。这叫 yeísmo，注音写作 /ʝ/：calle（街道）/ˈkaʝe/，llamar（叫，打电话）/ʝaˈmaɾ/，me llamo（我叫……）/me ˈʝamo/，yo（我）/ʝo/，playa（海滩）/ˈplaʝa/。它像拼音 ya、you 里的 y，但舌面更贴近上腭，能听到一点摩擦。普通话的 y 只是一个很轻的滑音，所以要比它用力一些。由于两个字母读音相同，pollo（鸡肉）和 poyo（石凳）同音，拼写只能逐词记。",
+					"在元音之间这个音较软。在 n 或 l 之后，以及强调一个词时，它会变强，带一点塞音，听起来几乎像英语 jam 的 j：cónyuge（配偶）/ˈkonʝuxe/，el yate（游艇）/el ˈʝate/，加重语气的 ¡Yo!。注音一律写 /ʝ/。在阿根廷和乌拉圭，这两个字母读得有点像普通话的 sh，所以 llamo 听起来像“shamo”；这是拉丁美洲的发音，不是本应用的标准。旧的 ll 音 /ʎ/ 是舌面贴住上腭发出的 l，普通话没有这个音；它在西班牙北部一些农村地区和南美部分地区的部分人中还保留着，但本应用采用 yeísmo。",
+					"表示“和”的 y 就是元音 /i/：tú y yo（你和我）/tu i ʝo/。在词尾，y 也是元音：它是结束双元音的短 i，就像拼音 ai、ei 末尾的 i，注音写作 /j/：hoy（今天）/oj/，rey（国王）/rej/，muy（很）/muj/，estoy（我在，我是）/esˈtoj/。",
+					"中国学习者容易把 /ʝ/ 发得太弱，只剩一个滑音；舌面要多一点接触。也不要把 ll 读成 l 加 y，或者因为拼写读成普通的 l：paella 读 /paˈeʝa/，不是“pa-el-la”，calle 里根本没有 l 音。"
+				],
+				"examples": [
+					{
+						"id": "sounds-ll-y-1",
+						"text": "la calle",
+						"reading": "/la ˈkaʝe/",
+						"translation": "街道",
+						"focus": "calle",
+						"distractors": [
+							"caye",
+							"calye"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-2",
+						"text": "Me llamo Ana.",
+						"reading": "/me ˈʝamo ˈana/",
+						"translation": "我叫安娜。",
+						"focus": "llamo",
+						"distractors": [
+							"yamo",
+							"lamo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-3",
+						"text": "la playa",
+						"reading": "/la ˈplaʝa/",
+						"translation": "海滩",
+						"focus": "playa",
+						"distractors": [
+							"plaia",
+							"plalla"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-4",
+						"text": "Yo soy de Madrid.",
+						"reading": "/ʝo soj ðe maˈðɾið/",
+						"translation": "我是马德里人。",
+						"focus": "Yo",
+						"distractors": [
+							"Llo",
+							"Io"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-5",
+						"text": "café y té",
+						"reading": "/kaˈfe i te/",
+						"translation": "咖啡和茶",
+						"focus": "y",
+						"distractors": [
+							"i",
+							"e"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-6",
+						"text": "muy bien",
+						"reading": "/muj βjen/",
+						"translation": "很好",
+						"focus": "muy",
+						"distractors": [
+							"mui",
+							"muí"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-7",
+						"text": "el rey",
+						"reading": "/el rej/",
+						"translation": "国王",
+						"focus": "rey",
+						"distractors": [
+							"rei",
+							"rell"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-8",
+						"text": "la paella",
+						"reading": "/la paˈeʝa/",
+						"translation": "西班牙海鲜饭",
+						"focus": "paella",
+						"distractors": [
+							"paela",
+							"paeya"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "r 和 rr：闪音与颤音",
+			"lesson": {
+				"id": "sounds-r-rr",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "r 和 rr：闪音和颤音",
+				"summary": "西语有两个 r 音：舌尖快速轻弹一下的闪音，如 pero、caro；以及舌尖连续颤动的颤音（俗称“大舌音”），如 perro、carro、rosa。两者区分词义，所以 pero（但是）和 perro（狗）不能读成一样。",
+				"pattern": [
+					"元音间、同音节辅音后或词尾的单个 r → 闪音 /ɾ/：pero、caro、tres、hablar",
+					"rr，以及词首或 n、l、s 后的 r → 颤音 /r/：perro、rosa、Enrique、alrededor",
+					"pero ≠ perro，caro ≠ carro，coro ≠ corro：闪音还是颤音决定词义"
+				],
+				"body": [
+					"闪音写作 /ɾ/，是舌尖在上齿后面的齿龈上极快地碰一下。普通话没有这个音，但它很像一个读得又快又轻的 d：舌尖碰一下就离开。会美式英语的人可以想 butter 中间快读的 tt。元音之间、同一音节中辅音之后（tres、otro、libro）以及词尾的单个 r 都是闪音：pero（但是）/ˈpeɾo/，caro（贵的）/ˈkaɾo/，tres（三）/tɾes/，hablar（说）/aˈβlaɾ/。词尾的 r 一定要发出来。",
+					"颤音写作 /r/，是滚动的 r，也就是常说的“大舌音”或“弹舌”：舌尖在齿龈上颤动两三次或更多次。在元音之间写作 rr：perro（狗）/ˈpero/，carro（推车）/ˈkaro/。词首的单个 r，以及 n、l、s 后的 r，也是颤音：rosa（玫瑰）/ˈrosa/，la rosa /la ˈrosa/，Enrique /enˈrike/，alrededor（周围）/alreðeˈðoɾ/，Israel /israˈel/。双写的 rr 从不出现在辅音之后或词首。",
+					"由于这两个音区分词义，最小对立词很值得练习：pero（但是）和 perro（狗），caro（贵的）和 carro（推车；在西班牙“汽车”说 el coche），coro（合唱团）和 corro（围成一圈的人）。用两个快速的闪音说 Es caro, pero me gusta（很贵，但我喜欢），用长长的颤音说 El perro come（狗在吃东西）。",
+					"中国学习者最常见的错误是用拼音的 r（“日”“人”的声母）代替西语的 r：这个音舌尖卷起却不碰上腭，西语里不存在。另一个常见的替代是 l：pero 读成 pelo，就变成了另一个词（pelo 是头发）。发闪音时舌尖要真正碰一下齿龈，而且只碰一下。不少人还会吞掉词尾的 r，或在它后面多加一个元音，结果 hablar 听起来像 habla（他或她说）。找闪音的办法：快速轻读 d，把“pada”说得又轻又快，就成了 para（为了）。颤音需要练习；可以从 tr 或 dr 开始，如 tres，把 r 拉长。在学会之前，一个有力的闪音也比拼音的 r 或喉音 r 好。"
+				],
+				"examples": [
+					{
+						"id": "sounds-r-rr-1",
+						"text": "Es caro, pero me gusta.",
+						"reading": "/es ˈkaɾo ˈpeɾo me ˈɣusta/",
+						"translation": "很贵，但我喜欢。",
+						"focus": "pero",
+						"distractors": [
+							"perro",
+							"pelo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-2",
+						"text": "El perro come.",
+						"reading": "/el ˈpero ˈkome/",
+						"translation": "狗在吃东西。",
+						"focus": "perro",
+						"distractors": [
+							"pero",
+							"perru"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-3",
+						"text": "tres",
+						"reading": "/tɾes/",
+						"translation": "三",
+						"focus": "tres",
+						"distractors": [
+							"tress",
+							"trez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-4",
+						"text": "la rosa",
+						"reading": "/la ˈrosa/",
+						"translation": "玫瑰",
+						"focus": "rosa",
+						"distractors": [
+							"rrosa",
+							"hrosa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-5",
+						"text": "Enrique",
+						"reading": "/enˈrike/",
+						"translation": "恩里克（男子名）",
+						"focus": "Enrique",
+						"distractors": [
+							"Enrrique",
+							"Enrike"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-6",
+						"text": "Quiero hablar.",
+						"reading": "/ˈkjeɾo aˈβlaɾ/",
+						"translation": "我想说话。",
+						"focus": "hablar",
+						"distractors": [
+							"habla",
+							"hablarr"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-7",
+						"text": "Este coche es muy caro.",
+						"reading": "/ˈeste ˈkot͡ʃe es muj ˈkaɾo/",
+						"translation": "这辆车很贵。",
+						"focus": "caro",
+						"distractors": [
+							"carro",
+							"karo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "ch、ñ、h 和 x",
+			"lesson": {
+				"id": "sounds-ch-n-h",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "ch、ñ、h 和 x",
+				"summary": "ch 读 /t͡ʃ/，舌位介于拼音 zh 和 j 之间；ñ 是一个音，接近“娘”“牛”开头的 ni，但一次发出；h 永远不发音。x 通常读 /ks/，在辅音前常常只读 /s/，在 México 中读 jota。",
+				"pattern": [
+					"ch → /t͡ʃ/（介于拼音 zh 和 j 之间）：chico、coche、mucho；ñ → /ɲ/（一次发出的 ni）：año、España、mañana",
+					"h 永远不发音：hola、hay、ahora、zanahoria（只在 ch 中起作用；外来词 hámster 读 jota）",
+					"x → 元音之间读 /ks/：taxi、examen；辅音前常读 /s/：extranjero；México 中读 /x/"
+				],
+				"body": [
+					"ch 这两个字母表示一个音 /t͡ʃ/：chico（男孩）/ˈt͡ʃiko/，coche（汽车）/ˈkot͡ʃe/，mucho（很多）/ˈmut͡ʃo/。普通话没有完全相同的音：它的舌位介于拼音 zh（舌尖卷起）和 j（舌面贴近上腭）之间，舌尖不卷，基本不送气。不要读成拼音 ch 那样卷舌、送气很强的音，也不要读成拼音 q 或 x；会英语的人可以想 church 的 ch。字母 ñ 也是一个音 /ɲ/：舌面中部贴住上腭，接近“娘”“牛”开头带 i 的 n，但一次发出，而不是 n 后面再加一个长长的 i：año（年）/ˈaɲo/，España /esˈpaɲa/，mañana（明天，早上）/maˈɲana/。不要漏掉 ñ 上的波浪号：没有它，año 就成了一个你不想说的词。",
+					"字母 h 永远不发音：hola（你好）/ˈola/，hay（有）/aj/，ahora（现在）/aˈoɾa/，zanahoria（胡萝卜）/θanaˈoɾja/，hablar /aˈβlaɾ/。它只在 ch 中起作用；少数外来词，如 hámster，读 jota。由于 h 不发音，hola 和 ola（波浪）同音，hay 和 ay（哎哟）也同音。",
+					"字母 x 在元音之间读 /ks/：taxi /ˈtaksi/，examen（考试）/ekˈsamen/。在辅音前，西班牙大多数人日常只读 /s/：extranjero（外国的，国外）/estɾanˈxeɾo/，explicar（解释）/espliˈkaɾ/；在正式、讲究的发音中保留 /ks/，两种读法都正确。在 México、Texas、Oaxaca 和少数古老的名称中，x 保留了 jota 的旧写法：México /ˈmexiko/，mexicano。",
+					"中国学习者要特别小心 h 和 x，因为它们在拼音里都发音：拼音 h 是“喝”的声母，拼音 x 是“西”的声母。西语的 hola 直接从元音 o 开始，开头不能带“喝”那样的擦音；hoy（今天）、hablar（说）也一样。taxi 读 /ˈtaksi/，不是拼音的 ta-xi；México 的 x 反而读作接近拼音 h 的 /x/。还有，不要把 ñ 读成普通的 n，否则 España 会变成“Espana”，año 会变成上面说的那个词。ch 也别读成卷舌的拼音 ch：chico 舌尖不卷。"
+				],
+				"examples": [
+					{
+						"id": "sounds-ch-n-h-1",
+						"text": "el coche",
+						"reading": "/el ˈkot͡ʃe/",
+						"translation": "汽车",
+						"focus": "coche",
+						"distractors": [
+							"coce",
+							"cotche"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-2",
+						"text": "el año",
+						"reading": "/el ˈaɲo/",
+						"translation": "年",
+						"focus": "año",
+						"distractors": [
+							"anio",
+							"anyo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-3",
+						"text": "España",
+						"reading": "/esˈpaɲa/",
+						"translation": "西班牙",
+						"focus": "España",
+						"distractors": [
+							"Espana",
+							"Españia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-4",
+						"text": "Hola, ¿qué tal?",
+						"reading": "/ˈola ke tal/",
+						"translation": "你好，最近怎么样？",
+						"focus": "Hola",
+						"distractors": [
+							"Ola",
+							"Jola"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-5",
+						"text": "Ahora no.",
+						"reading": "/aˈoɾa no/",
+						"translation": "现在不行。",
+						"focus": "Ahora",
+						"distractors": [
+							"Aora",
+							"Ajora"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-6",
+						"text": "el taxi",
+						"reading": "/el ˈtaksi/",
+						"translation": "出租车",
+						"focus": "taxi",
+						"distractors": [
+							"tasi",
+							"taksi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-7",
+						"text": "Vivo en el extranjero.",
+						"reading": "/ˈbiβo en el estɾanˈxeɾo/",
+						"translation": "我住在国外。",
+						"focus": "extranjero",
+						"distractors": [
+							"estranjero",
+							"extrangero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-8",
+						"text": "México",
+						"reading": "/ˈmexiko/",
+						"translation": "墨西哥",
+						"focus": "México",
+						"distractors": [
+							"Mexico",
+							"Méksico"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "双元音和元音分读",
+			"lesson": {
+				"id": "sounds-diphthongs",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "双元音和元音分读（hiato）：一个音节还是两个",
+				"summary": "弱元音 i 和 u 与强元音合成一个音节，如 bueno、tiene、aire。两个强元音分属两个音节，如 leer；i 或 u 上的 tilde 也会把一对元音拆开：día、país、Raúl。",
+				"pattern": [
+					"i 或 u 挨着 a、e、o，或 i 和 u 相连 → 一个音节：bueno、tiene、aire、ciudad、hoy",
+					"两个强元音（a、e、o）→ 两个音节：le-er、ma-es-tro、pa-se-o",
+					"i 或 u 上的 tilde 把这一对拆开：dí-a、pa-ís、rí-o、ba-úl；Ra-úl，但 cau-sa"
+				],
+				"body": [
+					"西语有三个强元音 a、e、o，两个弱元音 i、u。弱元音挨着强元音，或者 i 和 u 相连时，它们滑进同一个音节，成为双元音。弱元音变成短促的滑音，注音写作 /j/（像拼音 ya 的 y）和 /w/（像拼音 wa 的 w）：bueno（好）/ˈbweno/，tiene（他或她有）/ˈtjene/，aire（空气）/ˈajɾe/，ciudad（城市）/θjuˈðað/，causa（原因）/ˈkawsa/，seis（六）/sejs/，euro（欧元）/ˈewɾo/，hoy（今天）/oj/。在重音规则里，双元音算一个音节：bueno 有两个音节，bue-no。有些动词形式甚至把三个元音放进一个音节，如 estudiáis（你们学习）/estuˈðjajs/。",
+					"在词的内部，在清晰规范的发音中，两个强元音不合并：各自保持自己的音节和完整的音（说得快时以及跨词时，它们可能滑到一起，见连读一课）。leer（读）是 le-er /leˈeɾ/，maestro（老师）是 ma-es-tro /maˈestɾo/，paseo（散步）是 pa-se-o /paˈseo/，teatro（剧院）是 te-a-tro。",
+					"弱元音上的 tilde 会打破双元音：i 或 u 成为完整的重读元音，独占一个音节。día（天）是 dí-a /ˈdia/，país（国家）是 pa-ís /paˈis/，río（河）/ˈrio/，frío（冷）/ˈfɾio/，baúl（箱子）/baˈul/，tenía（我那时有，他那时有）是 te-ní-a /teˈnia/。即使一般的重音规则不需要 tilde，这里也要写，因为它表示两个元音是分开的。比较 Raúl：两个音节，重音在 u 上 /raˈul/；而 causa 的 au 是一个音节 /ˈkawsa/。",
+					"普通话的复韵母能帮你不少：tiene 的 ie 接近拼音 ye、tie 里的 ie，aire 的 ai 接近拼音 ai，seis 的 ei 接近拼音 ei，bueno 的 ue 则是 w 滑向一个纯 e，一口气滑过去，不要拆成“布埃诺”三个音节，也不要压缩成“bono”。要小心的是普通话没有的组合：euro 是 e 滑向 u，不是“欧元”的“欧”，读成拼音 ou 就错了，开头一定是清楚的 e；causa 的 au 虽然接近拼音 ao，但结尾要滑到清楚的 u。"
+				],
+				"examples": [
+					{
+						"id": "sounds-diphthongs-1",
+						"text": "muy bueno",
+						"reading": "/muj ˈβweno/",
+						"translation": "很好",
+						"focus": "bueno",
+						"distractors": [
+							"bweno",
+							"buweno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-2",
+						"text": "Tiene seis años.",
+						"reading": "/ˈtjene sejs ˈaɲos/",
+						"translation": "他六岁。",
+						"focus": "seis",
+						"distractors": [
+							"sais",
+							"seys"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-3",
+						"text": "el euro",
+						"reading": "/el ˈewɾo/",
+						"translation": "欧元",
+						"focus": "euro",
+						"distractors": [
+							"oiro",
+							"euró"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-4",
+						"text": "el día",
+						"reading": "/el ˈdia/",
+						"translation": "天，日子",
+						"focus": "día",
+						"distractors": [
+							"dia",
+							"diá"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-5",
+						"text": "el país",
+						"reading": "/el paˈis/",
+						"translation": "国家",
+						"focus": "país",
+						"distractors": [
+							"pais",
+							"páis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-6",
+						"text": "la ciudad",
+						"reading": "/la θjuˈðað/",
+						"translation": "城市",
+						"focus": "ciudad",
+						"distractors": [
+							"siudad",
+							"ciudád"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-7",
+						"text": "Raúl",
+						"reading": "/raˈul/",
+						"translation": "劳尔（男子名）",
+						"focus": "Raúl",
+						"distractors": [
+							"Raul",
+							"Rául"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-8",
+						"text": "Quiero leer.",
+						"reading": "/ˈkjeɾo leˈeɾ/",
+						"translation": "我想看书。",
+						"focus": "leer",
+						"distractors": [
+							"ler",
+							"lér"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "口语中的连读",
+			"lesson": {
+				"id": "sounds-linking",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "口语中的连读",
+				"summary": "西语把一个短语里的词连在一起读。词尾辅音和下一个元音连读，元音在词与词之间合并或滑连，n 在 b、p、m 前变成 m，软音 b、d、g 跨词时也会出现。",
+				"pattern": [
+					"词尾辅音 + 元音 → 连成一个音节：los amigos（lo-sa-mi-gos）、el agua、un euro",
+					"相同元音合并，不同元音滑连：la amiga、de España；mi amigo、todo el día",
+					"n 在 b、v、p、m 前 → /m/：un poco、en Barcelona；元音后读软音 /β ð ɣ/：la boca、mi dedo"
+				],
+				"body": [
+					"西语里一个短语中的词连成一片，中间没有停顿，好像整个短语是一个长词。词尾的辅音和下一个词开头的元音连在一起：los amigos（朋友们）/los‿aˈmiɣos/ 听起来像 lo-sa-mi-gos，el agua 像 e-la-gua，un euro 像 u-neu-ro。注音用 ‿ 标出连读。这和普通话的习惯正好相反：普通话每个音节都分得清清楚楚，拼音甚至用隔音符号把 Xi'an（西安）和 xian（先）分开，以元音开头的音节前面还常带一点喉部的轻微阻塞。在西语里，这种阻塞会让话说得断断续续、带外国腔：让辅音直接滑进元音。普通话音节末尾的辅音只有 n、ng，所以中国学习者还常在 los、el 这样的词尾辅音后加一个元音，或者把辅音吞掉；在西语里，这个辅音正好成为下一个音节的开头。",
+					"元音也连读。词与词交界处两个相同的元音合成一个，稍长一点：la amiga（女性朋友）/la‿aˈmiɣa/ 听起来几乎像“lamiga”，de España /de‿esˈpaɲa/ 像“des-pa-ña”。两个不同的元音滑进一个音节，和双元音很像：mi amigo（我的朋友）/mi‿aˈmiɣo/，todo el día（一整天）/ˈtoðo‿el ˈdia/，听起来像 to-doel-dí-a。",
+					"b、v、d、g 的规律在跨词时和在词内一样。在元音后读软音：la boca（嘴）/la ˈβoka/，mi dedo（我的手指）/mi ˈðeðo/，la gata（母猫）/la ˈɣata/。在 n 后读硬音，d 在 l 后也读硬音：un dedo /un ˈdeðo/，el dedo /el ˈdeðo/，un gato /un ˈɡato/。",
+					"n 也会随后面的音改变。在 b、v、p、m 前它变成 /m/，尽管拼写仍是 n：un poco（一点儿）/um ˈpoko/，en Barcelona /em baɾθeˈlona/，un vaso /um ˈbaso/，con Pedro /kom ˈpeðɾo/。在 ca、co、cu、qu 的 /k/ 前，以及 g 和 j 前，n 移到口腔后部，像拼音 ang、eng 里的 ng：tengo（我有）、cinco（五）、un gato；注音仍写 n。这些变化在你流畅说话时会自然发生，不要和它们较劲。"
+				],
+				"examples": [
+					{
+						"id": "sounds-linking-1",
+						"text": "los amigos",
+						"reading": "/los‿aˈmiɣos/",
+						"translation": "朋友们",
+						"focus": "amigos",
+						"distractors": [
+							"amigo",
+							"hamigos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-2",
+						"text": "Soy de España.",
+						"reading": "/soj ðe‿esˈpaɲa/",
+						"translation": "我来自西班牙。",
+						"focus": "de",
+						"distractors": [
+							"del",
+							"d'"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-3",
+						"text": "mi amigo",
+						"reading": "/mi‿aˈmiɣo/",
+						"translation": "我的朋友",
+						"focus": "amigo",
+						"distractors": [
+							"amigos",
+							"hamigo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-4",
+						"text": "todo el día",
+						"reading": "/ˈtoðo‿el ˈdia/",
+						"translation": "一整天",
+						"focus": "día",
+						"distractors": [
+							"dia",
+							"días"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-5",
+						"text": "un poco",
+						"reading": "/um ˈpoko/",
+						"translation": "一点儿",
+						"focus": "un",
+						"distractors": [
+							"um",
+							"uno"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-6",
+						"text": "Vivo en Barcelona.",
+						"reading": "/ˈbiβo em baɾθeˈlona/",
+						"translation": "我住在巴塞罗那。",
+						"focus": "en",
+						"distractors": [
+							"em",
+							"a"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-7",
+						"text": "Me duele el dedo.",
+						"reading": "/me ˈðwele‿el ˈdeðo/",
+						"translation": "我手指疼。",
+						"focus": "dedo",
+						"distractors": [
+							"dedos",
+							"deddo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-8",
+						"text": "la boca",
+						"reading": "/la ˈβoka/",
+						"translation": "嘴",
+						"focus": "boca",
+						"distractors": [
+							"voca",
+							"boka"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "陈述句和疑问句的语调",
+			"lesson": {
+				"id": "sounds-intonation",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "语调：陈述句和疑问句",
+				"summary": "陈述句和带疑问词的问句句末下降；是非问句句末上升，词语常常和陈述句完全相同。西语书面上用 ¿ 开始问句、用 ¡ 开始感叹句；在西班牙，很多句子以 ¿verdad?、¿no? 或 ¿vale? 结尾。",
+				"pattern": [
+					"陈述句和带疑问词的问句句末下降：Tienes hambre. ¿Dónde vives?",
+					"是非问句句末上升，语序常与陈述句相同：¿Tienes hambre?",
+					"¿ ? 和 ¡ ! 前后成对；附加问 ¿verdad?、¿no? 上升；¿vale? 用于提议，只略升或下降"
+				],
+				"body": [
+					"西语陈述句句末音调下降：Tienes hambre（你饿了），声音在 ham-bre 上降下来。带疑问词的问句也下降：¿Dónde vives?（你住在哪里？），¿Cómo te llamas?（你叫什么名字？）。疑问词音调最高，然后一路降下来。这和普通话的“你住哪儿？”一样，句末不需要上扬；如果在这类问句末尾上扬，西语听起来像是吃惊，或像在把问题再问一遍。不过要注意语序：普通话的疑问词留在原位，西语的疑问词放在句首。",
+					"是非问句常常和陈述句的词语完全相同，只靠语调变成问句：声音在最后一个重读音节上稍微降低，然后升到句末。Tienes hambre 下降；¿Tienes hambre?（你饿了吗？）在 ham- 上低，在 -bre 上升。西语不需要助动词，也不改变语序：¿Vives en Madrid?（你住在马德里吗？）就是陈述句 Vives en Madrid 加上升调。语序不变这一点和普通话相同；但普通话通常在句末加“吗”，西语没有这样的语气词，全靠语调上升。另外，普通话每个字都有字调，西语没有：旋律属于整个句子，不要给每个音节配声调。疑问词的语法见 A1 的疑问句一课。",
+					"书写时，问句以 ¿ 开头、以 ? 结尾，感叹句以 ¡ 开头、以 ! 结尾：¡Qué bien!（太好了！）。开头的符号放在问句或感叹句真正开始的地方，即使是在句子中间：Y tú, ¿de dónde eres?（那你呢，你是哪里人？）。中文没有这种倒置的开头符号，书写时别忘了它。",
+					"在西班牙，人们常在陈述句后加简短的附加问。¿verdad? 和 ¿no? 请对方确认，语调上升，相当于“对吧？”“是吧？”：Eres de Madrid, ¿verdad?（你是马德里人，对吧？），Hace frío, ¿no?（天挺冷的，是吧？）。¿vale?（好吗？）用在提议或指示之后；因为它期待对方说“好”，所以只略微上升，甚至下降，和真正的问句不同：Quedamos a las ocho, ¿vale?（我们八点见，好吗？）。回答就是一个 Vale（好的），语调下降。vale 很有西班牙特色；在拉丁美洲很少用，人们说 ¿está bien? 或 ¿ok?。"
+				],
+				"examples": [
+					{
+						"id": "sounds-intonation-1",
+						"text": "¿Dónde vives?",
+						"reading": "/ˈdonde ˈβiβes/",
+						"translation": "你住在哪里？",
+						"focus": "Dónde",
+						"distractors": [
+							"Donde",
+							"Adónde"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-2",
+						"text": "¿Tienes hambre?",
+						"reading": "/ˈtjenes ˈambɾe/",
+						"translation": "你饿了吗？",
+						"focus": "hambre",
+						"distractors": [
+							"hambres",
+							"ambre"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-3",
+						"text": "Tienes hambre.",
+						"reading": "/ˈtjenes ˈambɾe/",
+						"translation": "你饿了。",
+						"focus": "hambre",
+						"distractors": [
+							"hanbre",
+							"hambres"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-4",
+						"text": "¿Vives en Madrid?",
+						"reading": "/ˈbiβes em maˈðɾið/",
+						"translation": "你住在马德里吗？",
+						"focus": "Vives",
+						"distractors": [
+							"Bives",
+							"Vivis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-5",
+						"text": "Eres de Madrid, ¿verdad?",
+						"reading": "/ˈeɾes ðe maˈðɾið beɾˈðað/",
+						"translation": "你是马德里人，对吧？",
+						"focus": "verdad",
+						"distractors": [
+							"verdat",
+							"berdad"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-6",
+						"text": "Hace frío, ¿no?",
+						"reading": "/ˈaθe ˈfɾio no/",
+						"translation": "天挺冷的，是吧？",
+						"focus": "no",
+						"distractors": [
+							"ni",
+							"non"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-7",
+						"text": "Quedamos a las ocho, ¿vale?",
+						"reading": "/keˈðamos a las ˈot͡ʃo ˈbale/",
+						"translation": "我们八点见，好吗？",
+						"focus": "vale",
+						"distractors": [
+							"bale",
+							"valle"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-8",
+						"text": "¡Qué bien!",
+						"reading": "/ke βjen/",
+						"translation": "太好了！",
+						"focus": "bien",
+						"distractors": [
+							"vien",
+							"bién"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

@@ -25,7 +25,9 @@
    "de": "lt-grammar-de",
    "es": "lt-grammar-es",
    "fr": "lt-grammar-fr",
-   "hr": "lt-grammar-hr"
+   "hr": "lt-grammar-hr",
+   "it": "lt-grammar-it",
+   "pt": "lt-grammar-pt"
   }
  },
  "skip": [

@@ -1,0 +1,2328 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 16,
+			"label": "未完成过去时：习惯与描述",
+			"lesson": {
+				"id": "a2-imperfecto",
+				"level": "a2",
+				"title": "未完成过去时（imperfecto）：过去的习惯、描述、年龄和时间",
+				"summary": "未完成过去时描述过去的情况：习惯（de pequeño jugaba en la calle），人物、地点和场景（era alto, hacía frío, había mucha gente），以及年龄和钟点（tenía diez años, eran las once）。只有 ser、ir 和 ver 三个动词不规则。",
+				"pattern": [
+					"-ar：hablaba, hablabas, hablaba, hablábamos, hablabais, hablaban",
+					"-er/-ir：comía, comías, comía, comíamos, comíais, comían（vivía... vivíais）",
+					"ser：era, eras... erais；ir：iba, ibas... ibais；ver：veía, veías... veíais"
+				],
+				"body": [
+					"未完成过去时是讲故事时需要的第二个过去时。它的变位非常规则。-ar 动词的词尾是 -aba：hablaba, hablabas, hablaba, hablábamos, hablabais, hablaban。-er 和 -ir 动词共用一套 -ía 词尾：comía, comías, comía, comíamos, comíais, comían；vivía, vivías, vivía, vivíamos, vivíais, vivían。注意重音符号：hablábamos 在 -bamos 前面的 a 上有重音符号（ha-blá-ba-mos）；所有 -ía 形式都在 í 上标重音符号，因为这个 i 重读，不和后面的 a 合成一个音节。yo 和 él/ella/usted 的形式相同（yo hablaba, ella hablaba），所以意思不清楚时要加上主语。现在时的词根变化在这个时态里不存在：jugar 变成 jugaba，querer 变成 quería，poder 变成 podía。",
+					"只有三个不规则动词，直接记住就行：ser（era, eras, era, éramos, erais, eran），ir（iba, ibas, iba, íbamos, ibais, iban）和 ver（veía, veías, veía, veíamos, veíais, veían）。hay 变成 había，后面不管是一个还是多个都一样：había un bar, había mucha gente, había muchos coches。",
+					"未完成过去时有三种用法。第一，过去的习惯和反复发生的动作，常和 antes、de pequeño、de niña、cuando era joven、siempre 或 todos los días 连用：De pequeño jugaba en la calle（我小时候常在街上玩）。antes 和 ahora 可以形成自然的对比：Antes vivíamos en Sevilla, pero ahora vivimos en Madrid。第二，描述过去的人物、地点和场景：Mi abuelo era alto y tenía los ojos azules；Hacía frío y había mucha gente。第三，过去的年龄和钟点：Tenía diez años；Eran las once de la noche。至于一件接一件发生了哪些事件，那是简单过去时（indefinido）的任务；两个时态在故事里怎样配合，是下一课的内容。",
+					"汉语靠“以前”“小时候”“常常”这样的词来表示过去的习惯，动词本身不变。所以中国学习者常犯的错误是：句子里已经有 antes 或 de pequeño，动词就用了现在时，说成 De pequeño juego en la calle。时间词不能代替动词变位，要说 De pequeño jugaba en la calle。反过来，西班牙语也不需要另加一个表示“常常”的词，词尾本身就表达了习惯的意思：los domingos íbamos al parque（星期天我们常去公园）。也不要忘了 -ía 上的重音符号，不能写成 comia 或 vivia。另外，未完成过去时不能用来讲一次已经完成的事：Ayer iba al cine 不是“昨天去看了电影”，而是一件没完成或只是打算做的事。要说 Ayer fui al cine。"
+				],
+				"examples": [
+					{
+						"id": "a2-imperfecto-1",
+						"text": "De pequeño, jugaba en la calle con mis primos.",
+						"translation": "我小时候常和表兄弟们在街上玩。",
+						"focus": "jugaba",
+						"distractors": [
+							"jugía",
+							"jugava",
+							"juegaba"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfecto-2",
+						"text": "Antes vivíamos en Sevilla, pero ahora vivimos en Madrid.",
+						"reading": "/ˈantes βiˈβiamos en seˈβiʝa ˈpeɾo aˈoɾa βiˈβimos em maˈðɾið/",
+						"translation": "我们以前住在塞维利亚，但现在住在马德里。",
+						"focus": "vivíamos",
+						"distractors": [
+							"vivábamos",
+							"viviamos",
+							"vivíbamos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfecto-3",
+						"text": "Cuando erais niños, ¿ibais al colegio andando?",
+						"translation": "你们小时候是走路去上学的吗？",
+						"focus": "ibais",
+						"distractors": [
+							"iabais",
+							"ibáis",
+							"vais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfecto-4",
+						"text": "Mi abuelo era alto y tenía los ojos azules.",
+						"translation": "我爷爷个子很高，眼睛是蓝色的。",
+						"focus": "era",
+						"distractors": [
+							"ería",
+							"eraba",
+							"iba"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfecto-5",
+						"text": "Hacía frío y había mucha gente en la plaza.",
+						"translation": "那时天很冷，广场上有很多人。",
+						"focus": "había",
+						"distractors": [
+							"habían",
+							"estaba",
+							"habió"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfecto-6",
+						"text": "Tenía diez años cuando aprendí a nadar.",
+						"translation": "我学会游泳的时候十岁。",
+						"focus": "Tenía",
+						"distractors": [
+							"Tuve",
+							"Tenié",
+							"Teneba"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfecto-7",
+						"text": "Eran las once de la noche y todos veíamos la tele.",
+						"reading": "/ˈeɾan las ˈonθe ðe la ˈnot͡ʃe i ˈtoðos βeˈiamos la ˈtele/",
+						"translation": "当时是晚上十一点，我们都在看电视。",
+						"focus": "veíamos",
+						"distractors": [
+							"víamos",
+							"veábamos",
+							"veiamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "故事中的未完成过去时与简单过去时",
+			"lesson": {
+				"id": "a2-imperfecto-vs-indefinido",
+				"level": "a2",
+				"title": "未完成过去时还是简单过去时：背景与事件",
+				"summary": "讲故事时，未完成过去时描绘背景（eran las diez, había mucha gente, estaba lloviendo），简单过去时讲述推动情节的事件（entonces llegó Pedro）。正在进行的动作会被一个事件打断：cuando salía, me llamó。",
+				"pattern": [
+					"背景用未完成过去时：eran las diez, hacía sol, había mucha gente, estaba lloviendo",
+					"事件用简单过去时：entonces llegó Pedro, cenamos, fuimos a la playa",
+					"Cuando salía de casa（正在进行）, me llamó（事件）. / Estuve dos horas esperando（已结束的一段）."
+				],
+				"body": [
+					"可以把故事想象成一部电影。未完成过去时是布景和灯光：当时几点、天气怎样、人们在做什么、心情如何。Eran las diez, hacía un calor horrible, había mucha gente en la playa, los niños estaban jugando。这时还什么都没发生。简单过去时是情节：每个动词都把故事往前推一步。Entonces llegó Pedro con una tarta; cenamos y luego fuimos a bailar。如果在一个动词后面可以问“后来呢？”，它多半是简单过去时。汉语里，完成的事件常带“了”，背景常用“在”“着”，可以作为大致的参考，但不要把它当成一一对应的规则。",
+					"两个时态经常出现在同一个句子里：一个正在进行的动作被一个事件打断。正在进行的动作用未完成过去时，打断它的事件用简单过去时：Cuando salía de casa, me llamó mi hermana（我正要出门的时候，我姐姐给我打了电话）；Estábamos cenando cuando se fue la luz。estar + 副动词也遵守同样的规则。Estaba lloviendo 是背景（当时在下雨）；estuve + 副动词则是把一段已经结束的时间当作整体来看，通常带一个时长：Ayer estuve dos horas esperando el autobús（昨天我等公交车等了两个小时）。dos horas、toda la tarde、tres veces 这样的时长或次数给动作画上了句号，所以要用简单过去时。",
+					"给别人讲周末或假期时，两个时态要搭配使用：El sábado fuimos a Toledo. Hacía muy buen tiempo y había muchos turistas. Comimos en una terraza y luego visitamos la catedral. Estábamos muy cansados, así que volvimos pronto。最后对整件事作出评价时用简单过去时：Fue un fin de semana muy bonito；el viaje fue estupendo。",
+					"年龄和钟点永远是背景，要用未完成过去时：Cuando tenía diez años，绝不能说 cuando tuve diez años；eran las diez，绝不能说 fueron las diez。反过来的错误也很常见：把事件也放进未完成过去时，说成 Entonces llegaba Pedro 或 Ayer iba al cine，听起来像一个没有结束的场景。每个事件都要用简单过去时。同时还要用到现在完成时和“过去的过去”（过去完成时）的故事，到 B1 级再学。"
+				],
+				"examples": [
+					{
+						"id": "a2-imperfecto-vs-indefinido-1",
+						"text": "Eran las diez cuando llegó Pedro.",
+						"translation": "佩德罗到的时候是十点。",
+						"focus": "Eran",
+						"distractors": [
+							"Fueron",
+							"Estaban",
+							"Son"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfecto-vs-indefinido-2",
+						"text": "Cuando tenía diez años, me rompí un brazo.",
+						"translation": "我十岁的时候摔断了一只胳膊。",
+						"focus": "tenía",
+						"distractors": [
+							"tuve",
+							"tengo",
+							"tení"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfecto-vs-indefinido-3",
+						"text": "Ayer estuve dos horas esperando el autobús.",
+						"translation": "昨天我等公交车等了两个小时。",
+						"focus": "estuve",
+						"distractors": [
+							"estaba",
+							"estuvé",
+							"estoy"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfecto-vs-indefinido-4",
+						"text": "Había mucha gente en la playa y hacía un calor horrible.",
+						"translation": "海滩上人很多，天热得要命。",
+						"focus": "hacía",
+						"distractors": [
+							"estaba",
+							"hacíba",
+							"hace"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfecto-vs-indefinido-5",
+						"text": "Estábamos cenando cuando de repente se fue la luz.",
+						"translation": "我们正在吃晚饭，突然停电了。",
+						"focus": "Estábamos",
+						"distractors": [
+							"Estuvimos",
+							"Estamos",
+							"Estábais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfecto-vs-indefinido-6",
+						"text": "Cuando yo salía de casa, me llamó mi hermana.",
+						"translation": "我正要出门的时候，我姐姐给我打了电话。",
+						"focus": "salía",
+						"distractors": [
+							"salaba",
+							"saldré",
+							"salgo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfecto-vs-indefinido-7",
+						"text": "Entonces llegó Pedro con una tarta.",
+						"translation": "这时佩德罗带着一个蛋糕来了。",
+						"focus": "llegó",
+						"distractors": [
+							"llegué",
+							"llegaste",
+							"lleguó"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "动词短语：acabar de, soler, volver a",
+			"lesson": {
+				"id": "a2-periphrases",
+				"level": "a2",
+				"title": "动词 + 原形动词的短语：acabar de, volver a, soler",
+				"summary": "西班牙语用“动词 + 原形动词”来表达“刚”“又”“通常”“开始”“不再”：acabo de llegar, he vuelto a perder las llaves, suelo comer a las dos, empiezo a trabajar, he dejado de fumar, se puso a llorar。介词不能丢。",
+				"pattern": [
+					"acabar de + 原形动词（刚）· volver a + 原形动词（又）· soler + 原形动词（通常）",
+					"empezar a / ponerse a + 原形动词（开始）· dejar de + 原形动词（不再、停止）",
+					"Acabo de llegar. He vuelto a perder las llaves. Suelo comer a las dos."
+				],
+				"body": [
+					"汉语用副词表达的一些意思，比如“刚”“又”“通常”，西班牙语常用一个动词加原形动词来表达。第一个动词变位，第二个保持原形，大多数中间还要有介词。acabar de + 原形动词表示“刚刚”：Acabo de llegar（我刚到）；Acabamos de comer。volver a + 原形动词表示“又、再”：He vuelto a perder las llaves（我又把钥匙弄丢了）；¿Vuelves a llamar mañana? soler + 原形动词不带介词，表示“通常”：Suelo comer a las dos（我通常两点吃午饭）。soler 和 poder 一样，o 变成 ue：suelo, sueles, suele, solemos, soléis, suelen；表示过去时用未完成过去时：solía。",
+					"empezar a + 原形动词表示开始做某事：Empecé a estudiar español hace un año。ponerse a + 原形动词也表示开始，但带有“突然”或“下定决心”的意味：El niño se puso a llorar（那个小男孩一下子哭了起来）；Me pongo a trabajar después del café。dejar de + 原形动词表示停止做某事或戒掉某个习惯：Mi padre ha dejado de fumar；¡Deja de hablar! 你还可能听到 deber de + 原形动词，表示推测：Debe de estar en casa（他大概在家）。现在能听懂就行。",
+					"这些短语比副词更地道。otra vez 和 normalmente 都没错，但西班牙人更常说 He vuelto a perder las llaves 和 Suelo cenar a las diez。最常见的错误是丢掉介词：empiezo trabajar、he dejado fumar、acabo llegar 都是错的，要说 empiezo a trabajar、he dejado de fumar、acabo de llegar。（不带 de 的 dejar 也存在，但意思不同：dejar + 原形动词表示“让某人做某事”：Mis padres no me dejan salir。）soler 后面也不要加介词：suelo comer，绝不能说 suelo de comer。",
+					"表达“刚”的时候，不要逐字翻译成 justo llegué 或 ahora he llegado；刚刚发生的事用 acabar de：Acabo de llegar。“又”可以说 de nuevo 或 otra vez，这没有错，但 volver a 更自然。llevar、seguir + 副动词这类带副动词的短语到 B1 级再学。"
+				],
+				"examples": [
+					{
+						"id": "a2-periphrases-1",
+						"text": "Acabo de llegar a casa.",
+						"translation": "我刚到家。",
+						"focus": "Acabo de",
+						"distractors": [
+							"Acabo",
+							"Justo",
+							"Acabo a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-2",
+						"text": "He vuelto a perder las llaves.",
+						"translation": "我又把钥匙弄丢了。",
+						"focus": "vuelto a",
+						"distractors": [
+							"vuelto",
+							"vuelto de",
+							"volvido a"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-3",
+						"text": "Los domingos suelo comer en casa de mis padres.",
+						"translation": "星期天我通常在父母家吃午饭。",
+						"focus": "suelo",
+						"distractors": [
+							"soleo",
+							"suelo de",
+							"suelto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-4",
+						"text": "Mi padre ha dejado de fumar.",
+						"translation": "我爸爸已经戒烟了。",
+						"focus": "dejado de",
+						"distractors": [
+							"dejando de",
+							"dejado a",
+							"terminado"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-5",
+						"text": "¿Cuándo empezaste a estudiar español?",
+						"translation": "你是什么时候开始学西班牙语的？",
+						"focus": "empezaste a",
+						"distractors": [
+							"empezaste",
+							"empezaste de",
+							"empezaste en"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-6",
+						"text": "El niño se puso a llorar.",
+						"translation": "那个小男孩一下子哭了起来。",
+						"focus": "se puso a",
+						"distractors": [
+							"se puso",
+							"se puso de",
+							"puso a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "不定代词与形容词：algo, alguien, algún, ningún",
+			"lesson": {
+				"id": "a2-indefinites",
+				"level": "a2",
+				"title": "不定代词和不定形容词：algo, alguien, alguno, ninguno, otro",
+				"summary": "algo 和 nada 指事物，alguien 和 nadie 指人。alguno 和 ninguno 与名词性数一致，在阳性单数名词前缩短为 algún 和 ningún：¿Tienes algún libro? No, no tengo ninguno。otro 前面绝不加 un：otro café。",
+				"pattern": [
+					"algo / nada（事物）· alguien / nadie（人）",
+					"algún libro, alguna casa, algunos amigos · ningún libro, ninguna casa",
+					"¿Quieres otro café?（绝不说 un otro）· No, no tengo ninguno."
+				],
+				"body": [
+					"你在 A1 级已经学过 nada、nadie 和双重否定（no hay nadie, no quiero nada）。它们对应的肯定形式是指事物的 algo（某物、什么东西）和指人的 alguien（某人、有人）：¿Quieres algo de beber? ¿Ha llamado alguien? 这两个词的形式永远不变。在否定句里它们要换成 nada 和 nadie：No hay nadie en la oficina，不能说 no hay alguien。汉语可以用“什么”“谁”表示不确定的事物和人（“想喝点什么吗？”“有谁来过吗？”），西班牙语则要用 algo 和 alguien。",
+					"alguno（某个、一些）和 ninguno（没有一个）可以修饰名词，也可以代替名词，并与名词的性数一致：alguna película, algunos amigos, algunas veces, ninguna idea。在阳性单数名词前面，它们去掉词尾的 o：algún libro, ningún problema。单独使用时 o 又回来了：¿Tienes algún libro en inglés? No, no tengo ninguno。ninguno 几乎总是用单数，即使意思上是复数：No tengo ningún amigo allí（我在那儿一个朋友也没有）。和 nadie、nada 一样，它放在动词后面时，动词前要加 no（no tengo ninguno）；放在动词前面时就不加（Ningún alumno ha hecho los deberes）。",
+					"otro（另一个、别的）像形容词一样变化（otro café, otra vez, otros días），前面绝不能加 un 或 una：¿Quieres otro café?，绝不说 un otro café。汉语说“另一杯咖啡”“再来一杯”，里面有个“一”，中国学习者因此容易说成 un otro，要特别注意。和数词连用时 otro 放在前面：otros dos cafés（再来两杯咖啡）。",
+					"指人要用 alguien，指事物要用 algo，不要混用。ninguno 也不要用复数去修饰名词：不说 ningunos libros，要说 ningún libro。说一个人是“无名小卒、不起眼的人”，西班牙语用 un don nadie：Es un don nadie（他是个无名小卒）。"
+				],
+				"examples": [
+					{
+						"id": "a2-indefinites-1",
+						"text": "¿Tienes algún libro en inglés?",
+						"translation": "你有英文书吗？",
+						"focus": "algún",
+						"distractors": [
+							"alguno",
+							"alguien",
+							"algo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-2",
+						"text": "—¿Tienes algún libro en inglés? —No, no tengo ninguno.",
+						"translation": "“你有英文书吗？”“没有，一本也没有。”",
+						"focus": "ninguno",
+						"distractors": [
+							"ningún",
+							"ningunos",
+							"nadie"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-3",
+						"text": "¿Quieres otro café?",
+						"translation": "你要不要再来一杯咖啡？",
+						"focus": "otro",
+						"distractors": [
+							"un otro",
+							"otra",
+							"uno otro"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-4",
+						"text": "¿Ha llamado alguien?",
+						"translation": "有人打过电话吗？",
+						"focus": "alguien",
+						"distractors": [
+							"algo",
+							"algún",
+							"algien"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-5",
+						"text": "No hay nadie en la oficina.",
+						"translation": "办公室里一个人也没有。",
+						"focus": "nadie",
+						"distractors": [
+							"alguien",
+							"nadies",
+							"ningún"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-6",
+						"text": "Ningún alumno ha hecho los deberes.",
+						"translation": "没有一个学生做了作业。",
+						"focus": "Ningún",
+						"distractors": [
+							"Ninguno",
+							"Ningunos",
+							"Nadie"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-7",
+						"text": "¿Quieres algo de beber?",
+						"translation": "你想喝点什么吗？",
+						"focus": "algo",
+						"distractors": [
+							"alguien",
+							"algún",
+							"alguno"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-8",
+						"text": "Algunos amigos míos viven en Londres.",
+						"translation": "我的几个朋友住在伦敦。",
+						"focus": "Algunos",
+						"distractors": [
+							"Algún",
+							"Alguien",
+							"Ningunos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "ser 和 estar：意思会变的形容词",
+			"lesson": {
+				"id": "a2-ser-estar-meaning",
+				"level": "a2",
+				"title": "ser 和 estar：随动词改变意思的形容词",
+				"summary": "有些形容词和 ser 连用是一个意思，和 estar 连用是另一个意思：es listo（聪明），está listo（准备好了）；es malo（坏），está malo（病了）。estar + 过去分词表示结果（la tienda está cerrada），estar 还表示印象（¡qué guapa estás!）。活动的地点和时间用 ser：la fiesta es en mi casa。",
+				"pattern": [
+					"ser listo/aburrido/malo/rico（聪明、无聊、坏、有钱）· estar listo/aburrido/malo/rico（准备好、觉得无聊、病了、好吃）",
+					"estar + 过去分词表示结果：la tienda está cerrada, estoy sentado",
+					"活动用 ser：la fiesta es en mi casa · 印象用 estar：¡qué guapa estás!"
+				],
+				"body": [
+					"你在 A1 级学过基本区别：ser 表示事物是什么，estar 表示状态和位置。有一组常用形容词会随动词改变意思。ser listo 是“聪明”，estar listo 是“准备好了”：Tu hermana es muy lista；¿Estás lista? ser aburrido 是“（人或事）无聊、乏味”，estar aburrido 是“（人）觉得无聊”：Esta película es aburrida；Los niños están aburridos。ser malo 是“坏、不好”，estar malo 是“生病”：Este café es malo；Mi abuela está mala。ser bueno 是“好”，estar bueno 是“好吃”，在西班牙的口语里还指“（人）身材好、性感”，所以用来说人时要小心。ser rico 是“有钱”，estar rico 是“好吃”：¡Qué rica está la paella! ser abierto 是“思想开放”，estar abierto 是“（商店）开着”。ser despierto 是“机灵”，estar despierto 是“醒着”。",
+					"estar + 过去分词描述一个动作的结果，即事物所处的状态：La tienda está cerrada（商店关着门）；La ventana está abierta；Estoy sentado（我坐着）。这和汉语的“关着”“开着”“坐着”很像，都表示动作留下的状态。过去分词像形容词一样变化：la puerta está cerrada, los niños están sentados。这里不能用副动词：“坐着”是 estar sentado，不是 estar sentando，后者的意思是“正在让某人坐下”。",
+					"estar 还可以表达个人此刻的印象，常带有惊讶，说某人现在看起来怎么样：¡Qué guapa estás!（你今天真漂亮！），Estás muy alto（你长得好高啊）。用 ser 则是陈述一个客观事实：Es muy guapa。另一方面，说一个活动在哪里或什么时候举行，要用 ser，不用 estar：La fiesta es en mi casa；El concierto es el viernes。比较 La fiesta es en mi casa 和 Mis padres están en casa。",
+					"汉语用两个不同的词来表达这些意思（聪明和准备好了、无聊和觉得无聊、坏和病了、有钱和好吃），所以学习者常选错动词，说出自己并不想说的话：Soy aburrido 的意思是“我是个无聊的人”，不是“我觉得无聊”。要把形容词和它的动词一起记。还要注意：汉语形容词作谓语时不用“是”（她很聪明），但西班牙语必须有 ser 或 estar：Es muy lista，不能只说 Muy lista。ser + 过去分词构成的被动语态到 B1 级再学。"
+				],
+				"examples": [
+					{
+						"id": "a2-ser-estar-meaning-1",
+						"text": "Tu hermana es muy lista: siempre saca buenas notas.",
+						"translation": "你姐姐很聪明，总是考高分。",
+						"focus": "es",
+						"distractors": [
+							"está",
+							"son",
+							"esta"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ser-estar-meaning-2",
+						"text": "¿Estás lista? Nos vamos ya.",
+						"translation": "你准备好了吗？我们这就走。",
+						"focus": "Estás",
+						"distractors": [
+							"Eres",
+							"Estas",
+							"Son"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ser-estar-meaning-3",
+						"text": "Hoy los niños están aburridos: llueve y no pueden salir.",
+						"translation": "今天孩子们觉得很无聊：下着雨，他们出不去。",
+						"focus": "están",
+						"distractors": [
+							"son",
+							"estan",
+							"estamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ser-estar-meaning-4",
+						"text": "Mi abuela está mala; tiene gripe.",
+						"translation": "我奶奶病了，得了流感。",
+						"focus": "está",
+						"distractors": [
+							"es",
+							"esta",
+							"estoy"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ser-estar-meaning-5",
+						"text": "Mi vecino es muy rico: tiene un yate.",
+						"translation": "我邻居很有钱，他有一艘游艇。",
+						"focus": "es",
+						"distractors": [
+							"está",
+							"esta",
+							"eres"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ser-estar-meaning-6",
+						"text": "La tienda está cerrada los domingos.",
+						"translation": "这家商店星期天关门。",
+						"focus": "está",
+						"distractors": [
+							"es",
+							"esta",
+							"están"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ser-estar-meaning-7",
+						"text": "El concierto es mañana por la noche.",
+						"translation": "音乐会在明天晚上。",
+						"focus": "es",
+						"distractors": [
+							"está",
+							"hay",
+							"esta"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ser-estar-meaning-8",
+						"text": "El niño está sentado en el sofá.",
+						"translation": "小男孩坐在沙发上。",
+						"focus": "está sentado",
+						"distractors": [
+							"es sentado",
+							"está sentando",
+							"estado sentado"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "por 和 para：基本用法",
+			"lesson": {
+				"id": "a2-por-para",
+				"level": "a2",
+				"title": "por 和 para：最初的几种用法",
+				"summary": "para 朝前看：目的（para aprender）、对象（es para ti）、目的地、期限（para el lunes）、看法（para mí）。por 朝后看原因或描述方式：原因（por el tráfico）、经过（por el Retiro）、一天中的时段（por la mañana）、手段（por teléfono）、价格（por diez euros）。",
+				"pattern": [
+					"para：目的（para + 原形动词）、对象、目的地、期限、看法（para mí）",
+					"por：原因、经过或在某处走动、por la mañana、手段（por teléfono）、价格",
+					"Gracias por la cena. · Este regalo es para ti. · Lo compré por diez euros."
+				],
+				"body": [
+					"para 指向前方的一个目标。它表示目的，通常加原形动词：Estudio español para trabajar en Madrid（为了在马德里工作）。它表示东西是给谁的：Este regalo es para ti。它表示目的地：el tren para Sevilla；Salgo para la oficina。它表示期限：Necesito el informe para el lunes（星期一之前）。para mí 的意思是“在我看来”：Para mí, el mejor barrio es Lavapiés。",
+					"por 指向背后的原因，或者描述方式。它表示原因：Llegamos tarde por el tráfico（因为堵车）；Gracias por la cena；Lo hago por ti（为了你、看在你的份上）。它表示经过、沿着或在某个地方走动：Paseamos por el Retiro；El tren pasa por Zaragoza。它用于一天中的时段：por la mañana, por la tarde, por la noche。在拉丁美洲你会听到 en la mañana；在西班牙说 por la mañana，和钟点连用时用 de：a las diez de la mañana。它表示手段：Te llamo por teléfono；Lo mandé por correo。它表示价格或交换的东西：Compré esta bici por cien euros。它还出现在固定短语中：por favor, por eso（所以）, por fin（终于）, por ejemplo。",
+					"一个简单的判断方法：如果能换成“为了”“在……之前”“给……的”，用 para；如果能换成“因为”“经过”“每”“用……换”，用 por。要小心汉语的“为”：“为了 + 目的”是 para，“为……（原因、看在谁的份上）”是 por。por 和 para 有时都对，但意思不同，所以要想清楚自己想说什么：Lo hago por ti（为了你、因为你）和 Lo hago para ti（这是做给你的）都是正确的。",
+					"感谢某事永远用 por：gracias para la cena 是错的；表示目的则用 para，estudio por trabajar 也是错的。说一段时间不需要任何介词，这一点和汉语一样（“我学了两个小时”）：Estudié dos horas，不要说 Estudié por dos horas。por 和 para 的更多用法到 B1 级再学。"
+				],
+				"examples": [
+					{
+						"id": "a2-por-para-1",
+						"text": "Este regalo es para ti.",
+						"translation": "这份礼物是给你的。",
+						"focus": "para",
+						"distractors": [
+							"con",
+							"a",
+							"en"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-2",
+						"text": "Gracias por la cena.",
+						"translation": "谢谢你的晚饭。",
+						"focus": "por",
+						"distractors": [
+							"para",
+							"de",
+							"en"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-3",
+						"text": "Fui a la farmacia para comprar aspirinas.",
+						"translation": "我去药店买阿司匹林了。",
+						"focus": "para",
+						"distractors": [
+							"por",
+							"de",
+							"en"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-4",
+						"text": "Por la mañana voy al gimnasio.",
+						"translation": "我上午去健身房。",
+						"focus": "Por",
+						"distractors": [
+							"Para",
+							"En",
+							"Con"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-5",
+						"text": "Los domingos paseamos por el Retiro.",
+						"translation": "星期天我们去丽池公园散步。",
+						"focus": "por",
+						"distractors": [
+							"de",
+							"a",
+							"con"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-6",
+						"text": "Compré esta bici por cien euros.",
+						"translation": "我花一百欧元买了这辆自行车。",
+						"focus": "por",
+						"distractors": [
+							"para",
+							"hacia"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-7",
+						"text": "Necesito el informe para el lunes.",
+						"translation": "星期一之前我需要拿到这份报告。",
+						"focus": "para",
+						"distractors": [
+							"por",
+							"en",
+							"a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-8",
+						"text": "Llegamos tarde por el tráfico.",
+						"translation": "因为堵车，我们迟到了。",
+						"focus": "por",
+						"distractors": [
+							"para",
+							"a",
+							"de"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "命令式：tú 和 vosotros",
+			"lesson": {
+				"id": "a2-imperative-tu-vosotros",
+				"level": "a2",
+				"title": "tú 和 vosotros 的命令式：habla, hablad",
+				"summary": "让一个朋友做某事，用现在时的 él 形式：habla, come, escribe；有八个动词用短形式：ven, pon, haz, di, sal, ten, ve, sé。对一群朋友说，把原形动词的 -r 换成 -d：hablad, comed, escribid, venid, id。",
+				"pattern": [
+					"tú：habla, come, escribe（即现在时 él/ella 的形式）",
+					"ven, pon, haz, di, sal, ten, ve（ir）, sé（ser）",
+					"vosotros：hablad, comed, escribid, venid, id（原形动词 -r → -d）"
+				],
+				"body": [
+					"汉语的命令句直接用动词本身（“来！”“说吧”），对谁说都一样；西班牙语的命令式则按说话对象分为不同形式。tú 的肯定命令式很简单：和现在时的 él/ella 形式相同。hablar → habla，comer → come，escribir → escribe，词根变化保留：cierra la puerta, vuelve pronto, pide un café。有八个常用动词用必须记住的短形式：venir → ven，poner → pon，hacer → haz，decir → di，salir → sal，tener → ten，ir → ve，ser → sé。Ven aquí；Pon la mesa；Haz los deberes；Di la verdad；Sé bueno。",
+					"vosotros 的形式是把原形动词最后的 -r 换成 -d：hablad, comed, escribid, venid, poned, haced, decid, salid，ir 变成 id。没有例外。在西班牙的日常口语里，你常会听到用原形动词代替（¡Venir aquí!），但这很口语化，这里不教；写和说都用 venid。在阿根廷和乌拉圭，你会听到代替 tú 的 vos 形式（vení, decí, poné），西班牙不用。在拉丁美洲、加那利群岛和安达卢西亚西部部分地区不用 vosotros，对一群朋友也说 vengan；在西班牙其他地方，vengan 是 ustedes 的礼貌形式，不会对朋友用。",
+					"命令式用于指示、菜谱和指路（corta las patatas；coge el metro hasta Sol, luego cambia a la línea dos），也用于友好的邀请和招呼。这和汉语的“进来进来”“坐吧”“再吃一个”很像，朋友之间并不失礼：Pasa, pasa（快进来）；Siéntate；Coge otro。想说得更委婉，可以加 por favor，或者改用现在时的问句：Pon la mesa, por favor；¿Me pasas el pan?",
+					"对朋友用原形动词（pasar, venir）或 usted 的形式（pase, venga），听起来别扭或者太正式。对一群朋友不要说 hablen 或 vengan，那是拉丁美洲的用法；在西班牙要说 hablad, venid。否定形式（no hables）和带代词的命令式（siéntate）在接下来的几课学习。"
+				],
+				"examples": [
+					{
+						"id": "a2-imperative-tu-vosotros-1",
+						"text": "Pasa, estás en tu casa.",
+						"translation": "进来吧，就当是在自己家。",
+						"focus": "Pasa",
+						"distractors": [
+							"Pasas",
+							"Pase",
+							"Pasar"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-vosotros-2",
+						"text": "Ven aquí ahora mismo.",
+						"translation": "马上到这儿来。",
+						"focus": "Ven",
+						"distractors": [
+							"Vien",
+							"Vení",
+							"Vene"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-vosotros-3",
+						"text": "Niños, haced los deberes antes de cenar.",
+						"translation": "孩子们，吃晚饭前先把作业做了。",
+						"focus": "haced",
+						"distractors": [
+							"hagan",
+							"hacen",
+							"hacé"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-vosotros-4",
+						"text": "Coge el metro hasta Sol.",
+						"translation": "坐地铁到太阳门站。",
+						"focus": "Coge",
+						"distractors": [
+							"Cogé",
+							"Cogue",
+							"Cojas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-vosotros-5",
+						"text": "Pon la mesa, por favor.",
+						"translation": "请把餐具摆好。",
+						"focus": "Pon",
+						"distractors": [
+							"Pone",
+							"Poné",
+							"Pona"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-vosotros-6",
+						"text": "Chicos, venid a cenar.",
+						"translation": "伙计们，来吃晚饭了。",
+						"focus": "venid",
+						"distractors": [
+							"vengan",
+							"vienen",
+							"vened"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-vosotros-7",
+						"text": "Di la verdad.",
+						"translation": "说实话。",
+						"focus": "Di",
+						"distractors": [
+							"Dici",
+							"Dí",
+							"Decí"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-vosotros-8",
+						"text": "Id al supermercado y comprad leche.",
+						"translation": "你们去超市买点牛奶。",
+						"focus": "Id",
+						"distractors": [
+							"Vayan",
+							"Ved",
+							"Vais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "命令式：usted 和 ustedes",
+			"lesson": {
+				"id": "a2-imperative-usted",
+				"level": "a2",
+				"title": "usted 和 ustedes 的命令式：hable, hablen",
+				"summary": "usted 和 ustedes 的命令式要换元音：-ar 动词用 e（hable, hablen），-er 和 -ir 动词用 a（coma, escriba）。现在时 yo 形式不规则的动词保留那个词根：tengo → tenga, hago → haga。vaya, sea, dé, esté 和 sepa 要单独记。",
+				"pattern": [
+					"-ar → -e/-en：hable, hablen · -er/-ir → -a/-an：coma, coman, escriba, escriban",
+					"yo 的词根：tengo → tenga, hago → haga, vengo → venga, pongo → ponga, digo → diga, salgo → salga",
+					"ir → vaya, ser → sea, dar → dé, estar → esté, saber → sepa"
+				],
+				"body": [
+					"对一个人用 usted 或对一群人用 ustedes 说话时，命令式要换成“相反”的元音。-ar 动词用 e：hablar → hable, hablen；girar → gire, giren。-er 和 -ir 动词用 a：comer → coma, coman；escribir → escriba, escriban。这个形式是从现在时 yo 的形式去掉 -o 得来的，所以 yo 形式不规则的动词保留不规则词根：tengo → tenga，hago → haga，vengo → venga，pongo → ponga，digo → diga，salgo → salga；词根变化也保留：cierre, vuelva, pida。为了保持读音，拼写会有调整：cruzar → cruce，coger → coja，seguir → siga，buscar → busque。",
+					"有五个动词不遵循 yo 形式的规则：ir → vaya，ser → sea，dar → dé，estar → esté，saber → sepa。照原样记住。复数加 -n：vayan, sean, den, estén, sepan。",
+					"这些形式随处可见：标牌和说明上（Pulse el botón, Mantenga la distancia），商店里（Pase, pase；Dígame），以及礼貌的指路中：Siga todo recto y gire a la derecha；Perdone, ¿dónde está la estación? 对任何需要正式称呼的一群人，复数都用 ustedes：Señores, pasen por aquí。Haga el favor de + 原形动词（Haga el favor de cerrar la puerta）语气很硬，往往带着不耐烦；中性的请求说 Cierre la puerta, por favor。在西班牙，对一群朋友用上一课的 vosotros 形式，不用 ustedes。",
+					"汉语表示礼貌只要把“你”换成“您”、加个“请”，动词不变；西班牙语则要换动词形式，物主词也要跟着换。最常见的错误是在同一段指示里混用 tú 和 usted：Siga todo recto y gira a la derecha。选定一种就保持到底，物主词也一样：escriba su nombre（usted），escribe tu nombre（tú）。对朋友用 hable 或 venga，在西班牙听起来很生硬。这些形式属于一个到 B1 级才会正式学习的语式；现在先把它们当作礼貌命令式来记。"
+				],
+				"examples": [
+					{
+						"id": "a2-imperative-usted-1",
+						"text": "Siga todo recto y gire a la derecha.",
+						"translation": "一直往前走，然后向右拐。",
+						"focus": "gire",
+						"distractors": [
+							"gira",
+							"giré",
+							"gíre"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-usted-2",
+						"text": "Perdone, ¿dónde está la estación?",
+						"translation": "打扰一下，请问车站在哪儿？",
+						"focus": "Perdone",
+						"distractors": [
+							"Perdono",
+							"Perdóne",
+							"Perdena"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-usted-3",
+						"text": "Señora, tenga cuidado con el escalón.",
+						"translation": "女士，小心台阶。",
+						"focus": "tenga",
+						"distractors": [
+							"tiene",
+							"tena",
+							"tiena"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-usted-4",
+						"text": "Señores, pasen por aquí.",
+						"translation": "各位先生，请这边走。",
+						"focus": "pasen",
+						"distractors": [
+							"pasád",
+							"pase",
+							"pasén"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-usted-5",
+						"text": "Haga el favor de cerrar la puerta.",
+						"translation": "请您把门关上。",
+						"focus": "Haga",
+						"distractors": [
+							"Hace",
+							"Hazca",
+							"Hacga"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-usted-6",
+						"text": "Vaya por esta calle hasta la plaza.",
+						"translation": "您顺着这条街一直走到广场。",
+						"focus": "Vaya",
+						"distractors": [
+							"Vayas",
+							"Ira",
+							"Vaye"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-usted-7",
+						"text": "Por favor, sean puntuales.",
+						"translation": "请各位准时。",
+						"focus": "sean",
+						"distractors": [
+							"son",
+							"seen",
+							"sian"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-usted-8",
+						"text": "Escriba su nombre aquí, por favor.",
+						"translation": "请在这里写上您的名字。",
+						"focus": "Escriba",
+						"distractors": [
+							"Escribas",
+							"Escribá",
+							"Escriva"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "带代词的命令式：dámelo, sentaos",
+			"lesson": {
+				"id": "a2-imperative-pronouns",
+				"level": "a2",
+				"title": "带代词的命令式：dime, dámelo, sentaos",
+				"summary": "肯定命令式的代词要连写在动词后面：dime, cómpralo, siéntate, dígamelo，并用重音符号让重音保持在原来的位置。vosotros 在 os 前去掉 -d（sentaos, levantaos），nosotros 在 nos 前去掉 -s（vámonos）。",
+				"pattern": [
+					"dime, dámelo, cómpralo, siéntate（tú）· dígamelo, siéntese（usted）",
+					"vosotros：sentad + os → sentaos, levantaos, callaos；但 idos（口语 iros）",
+					"nosotros：vamos + nos → vámonos；sentemos + nos → sentémonos"
+				],
+				"body": [
+					"你已经知道，宾格代词、与格代词和自复代词通常放在动词前面：me lo das, te sientas。肯定命令式则相反，代词放在动词后面，连写成一个词：Dime la verdad（告诉我实话）；Cómpralo tú；Siéntate aquí；Dígamelo usted。两个代词的顺序和平时一样，间接宾语在直接宾语前面：dámelo, díselo（在 lo 前面 le 变成 se）。",
+					"加上音节后，重音离词尾更远了，所以常要加重音符号，让重音留在原来的音节上：da → dámelo，compra → cómpralo，sienta → siéntate，diga → dígamelo。单音节的短动词只加一个代词时不用加：dime, dame, ponlo, hazlo。大声读出来：重音和不带代词的命令式在同一个位置。",
+					"有两种形式要去掉一个字母。vosotros 在 os 前去掉 -d：sentad + os → sentaos，levantad + os → levantaos，callad + os → callaos。sentados 是过去分词（坐着的）：你会听到 ¡Todos sentados! 这样简短的命令，但 sentarse 的命令式是 sentaos，不带重音符号。唯一的例外是 irse：idos，不过在西班牙更常听到 iros，现在也被接受为口语形式。nosotros 在 nos 前去掉 -s：vamos + nos → vámonos（我们走吧！）；sentemos + nos → sentémonos。vámonos 当作固定说法记住，其他的能认出来就行。",
+					"汉语“给我”“告诉我”里的“我”也在动词后面，这对你有帮助；但西班牙语现在时的代词在动词前面，所以学习者容易把代词放在前面：Me da el libro 是陈述句（他把书给我），不是命令；要说 Dame el libro。还要记得加重音符号（不写 damelo、sientate），也不要把 sentaos 写成 sentados。否定命令式会把代词放回动词前面，那是下一课的内容。"
+				],
+				"examples": [
+					{
+						"id": "a2-imperative-pronouns-1",
+						"text": "Dime la verdad.",
+						"translation": "告诉我实话。",
+						"focus": "Dime",
+						"distractors": [
+							"Di me",
+							"Díme",
+							"Dice me"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-2",
+						"text": "¿El libro? Dámelo, por favor.",
+						"reading": "/el ˈliβɾo ˈdamelo poɾ faˈβoɾ/",
+						"translation": "那本书？请把它给我。",
+						"focus": "Dámelo",
+						"distractors": [
+							"Damelo",
+							"Dalome",
+							"Me lo dá"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-3",
+						"text": "Siéntate aquí, a mi lado.",
+						"translation": "坐这儿，坐我旁边。",
+						"focus": "Siéntate",
+						"distractors": [
+							"Sientate",
+							"Siéntete",
+							"Sentate"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-4",
+						"text": "Niños, sentaos a la mesa.",
+						"translation": "孩子们，坐到桌边来。",
+						"focus": "sentaos",
+						"distractors": [
+							"sentáos",
+							"sentadnos",
+							"sientaos"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-5",
+						"text": "Cómpralo tú, que yo no tengo dinero.",
+						"translation": "你买吧，我没钱。",
+						"focus": "Cómpralo",
+						"distractors": [
+							"Compralo",
+							"Lo compra",
+							"Cómpralé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-6",
+						"text": "Dígamelo usted, por favor.",
+						"translation": "请您告诉我。",
+						"focus": "Dígamelo",
+						"distractors": [
+							"Me lo diga",
+							"Digamelo",
+							"Díceme"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-7",
+						"text": "¡Levantaos ya, que es tarde!",
+						"translation": "你们快起床，已经很晚了！",
+						"focus": "Levantaos",
+						"distractors": [
+							"Levantados",
+							"Levantadvos",
+							"Os levantad"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-8",
+						"text": "Vámonos, que llegamos tarde.",
+						"translation": "我们走吧，要迟到了。",
+						"focus": "Vámonos",
+						"distractors": [
+							"Vamosnos",
+							"Vámosnos",
+							"Vamonos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "否定命令式：no hables, no habléis",
+			"lesson": {
+				"id": "a2-imperative-negative",
+				"level": "a2",
+				"title": "否定命令式：no hables, no habléis",
+				"summary": "否定命令式对所有人称都用“相反”的元音：no hables, no habléis, no hable, no hablen；no comas, no comáis。不规则动词从 yo 形式出发（no vengas, no hagáis），代词放在动词前面：no me lo digas, no os sentéis, no te preocupes。",
+				"pattern": [
+					"-ar：no hables, no habléis, no hable, no hablen · -er/-ir：no comas, no comáis, no coma, no coman",
+					"yo 的词根：no vengas, no hagáis, no digas, no salgas · no vayas, no seas",
+					"代词在动词前：no me lo digas, no te preocupes, no os sentéis"
+				],
+				"body": [
+					"汉语的否定命令只要在动词前加“别”或“不要”，动词不变；西班牙语的否定命令式却不是在肯定形式前加 no 那么简单。它对所有人称都用和 usted 形式一样的“相反”元音。-ar 动词：no hables（tú），no habléis（vosotros），no hable（usted），no hablen（ustedes）。-er 和 -ir 动词：no comas, no comáis, no coma, no coman；no escribas, no escribáis。所以你已经会一半了：拿 usted 的形式，tú 加 -s，vosotros 加 -is 并标重音符号：hable → no hables, no habléis。",
+					"词根和 usted 形式一样，来自现在时的 yo 形式：venir → no vengas, no vengáis；hacer → no hagas, no hagáis；decir → no digas；salir → no salgas；tener → no tengas；poner → no pongas。ir 和 ser 仍然不规则：no vayas, no vayáis；no seas, no seáis。-ar 和 -er 动词的词根变化在除 vosotros 以外的所有形式中保留（no vuelvas, no vuelva, no vuelvan；no cierres, no cierre, no cierren），vosotros 则没有（no volváis, no cerréis）；-ir 动词在 vosotros 中保留一个小变化：no pidáis, no durmáis。dar 去掉重音符号：no des, no deis。",
+					"肯定命令式中跟在动词后面的代词，在否定式中回到动词前面，分开写：dímelo → no me lo digas；siéntate → no te sientes；sentaos → no os sentéis；preocúpate → no te preocupes。不需要重音符号，因为词尾没有加东西。比较：Cómpralo / No lo compres；Levantaos / No os levantéis todavía。",
+					"常见错误有三种：保留肯定式或现在时，说成 no habla 或 no hablas；代词仍然连在后面，说成 no dímelo；学过 vosotros 形式后说成 no hablad 或 no comed，而 -d 形式只用于肯定式。这些形式到 B1 级还会以另一种用法出现；现在先把它们当作否定命令式来记。"
+				],
+				"examples": [
+					{
+						"id": "a2-imperative-negative-1",
+						"text": "No hables tan alto, por favor.",
+						"translation": "请别说这么大声。",
+						"focus": "hables",
+						"distractors": [
+							"habla",
+							"hablas",
+							"hablad"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-negative-2",
+						"text": "Chicos, no comáis tantas patatas fritas.",
+						"translation": "伙计们，别吃那么多炸薯条。",
+						"focus": "comáis",
+						"distractors": [
+							"comed",
+							"comás",
+							"comís"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-negative-3",
+						"text": "No me lo digas.",
+						"translation": "别告诉我。",
+						"focus": "me lo digas",
+						"distractors": [
+							"dímelo",
+							"me lo di",
+							"lo me digas"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-negative-4",
+						"text": "No te preocupes, todo va a salir bien.",
+						"translation": "别担心，一切都会好的。",
+						"focus": "te preocupes",
+						"distractors": [
+							"preocúpate",
+							"preocupes te",
+							"te preocupad"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-negative-5",
+						"text": "No vengas mañana; estoy de viaje.",
+						"translation": "明天别来，我在外地。",
+						"focus": "vengas",
+						"distractors": [
+							"ven",
+							"venas",
+							"vengues"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-negative-6",
+						"text": "No os sentéis ahí, que está mojado.",
+						"translation": "你们别坐那儿，那儿是湿的。",
+						"focus": "os sentéis",
+						"distractors": [
+							"sentaos",
+							"os sentad",
+							"sentéisos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-negative-7",
+						"text": "No salgas sin abrigo.",
+						"translation": "别不穿大衣就出门。",
+						"focus": "salgas",
+						"distractors": [
+							"sal",
+							"salas",
+							"salgues"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-negative-8",
+						"text": "Por favor, no hagan ruido.",
+						"translation": "请各位不要出声。",
+						"focus": "hagan",
+						"distractors": [
+							"haced",
+							"hacan",
+							"hagen"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "将来时：规则与不规则",
+			"lesson": {
+				"id": "a2-future",
+				"level": "a2",
+				"title": "简单将来时：hablaré, tendré",
+				"summary": "简单将来时在完整的原形动词后加 -é, -ás, -á, -emos, -éis, -án：hablaré, comerás, vivirá。十一个动词缩短词根：tendré, vendré, pondré, saldré, podré, sabré, querré, habrá, haré, diré, cabré。用于预测、承诺和 si + 现在时 + 将来时。",
+				"pattern": [
+					"原形动词 + -é, -ás, -á, -emos, -éis, -án：hablaré, comerás, vivirá, iremos, seréis",
+					"tendr-, vendr-, pondr-, saldr-, podr-, sabr-, querr-, habr-, har-, dir-, cabr-",
+					"Si tengo tiempo, iré.（绝不说 si tendré）"
+				],
+				"body": [
+					"简单将来时是西班牙语里最规则的时态之一。不管哪一类动词，都在完整的原形动词后面加 -é, -ás, -á, -emos, -éis, -án：hablaré, hablarás, hablará, hablaremos, hablaréis, hablarán；comeré, viviré, iré, seré。除 nosotros 外，所有形式的词尾都有重音符号，重音就落在那里：hablaré，不是 hablare。",
+					"十一个常用动词改变词根，但词尾不变。有的去掉原形动词中的元音：poder → podré，saber → sabré，querer → querré，haber → habrá，caber → cabré。有的用 d 代替这个元音：tener → tendré，venir → vendré，poner → pondré，salir → saldré。还有两个是短形式：hacer → haré，decir → diré。由它们构成的动词也照此变化：mantener → mantendré，deshacer → desharé。",
+					"将来时用于预测（Mañana lloverá en el norte）、承诺（Te llamaré esta noche）和你认为会发生的事（El año que viene tendremos un piso más grande）。和 si（如果）连用时，si 部分保持现在时，结果部分用将来时：Si tengo tiempo, iré a verte。现在你有三种方式谈论将来。ir a + 原形动词表示计划和打算（Voy a estudiar medicina）；现在时表示已经定好的安排（Mañana trabajo hasta las ocho）；将来时更中性或更遥远，常用于预测和承诺。日常口语中，西班牙人往往更喜欢用 ir a 或现在时。",
+					"汉语用“会”“要”“将”加动词表示将来，动词本身不变；西班牙语则要把动词变成将来时的形式。si 后面不能用将来时：si tendré tiempo 是错的，要用现在时。用现在时表示已经定好的安排在西班牙语里没问题，但预测和承诺用将来时更自然：Te llamaré。用将来时推测现在的情况（Serán las diez）是 B1 级的内容。"
+				],
+				"examples": [
+					{
+						"id": "a2-future-1",
+						"text": "Mañana lloverá en el norte.",
+						"reading": "/maˈɲana ʝoβeˈɾa en el ˈnoɾte/",
+						"translation": "明天北部会下雨。",
+						"focus": "lloverá",
+						"distractors": [
+							"llovará",
+							"llovirá",
+							"lluevá"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-2",
+						"text": "Te llamaré esta noche.",
+						"translation": "我今晚给你打电话。",
+						"focus": "llamaré",
+						"distractors": [
+							"llamare",
+							"llamaró",
+							"llamerá"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-3",
+						"text": "Si tengo tiempo, iré a verte.",
+						"translation": "如果我有时间，就去看你。",
+						"focus": "tengo",
+						"distractors": [
+							"tendré",
+							"tenga",
+							"tendría"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-4",
+						"text": "El año que viene tendremos un piso más grande.",
+						"translation": "明年我们会有一套更大的公寓。",
+						"focus": "tendremos",
+						"distractors": [
+							"teneremos",
+							"tenderemos",
+							"tenremos"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-5",
+						"text": "¿Qué haréis este verano?",
+						"translation": "你们今年夏天要做什么？",
+						"focus": "haréis",
+						"distractors": [
+							"haceréis",
+							"hacéreis",
+							"haráis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-6",
+						"text": "Ana no podrá venir a la cena.",
+						"translation": "安娜不能来吃晚饭了。",
+						"focus": "podrá",
+						"distractors": [
+							"poderá",
+							"podirá",
+							"pudrá"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-7",
+						"text": "Os lo diré mañana.",
+						"translation": "我明天告诉你们。",
+						"focus": "diré",
+						"distractors": [
+							"deciré",
+							"diceré",
+							"dicré"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-8",
+						"text": "Saldremos a las ocho.",
+						"translation": "我们八点出发。",
+						"focus": "Saldremos",
+						"distractors": [
+							"Saliremos",
+							"Salremos",
+							"Salderemos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "条件式：礼貌请求和建议",
+			"lesson": {
+				"id": "a2-conditional-courtesy",
+				"level": "a2",
+				"title": "简单条件式：礼貌的请求、愿望和建议",
+				"summary": "条件式在将来时的词根上加 -ía：hablaría, comería, tendría, podría, haría。用来礼貌地提出请求（¿Podrías pasarme la sal?），表达愿望（me gustaría, me encantaría），以及给出建议（deberías descansar, yo que tú iría al médico）。",
+				"pattern": [
+					"将来时词根 + -ía, -ías, -ía, -íamos, -íais, -ían：hablaría, comería, viviría",
+					"tendría, vendría, pondría, saldría, podría, sabría, querría, haría, diría",
+					"¿Podrías...? · Me gustaría... · Deberías... · Yo que tú, iría..."
+				],
+				"body": [
+					"条件式的构成和将来时一样：完整的原形动词或同样的不规则词根，加上未完成过去时的 -ía 词尾：hablaría, hablarías, hablaría, hablaríamos, hablaríais, hablarían。重音符号总在 í 上。不规则词根和将来时完全相同：tendría, vendría, pondría, saldría, podría, sabría, querría, habría, haría, diría。",
+					"它在日常生活中的第一个用途是表示礼貌。用条件式提问比用现在时更委婉，就像汉语的“能不能……”“可不可以……”：¿Podrías pasarme la sal?（你能把盐递给我吗？）；¿Me dejarías tu bici el sábado? 在商店或酒吧里，querría 非常礼貌（Querría un café con leche, por favor），不过在西班牙大多数人只说 Quería 或 Me pones un café。表达愿望也是这样：Me gustaría ir a Granada en primavera；Me encantaría ir con vosotros。",
+					"第二个用途是给建议。deberías + 原形动词（你应该）和 tendrías que + 原形动词（你真该）是常用的说法：Deberías descansar un poco；Tendrías que llamar a tu madre。yo que tú（要是我是你）+ 条件式在西班牙很常用：Yo que tú, iría al médico。注意人称：yo que tú 后面用 yo 的形式 iría，不是 irías。",
+					"si 后面不能用条件式：si podría 是错的。现在只在主句里用条件式，比如请求和建议；“如果我能，我就来”这类 si 后面用过去形式的句子，以及表示推测的条件式，到 B1 级再学。quisiera 也可以用来提出请求，但在西班牙，me gustaría、querría 或简单的 ¿me pones...? 要常用得多。"
+				],
+				"examples": [
+					{
+						"id": "a2-conditional-courtesy-1",
+						"text": "¿Podrías pasarme la sal?",
+						"translation": "你能把盐递给我吗？",
+						"focus": "Podrías",
+						"distractors": [
+							"Poderías",
+							"Puedrías",
+							"Podiarías"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-courtesy-2",
+						"text": "Me gustaría ir a Granada en primavera.",
+						"reading": "/me ɣustaˈɾia iɾ a ɣɾaˈnaða em pɾimaˈβeɾa/",
+						"translation": "我想春天去格拉纳达。",
+						"focus": "gustaría",
+						"distractors": [
+							"gustaré",
+							"gustería",
+							"gustarían"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-courtesy-3",
+						"text": "Deberías descansar un poco.",
+						"translation": "你应该休息一下。",
+						"focus": "Deberías",
+						"distractors": [
+							"Debrías",
+							"Deberíes",
+							"Deberíos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-courtesy-4",
+						"text": "Yo que tú, iría al médico.",
+						"translation": "要是我是你，我就去看医生。",
+						"focus": "iría",
+						"distractors": [
+							"irías",
+							"iré",
+							"fuería"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-courtesy-5",
+						"text": "¿Me dejarías tu bici el sábado?",
+						"translation": "星期六你能把自行车借给我吗？",
+						"focus": "dejarías",
+						"distractors": [
+							"dejaríes",
+							"dejerías",
+							"dejeras"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-courtesy-6",
+						"text": "Querría un café con leche, por favor.",
+						"translation": "我想要一杯牛奶咖啡，谢谢。",
+						"focus": "Querría",
+						"distractors": [
+							"Quereria",
+							"Quiería",
+							"Querrá"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-courtesy-7",
+						"text": "Me encantaría ir con vosotros.",
+						"translation": "我很想和你们一起去。",
+						"focus": "encantaría",
+						"distractors": [
+							"encantarían",
+							"encantaré",
+							"encantería"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-courtesy-8",
+						"text": "Tendrías que llamar a tu madre.",
+						"translation": "你真该给你妈妈打个电话。",
+						"focus": "Tendrías",
+						"distractors": [
+							"Tenerías",
+							"Tendríes",
+							"Tiendrías"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "关系从句：que, donde, lo que",
+			"lesson": {
+				"id": "a2-relatives-que-donde",
+				"level": "a2",
+				"title": "关系从句：que、donde 和 lo que",
+				"summary": "que 把一段描述连接到人或事物上：el chico que vive arriba, el libro que me dejaste。donde 用于地点：el bar donde nos conocimos。lo que 指代一整个意思：lo que quiero es descansar。que 永远不能省略。",
+				"pattern": [
+					"人或事物 + que：el chico que vive arriba, el libro que me dejaste",
+					"地点 + donde：el bar donde nos conocimos",
+					"lo que = ……的（东西）：Lo que quiero es descansar. No entiendo lo que dices."
+				],
+				"body": [
+					"关系从句用一整个句子来描述一个名词，作用就像形容词。汉语把这样的描述放在名词前面，用“的”连接（住在楼上的男孩）；西班牙语则放在名词后面，最常用的连接词是 que，人和事物都适用，作主语或宾语都可以：El chico que vive arriba es muy simpático（住在楼上的那个男孩人很好）；¿Dónde está el libro que me dejaste?（你借给我的那本书在哪儿？）。关系代词 que 不带重音符号；带重音符号的 qué 是疑问词，在句子中间也一样：No sé qué quieres。",
+					"表示地点用 donde，不带重音符号：Este es el bar donde nos conocimos（这就是我们认识的那家酒吧）；Es el pueblo donde nació mi padre。带重音符号的 dónde 用于疑问，在句子中间也一样：¿Dónde vives? No sé dónde vive。",
+					"lo que（……的东西、……的事）指一个意思，而不是前面提到的某个名词：Lo que quiero es descansar（我想要的是休息）；No entiendo lo que dices（我不明白你说的话）；Haz lo que te digo（照我说的做）。在 Lo que quiero es descansar 这样的句子里，lo que 不能换成 que 或 qué：绝不说 Que quiero es descansar。（在 entender、saber 这类动词后面，带重音符号的 qué 构成间接疑问句，No entiendo qué dices 也是正确的。）",
+					"西班牙语的关系词永远不能省略：el libro que me dejaste，绝不能说 el libro me dejaste。也不要按汉语的语序把描述放到名词前面。在名词后面表示“……的人”时不要用 quien（la chica quien trabaja conmigo），quien 不这样用，要说 la chica que trabaja conmigo；也不要用 cual（la chica cual...），这是错的，用 que 就够了。介词后的关系词（la casa en la que vivo）和带虚拟式的关系从句到 B1 级再学。"
+				],
+				"examples": [
+					{
+						"id": "a2-relatives-que-donde-1",
+						"text": "El chico que vive arriba es muy simpático.",
+						"translation": "住在楼上的那个男孩人很好。",
+						"focus": "que",
+						"distractors": [
+							"quien",
+							"qué",
+							"cual"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relatives-que-donde-2",
+						"text": "¿Dónde está el libro que me dejaste?",
+						"translation": "你借给我的那本书在哪儿？",
+						"focus": "que",
+						"distractors": [
+							"qué",
+							"quien",
+							"cual"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relatives-que-donde-3",
+						"text": "Este es el bar donde nos conocimos.",
+						"translation": "这就是我们认识的那家酒吧。",
+						"focus": "donde",
+						"distractors": [
+							"dónde",
+							"que",
+							"cuando"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relatives-que-donde-4",
+						"text": "Lo que quiero es descansar.",
+						"translation": "我想要的是休息。",
+						"focus": "Lo que",
+						"distractors": [
+							"Que",
+							"El que",
+							"Qué"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relatives-que-donde-5",
+						"text": "No entiendo lo que dices.",
+						"translation": "我不明白你在说什么。",
+						"focus": "lo que",
+						"distractors": [
+							"quien",
+							"el que",
+							"lo cual"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relatives-que-donde-6",
+						"text": "La chica que trabaja conmigo es de Valencia.",
+						"translation": "和我一起工作的那个女孩是巴伦西亚人。",
+						"focus": "que",
+						"distractors": [
+							"quien",
+							"cual",
+							"la que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relatives-que-donde-7",
+						"text": "Es el pueblo donde nació mi padre.",
+						"translation": "这是我父亲出生的村子。",
+						"focus": "donde",
+						"distractors": [
+							"dónde",
+							"que",
+							"cuando"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relatives-que-donde-8",
+						"text": "Las fotos que hiciste en Cádiz son preciosas.",
+						"translation": "你在加的斯拍的照片很漂亮。",
+						"focus": "que",
+						"distractors": [
+							"qué",
+							"quienes",
+							"cuales"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "无人称 se 和被动 se",
+			"lesson": {
+				"id": "a2-se-impersonal",
+				"level": "a2",
+				"title": "无人称 se 和被动 se：se cena tarde, se alquilan pisos",
+				"summary": "se + 第三人称动词泛指一般的人：en España se cena tarde, ¿cómo se dice...? 动词带名词时要和名词一致：se vende piso, se alquilan habitaciones。dicen que... 和 tú 也是表示“人们”的说法。",
+				"pattern": [
+					"se + 动词（单数）泛指一般的人：se cena tarde, aquí se vive bien",
+					"se + 与名词一致的动词：se vende piso, se alquilan habitaciones, se habla inglés",
+					"还有：Dicen que va a nevar. / Aquí, si llegas tarde, no te dejan entrar."
+				],
+				"body": [
+					"要说人们一般做什么，而不指明是谁，西班牙语用 se 加第三人称单数动词：En España se cena muy tarde（在西班牙，人们晚饭吃得很晚）；Aquí se vive muy bien；¿Cómo se dice «window» en español?（……用西班牙语怎么说？）。这里的 se 不是自复代词，它只是让主语保持不确定，相当于汉语的“人们”“大家”。汉语常常干脆不说主语（“这里吃饭很晚”），西班牙语却不能这样，要用 se。",
+					"如果动词带一个名词作宾语，这个名词就成了语法上的主语，动词要和它一致：Se vende piso（公寓出售），但 Se alquilan habitaciones（房间出租）；Se habla inglés，但 En Madrid se comen muchos bocadillos de calamares。这种说法在标牌上随处可见。看名词：单数名词用单数动词，复数名词用复数动词。",
+					"口语里还有两种很常见的方式。一是不带主语的第三人称复数，指不说出来的人：Dicen que mañana va a nevar（听说明天要下雪）；Me han robado el móvil。二是用 tú 泛指一般的人，和汉语用“你”泛指很像：En este bar, si pides una caña, te ponen una tapa。",
+					"uno 也可以泛指人（uno nunca sabe），但 se 要常用得多：说 se dice，不说 uno dice。汉语动词没有单复数，所以中国学习者很容易忘记一致：se vende pisos 和 se alquila habitaciones 在标准西班牙语中是错的，要说 se venden pisos, se alquilan habitaciones。以人作宾语的 se（se busca a un camarero）和 ser 构成的被动语态到 B1 级再学。"
+				],
+				"examples": [
+					{
+						"id": "a2-se-impersonal-1",
+						"text": "En España se cena muy tarde.",
+						"translation": "在西班牙，人们晚饭吃得很晚。",
+						"focus": "se cena",
+						"distractors": [
+							"se cenan",
+							"cena se",
+							"es cena"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-impersonal-2",
+						"text": "¿Cómo se dice «window» en español?",
+						"translation": "“window”用西班牙语怎么说？",
+						"focus": "se dice",
+						"distractors": [
+							"se dicen",
+							"dice se",
+							"es dice"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-impersonal-3",
+						"text": "Se alquilan habitaciones.",
+						"translation": "房间出租。",
+						"focus": "alquilan",
+						"distractors": [
+							"alquila",
+							"alquilo",
+							"alquilas"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-impersonal-4",
+						"text": "Se vende piso con terraza.",
+						"translation": "带露台的公寓出售。",
+						"focus": "vende",
+						"distractors": [
+							"venden",
+							"vendo",
+							"vendes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-impersonal-5",
+						"text": "En esta tienda se habla inglés.",
+						"translation": "本店可用英语交流。",
+						"focus": "habla",
+						"distractors": [
+							"hablan",
+							"hablo",
+							"hablas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-impersonal-6",
+						"text": "Dicen que mañana va a nevar.",
+						"translation": "听说明天要下雪。",
+						"focus": "Dicen",
+						"distractors": [
+							"Se dicen",
+							"Dicen se",
+							"Decen"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-impersonal-7",
+						"text": "Aquí se vive muy bien.",
+						"translation": "这里的生活很舒服。",
+						"focus": "se vive",
+						"distractors": [
+							"se viven",
+							"uno se vive",
+							"vive se"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-impersonal-8",
+						"text": "En Madrid se comen muchos bocadillos de calamares.",
+						"translation": "在马德里，人们吃很多炸鱿鱼三明治。",
+						"focus": "comen",
+						"distractors": [
+							"come",
+							"comemos",
+							"comes"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "讲故事用的连接词",
+			"lesson": {
+				"id": "a2-narrative-connectors",
+				"level": "a2",
+				"title": "讲故事用的连接词：primero, luego, al final",
+				"summary": "用 primero、luego、después、más tarde、entonces、al final 和 por fin 安排故事的顺序；用 cuando 和 mientras 连接事件；用 antes de、después de 和 al + 原形动词（al llegar）交代先后和时刻；用 de repente 引出意外。",
+				"pattern": [
+					"primero → luego / después / más tarde → entonces → al final / por fin",
+					"cuando llegué... · mientras yo cocinaba... · de repente...",
+					"antes de / después de + 原形动词 · al + 原形动词：al llegar（我到的时候）"
+				],
+				"body": [
+					"连接词告诉听的人事件是怎样一个接一个发生的，和汉语的“首先”“然后”“后来”“最后”作用相同。列举步骤时，用 primero（首先），luego 或 después（然后、之后），más tarde（后来），entonces（这时、于是）和 al final（最后）。por fin 的意思是“终于”，指经过等待或努力之后：Esperamos dos horas y por fin llegó el tren。de repente（突然）引出一件意外的事，通常和简单过去时连用：De repente, se apagaron todas las luces。",
+					"cuando 和 mientras 连接两个动作。cuando（……的时候）两种过去时都可以搭配：Cuando llegué, todos estaban dormidos。mientras（在……的同时）通常用未完成过去时，表示两个同时进行的动作：Mientras yo cocinaba, Pablo ponía la mesa。",
+					"有三个短语在主语相同时接原形动词，而不是变位动词。antes de + 原形动词（在……之前）：Antes de salir, cierra la ventana。después de + 原形动词（在……之后）：Después de cenar, vimos una película。al + 原形动词表示“在……的那一刻、一……就”：Al llegar a casa, me di cuenta de que no tenía las llaves（一到家，我就发现钥匙没带）。注意语序：汉语的“之前”“之后”放在动词后面（出门之前），西班牙语的 antes de、después de 放在前面。这些连接词和本级的时态很好搭配：el domingo primero fuimos al Rastro, luego comimos en La Latina y al final, como hacía calor, volvimos a casa。",
+					"后面接名词或原形动词时，要用 después de，de 不能省，也不能换成 que：después de la cena, después de cenar，不说 después cenar 或 después que cenar。讲故事时，entonces（这时、于是）一般放在句首，和汉语的“于是”一样：Entonces fuimos a casa。用于论证的连接词，比如 sin embargo 和 aunque，到 B1 级再学。"
+				],
+				"examples": [
+					{
+						"id": "a2-narrative-connectors-1",
+						"text": "Primero desayuné y luego fui a clase.",
+						"translation": "我先吃了早饭，然后去上课。",
+						"focus": "luego",
+						"distractors": [
+							"después que",
+							"antes",
+							"mientras"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-2",
+						"text": "Cuando llegué, todos estaban dormidos.",
+						"translation": "我到的时候，大家都睡着了。",
+						"focus": "Cuando",
+						"distractors": [
+							"Mientras",
+							"Al",
+							"Después"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-3",
+						"text": "Después de cenar, vimos una película.",
+						"translation": "吃完晚饭，我们看了一部电影。",
+						"focus": "Después de",
+						"distractors": [
+							"Después que",
+							"Después",
+							"Después de que"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-4",
+						"text": "Al llegar a casa, me di cuenta de que no tenía las llaves.",
+						"translation": "一到家，我就发现钥匙没带。",
+						"focus": "Al llegar",
+						"distractors": [
+							"A llegar",
+							"El llegar",
+							"Al llegando"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-5",
+						"text": "Mientras yo cocinaba, Pablo ponía la mesa.",
+						"translation": "我做饭的时候，巴勃罗在摆餐具。",
+						"focus": "Mientras",
+						"distractors": [
+							"Durante",
+							"Al",
+							"Después de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-6",
+						"text": "De repente, se apagaron todas las luces.",
+						"translation": "突然，所有的灯都灭了。",
+						"focus": "De repente",
+						"distractors": [
+							"De repentes",
+							"En repente",
+							"Por repente"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-7",
+						"text": "Esperamos dos horas y por fin llegó el tren.",
+						"translation": "我们等了两个小时，火车终于来了。",
+						"focus": "por fin",
+						"distractors": [
+							"por final",
+							"para fin",
+							"a fin"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-8",
+						"text": "Antes de salir, cierra la ventana.",
+						"translation": "出门前把窗户关上。",
+						"focus": "Antes de",
+						"distractors": [
+							"Antes",
+							"Antes de que",
+							"Delante de"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

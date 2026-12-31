@@ -1,0 +1,2311 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 15,
+			"label": "Ce qui, ce que, ce dont",
+			"lesson": {
+				"id": "b1-ce-qui-ce-que",
+				"level": "b1",
+				"title": "Ce qui, ce que, ce dont：「〜すること・〜なもの」",
+				"summary": "「〜すること・〜なもの」と言うとき、フランス語は ce＋関係代名詞を使います。後ろの動詞の主語なら ce qui、目的語なら ce que、de をとる動詞（avoir besoin de, parler de）なら ce dont です。",
+				"pattern": [
+					"ce qui＋動詞：Ce qui compte, c'est la santé.（主語）",
+					"ce que＋主語＋動詞：Je fais ce que je veux.（目的語）",
+					"ce dont＋de をとる動詞：ce dont j'ai besoin, ce dont on parle"
+				],
+				"body": [
+					"「あなたが欲しいものは分かっている」「大事なのは健康だ」の「もの」「の」は疑問詞ではないので、フランス語では quoi や qu'est-ce que は使いません。「こと・もの」にあたる ce を置き、その後ろに、続く節に必要な関係代名詞をつけます。使い分けは名詞の後の qui, que, dont（la chose qui, la chose que, la chose dont）とまったく同じです。ce qui は後ろの動詞の主語（ce qui m'intéresse：そのことが私の興味を引く）、ce que はその目的語で、後ろに自分の主語が来ます（ce que tu dis：君がそれを言う）。ce dont は de で組み立てる動詞や表現（avoir besoin de, parler de, se souvenir de, avoir envie de）で de＋ものの代わりになります。母音の前では que は qu' になります：ce qu'il veut, ce qu'elle pense。",
+					"これらの形は、文頭に置いてある事柄を目立たせるのによく使われます：Ce qui me plaît, c'est le calme. Ce que je ne comprends pas, c'est pourquoi il est parti. コンマと、その内容を受け直す c'est に注目してください。日本語の「私が好きなのは、静けさです」とよく似た組み立てです。tout の後では「〜するものすべて・何でも」の意味になります：tout ce qui brille, tout ce que tu veux。また、コンマの後の ce qui, ce que は前の節全体を受けて「そしてそのこと（が・を）」の意味になります：Il est parti sans rien dire, ce qui m'a surpris. ただの qui では一つの名詞を指すことになるので、ここでは ce が必要です。",
+					"話し言葉では ce qu'il と ce qui はほとんど同じに聞こえます（/skil/ と /ski/）。主語があるかどうかに注意して聞き分けましょう：ce qu'il veut（彼がそれを望んでいる）、ce qui va arriver（それが起こる）。学習者はこの位置に quoi や qu'est-ce que を入れがちです。Je ne sais pas quoi tu veux や Dis-moi qu'est-ce que tu veux はくだけた会話では耳にしますが、標準的ではありません。ce que と書きましょう。日本語では「の・こと・もの」一つで済みますが、フランス語では役割に応じて ce qui, ce que, ce dont に分かれます。"
+				],
+				"examples": [
+					{
+						"id": "b1-ce-qui-ce-que-1",
+						"text": "Ce qui m'intéresse, c'est l'histoire.",
+						"translation": "私が興味があるのは歴史です。",
+						"focus": "Ce qui",
+						"distractors": [
+							"Ce que",
+							"Ce dont",
+							"Qu'est-ce qui"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ce-qui-ce-que-2",
+						"text": "Je ne comprends pas ce que tu dis.",
+						"translation": "君の言っていることが分からない。",
+						"focus": "ce que",
+						"distractors": [
+							"ce qui",
+							"ce dont",
+							"quoi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ce-qui-ce-que-3",
+						"text": "Dis-moi ce dont tu as besoin.",
+						"translation": "必要なものを言って。",
+						"focus": "ce dont",
+						"distractors": [
+							"ce que",
+							"ce qui",
+							"dont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ce-qui-ce-que-4",
+						"text": "Tout ce qui brille n'est pas or.",
+						"translation": "光るものすべてが金とは限らない。",
+						"focus": "ce qui",
+						"distractors": [
+							"ce que",
+							"ce dont",
+							"qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ce-qui-ce-que-5",
+						"text": "Prends tout ce que tu veux.",
+						"translation": "欲しいものは何でも持っていって。",
+						"focus": "ce que",
+						"distractors": [
+							"ce qui",
+							"ce dont",
+							"que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ce-qui-ce-que-6",
+						"text": "Il est parti sans prévenir, ce qui m'a beaucoup surpris.",
+						"translation": "彼は何も言わずに出て行ったので、私はとても驚いた。",
+						"focus": "ce qui",
+						"distractors": [
+							"qui",
+							"ce que",
+							"lequel"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ce-qui-ce-que-7",
+						"text": "Ce dont je me souviens, c'est son sourire.",
+						"translation": "私が覚えているのは、彼女の笑顔です。",
+						"focus": "Ce dont",
+						"distractors": [
+							"Ce que",
+							"Ce qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ce-qui-ce-que-8",
+						"text": "Je sais exactement ce qu'il veut.",
+						"translation": "彼が何を望んでいるか、私にははっきり分かっている。",
+						"focus": "ce qu'il",
+						"distractors": [
+							"ce qui",
+							"qu'il",
+							"ce dont il"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ce",
+					"qui",
+					"que",
+					"dont",
+					"tout",
+					"besoin",
+					"souvenir"
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "代名動詞：相互と受動の意味",
+			"lesson": {
+				"id": "b1-pronominal-verbs",
+				"level": "b1",
+				"title": "代名動詞：ils se parlent, ça se dit",
+				"summary": "代名動詞はいつも再帰の意味とは限りません。主語が複数なら se は「お互いに」を表し（ils se parlent）、主語がものなら受動の意味になることがよくあります：ça se dit, ce vin se boit frais, les billets se vendent en ligne。",
+				"pattern": [
+					"相互：nous nous voyons, ils s'écrivent, elles se sont rencontrées",
+					"受動的意味：Ça se dit. Ce plat se mange chaud. Ça ne se fait pas.",
+					"複合過去は être；一致するのは se が直接目的補語のときだけ"
+				],
+				"body": [
+					"se laver, se lever のように、行為が主語自身に返ってくる再帰的な代名動詞はもう知っていますね。主語が複数なら、同じ形で「お互いに〜する」を表せます：Ils se téléphonent tous les soirs（毎晩電話をかけ合う）、Nous nous voyons le samedi, Marc et Julie s'aiment。意味があいまいになりそうなときは l'un l'autre や mutuellement を添えます：Ils se regardent l'un l'autre。日本語の「〜合う」（助け合う、話し合う）にあたるものを、フランス語は代名詞だけで表すわけです。人を直接、または à を介して目的語にとる動詞の多くがこの使い方をします：s'aider, se comprendre, se quitter, se rencontrer, se téléphoner。",
+					"主語がものの場合、代名動詞は動作主を言わない受動のように働き、一般にそうされること、そうであることを表します：Ce mot ne se dit plus（もう言わない）、Ce vin se boit frais, Les billets se vendent en ligne, Ça ne se fait pas（それはしてはいけないことだ）。日本語なら「このワインは冷やして飲むものだ」「チケットはネットで売られている」のように言うところです。この受動的用法は説明書、規則、習慣の説明でとてもよく使われ、être＋過去分詞より自然なことが多いです（Ce vin est bu frais は不自然に聞こえます）。動詞はものの方に一致します：les billets se vendent であって、se vend ではありません。",
+					"複合過去では、代名動詞はすべて être をとります：Nous nous sommes rencontrés à Lyon。nous nous avons rencontrés とは言いません。過去分詞が se に一致するのは、se が直接目的補語のときだけです。se rencontrer, se voir, s'aimer は直接目的補語をとる動詞（rencontrer quelqu'un）なので、elles se sont rencontrées, ils se sont vus となります。一方 écrire, parler, téléphoner, dire は à＋人をとるので se は間接目的補語で、一致しません：Elles se sont écrit, Ils se sont parlé, Nous nous sommes téléphoné。受動的な意味の場合、日本語では受け身や「〜ものだ」で訳すとよいでしょう（ça ne se dit pas：そうは言わないものだ）。"
+				],
+				"examples": [
+					{
+						"id": "b1-pronominal-verbs-1",
+						"text": "Ils se téléphonent tous les soirs.",
+						"translation": "彼らは毎晩電話をかけ合っている。",
+						"focus": "se téléphonent",
+						"distractors": [
+							"se téléphone",
+							"se téléphonons",
+							"nous téléphonent"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-2",
+						"text": "Nous nous sommes rencontrés à Lyon.",
+						"translation": "私たちはリヨンで出会いました。",
+						"focus": "sommes rencontrés",
+						"distractors": [
+							"avons rencontrés",
+							"avons rencontré"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-3",
+						"text": "Ce mot ne se dit plus.",
+						"translation": "その言葉はもう使われていない。",
+						"focus": "se dit",
+						"distractors": [
+							"se disent",
+							"se dis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-4",
+						"text": "Ce vin se boit frais.",
+						"translation": "このワインは冷やして飲むものです。",
+						"focus": "se boit",
+						"distractors": [
+							"se boivent",
+							"boit",
+							"se bois"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-5",
+						"text": "Les billets se vendent en ligne.",
+						"translation": "チケットはネットで販売されている。",
+						"focus": "se vendent",
+						"distractors": [
+							"se vend",
+							"vendent",
+							"se vendant"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-6",
+						"text": "Ça ne se fait pas !",
+						"translation": "そんなことはするものじゃない！",
+						"focus": "se fait",
+						"distractors": [
+							"se font",
+							"se faire"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-7",
+						"text": "Elles se sont écrit pendant toute la guerre.",
+						"translation": "彼女たちは戦争の間ずっと手紙をやり取りした。",
+						"focus": "écrit",
+						"distractors": [
+							"écrites",
+							"écrite"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-8",
+						"text": "Marc et Julie s'aiment depuis le lycée.",
+						"translation": "マルクとジュリーは高校時代から愛し合っている。",
+						"focus": "s'aiment",
+						"distractors": [
+							"s'aime",
+							"se aiment",
+							"aiment"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"se",
+					"parler",
+					"téléphoner",
+					"rencontrer",
+					"écrire",
+					"dire",
+					"vendre",
+					"boire",
+					"aimer"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "原因と結果のつなぎ言葉",
+			"lesson": {
+				"id": "b1-cause-consequence",
+				"level": "b1",
+				"title": "原因と結果：car, puisque, comme, grâce à, donc",
+				"summary": "原因を言うには、節の前に parce que, car, puisque, comme、名詞の前に grâce à, à cause de を使います。結果を言うには donc, alors, c'est pourquoi です。comme は文頭に置き、car は決して文頭に来ません。",
+				"pattern": [
+					"原因＋節：parce que, car（書き言葉）, puisque（既知の理由）, Comme...（文頭）",
+					"原因＋名詞：grâce à（よい結果）, à cause de（悪い結果）",
+					"結果：donc, alors, c'est pourquoi"
+				],
+				"body": [
+					"parce que は pourquoi に対する日常的な答えで、単独でも使えます：Pourquoi tu ris ? – Parce que c'est drôle. car も意味は同じですが、書き言葉や改まった話し言葉に属します。必ず主節の後にコンマを置いてから続け、文頭に立つことも、質問に答えることもできません：Je prends un parapluie, car il va pleuvoir. puisque は聞き手がすでに知っている、または否定できない理由を示し、日本語の「〜んだから」に近い感じです：Puisque tu es là, aide-moi. comme も「〜なので」ですが、主節の前、文頭に置きます：Comme il pleuvait, nous sommes restés à la maison. この位置に car は使えず、文頭の parce que はまれで、理由を強く押し出す言い方になります。que と puisque は母音の前でエリジョンします：parce qu'il, puisqu'elle。",
+					"名詞や代名詞の前には接続詞ではなく前置詞が必要です。よい結果をもたらした原因には grâce à（Grâce à toi, j'ai réussi）、悪い結果をもたらした原因には à cause de を使います（Le match a été annulé à cause de la pluie）。日本語の「〜のおかげで」と「〜のせいで」の区別とほぼ同じなので、その感覚に頼って大丈夫です。縮約を忘れないように：à cause du bruit, grâce au soleil, à cause des grèves。悪いことに grâce à を使うと皮肉に聞こえ、よい結果に à cause de を使うと文句のように聞こえます。parce que＋名詞（parce que la pluie）は誤りです。à cause de la pluie と言いましょう。",
+					"結果を表す donc は中立的で、コンマの後か動詞の後に置きます（Il était malade, donc il n'est pas venu; Il n'est donc pas venu; Je pense, donc je suis）。alors は話し言葉でいちばんよく使われます：J'avais faim, alors j'ai mangé une pomme. c'est pourquoi（「だから〜なのだ」）は少し改まった言い方で、書き言葉に向いています。向きを取り違えないでください。car は原因を、donc は結果を導くので、入れ替えると文の意味が逆になります。日本語では「から」は節の後ろにつきますが、フランス語の接続詞は節の前に置かれる点にも注意しましょう。"
+				],
+				"examples": [
+					{
+						"id": "b1-cause-consequence-1",
+						"text": "Comme il pleuvait, nous sommes restés à la maison.",
+						"translation": "雨が降っていたので、私たちは家にいました。",
+						"focus": "Comme",
+						"distractors": [
+							"Car",
+							"Donc",
+							"Alors"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-consequence-2",
+						"text": "Je prends un parapluie, car il va pleuvoir.",
+						"translation": "傘を持っていくよ、雨が降りそうだから。",
+						"focus": "car",
+						"distractors": [
+							"à cause",
+							"grâce",
+							"pourquoi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-consequence-3",
+						"text": "Puisque tu es là, aide-moi un peu.",
+						"translation": "せっかくいるんだから、ちょっと手伝って。",
+						"focus": "Puisque",
+						"distractors": [
+							"Car",
+							"À cause",
+							"Grâce"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-consequence-4",
+						"text": "Grâce à toi, j'ai réussi mon examen.",
+						"translation": "君のおかげで試験に合格したよ。",
+						"focus": "Grâce à",
+						"distractors": [
+							"Car",
+							"Puisque",
+							"Parce que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-consequence-5",
+						"text": "Le match a été annulé à cause de la pluie.",
+						"translation": "試合は雨のせいで中止になった。",
+						"focus": "à cause de",
+						"distractors": [
+							"car",
+							"parce que",
+							"puisque"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-consequence-6",
+						"text": "Il était malade, donc il n'est pas venu.",
+						"translation": "彼は病気だったので、来なかった。",
+						"focus": "donc",
+						"distractors": [
+							"à cause",
+							"grâce",
+							"comme"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-consequence-7",
+						"text": "Le train avait du retard, c'est pourquoi je suis arrivé tard.",
+						"translation": "電車が遅れていて、それで私は遅刻しました。",
+						"focus": "pourquoi",
+						"distractors": [
+							"pour",
+							"parce",
+							"car"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-consequence-8",
+						"text": "J'avais faim, alors j'ai mangé une pomme.",
+						"translation": "おなかがすいていたので、りんごを食べた。",
+						"focus": "alors",
+						"distractors": [
+							"à cause",
+							"parce",
+							"grâce"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"parce que",
+					"car",
+					"puisque",
+					"comme",
+					"grâce",
+					"cause",
+					"donc",
+					"alors",
+					"pourquoi"
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "対立と譲歩のつなぎ言葉",
+			"lesson": {
+				"id": "b1-contrast",
+				"level": "b1",
+				"title": "対立と譲歩：pourtant, cependant, bien que, même si",
+				"summary": "pourtant と cependant（「それなのに、しかし」）は二つの文をつなぎます。bien que（「〜にもかかわらず」）は接続法、même si（「たとえ〜でも」）は直説法をとり、alors que（「〜なのに対して」）は二つの事実を対比させ、malgré（「〜にもかかわらず」）は名詞の前に置きます。",
+				"pattern": [
+					"..., pourtant / cependant＋節（それなのに、しかし）",
+					"bien que＋接続法 · même si＋直説法（si の直後に単純未来・条件法は不可）",
+					"alors que＋直説法（〜なのに対して）· malgré＋名詞（〜にもかかわらず）"
+				],
+				"body": [
+					"pourtant と cependant は副詞で、二つ目の文を一つ目につなぎ、一つ目から考えると意外なことだと示します。pourtant は日常的な語（Il a beaucoup travaillé, pourtant il a raté son examen）、cependant はより改まった語で、セミコロンやピリオドの後に置かれ、コンマで区切られることがよくあります：Le projet est intéressant ; cependant, il coûte trop cher. いちばん単純なつなぎは mais で、pourtant には「それなのに」という意外さが加わります。alors que は二つの事実を並べて対比させ、「〜なのに対して、〜する一方で」の意味になります：Elle adore la mer, alors que son mari préfère la montagne. 直説法をとります。alors que は時を表して「ちょうど〜するときに」の意味にもなります：Il est arrivé alors que je partais。",
+					"bien que（より改まった言い方では quoique）は「〜にもかかわらず、〜けれども」の意味で、接続法をとります：Bien qu'il soit fatigué, il continue. Bien que nous ayons réservé, il n'y avait plus de table. même si は「たとえ〜でも、〜ではあるが」の意味で直説法をとり、時制の規則は si と同じです。未来のことにも現在形を使い（Même s'il pleut, nous sortirons）、si の直後に単純未来や条件法は置きません。日本語の「たとえ明日雨が降っても」も動詞は未来の形になりませんから、感覚は近いでしょう。二つは意味が近いので、落とし穴は法の選択です。bien qu'il est fatigué も même s'il soit fatigué もどちらも誤りです。",
+					"名詞の前ではこれらはどれも使えません。malgré（「〜にもかかわらず、〜をものともせず」）を使います：Malgré la pluie, nous sommes allés à la plage. malgré que＋接続法は話し言葉にはありますが、改まったフランス語ではいまだに好まれません。bien que を使いましょう。日本語の「〜けれども」「〜のに」は動詞の形を変えずにつけられますが、bien que の後では必ず接続法が必要です。soit, ait, fasse, puisse を練習するのにちょうどよい場面です。"
+				],
+				"examples": [
+					{
+						"id": "b1-contrast-1",
+						"text": "Bien qu'il soit fatigué, il continue à travailler.",
+						"translation": "彼は疲れているにもかかわらず、働き続けている。",
+						"focus": "soit",
+						"distractors": [
+							"est",
+							"était",
+							"serait"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-2",
+						"text": "Même s'il pleut, nous sortirons.",
+						"translation": "たとえ雨が降っても、私たちは出かけます。",
+						"focus": "pleut",
+						"distractors": [
+							"pleuve",
+							"pleuvra"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-3",
+						"text": "Il a beaucoup travaillé, pourtant il a raté son examen.",
+						"translation": "彼はよく勉強したのに、試験に落ちた。",
+						"focus": "pourtant",
+						"distractors": [
+							"malgré",
+							"à cause",
+							"bien que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-4",
+						"text": "Le projet est intéressant ; cependant, il coûte trop cher.",
+						"translation": "その計画は興味深い。しかし、費用がかかりすぎる。",
+						"focus": "cependant",
+						"distractors": [
+							"malgré",
+							"bien que",
+							"puisque"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-5",
+						"text": "Elle adore la mer, alors que son mari préfère la montagne.",
+						"translation": "彼女は海が大好きだが、夫は山のほうが好きだ。",
+						"focus": "alors que",
+						"distractors": [
+							"malgré",
+							"pourtant que",
+							"donc que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-6",
+						"text": "Malgré la pluie, nous sommes allés à la plage.",
+						"translation": "雨にもかかわらず、私たちは海辺に行った。",
+						"focus": "Malgré",
+						"distractors": [
+							"Bien que",
+							"Même si",
+							"Pourtant"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-7",
+						"text": "Nous partirons demain, même si le temps est mauvais.",
+						"translation": "たとえ天気が悪くても、私たちは明日出発します。",
+						"focus": "même si",
+						"distractors": [
+							"bien que",
+							"malgré",
+							"quoique"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-8",
+						"text": "Bien que nous ayons réservé, il n'y avait plus de table.",
+						"translation": "予約していたのに、もう空いている席がなかった。",
+						"focus": "ayons",
+						"distractors": [
+							"avons",
+							"avions",
+							"aurions"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"pourtant",
+					"cependant",
+					"bien que",
+					"même",
+					"si",
+					"alors que",
+					"malgré",
+					"quoique"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "目的の表現：pour, afin de, pour que, afin que",
+			"lesson": {
+				"id": "b1-purpose",
+				"level": "b1",
+				"title": "目的：pour＋不定詞、pour que＋接続法",
+				"summary": "何のために何かをするかを言うとき、主語が同じなら pour または afin de＋不定詞（Je travaille pour gagner ma vie）、主語が変わるなら pour que または afin que＋接続法を使います（Je t'explique pour que tu comprennes）。",
+				"pattern": [
+					"主語が同じ：pour / afin de＋不定詞（pour ne pas＋不定詞）",
+					"主語が変わる：pour que / afin que＋接続法",
+					"Je parle fort pour que tu m'entendes. · Je me dépêche pour arriver à l'heure."
+				],
+				"body": [
+					"フランス語では目的を二通りに表し、どちらを使うかは二つ目の行為をするのが誰かで決まります。主節と同じ人なら pour＋不定詞です：Je travaille pour gagner ma vie, Je me dépêche pour arriver à l'heure. afin de も同じ意味で、より改まった言い方です：Elle économise afin de partir en voyage（母音の前では afin d'）。否定は pour ne pas＋不定詞で、否定の二語とも不定詞の前に置きます：pour ne pas avoir froid, afin de ne pas déranger。日本語の「〜するために」にあたりますが、pour を省いて Je travaille gagner とは言えません。",
+					"二つ目の行為を別の人がする場合は、pour que または afin que で始まる節が必要で、その動詞は必ず接続法になります。目的はまだ事実ではないからです：Je t'explique pour que tu comprennes, Parle plus fort pour que tout le monde t'entende, Je te prête ma voiture pour que tu puisses venir. il, elle, on の前では que は qu' になります：pour qu'il m'appelle。-er 動詞の多くは直説法と接続法が同じ形なので（qu'il appelle, qu'il réveille）、形の違う動詞で練習しましょう：comprennes, puisses, fasse, aille, soit。",
+					"主語が同じときに pour que を使ってはいけません。Je me dépêche pour que j'arrive à l'heure は誤りで、pour arriver と言います。また、他の人の行為に pour＋不定詞を使うのも誤りです。Je t'explique pour comprendre では「私が理解したいから説明する」という意味になってしまいます。日本語でも「〜ために」は同じ主語、「〜ように」は別の主語のときによく使われますが、厳密な決まりではありません。フランス語ではこの区別が文法上の規則なので、ここは特に注意が必要です。改まった書き言葉では de peur que, de crainte que（「〜するといけないので」）も見かけます。接続法をとり、否定ではない ne がよく入ります：de peur qu'il ne se perde。まとめると、同じ主語には pour（＋不定詞）、新しい主語には pour que（＋接続法）です：pour partir, pour qu'il parte。"
+				],
+				"examples": [
+					{
+						"id": "b1-purpose-1",
+						"text": "Nous avons fermé la fenêtre pour ne pas avoir froid.",
+						"translation": "寒くならないように、私たちは窓を閉めた。",
+						"focus": "ne pas avoir",
+						"distractors": [
+							"n'avons pas",
+							"ne avoir pas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-2",
+						"text": "Je t'explique pour que tu comprennes.",
+						"translation": "君が分かるように説明しているんだよ。",
+						"focus": "comprennes",
+						"distractors": [
+							"comprends",
+							"comprendras",
+							"comprendre"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-3",
+						"text": "Parle plus fort pour que tout le monde t'entende.",
+						"translation": "みんなに聞こえるように、もっと大きな声で話して。",
+						"focus": "entende",
+						"distractors": [
+							"entend",
+							"entendra",
+							"entendre"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-4",
+						"text": "Elle économise afin de partir en voyage.",
+						"translation": "彼女は旅行に行くためにお金をためている。",
+						"focus": "afin de",
+						"distractors": [
+							"afin que",
+							"pour que",
+							"afin"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-5",
+						"text": "Nous parlons bas afin que le bébé ne se réveille pas.",
+						"translation": "赤ちゃんが目を覚まさないように、私たちは小声で話しています。",
+						"focus": "afin que",
+						"distractors": [
+							"afin de",
+							"pour",
+							"de peur"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-6",
+						"text": "Je te prête ma voiture pour que tu puisses venir.",
+						"translation": "君が来られるように、車を貸すよ。",
+						"focus": "puisses",
+						"distractors": [
+							"peux",
+							"pourras",
+							"pouvoir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-7",
+						"text": "Je me dépêche pour arriver à l'heure.",
+						"translation": "時間どおりに着くために急いでいる。",
+						"focus": "pour",
+						"distractors": [
+							"pour que",
+							"afin que",
+							"afin"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-8",
+						"text": "Je lui ai donné mon numéro pour qu'il m'appelle.",
+						"translation": "彼から電話してもらえるように、私は彼に自分の番号を教えた。",
+						"focus": "pour qu'il",
+						"distractors": [
+							"pour il",
+							"pour lui",
+							"afin d'il"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"pour",
+					"afin",
+					"que",
+					"comprendre",
+					"pouvoir",
+					"entendre",
+					"gagner"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "時の節：quand, lorsque, dès que, avant que, après que",
+			"lesson": {
+				"id": "b1-time-clauses",
+				"level": "b1",
+				"title": "時の節：quand, dès que, avant que, après que",
+				"summary": "quand, lorsque, dès que は、未来のことなら節の中も単純未来にします（Quand tu arriveras, appelle-moi）。avant que と jusqu'à ce que は接続法、après que は直説法をとります。主語が一つなら avant de と après＋不定詞を使います。",
+				"pattern": [
+					"quand / lorsque / dès que / aussitôt que＋未来のことには単純未来",
+					"avant que, jusqu'à ce que, en attendant que＋接続法",
+					"après que＋直説法 · avant de＋不定詞 · après avoir / être＋過去分詞"
+				],
+				"body": [
+					"quand と lorsque（より改まった語）は「〜するとき」、dès que と aussitôt que は「〜するとすぐに」の意味です。大事なのは時制です。行為が未来にあるとき、フランス語は時の節の中でも単純未来を使います：Quand tu arriveras, appelle-moi, Je t'écrirai dès que j'aurai des nouvelles。日本語では「着いたら電話して」のように未来の形を使わないので、そのまま写すと現在形にしてしまいがちです。一方の未来の行為がもう一方より先に完了するときは、前未来を使います：Dès que j'aurai fini, je t'appellerai。過去の話では、lorsque や quand は出来事には複合過去、背景には半過去をとります：Lorsque nous sommes entrés, tout le monde s'est tu。",
+					"avant que（「〜する前に」）、jusqu'à ce que（「〜するまで」）、en attendant que（「〜するのを待つ間」）は、まだ起きていないことを見越しているので接続法をとります：Rentrons avant qu'il ne pleuve, Attendez jusqu'à ce que le feu soit vert, Lis un livre en attendant que je revienne。avant que の後には、改まったフランス語では否定ではない ne（虚辞の ne）がよく入ります。avant qu'il ne pleuve は「雨が降る前に」という意味です。après que（「〜した後で」）はすでに起きた事実を振り返るので直説法をとります：Après qu'il est parti, nous avons rangé la cuisine。avant que からの類推で Après qu'il soit parti という言い方が話し言葉ではとても広まっていますが、文法書ではいまでも誤りとされています。",
+					"二つの節の主語が同じなら、フランス語は不定詞を好みます：avant de partir（je が両方の主語なら avant que je parte ではなく）、après avoir mangé, après être sortis。après の後には単純な不定詞ではなく複合不定詞（avoir または être＋過去分詞）が必要です：Après avoir mangé, ils sont sortis。quand と dès que の後の単純未来は書き言葉では規則であり、話し言葉では quand tu arrives もよく聞かれますが、arriveras が正しい形です。pendant que は「〜している間」の意味で直説法をとります：pendant que tu dors。"
+				],
+				"examples": [
+					{
+						"id": "b1-time-clauses-1",
+						"text": "Quand tu arriveras, appelle-moi.",
+						"translation": "着いたら電話して。",
+						"focus": "arriveras",
+						"distractors": [
+							"arriverais",
+							"arrivais",
+							"arriverez"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-2",
+						"text": "Lorsque nous sommes entrés, tout le monde s'est tu.",
+						"translation": "私たちが入ると、みんな黙り込んだ。",
+						"focus": "Lorsque",
+						"distractors": [
+							"Pendant",
+							"Dès",
+							"Avant"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-3",
+						"text": "Je t'écrirai dès que j'aurai des nouvelles.",
+						"translation": "知らせがあったらすぐに手紙を書くね。",
+						"focus": "aurai",
+						"distractors": [
+							"aurais",
+							"aie",
+							"avais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-4",
+						"text": "Rentrons avant qu'il ne pleuve.",
+						"translation": "雨が降る前に帰ろう。",
+						"focus": "pleuve",
+						"distractors": [
+							"pleut",
+							"pleuvra",
+							"pleuvait"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-5",
+						"text": "Après qu'il est parti, nous avons rangé la cuisine.",
+						"translation": "彼が出て行った後、私たちは台所を片付けた。",
+						"focus": "est",
+						"distractors": [
+							"a",
+							"sera"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-6",
+						"text": "Lis un livre en attendant que je revienne.",
+						"translation": "私が戻るまで、本でも読んでいて。",
+						"focus": "revienne",
+						"distractors": [
+							"reviens",
+							"reviendrai",
+							"revenir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-7",
+						"text": "Après avoir mangé, ils sont sortis.",
+						"translation": "食事をした後、彼らは出かけた。",
+						"focus": "avoir mangé",
+						"distractors": [
+							"mangeant",
+							"avoir manger",
+							"mangé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-8",
+						"text": "Attendez jusqu'à ce que le feu soit vert.",
+						"translation": "信号が青になるまで待ってください。",
+						"focus": "soit",
+						"distractors": [
+							"est",
+							"sera"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"quand",
+					"lorsque",
+					"dès",
+					"avant",
+					"après",
+					"attendre",
+					"jusque",
+					"pendant"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "faire＋不定詞：使役",
+			"lesson": {
+				"id": "b1-faire-causatif",
+				"level": "b1",
+				"title": "faire＋不定詞：je fais réparer ma voiture",
+				"summary": "faire＋不定詞は「〜してもらう」「〜させる」を表します：Je fais réparer ma voiture（車を修理してもらう）、Ce film m'a fait pleurer（その映画に泣かされた）。不定詞は faire の直後に来て、複合過去でも fait は一致しません。",
+				"pattern": [
+					"faire＋不定詞：Je fais réparer ma voiture. Il fait lire les élèves.",
+					"se faire＋不定詞：Elle s'est fait couper les cheveux.",
+					"代名詞は faire の前：Je les fais entrer. Je leur ai fait visiter la ville."
+				],
+				"body": [
+					"日本語の「車を修理してもらう」「家を建ててもらう」を、フランス語では faire＋不定詞で表します：Je fais réparer ma voiture, Nous allons faire construire une maison, Tu devrais faire vérifier tes freins。同じ構文で「人に〜させる」も表せ、日本語の使役「〜させる」に対応します：Ce film m'a fait pleurer, Le professeur fait lire les élèves。faire と不定詞はひとかたまりで、名詞は両方の後に来ます：je fais réparer ma voiture であり、je fais ma voiture réparer とは言いません。faire faire もまったく正しい言い方です：Je fais faire une robe（ドレスを仕立ててもらう）。",
+					"自分自身に対してしてもらうことには se faire を使います：Elle s'est fait couper les cheveux（髪を切ってもらった）、Je me suis fait voler mon portable（携帯を盗まれた）。後の例のように、日本語の迷惑の受け身「〜される」にあたることもあります。目的語代名詞は不定詞の前ではなく faire の前に置きます：Je les fais entrer, Je l'ai fait réparer。不定詞がすでに自分の目的語を持っている場合、その行為をする人は à で示す間接目的補語になり、代名詞なら lui, leur になります：J'ai fait visiter la ville à mes parents → Je leur ai fait visiter la ville。日本語の「両親に町を案内した」の「に」と似ています。",
+					"不定詞が続く過去分詞 fait は決して一致しません：elle s'est fait couper, les fleurs que j'ai fait pousser, je les ai fait entrer。これはネイティブでもよくする書き間違いです（s'est faite couper）。「〜させておく、〜するのを許す」の laisser＋不定詞も同じ組み立てです：Laisse-moi parler, Je les ai laissé partir（fait と違い、ここでは laissé は一致してもかまいません。laissés が伝統的なつづり、laissé が1990年以降推奨されているつづりです）。日本語の「させる」は強制にも許可にも使えますが、フランス語では「させる・してもらう」が faire、「させておく・許す」が laisser と分かれます。"
+				],
+				"examples": [
+					{
+						"id": "b1-faire-causatif-1",
+						"text": "Je fais réparer ma voiture.",
+						"translation": "車を修理してもらっている。",
+						"focus": "réparer",
+						"distractors": [
+							"réparé",
+							"réparée",
+							"répare"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-faire-causatif-2",
+						"text": "Elle s'est fait couper les cheveux.",
+						"translation": "彼女は髪を切ってもらった。",
+						"focus": "fait",
+						"distractors": [
+							"faite",
+							"faits"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-faire-causatif-3",
+						"text": "Le professeur fait lire les élèves.",
+						"translation": "先生は生徒たちに読ませる。",
+						"focus": "lire",
+						"distractors": [
+							"lu",
+							"lisent",
+							"lit"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-faire-causatif-4",
+						"text": "Je les ai fait entrer.",
+						"translation": "私は彼らを中に通した。",
+						"focus": "les",
+						"distractors": [
+							"leur",
+							"lui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-faire-causatif-5",
+						"text": "Je leur ai fait visiter la ville.",
+						"translation": "私は彼らに町を案内した。",
+						"focus": "leur",
+						"distractors": [
+							"les",
+							"leurs"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-faire-causatif-6",
+						"text": "Ce film m'a fait pleurer.",
+						"translation": "その映画には泣かされた。",
+						"focus": "pleurer",
+						"distractors": [
+							"pleuré",
+							"pleure",
+							"pleurant"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-faire-causatif-7",
+						"text": "Tu devrais faire vérifier tes freins.",
+						"translation": "ブレーキを点検してもらったほうがいいよ。",
+						"focus": "faire vérifier",
+						"distractors": [
+							"faire vérifié",
+							"fais vérifier",
+							"faire vérifiés"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-faire-causatif-8",
+						"text": "Nous allons faire construire une maison.",
+						"translation": "私たちは家を建ててもらう予定です。",
+						"focus": "construire",
+						"distractors": [
+							"construite",
+							"construit"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"faire",
+					"laisser",
+					"réparer",
+					"couper",
+					"entrer",
+					"visiter",
+					"pleurer",
+					"construire",
+					"vérifier"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "強調：c'est... qui, c'est... que、転位",
+			"lesson": {
+				"id": "b1-mise-en-relief",
+				"level": "b1",
+				"title": "強調：c'est moi qui..., moi, je...",
+				"summary": "フランス語は語を声ではなく文の形で強調します。主語には c'est... qui（C'est moi qui ai payé）、それ以外には c'est... que（C'est demain que je pars）、または前や後ろに出して代名詞で受け直します（Ce film, je l'ai vu）。",
+				"pattern": [
+					"c'est＋主語＋qui＋その主語に一致した動詞：C'est nous qui avons gagné.",
+					"c'est＋それ以外の要素＋que：C'est à Paris qu'ils se sont rencontrés.",
+					"転位：Moi, je... · Ce film, je l'ai déjà vu. · Je l'ai vu, ce film."
+				],
+				"body": [
+					"フランス語の強勢は語のまとまりの最後に来るため、一つの語だけを声で目立たせることがあまりできません。そこで文の形を変えます。強調構文 c'est... qui は主語を取り出します：C'est moi qui ai payé（払ったのは私です）。日本語の「払ったのは私だ」や「私が払った」の「が」にあたる働きです。qui の後の動詞は c'est ではなく、取り出された人に一致します：c'est moi qui ai, c'est toi qui as, c'est nous qui avons, c'est vous qui êtes。eux と elles の場合、改まったフランス語では ce sont を使います：Ce sont eux qui ont raison（話し言葉では c'est eux が普通です）。",
+					"主語以外のものはすべて c'est... que で取り出します。目的語（C'est ce livre que je veux）、時（C'est demain que je pars）、場所（C'est à Paris qu'ils se sont rencontrés）、理由（C'est pour toi que je le fais）などです。前置詞は強調する部分の中に残します。場所や時の後に où を使う言い方（c'est demain où...）も耳にしますが、標準的ではありません。que と書きましょう。文頭の ce qui, ce que も似た働きをします：Ce qui me plaît, c'est le calme。",
+					"もう一つの大切な手段が転位で、特に話し言葉で使います。要素を文の前か後ろに出し、文の中で代名詞を使ってもう一度受け直します：Moi, je préfère le thé. Lui, il ne dit jamais rien. Ce film, je l'ai déjà vu. Je l'ai déjà vu, ce film。強勢形の代名詞は moi, toi, lui, elle, nous, vous, eux, elles で、je, il, le は単独では使えません。転位はだらしないフランス語ではなく、会話やくだけた書き言葉ではごく自然です。日本語の「この映画は、もう見た」の「は」と同じく話題を先に出す方法ですが、日本語と違ってフランス語では文の中に代名詞 l' がどうしても必要です。"
+				],
+				"examples": [
+					{
+						"id": "b1-mise-en-relief-1",
+						"text": "C'est moi qui ai payé.",
+						"translation": "払ったのは私です。",
+						"focus": "ai",
+						"distractors": [
+							"a",
+							"as"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mise-en-relief-2",
+						"text": "C'est nous qui avons gagné.",
+						"translation": "勝ったのは私たちだ。",
+						"focus": "avons",
+						"distractors": [
+							"ont",
+							"a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mise-en-relief-3",
+						"text": "C'est demain que je pars.",
+						"translation": "私が出発するのは明日です。",
+						"focus": "que",
+						"distractors": [
+							"qui",
+							"dont"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mise-en-relief-4",
+						"text": "C'est à Paris qu'ils se sont rencontrés.",
+						"translation": "彼らが出会ったのはパリでした。",
+						"focus": "qu'ils",
+						"distractors": [
+							"qui",
+							"dont ils"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mise-en-relief-5",
+						"text": "Moi, je préfère le thé.",
+						"translation": "私はね、紅茶のほうが好き。",
+						"focus": "Moi",
+						"distractors": [
+							"Je",
+							"Me"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mise-en-relief-6",
+						"text": "Ce film, je l'ai déjà vu.",
+						"translation": "その映画なら、もう見たよ。",
+						"focus": "l'ai",
+						"distractors": [
+							"ai",
+							"lui ai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mise-en-relief-7",
+						"text": "Ce qui me plaît, c'est le calme.",
+						"translation": "私が気に入っているのは、静けさです。",
+						"focus": "c'est",
+						"distractors": [
+							"il est",
+							"elle est"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mise-en-relief-8",
+						"text": "Lui, il ne dit jamais rien.",
+						"translation": "あいつときたら、何も言わないんだ。",
+						"focus": "Lui",
+						"distractors": [
+							"Il",
+							"Le"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ce",
+					"être",
+					"qui",
+					"que",
+					"moi",
+					"toi",
+					"lui",
+					"eux"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "単純過去：書き言葉の語りで見分ける",
+			"lesson": {
+				"id": "b1-passe-simple",
+				"level": "b1",
+				"title": "単純過去：il fut, elle vint, ils prirent",
+				"summary": "単純過去は、小説や昔話、歴史書など書き言葉の語りで使う過去時制です。話し言葉では複合過去が代わりに使われるので、使えなくても見て分かれば十分です。目にするのはほとんど三人称の形です：il parla, elle vint, ils prirent。",
+				"pattern": [
+					"-er：il parla, ils parlèrent · -ir / -re：il finit, il prit, ils prirent",
+					"être：il fut, ils furent · avoir：il eut, ils eurent · faire：il fit",
+					"venir：il vint, ils vinrent · voir：il vit · mourir：il mourut"
+				],
+				"body": [
+					"フランス語の小説や歴史書を開くと、出来事は単純過去で、背景は半過去で語られています：Il faisait nuit. Elle ouvrit la porte et sortit。会話や手紙なら、同じ出来事は複合過去になります（elle a ouvert la porte）。日本語では小説でも会話でも同じ「た」で過去を表しますが、フランス語では語りの過去と話し言葉の過去で時制そのものが違うのです。B1 の目標は、形を見て分かり、どの動詞から来ているかが分かることで、自分で書く必要はほとんどありません。語りの多くは「彼・彼女・彼ら」の話なので、三人称の形が最も大切です：il, elle は -a / -it / -ut / -int、ils, elles は -èrent / -irent / -urent / -inrent。nous と vous の形（nous eûmes, vous fûtes）はまれで、今では文学的、あるいはこっけいに聞こえます。",
+					"主に三つの型があります。aller を含む -er 動詞は、単数で -a、複数で -èrent になります：il parla, il alla, ils arrivèrent。-ir 動詞と -re 動詞の多くは -it, -irent です：il finit, il sortit, il prit, il fit, il dit, ils prirent。voir もこの型です：il vit。過去分詞が -u で終わる動詞の多くは -ut, -urent になります：il eut（avoir）, il put, il voulut, il lut。être と mourir もこの型に入ります：il fut, il mourut。venir と tenir、およびその複合語は独自の型です：il vint, ils vinrent, il tint, il devint。fut が être、eut が avoir であることに注意してください。過去分詞 été と eu は似ていないのに、この二つの形は似ているので、学習者はよく取り違えます。",
+					"単純過去の形には他の時制と同じに見えるものがあります。il finit と il dit は現在形でもあり、どちらかは過去の語りという文脈で分かります。アクサン・シルコンフレックスのついた fût, eût, vînt, fît は接続法半過去で、que の後に使われる文学的な形です。古典的な文章では「彼が来る前に」は avant qu'il vînt と書かれます。アクサンがなければ単純過去です。"
+				],
+				"examples": [
+					{
+						"id": "b1-passe-simple-1",
+						"text": "Le roi mourut en 1715.",
+						"translation": "王は1715年に亡くなった。",
+						"focus": "mourut",
+						"distractors": [
+							"mourit",
+							"mourrut",
+							"mourat"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passe-simple-2",
+						"text": "Elle ouvrit la porte et sortit.",
+						"translation": "彼女はドアを開けて外に出た。",
+						"focus": "ouvrit",
+						"distractors": [
+							"ouvra",
+							"ouvrut"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passe-simple-3",
+						"text": "Ils arrivèrent au village à la tombée de la nuit.",
+						"translation": "彼らは日暮れに村に着いた。",
+						"focus": "arrivèrent",
+						"distractors": [
+							"arrivirent",
+							"arrivâmes",
+							"arriva"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passe-simple-4",
+						"text": "Il fut très surpris.",
+						"translation": "彼はとても驚いた。",
+						"focus": "fut",
+						"distractors": [
+							"eut",
+							"fit",
+							"fût"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passe-simple-5",
+						"text": "Nous eûmes peur.",
+						"translation": "私たちはこわくなった。",
+						"focus": "eûmes",
+						"distractors": [
+							"fûmes",
+							"avâmes",
+							"eurent"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passe-simple-6",
+						"text": "Il fit un grand sourire.",
+						"translation": "彼はにっこりと大きくほほえんだ。",
+						"focus": "fit",
+						"distractors": [
+							"faisa",
+							"fut",
+							"fît"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passe-simple-7",
+						"text": "Elle vint me voir le lendemain.",
+						"translation": "彼女は翌日私に会いに来た。",
+						"focus": "vint",
+						"distractors": [
+							"venit",
+							"vina",
+							"vînt"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passe-simple-8",
+						"text": "Ils prirent le premier train.",
+						"translation": "彼らは始発の電車に乗った。",
+						"focus": "prirent",
+						"distractors": [
+							"prenèrent",
+							"prendirent",
+							"prit"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"être",
+					"avoir",
+					"faire",
+					"venir",
+					"prendre",
+					"ouvrir",
+					"arriver",
+					"mourir"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "名詞と形容詞：不規則な女性形と複数形",
+			"lesson": {
+				"id": "b1-irregular-forms",
+				"level": "b1",
+				"title": "不規則な形：gentille, blanche, vieil, journaux, yeux",
+				"summary": "-e や -s をつけるだけでなく、女性形と複数形には決まった型が多くあります：gentil → gentille, blanc → blanche, actif → active, acteur → actrice；journal → journaux だが festival → festivals；œil → yeux。beau, nouveau, vieux には母音の前の特別な形があります：un vieil ami。",
+				"pattern": [
+					"女性形：-el → -elle, gentil → gentille, -f → -ve, -c → -che, -teur → -trice, -eux → -euse",
+					"複数形：-al → -aux（ただし festivals, bals, carnavals）, -eau → -eaux, œil → yeux",
+					"母音の前：un bel homme, un nouvel ami, un vieil ami"
+				],
+				"body": [
+					"日本語には名詞や形容詞の性も数の変化もないので、ここは一つずつ覚えていくしかありません。形容詞の女性形では、語末の子音字を重ねることがよくあります：gentil → gentille, bon → bonne, cruel → cruelle, ancien → ancienne, gros → grosse。子音字が変わるものもあります：actif → active, neuf → neuve, heureux → heureuse, blanc → blanche, frais → fraîche, long → longue。-teur で終わる名詞の多くは -trice になりますが（acteur → actrice, directeur → directrice）、-eur で終わる名詞の大部分と同じく -euse になるものもあります（chanteur → chanteuse, vendeur → vendeuse）。こうした変化は発音にもよく表れます：gentil /ʒɑ̃ti/ に対して gentille /ʒɑ̃tij/、actif /aktif/ に対して active /aktiv/、blanc /blɑ̃/ に対して blanche /blɑ̃ʃ/。",
+					"-al で終わる名詞や形容詞の大部分は、複数形が -aux になります：un journal, des journaux; un animal, des animaux; social, sociaux。いくつかのよく使う語は -als のままです：festivals, bals, carnavals, récitals、形容詞では banals, fatals, navals。-eau と -eu で終わる語は -x をつけます：des bateaux, de beaux jeux, des cheveux（ただし pneus, bleus）。-ou で終わる名詞のうち七つは -x をとります（bijoux, cailloux, choux, genoux, hiboux, joujoux, poux）。un œil の複数形は不規則な des yeux で、/jø/ と発音し、リエゾンします：les‿yeux /lez‿jø/。",
+					"beau, nouveau, vieux には二つ目の男性形 bel, nouvel, vieil があり、母音字または無音の h で始まる男性単数名詞の前で使います：un bel homme, un nouvel appartement, un vieil ami。これは女性形とまったく同じ発音なので（vieil も vieille も /vjɛj/）、un vieux ami は誤りですが、ついやってしまいがちな間違いです。複数形では普通の形に戻ります：de vieux amis, de beaux arbres。"
+				],
+				"examples": [
+					{
+						"id": "b1-irregular-forms-1",
+						"text": "Ma voisine est très gentille.",
+						"translation": "お隣さんはとても親切です。",
+						"focus": "gentille",
+						"distractors": [
+							"gentile",
+							"gentil"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-irregular-forms-2",
+						"text": "Elle porte une robe blanche.",
+						"translation": "彼女は白いワンピースを着ている。",
+						"focus": "blanche",
+						"distractors": [
+							"blanc",
+							"blance",
+							"blanque"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-irregular-forms-3",
+						"text": "Je dîne ce soir avec un vieil ami.",
+						"translation": "今晩は古い友人と夕食をとります。",
+						"focus": "vieil",
+						"distractors": [
+							"vieux",
+							"vieille"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-irregular-forms-4",
+						"text": "Les journaux parlent de cette affaire.",
+						"translation": "新聞各紙がこの事件を報じている。",
+						"focus": "journaux",
+						"distractors": [
+							"journals",
+							"journeaux"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-irregular-forms-5",
+						"text": "Il a de beaux yeux bleus.",
+						"translation": "彼はきれいな青い目をしている。",
+						"focus": "yeux",
+						"distractors": [
+							"œils",
+							"yeuxs"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-irregular-forms-6",
+						"text": "Les festivals d'été attirent beaucoup de monde.",
+						"translation": "夏のフェスティバルには大勢の人が集まる。",
+						"focus": "festivals",
+						"distractors": [
+							"festivaux",
+							"festivales"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-irregular-forms-7",
+						"text": "C'est une nouvelle actrice.",
+						"translation": "彼女は新人の女優です。",
+						"focus": "actrice",
+						"distractors": [
+							"acteuse",
+							"actrise",
+							"acteure"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-irregular-forms-8",
+						"text": "Ma grand-mère est encore très active.",
+						"translation": "祖母はまだとても活動的です。",
+						"focus": "active",
+						"distractors": [
+							"actif",
+							"actife"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"gentil",
+					"blanc",
+					"vieux",
+					"journal",
+					"œil",
+					"festival",
+					"acteur",
+					"actif",
+					"beau",
+					"nouveau"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "不定語と否定語：aucun, nul, n'importe qui/quoi/où",
+			"lesson": {
+				"id": "b1-indefinites-more",
+				"level": "b1",
+				"title": "Aucun, nul, n'importe qui, n'importe quoi",
+				"summary": "aucun(e) は「一つも〜ない」の意味で ne と一緒に使います：Je n'ai aucune idée。nul はその改まった仲間です：Nul ne sait。n'importe qui, quoi, où, quand, comment は「誰でも、何でも、どこでも、いつでも、どんなふうにでも」で、「どれでもかまわない」という含みがあります。",
+				"pattern": [
+					"ne... aucun(e)＋名詞：Je n'ai aucune idée. · Aucun élève n'a répondu.",
+					"nul ne＋動詞（改まった言い方）· ne... nulle part（どこにも〜ない）",
+					"n'importe qui / quoi / où / quand / comment / lequel"
+				],
+				"body": [
+					"aucun は「ひとつの〜もない」という強い否定で、ふつう単数で使い、名詞に性数一致します：Je n'ai aucune idée, Il n'y a aucun problème。personne や rien と同じく、動詞の前に ne が必要で、pas の代わりになります。ne... pas aucun とは決して言いません。主語になるときは文頭に来て、やはり ne を伴います：Aucun élève n'a répondu（一人の生徒も答えなかった）。名詞なしで代名詞として単独でも使えます：Aucun de mes amis n'est venu. – Tu as des questions ? – Aucune。複数形 aucuns は複数でしか使わない少数の名詞に限られるので（aucuns frais）、使うことはまずないでしょう。",
+					"nul は aucun と同じ意味ですが、改まった、または文学的な語です：nul ne sait（誰も知らない）、sans nul doute。日常の話し言葉では nul は「だめな、ひどい」という意味の形容詞になります：Ce film est nul, Je suis nul en maths。nulle part は「どこにも〜ない」の意味で、これも ne が必要です：Je ne l'ai vu nulle part。話し言葉では ne が落ちますが（J'ai aucune idée）、書き言葉では必須で、試験の作文で抜かすと誤りとされます。",
+					"n'importe＋疑問詞は「どんな〜でも、どれでもかまわない」の意味です：n'importe qui（誰でも）、n'importe quoi（何でも）、n'importe où（どこでも）、n'importe quand（いつでも）、n'importe comment（どんなやり方でも）、n'importe lequel（どれでも）。日本語の「疑問詞＋でも」とよく対応していますが、評価を含むことが多い点に注意しましょう：Il dit n'importe quoi（でたらめばかり言う）、Ne parle pas à n'importe qui（誰とでも話すんじゃない）、C'est fait n'importe comment（いい加減な仕上がりだ）。これらは否定語ではないので、ne なしで使います。"
+				],
+				"examples": [
+					{
+						"id": "b1-indefinites-more-1",
+						"text": "Je n'ai aucune idée.",
+						"translation": "まったく見当もつかない。",
+						"focus": "aucune",
+						"distractors": [
+							"aucun",
+							"aucunes",
+							"rien"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinites-more-2",
+						"text": "Aucun élève n'a répondu.",
+						"translation": "一人の生徒も答えなかった。",
+						"focus": "n'a",
+						"distractors": [
+							"n'a pas",
+							"n'ont"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinites-more-3",
+						"text": "Tu peux m'appeler n'importe quand.",
+						"translation": "いつでも電話してくれていいよ。",
+						"focus": "n'importe quand",
+						"distractors": [
+							"importe quand",
+							"n'importe qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinites-more-4",
+						"text": "Il dit n'importe quoi.",
+						"translation": "彼はでたらめばかり言う。",
+						"focus": "n'importe quoi",
+						"distractors": [
+							"n'importe qui",
+							"n'importe où"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinites-more-5",
+						"text": "Ne parle pas à n'importe qui.",
+						"translation": "誰とでも話すんじゃないよ。",
+						"focus": "n'importe qui",
+						"distractors": [
+							"n'importe où",
+							"n'importe quand"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinites-more-6",
+						"text": "On peut s'asseoir n'importe où.",
+						"translation": "どこに座ってもいいんだよ。",
+						"focus": "n'importe où",
+						"distractors": [
+							"n'importe qui",
+							"n'importe quoi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinites-more-7",
+						"text": "Nul ne sait ce qui va se passer.",
+						"translation": "これから何が起こるのか、誰にも分からない。",
+						"focus": "Nul",
+						"distractors": [
+							"Non",
+							"Pas",
+							"Jamais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinites-more-8",
+						"text": "Je ne l'ai vu nulle part.",
+						"translation": "どこにも彼の姿は見なかった。",
+						"focus": "nulle part",
+						"distractors": [
+							"nul part",
+							"nulles parts",
+							"n'importe où"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"aucun",
+					"nul",
+					"importer",
+					"qui",
+					"quoi",
+					"où",
+					"quand",
+					"part"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "副詞と副詞句",
+			"lesson": {
+				"id": "b1-adverbs-nuance",
+				"level": "b1",
+				"title": "ニュアンスの言葉：tout à fait, plutôt, à peine, d'ailleurs",
+				"summary": "小さな副詞が文の調子を決めます：tout à fait（まったく）、plutôt（むしろ、かなり）、à peine（ほとんど〜ない）、d'ailleurs（それに）、quand même（それでも）、en fait（実は）。plutôt と plus tôt、en fait と actuellement を混同しないように。",
+				"pattern": [
+					"tout à fait（まったく；pas tout à fait＝完全には〜ない）· plutôt（むしろ）≠ plus tôt（もっと早く）",
+					"à peine（ほとんど〜ない；à peine... que＝〜するやいなや）· d'ailleurs（それに、ちなみに）",
+					"quand même（それでも、やっぱり）· en fait（実は）≠ actuellement（現在）"
+				],
+				"body": [
+					"tout à fait は「まったく、完全に」の意味で、丁寧で強い「はい」としても使えます：Vous avez tout à fait raison. – Tout à fait。否定では意味が和らぎます：Ce n'est pas tout à fait fini（まだ完全には終わっていない）。plutôt は「かなり、どちらかといえば」（Il fait plutôt froid）や「それよりむしろ」（Prends plutôt le train）の意味で、plutôt que は「〜よりむしろ」です。plus tôt（「もっと早く」）とまったく同じ発音（/plyto/）なので、つづりで区別します：Je préfère partir plus tôt。plus tard に置き換えられるなら plus tôt と書く、と覚えると簡単です。",
+					"à peine は「ほとんど〜ない、かろうじて」の意味です：Il parle à peine français。過去時制と que を組み合わせると「〜するやいなや」の意味になります：J'avais à peine fermé les yeux que le téléphone a sonné。d'ailleurs は「それに、そもそも」と、さらに理由を付け加えます：Je n'ai pas envie de sortir ; d'ailleurs, il pleut。par ailleurs はより改まった語で「さらに、他方では」、ailleurs だけなら「よそで」の意味です。quand même は「それでも、やはり」の意味です：Il était malade, mais il est venu quand même。驚きや憤慨を表すこともあり、日本語の「いくらなんでも」に近い使い方です：Tu exagères quand même ! comme même とつづるのはよくある誤りです。",
+					"en fait（/ɑ̃ fɛt/、t を発音します）は「実は、実際には」の意味で、訂正したり付け加えたりします：En fait, je ne suis pas d'accord。actuellement は「現在、今のところ」の意味です：Actuellement, il vit à Lyon。英語を知っている人は、英語の actually につられて actuellement を「実は」の意味で使わないよう注意してください。「実は」は en fait または en réalité です。これらの小さな語は、複合時制では活用した動詞の後（j'ai à peine dormi, il est quand même venu）か文頭に置かれるのが普通で、quand même は文末にもよく来ます（il est venu quand même）。"
+				],
+				"examples": [
+					{
+						"id": "b1-adverbs-nuance-1",
+						"text": "Vous avez tout à fait raison.",
+						"translation": "まったくおっしゃるとおりです。",
+						"focus": "tout à fait",
+						"distractors": [
+							"tout fait",
+							"toute à fait",
+							"à tout fait"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-adverbs-nuance-2",
+						"text": "Il fait plutôt froid aujourd'hui.",
+						"translation": "今日はかなり寒い。",
+						"focus": "plutôt",
+						"distractors": [
+							"plus tôt",
+							"plu tôt"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-adverbs-nuance-3",
+						"text": "J'avais à peine fermé les yeux que le téléphone a sonné.",
+						"translation": "目を閉じたとたん、電話が鳴った。",
+						"focus": "à peine",
+						"distractors": [
+							"à pein",
+							"de peine",
+							"peine"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-adverbs-nuance-4",
+						"text": "Il parle à peine français.",
+						"translation": "彼はフランス語がほとんど話せない。",
+						"focus": "à peine",
+						"distractors": [
+							"de peine",
+							"en peine"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-adverbs-nuance-5",
+						"text": "Je n'ai pas envie de sortir ; d'ailleurs, il pleut.",
+						"translation": "出かける気分じゃない。それに、雨が降っているし。",
+						"focus": "d'ailleurs",
+						"distractors": [
+							"à ailleurs",
+							"de ailleurs",
+							"d'ailleur"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-adverbs-nuance-6",
+						"text": "Il était malade, mais il est venu quand même.",
+						"translation": "彼は病気だったが、それでも来た。",
+						"focus": "quand même",
+						"distractors": [
+							"comme même",
+							"même quand",
+							"quand"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-adverbs-nuance-7",
+						"text": "En fait, je ne suis pas d'accord.",
+						"translation": "実は、私は賛成ではありません。",
+						"focus": "En fait",
+						"distractors": [
+							"En fais",
+							"En faite"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-adverbs-nuance-8",
+						"text": "Ce n'est pas tout à fait fini.",
+						"translation": "まだ完全には終わっていません。",
+						"focus": "tout à fait",
+						"distractors": [
+							"tout fait",
+							"toute à fait"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"tout",
+					"fait",
+					"plutôt",
+					"peine",
+					"ailleurs",
+					"quand",
+					"même",
+					"actuellement"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "動詞・形容詞と前置詞",
+			"lesson": {
+				"id": "b1-prepositions-verbs",
+				"level": "b1",
+				"title": "à や de をとる動詞と形容詞：penser à, content de",
+				"summary": "多くの動詞や形容詞は、名詞や不定詞の前に à または de を必要とし、どちらをとるかは語ごとに覚えるしかありません：penser à（〜のことを考える）、penser de（〜について意見を持つ）、content de, prêt à, décider de, réussir à, oublier de, se souvenir de。",
+				"pattern": [
+					"penser à＋人・もの（〜のことを考える）· penser qqch de（意見）：Qu'est-ce que tu penses de... ?",
+					"＋à：prêt à, réussir à, commencer à, s'intéresser à, ressembler à",
+					"＋de：content de, décider de, oublier de, essayer de, se souvenir de, avoir besoin de"
+				],
+				"body": [
+					"日本語で「友達に会う」「映画を見る」と動詞ごとに助詞が決まっているように、フランス語でも動詞ごとに à か de が決まっています。penser à, décider de, réussir à のように、前置詞と一緒にひとかたまりで覚えましょう。penser には二つの意味があります。penser à は「〜のことを考える、〜を忘れずにいる」です：Je pense souvent à mes grands-parents, Pense à acheter du pain（忘れずにパンを買ってね）。penser de は意見を尋ねたり述べたりするときだけに使います：Qu'est-ce que tu penses de ce film ? – J'en pense du bien。この意味で penser sur とは言わないので、「そのことを考える」は j'y pense、「それについてどう思う？」は qu'est-ce que tu en penses ? です。",
+					"不定詞が続く場合、de をとる動詞が多くあります：décider de, essayer de, oublier de, refuser de, finir de, arrêter de, avoir envie de。à をとるものもあります：réussir à, commencer à, apprendre à, hésiter à, s'habituer à, continuer à。形容詞も同様です：content de, fier de, triste de, sûr de、一方で prêt à, habitué à, difficile à（c'est difficile à dire、ただし il est difficile de dire la vérité）。de と à はいつもどおり縮約し（content du résultat, penser aux vacances）、de は母音の前でエリジョンします：N'oublie pas d'acheter du pain。",
+					"どの前置詞をとるかで、使う代名詞が決まります。à＋ものは y（J'y pense）、de＋ものは en（Je m'en souviens, J'en ai besoin）、à＋人はふつう lui または leur になりますが（Il lui ressemble）、penser の後では à lui, à elle のままです（Je pense à elle）。se souvenir de と se rappeler は同じ意味ですが、標準フランス語では se rappeler は直接目的補語をとります：Je me souviens de cette soirée, Je me rappelle cette soirée。日本語ではどちらも「その夜を覚えている」ですが、de の有無が違います。"
+				],
+				"examples": [
+					{
+						"id": "b1-prepositions-verbs-1",
+						"text": "Je pense souvent à mes grands-parents.",
+						"translation": "私はよく祖父母のことを考えます。",
+						"focus": "à",
+						"distractors": [
+							"de",
+							"sur"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prepositions-verbs-2",
+						"text": "Qu'est-ce que tu penses de ce film ?",
+						"translation": "この映画、どう思う？",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"sur"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prepositions-verbs-3",
+						"text": "Je suis très content de te voir.",
+						"translation": "君に会えてとてもうれしいよ。",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"pour"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prepositions-verbs-4",
+						"text": "Nous sommes prêts à partir.",
+						"translation": "私たちは出発の準備ができています。",
+						"focus": "à",
+						"distractors": [
+							"de",
+							"en"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prepositions-verbs-5",
+						"text": "Elle a décidé de changer de travail.",
+						"translation": "彼女は転職することにした。",
+						"focus": "décidé de",
+						"distractors": [
+							"décidé à",
+							"décidé"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prepositions-verbs-6",
+						"text": "J'ai réussi à trouver un appartement.",
+						"translation": "なんとかアパートを見つけることができた。",
+						"focus": "à",
+						"distractors": [
+							"de",
+							"pour"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prepositions-verbs-7",
+						"text": "N'oublie pas d'acheter du pain.",
+						"translation": "パンを買うのを忘れないでね。",
+						"focus": "d'acheter",
+						"distractors": [
+							"à acheter",
+							"acheter"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prepositions-verbs-8",
+						"text": "Je me souviens de cette soirée.",
+						"translation": "あの夜のことは覚えています。",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"sur"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"penser",
+					"content",
+					"prêt",
+					"décider",
+					"réussir",
+					"oublier",
+					"souvenir",
+					"de",
+					"à"
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "言葉のレベル：話し言葉と書き言葉",
+			"lesson": {
+				"id": "b1-register",
+				"level": "b1",
+				"title": "言葉のレベル：nous の代わりの on、落ちる ne、tu と vous、ça と cela",
+				"summary": "フランス語の話し言葉は、いくつかの決まった点で書き言葉と違います：on が nous の代わりになり（on va）、ne が落ち（je sais pas）、ça が cela の代わりになり、疑問は倒置ではなく上昇調で表します。tu と vous は相手との関係を示します。両方を知り、使い分けましょう。",
+				"pattern": [
+					"話し言葉：on va, je sais pas, ça, Tu viens ?",
+					"書き言葉・改まった話し言葉：nous allons, je ne sais pas, cela, Venez-vous ?",
+					"tu（家族、友人、子ども）· vous（初対面、仕事、丁寧さ、複数）"
+				],
+				"body": [
+					"会話では on がほとんどいつも nous の代わりに使われます：On va au cinéma ce soir ? On est allés au marché。動詞は三人称単数ですが（on va, on est）、形容詞や過去分詞はふつう実際の人に一致します（on est allés, on est contentes）。書き言葉では nous が期待されますが、くだけたメールなら on でもかまいません。否定の ne は話し言葉ではとてもよく落ちます：je sais pas, c'est pas grave, il y a pas de problème。さらに縮まって j'sais pas /ʃepa/ や y a pas になることもよくあります。これはスラングではなく普通のことですが、書き言葉や改まった話し言葉では ne が必要です：Je ne sais pas où il habite。",
+					"ça は cela（と ceci）の話し言葉の形です。話すときは Ça me paraît difficile、書くときは Cela me paraît difficile です。疑問文も同じように分かれます。日常の話し言葉では上昇調（Tu viens avec nous ?）か est-ce que（Est-ce que tu viens ?）を使い、倒置（Viens-tu ? Avez-vous réservé une table ?）は書き言葉的、または改まった感じに聞こえます。母音で終わる動詞の後に il, elle が来ると -t- が入ります：A-t-il compris ? Parle-t-elle anglais ? 話し言葉では強勢形の代名詞を on と組み合わせます：Nous, on préfère rester ici。",
+					"tu と vous は文法だけでなく、相手との関係の問題です。tu は家族、友人、子ども、またくだけた場での同年代の人に使います。vous は初対面の人、職場（tu で話そうと言われない限り）、年上の人、お店で使います。複数の相手には、関係にかかわらず常に vous を使います。日本語のタメ口と「です・ます」の使い分けと少し似ていますが、フランス語では相手を指す代名詞そのものが tu か vous かで変わり、動詞の活用もそれに合わせて変わります。また、どちらかに決めたら一貫させる必要があります。vous なら s'il vous plaît、tu なら s'il te plaît です。vous から tu への切り替えは、はっきり提案されることがよくあります：On se tutoie ?"
+				],
+				"examples": [
+					{
+						"id": "b1-register-1",
+						"text": "On va au cinéma ce soir ?",
+						"translation": "今夜、映画に行かない？",
+						"focus": "va",
+						"distractors": [
+							"allons",
+							"vont"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-2",
+						"text": "On est allés au marché ce matin.",
+						"translation": "今朝、みんなで市場に行ったよ。",
+						"focus": "est",
+						"distractors": [
+							"sommes",
+							"a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-3",
+						"text": "Je ne sais pas où il habite.",
+						"translation": "彼がどこに住んでいるのか私は知りません。",
+						"focus": "ne",
+						"distractors": [
+							"pas",
+							"non"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-4",
+						"text": "Vous pouvez m'aider, s'il vous plaît ?",
+						"translation": "手伝っていただけますか？",
+						"focus": "s'il vous plaît",
+						"distractors": [
+							"s'il te plaît",
+							"s'il vous plaisez"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-5",
+						"text": "Cela me paraît difficile.",
+						"translation": "それは難しいように思われます。",
+						"focus": "Cela",
+						"distractors": [
+							"Celle",
+							"Ce"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-6",
+						"text": "Avez-vous réservé une table ?",
+						"translation": "テーブルのご予約はなさいましたか？",
+						"focus": "Avez-vous",
+						"distractors": [
+							"Avez-tu",
+							"Vous-avez"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-7",
+						"text": "A-t-il compris ?",
+						"translation": "彼は分かったのですか？",
+						"focus": "A-t-il",
+						"distractors": [
+							"A-il",
+							"Il a-t-il"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-8",
+						"text": "Nous, on préfère rester ici.",
+						"translation": "私たちはここに残るほうがいいな。",
+						"focus": "on",
+						"distractors": [
+							"nous",
+							"ils"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"on",
+					"nous",
+					"ne",
+					"ça",
+					"cela",
+					"tu",
+					"vous",
+					"tutoyer",
+					"vouvoyer"
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,1754 @@
+{
+	"level": {
+		"id": "sounds"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "5つの母音",
+			"lesson": {
+				"id": "sounds-vowels",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "5つの母音：/a e i o u/",
+				"summary": "スペイン語の母音は5つで、アクセントがあってもなくても、いつも同じ短くはっきりした音を保ちます。日本語の「アイウエオ」とよく似た仕組みなので、大きな助けになります。casa、mesa、piso、todo、luna、そして chocolate のすべての音節で、どの母音もはっきり聞こえます。",
+				"pattern": [
+					"a /a/：casa、e /e/：mesa、i /i/：piso、o /o/：todo、u /u/：luna",
+					"どの母音も短く純粋で、伸ばしたり別の音に移ったりしない：se、no",
+					"アクセントのない母音も弱まらない：chocolate、Barcelona、noche"
+				],
+				"body": [
+					"スペイン語の母音は5つだけで、書かれた母音字はそれぞれそのうちの1つの音を表します。このアプリの発音表記はマドリードの発音を斜線の間にIPAで示し、記号 ˈ はアクセントのある音節の直前に置かれます。/a/ は日本語の「ア」とほぼ同じ開いた a です：casa（家）/ˈkasa/。/e/ は日本語の「エ」に近い音です：mesa（テーブル）/ˈmesa/。/i/ は日本語の「イ」に近い音です：piso（マンション）/ˈpiso/。/o/ は日本語の「オ」に近い音です：todo（全部）/ˈtoðo/（/ð/ は b、v、d の課で学ぶ柔らかい d です）。/u/ は日本語の「ウ」と違って唇を丸めます（ただし、突き出すほど強くは丸めません）：luna（月）/ˈluna/。日本語の「ウ」は唇をあまり丸めないので、そのまま使うと少しあいまいに聞こえます。これで母音の体系はすべてです。",
+					"この5母音の体系は日本語とよく似ていて、日本語話者には大きな強みです。ただし注意点が3つあります。1つ目は長さです。スペイン語には長母音と短母音の区別がなく、アクセントのある母音も短く発音します。カタカナ語の癖で piso を「ピーソ」、mesa を「メーサ」のように伸ばさないようにしましょう。2つ目は母音の無声化です。日本語では「した」の「し」のように無声子音にはさまれた「イ」「ウ」や、「です」の文末の「す」の母音が聞こえなくなることがありますが、スペイン語ではどの母音もはっきり声に出します。3つ目は母音を弱めないことです。アクセントのない母音も完全な音を保ちます：chocolate は4つの母音がすべてはっきりした /t͡ʃokoˈlate/、Barcelona /baɾθeˈlona/ もアクセントのない a、e、a がアクセントのある o と同じくらいはっきりしています。noche（夜）/ˈnot͡ʃe/、nombre（名前）/ˈnombɾe/ の語末の e も完全な /e/ です。",
+					"また、どの母音も途中で別の音に移りません。se や no は最後まで舌と唇を動かさずに発音します。この点は日本語の「セ」「ノ」と同じなので、安心して日本語の感覚を使って構いません。",
+					"どの学習者にも当てはまる規則が1つあります。書かれている母音はすべて、語末でも発音します。nube（雲）は nu-be の2音節、calle（通り）も2音節です。日本語話者の場合は逆の注意も必要です。書かれていない母音を足さないことです。カタカナでは Madrid が「マドリード」のように子音のあとに母音が付きますが、スペイン語の Madrid の最後に「ド」の母音はありません。長い単語でも、書かれた母音をすべて、速くはっきりと言えば自然に聞こえます。"
+				],
+				"examples": [
+					{
+						"id": "sounds-vowels-1",
+						"text": "la mesa",
+						"reading": "/la ˈmesa/",
+						"translation": "テーブル",
+						"focus": "mesa",
+						"distractors": [
+							"meisa",
+							"meesa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-2",
+						"text": "el piso",
+						"reading": "/el ˈpiso/",
+						"translation": "マンション",
+						"focus": "piso",
+						"distractors": [
+							"piiso",
+							"pisu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-3",
+						"text": "todo bien",
+						"reading": "/ˈtoðo βjen/",
+						"translation": "すべて順調",
+						"focus": "todo",
+						"distractors": [
+							"toudo",
+							"todu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-4",
+						"text": "la luna",
+						"reading": "/la ˈluna/",
+						"translation": "月",
+						"focus": "luna",
+						"distractors": [
+							"loona",
+							"lunah"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-5",
+						"text": "el chocolate",
+						"reading": "/el t͡ʃokoˈlate/",
+						"translation": "チョコレート",
+						"focus": "chocolate",
+						"distractors": [
+							"chocolat",
+							"chocolete"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-6",
+						"text": "Barcelona",
+						"reading": "/baɾθeˈlona/",
+						"translation": "バルセロナ",
+						"focus": "Barcelona",
+						"distractors": [
+							"Barcelone",
+							"Barcilona"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-7",
+						"text": "la noche",
+						"reading": "/la ˈnot͡ʃe/",
+						"translation": "夜",
+						"focus": "noche",
+						"distractors": [
+							"noch",
+							"nochi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "アクセントとアクセント記号",
+			"lesson": {
+				"id": "sounds-stress-accent",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "アクセントの位置とアクセント記号",
+				"summary": "スペイン語の単語のどの音節にアクセントがあるかは、2つの簡単な規則でわかります。規則に合わない単語にはアクセント記号（tilde）が付きます：café、árbol、música、canción。アクセント記号は tú と tu のような短い単語の区別にも使われます。",
+				"pattern": [
+					"母音、n、s で終わる → 後ろから2番目の音節にアクセント：casa、hablan、libros",
+					"それ以外の子音で終わる → 最後の音節にアクセント：hotel、Madrid、hablar",
+					"アクセント記号は規則に合わないアクセントを示す：café、árbol、música、canción"
+				],
+				"body": [
+					"2音節以上のスペイン語の単語には、アクセントのある音節が1つあり、少し強く、少し長く発音されます。日本語の高低アクセントとは違い、スペイン語のアクセントは強さのアクセント（強勢）です。どの音節にアクセントがあるかは綴りでわかります。母音、n、s で終わる単語は後ろから2番目の音節にアクセントがあります：casa（家）/ˈkasa/、hablan（彼らは話す）/ˈaβlan/、libros（本、複数）/ˈliβɾos/。それ以外の子音で終わる単語は最後の音節にアクセントがあります：hotel /oˈtel/、Madrid /maˈðɾið/、hablar（話す）/aˈβlaɾ/。発音表記では、記号 ˈ がアクセントのある音節の直前に置かれます。なお、スペイン語で数えるのは拍ではなく音節です。「ン」や伸ばす音で拍を数える日本語とは数え方が違うので注意しましょう。",
+					"規則に合わない単語には、アクセントのある母音にアクセント記号（´、スペイン語では tilde）が付きます。café（コーヒー）/kaˈfe/ と canción（歌）/kanˈθjon/ は母音と n で終わるのに最後にアクセントがあり、árbol（木）/ˈaɾβol/ と lápiz（鉛筆）/ˈlapiθ/ はほかの子音で終わるのに後ろから2番目にアクセントがあります。後ろから3番目の音節にアクセントがある単語には必ずアクセント記号が付きます：música /ˈmusika/、teléfono /teˈlefono/、sábado（土曜日）/ˈsaβaðo/。規則は最後の文字を見るので、複数形でアクセント記号がなくなったり付いたりします：canción と canciones、joven（若い）と jóvenes。アクセント記号があれば、初めて見る単語でも正しく読めます。",
+					"アクセント記号は意味を変えることもあります。日本語の「箸」と「橋」が高低の違いで区別されるように、スペイン語では強勢の位置で単語が区別されます。el papa（ローマ教皇）/ˈpapa/ と papá（お父さん）/paˈpa/、hablo（私は話す）/ˈaβlo/ と habló（彼・彼女は話した）/aˈβlo/、esta（この）と está（〜にいる・〜である）は別の単語です。いくつかの短い単語では、同じ綴りの2つの単語をアクセント記号で区別します。記号のあるほうはアクセントを持つ単語で、記号のないほうはアクセントなしで次の単語に寄りかかって発音されます。tú（君）と tu（君の）、él（彼）と el（定冠詞）、sí（はい）と si（もし）、más（もっと）と mas（しかし、文語のみ）：tú tienes、tu coche、sí, quiero、si quieres。現在の正書法では solo（〜だけ）と este（これ）はアクセント記号なしで書きます。",
+					"日本語話者は、カタカナ語の発音につられてアクセントの位置を間違えたり、全体を平板に発音したりしがちです。hotel や Madrid は規則どおりですが、teléfono は英語の telephone の印象で te を強めてしまいがちで、música も平板に言うと mú のアクセントが消えてしまいます。話す前にアクセント記号を確認しましょう。アクセント記号は決して飾りではなく、書くときに省くと綴りの誤りになります。"
+				],
+				"examples": [
+					{
+						"id": "sounds-stress-accent-1",
+						"text": "el café",
+						"reading": "/el kaˈfe/",
+						"translation": "コーヒー",
+						"focus": "café",
+						"distractors": [
+							"cafe",
+							"cáfe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-2",
+						"text": "el árbol",
+						"reading": "/el ˈaɾβol/",
+						"translation": "木",
+						"focus": "árbol",
+						"distractors": [
+							"arbol",
+							"arból"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-3",
+						"text": "la música",
+						"reading": "/la ˈmusika/",
+						"translation": "音楽",
+						"focus": "música",
+						"distractors": [
+							"musica",
+							"musíca"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-4",
+						"text": "la canción",
+						"reading": "/la kanˈθjon/",
+						"translation": "歌",
+						"focus": "canción",
+						"distractors": [
+							"cancion",
+							"cánción"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-5",
+						"text": "el teléfono",
+						"reading": "/el teˈlefono/",
+						"translation": "電話",
+						"focus": "teléfono",
+						"distractors": [
+							"telefono",
+							"télefono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-6",
+						"text": "Mi papá trabaja mucho.",
+						"reading": "/mi paˈpa tɾaˈβaxa ˈmut͡ʃo/",
+						"translation": "父はよく働きます。",
+						"focus": "papá",
+						"distractors": [
+							"papa",
+							"pápa"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-7",
+						"text": "Ella habló con Ana.",
+						"reading": "/ˈeʝa aˈβlo kon ˈana/",
+						"translation": "彼女はアナと話しました。",
+						"focus": "habló",
+						"distractors": [
+							"hablo",
+							"háblo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-8",
+						"text": "¿Tú tienes coche?",
+						"reading": "/tu ˈtjenes ˈkot͡ʃe/",
+						"translation": "君は車を持ってる？",
+						"focus": "Tú",
+						"distractors": [
+							"Tu",
+							"Te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "b と v、d：母音の間では柔らかく",
+			"lesson": {
+				"id": "sounds-b-v-d",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "b と v、そして d：休止のあとは閉じた音、母音の間では柔らかい音",
+				"summary": "スペインでは b と v は同じ音です。休止のあとや m、n のあとでは完全な b、母音の間では唇を閉じきらない柔らかい音になります。d も同じ仕組みで、Madrid のような語末ではとても弱いか、聞こえなくなります。",
+				"pattern": [
+					"b と v → 休止や m、n のあとは /b/：vino、ambos、un vaso、それ以外は柔らかい /β/：la vaca、uva、el vino",
+					"d → 休止や n、l のあとは /d/：donde、falda、el dedo、それ以外は柔らかい /ð/：cada、nada、todo",
+					"語末の d → とても弱く、マドリードではしばしば聞こえない：Madrid、usted、verdad"
+				],
+				"body": [
+					"スペイン語では、1つの音を2つの文字で書きます。b と v はまったく同じ音です。baca（車のルーフキャリア）と vaca（雌牛）は同じ発音で、どちらの文字を使うかは単語ごとに覚えるしかありません。この音には2つの現れ方があります。休止のあとと m、n のあとでは、日本語の「バ」行の子音とほぼ同じ、唇を閉じた完全な b です：vino（ワイン）/ˈbino/、ambos（両方）/ˈambos/、un vaso（コップ1つ）/um ˈbaso/（n は b の前で m になります）。それ以外、特に母音の間では、唇は近づきますが完全には閉じず、息が流れ続けます：uva（ブドウ）/ˈuβa/、Cuba /ˈkuβa/、la vaca /la ˈβaka/、el vino /el ˈβino/。日本語の「フ」の子音は両唇を近づけて息を出す音ですが、それに声を加えたような音と考えるとよいでしょう。発音の課では、この柔らかい音を /β/ と書きます。",
+					"d も同じパターンです。休止のあと、n と l のあとでは完全な d で、舌先を上の歯の裏に当てて発音します：donde（どこ）/ˈdonde/、falda（スカート）/ˈfalda/、el dedo（指）/el ˈdeðo/。それ以外では柔らかい /ð/ になります。日本語にはない音で、舌先を上の歯の先に軽く近づけ、舌を当てて止めずに、声を出しながら息を流します：cada（それぞれの）/ˈkaða/、nada（何も〜ない）/ˈnaða/、todo /ˈtoðo/。語末の d はさらに弱くなります。マドリードではほとんど聞こえないか、まったく発音されないことが多く、軽い /θ/ で言う人もいます：Madrid /maˈðɾið/、usted（あなた、敬称）/usˈteð/、verdad（真実）/beɾˈðað/。くだけた話し言葉では cansado（疲れた）を cansao と言うのも耳にします。聞いてわかれば十分で、話すときも書くときも cansado としましょう。",
+					"日本語話者は b と v が同じ音であることにはすぐに慣れます。カタカナの「ヴ」に引きずられて、v を上の歯で下唇をかむ音にする必要はありません。スペイン語にはその音はなく、vino は「ビ」に近い音で始まります。気をつけたいのは母音の間です。b や d を完全に閉じて発音すると、uva や cada が重く、ゆっくり聞こえます。反対に、d を日本語の「ラ」行のように舌先で弾くと、cada が cara（顔）のように聞こえてしまいます。/ð/ では舌を当てて弾かずに息を流し、/β/ では唇の力を抜きましょう。また、Madrid を「マドリード」のように語末に母音を付けて言わないようにしましょう。"
+				],
+				"examples": [
+					{
+						"id": "sounds-b-v-d-1",
+						"text": "el vino",
+						"reading": "/el ˈβino/",
+						"translation": "ワイン",
+						"focus": "vino",
+						"distractors": [
+							"bino",
+							"wino"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-2",
+						"text": "un vaso de agua",
+						"reading": "/um ˈbaso ðe ˈaɣwa/",
+						"translation": "コップ1杯の水",
+						"focus": "vaso",
+						"distractors": [
+							"baso",
+							"fasso"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-3",
+						"text": "la uva",
+						"reading": "/la ˈuβa/",
+						"translation": "ブドウ",
+						"focus": "uva",
+						"distractors": [
+							"uba",
+							"ufa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-4",
+						"text": "¿Dónde está?",
+						"reading": "/ˈdonde esˈta/",
+						"translation": "どこにありますか？",
+						"focus": "Dónde",
+						"distractors": [
+							"Donde",
+							"Tónde"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-5",
+						"text": "cada día",
+						"reading": "/ˈkaða ˈðia/",
+						"translation": "毎日",
+						"focus": "cada",
+						"distractors": [
+							"cara",
+							"kada"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-6",
+						"text": "¿Es usted de Madrid?",
+						"reading": "/es usˈteð ðe maˈðɾið/",
+						"translation": "あなたはマドリードのご出身ですか？",
+						"focus": "usted",
+						"distractors": [
+							"ustedd",
+							"ustet"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-7",
+						"text": "el dedo",
+						"reading": "/el ˈdeðo/",
+						"translation": "指",
+						"focus": "dedo",
+						"distractors": [
+							"dedho",
+							"deddo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-8",
+						"text": "la verdad",
+						"reading": "/la βeɾˈðað/",
+						"translation": "真実",
+						"focus": "verdad",
+						"distractors": [
+							"verdat",
+							"berdad"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "c、z、s と qu：distinción",
+			"lesson": {
+				"id": "sounds-c-z-s",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "c、z、s と qu：スペインの distinción",
+				"summary": "スペインでは z と、e や i の前の c は、舌先を歯の間に軽くはさんで出す /θ/ の音で、s はいつも s です。そのため casa と caza、coser と cocer は別の単語です。/k/ の音の綴り方と、lápiz が lápices になる理由も学びます。",
+				"pattern": [
+					"z と、e・i の前の c → /θ/（舌先を歯の間にはさむ）：zapato、cine、cerveza、gracias",
+					"s → いつも /s/、濁らない：casa、mesa、rosa、つまり casa ≠ caza、coser ≠ cocer",
+					"/k/ → ca、que、qui、co、cu：casa、queso、aquí、cosa、cuna、z は e の前で c に：lápiz、lápices"
+				],
+				"body": [
+					"スペインの大部分では、学習者には珍しく感じられる区別をします。z と、e や i の前の c は /θ/ と書かれる音で、舌先を上下の歯の間に軽くはさみ、声を出さずに息を出します。英語の think の th と同じ音ですが、日本語にはない音です：zapato（靴）/θaˈpato/、cine（映画館）/ˈθine/、cerveza（ビール）/θeɾˈβeθa/、gracias（ありがとう）/ˈɡɾaθjas/。s は /s/ です。スペイン中部と北部では、舌先を上の歯の裏の歯茎に立てて発音するので（舌尖の s）、少し「シ」寄りに聞こえることがありますが、本当の「シ」にまで誇張しないでください。/θ/ と /s/ は別の音なので、casa（家）/ˈkasa/ と caza（狩り）/ˈkaθa/ は別の単語で、coser（縫う）/koˈseɾ/ と cocer（煮る）/koˈθeɾ/ も別の単語です。",
+					"これを distinción と言います。アンダルシアの多くの地域、カナリア諸島、そしてラテンアメリカ全体では seseo が使われ、z と e・i の前の c も /s/ で発音するので、casa と caza は同じ音になります。seseo もまったく正しいスペイン語ですが、このアプリはスペイン中部の distinción を手本にしています。逆の取り違えはしないでください。s を /θ/ で言うと、アンダルシアの一部の地域以外では舌足らずな発音に聞こえます。",
+					"/k/ の音は a、o、u の前では c、e と i の前では qu と書き、この u は発音しません：casa、cosa（もの）、cuna（ゆりかご）、queso（チーズ）/ˈkeso/、aquí（ここ）/aˈki/。k は kilo のような少数の外来語にしか使いません。/θ/ の音は a、o、u の前では z、e と i の前では c と書きます：zapato、azúcar（砂糖）、cena（夕食）、cine。そのため、z で終わる単語に -es が付くと、z は c に変わります：lápiz（鉛筆）、lápices、vez（回）、veces、luz（光）、luces。",
+					"日本語話者は、ローマ字の感覚で z を「ザ」行の音で読みがちですが、zapato を「ザパト」と言うのは誤りで、z は /θ/ です。また、日本語の「シ」は s とは違う音なので注意しましょう。si（もし）や sí（はい）、casi（ほとんど）を「シ」で言うと、スペイン語の /si/ とは違って聞こえます。舌先を歯茎に近づけたまま、「ス」を言うときの舌の位置で i を発音しましょう。ci の /θi/ も「シ」ではありません。z と ce、ci には /θ/ を、s には声を出さない鋭い /s/ を使い分けましょう。"
+				],
+				"examples": [
+					{
+						"id": "sounds-c-z-s-1",
+						"text": "el zapato",
+						"reading": "/el θaˈpato/",
+						"translation": "靴",
+						"focus": "zapato",
+						"distractors": [
+							"sapato",
+							"tsapato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-2",
+						"text": "el cine",
+						"reading": "/el ˈθine/",
+						"translation": "映画館",
+						"focus": "cine",
+						"distractors": [
+							"sine",
+							"zine"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-3",
+						"text": "una cerveza",
+						"reading": "/ˈuna θeɾˈβeθa/",
+						"translation": "ビール1杯",
+						"focus": "cerveza",
+						"distractors": [
+							"serveza",
+							"cervesa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-4",
+						"text": "Muchas gracias.",
+						"reading": "/ˈmut͡ʃas ˈɣɾaθjas/",
+						"translation": "どうもありがとう。",
+						"focus": "gracias",
+						"distractors": [
+							"grasias",
+							"grazias"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-5",
+						"text": "Vivo en una casa.",
+						"reading": "/ˈbiβo en ˈuna ˈkasa/",
+						"translation": "私は一軒家に住んでいます。",
+						"focus": "casa",
+						"distractors": [
+							"caza",
+							"cassa"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-6",
+						"text": "Tengo que coser un botón.",
+						"reading": "/ˈtenɡo ke koˈseɾ um boˈton/",
+						"translation": "ボタンを縫い付けなければなりません。",
+						"focus": "coser",
+						"distractors": [
+							"cocer",
+							"cozer"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-7",
+						"text": "el queso",
+						"reading": "/el ˈkeso/",
+						"translation": "チーズ",
+						"focus": "queso",
+						"distractors": [
+							"keso",
+							"cueso"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-8",
+						"text": "dos lápices",
+						"reading": "/dos ˈlapiθes/",
+						"translation": "鉛筆2本",
+						"focus": "lápices",
+						"distractors": [
+							"lápizes",
+							"lapices"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "g、j と gu、gü",
+			"lesson": {
+				"id": "sounds-g-j",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "g と j：jota、柔らかい g、gu と gü",
+				"summary": "j と、e や i の前の g は jota と呼ばれる音で、口の奥で強くこすって出します。それ以外の g は g の音で、休止や n のあとでは閉じた音、母音の間では柔らかい音です。gue、gui と güe、güi の綴りで、u を発音するかどうかがわかります。",
+				"pattern": [
+					"j と、e・i の前の g → /x/（口の奥で強くこする音）：jamón、joven、gente、página",
+					"g + a、o、u または子音 → 休止や n のあとは /ɡ/：gato、tengo、それ以外は柔らかい /ɣ/：agua、lago",
+					"gue、gui：u は発音しない（guerra、guitarra）、güe、güi：u を発音する（pingüino、vergüenza）"
+				],
+				"body": [
+					"j と、e や i の前の g は jota と呼ばれ、/x/ と書きます：jamón（ハム）/xaˈmon/、joven（若い）/ˈxoβen/、gente（人々）/ˈxente/、página（ページ）/ˈpaxina/。日本語にはない音です。スペインでは口のいちばん奥、舌の付け根を上あごの奥に近づけて、はっきりした摩擦を出します。日本語の「ハ」「ヘ」「ホ」の子音は喉から息が抜けるだけで舌はこすれませんが、jota は舌の奥と上あごの奥の間ではっきりこすれる、ずっと強い音です。カナリア諸島、アンダルシアの一部、ラテンアメリカの多くの地域ではもっと柔らかく、日本語の「ハ」に近い音になりますが、このアプリはスペイン中部の強い jota を手本にしています。a、o、u の前ではこの音を j でしか書けません（jamón、joven、jugar）。e と i の前では両方の文字が使われるので、単語ごとに覚えます：jefe（上司）と gente、jirafa（キリン）と girar（回る）。",
+					"a、o、u の前と子音の前では、g は g の音です。休止のあとと n のあとでは、日本語の「ガ」行の子音とほぼ同じ閉じた /ɡ/ です：gato（猫）/ˈɡato/、tengo（私は持っている）/ˈtenɡo/。g の前の n は、日本語の「りんご」の「ん」と同じように口の奥で発音されます（発音表記では n と書きます）。それ以外、特に母音の間では、舌の奥が上あごに近づきますが閉じずに、柔らかい /ɣ/ になります：agua（水）/ˈaɣwa/、lago（湖）/ˈlaɣo/、algo（何か）/ˈalɣo/、el gato /el ˈɣato/。",
+					"e や i の前で g の音を書くために、スペイン語では g のあとに発音しない u を置きます：guerra（戦争）/ˈɡera/、guitarra（ギター）/ɡiˈtara/、Miguel。u を発音するときは、u に2つの点（diéresis）を付けます：pingüino（ペンギン）/pinˈɡwino/、vergüenza（恥ずかしさ）/beɾˈɣwenθa/。つまり gui は /ɡi/ ですが、güi は /ɡwi/ です。",
+					"日本語話者が特に注意したいのは、ローマ字では j が「ジャ」行を表すことです。スペイン語の j は jota なので、jamón は「ジャモン」ではありません。日本でも「ハモン」と呼ばれるように、/xaˈmon/ です。同じように、gente を「ゲンテ」や「ジェンテ」と読まないでください。gente は jamón と同じ奥の音で始まります。jota を弱い「ハ」にしてしまうことも多いので、もっと奥で、摩擦をしっかり出しましょう。また、母音の間の g を閉じた「ガ」にすると agua が硬く聞こえ、鼻にかかった「ガ」行（鼻濁音）にすると別の音になってしまいます。/ɣ/ では舌の力を抜き、息を流し続けましょう。"
+				],
+				"examples": [
+					{
+						"id": "sounds-g-j-1",
+						"text": "el jamón",
+						"reading": "/el xaˈmon/",
+						"translation": "ハム",
+						"focus": "jamón",
+						"distractors": [
+							"hamón",
+							"yamón"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-2",
+						"text": "la gente",
+						"reading": "/la ˈxente/",
+						"translation": "人々",
+						"focus": "gente",
+						"distractors": [
+							"jente",
+							"guente"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-3",
+						"text": "la página",
+						"reading": "/la ˈpaxina/",
+						"translation": "ページ",
+						"focus": "página",
+						"distractors": [
+							"pájina",
+							"páguina"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-4",
+						"text": "el agua",
+						"reading": "/el ˈaɣwa/",
+						"translation": "水",
+						"focus": "agua",
+						"distractors": [
+							"agwa",
+							"ahua"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-5",
+						"text": "Tengo un gato.",
+						"reading": "/ˈtenɡo un ˈɡato/",
+						"translation": "猫を飼っています。",
+						"focus": "gato",
+						"distractors": [
+							"gatto",
+							"jato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-6",
+						"text": "la guitarra",
+						"reading": "/la ɣiˈtara/",
+						"translation": "ギター",
+						"focus": "guitarra",
+						"distractors": [
+							"gitarra",
+							"güitarra"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-7",
+						"text": "el pingüino",
+						"reading": "/el pinˈɡwino/",
+						"translation": "ペンギン",
+						"focus": "pingüino",
+						"distractors": [
+							"pinguino",
+							"pingüíno"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-8",
+						"text": "la guerra",
+						"reading": "/la ˈɣera/",
+						"translation": "戦争",
+						"focus": "guerra",
+						"distractors": [
+							"gerra",
+							"güerra"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "ll と y：yeísmo",
+			"lesson": {
+				"id": "sounds-ll-y",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "ll と y：同じ1つの音（yeísmo）",
+				"summary": "今日のスペインの大部分では、ll と y は同じ音で、日本語の「ヤ」行の子音より少し摩擦の強い音です：calle、llamar、yo、playa。単独で「そして」を意味する y は母音の i（tú y yo）、語末の y は二重母音を閉じる短い i です：hoy、muy。",
+				"pattern": [
+					"ll と、母音の前の y → 同じ /ʝ/（yeísmo）：calle、llamar、yo、playa",
+					"n、l のあとや強調するときは、/ʝ/ が「ジャ」「ジョ」に近く聞こえる：cónyuge、el yate、¡yo!",
+					"「そして」の y → 母音 /i/：tú y yo、語末の y → 半母音 /j/：hoy、rey、muy"
+				],
+				"body": [
+					"今日のスペインでは、ほとんどの人が ll と、母音の前の y を同じように発音します。これを yeísmo と言い、発音表記ではこの音を /ʝ/ と書きます：calle（通り）/ˈkaʝe/、llamar（呼ぶ）/ʝaˈmaɾ/、me llamo（私の名前は〜です）/me ˈʝamo/、yo（私）/ʝo/、playa（浜辺）/ˈplaʝa/。日本語の「ヤ」行の子音に似ていますが、舌の中ほどが上あごにもっと近づくので、少し摩擦が聞こえます。2つの文字が同じ音なので、pollo（鶏肉）と poyo（石のベンチ）は同じ発音で、綴りは単語ごとに覚える必要があります。",
+					"母音の間ではこの音は柔らかくなります。n や l のあと、また単語を強調するときは強くなり、日本語の「ジャ」「ジョ」に近く聞こえることがあります：cónyuge（配偶者）/ˈkonʝuxe/、el yate（ヨット）/el ˈʝate/、強調した ¡Yo!。発音表記ではどの場合も /ʝ/ と書きます。アルゼンチンとウルグアイでは同じ文字が「シャ」行や「ジャ」行の子音に近い音になり、llamo が「シャモ」のように聞こえますが、これはラテンアメリカの発音で、このアプリの手本ではありません。古い ll の音 /ʎ/（舌の中ほどを上あごに広く付けて出す l）は、スペイン北部の農村部の一部の話者や南米の一部に残っていますが、このアプリでは yeísmo を使います。",
+					"「そして」を意味する単語 y は、母音の /i/ だけです：tú y yo（君と私）/tu i ʝo/。語末の y も母音で、二重母音を終える短い i です。発音表記では /j/ と書きます：hoy（今日）/oj/、rey（王）/rej/、muy（とても）/muj/、estoy（私は〜にいる）/esˈtoj/。hoy は「オイ」を2拍ではなく、1つの音節として一息に言います。",
+					"日本語話者は「ヤ」行の感覚で /ʝ/ を言えるので、大きな問題はありませんが、弱すぎる「ヤ」にならないよう、舌をもう少し上あごに近づけましょう。注意したいのは綴りです。ll を l の音で読んではいけません。日本では「パエリア」と呼ばれますが、paella は /paˈeʝa/ で、「リ」の音はありません。calle にも l の音はまったくありません。"
+				],
+				"examples": [
+					{
+						"id": "sounds-ll-y-1",
+						"text": "la calle",
+						"reading": "/la ˈkaʝe/",
+						"translation": "通り",
+						"focus": "calle",
+						"distractors": [
+							"caye",
+							"calye"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-2",
+						"text": "Me llamo Ana.",
+						"reading": "/me ˈʝamo ˈana/",
+						"translation": "私の名前はアナです。",
+						"focus": "llamo",
+						"distractors": [
+							"yamo",
+							"lamo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-3",
+						"text": "la playa",
+						"reading": "/la ˈplaʝa/",
+						"translation": "浜辺",
+						"focus": "playa",
+						"distractors": [
+							"plaia",
+							"plalla"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-4",
+						"text": "Yo soy de Madrid.",
+						"reading": "/ʝo soj ðe maˈðɾið/",
+						"translation": "私はマドリード出身です。",
+						"focus": "Yo",
+						"distractors": [
+							"Llo",
+							"Io"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-5",
+						"text": "café y té",
+						"reading": "/kaˈfe i te/",
+						"translation": "コーヒーと紅茶",
+						"focus": "y",
+						"distractors": [
+							"i",
+							"e"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-6",
+						"text": "muy bien",
+						"reading": "/muj βjen/",
+						"translation": "とても元気です",
+						"focus": "muy",
+						"distractors": [
+							"mui",
+							"muí"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-7",
+						"text": "el rey",
+						"reading": "/el rej/",
+						"translation": "王",
+						"focus": "rey",
+						"distractors": [
+							"rei",
+							"rell"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-8",
+						"text": "la paella",
+						"reading": "/la paˈeʝa/",
+						"translation": "パエリア",
+						"focus": "paella",
+						"distractors": [
+							"paela",
+							"paeya"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "r と rr：はじき音と震え音",
+			"lesson": {
+				"id": "sounds-r-rr",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "r と rr：はじき音と震え音",
+				"summary": "スペイン語には2つの r があります。pero や caro のような舌先で1回だけ軽くはじく音と、perro、carro、rosa のような舌先を震わせる巻き舌の音です。この違いで単語が変わるので、pero（しかし）と perro（犬）を同じに発音してはいけません。",
+				"pattern": [
+					"母音の間、同じ音節の子音のあと、語末の r → はじき音 /ɾ/：pero、caro、tres、hablar",
+					"rr と、語頭や n、l、s のあとの r → 震え音 /r/：perro、rosa、Enrique、alrededor",
+					"pero ≠ perro、caro ≠ carro、coro ≠ corro：はじき音か震え音かで単語が変わる"
+				],
+				"body": [
+					"はじき音は /ɾ/ と書き、舌先で上の歯のすぐ裏の歯茎を1回だけすばやく軽くはじく音です。日本語の「ラ」行の子音はふつうこのはじき音なので、日本語話者には大きな強みです：pero（しかし）は「ペロ」に近く聞こえます。ただし「ラ」行の発音には個人差があり、舌を歯茎に当てたままにして l のように言う人もいるので、舌先が一瞬だけ触れて離れることを確かめましょう。母音の間、同じ音節の子音のあと（tres、otro、libro）、語末の r ははじき音です：pero /ˈpeɾo/、caro（高い）/ˈkaɾo/、tres（3）/tɾes/、hablar（話す）/aˈβlaɾ/。語末の r は必ず発音します。",
+					"震え音は /r/ と書き、いわゆる巻き舌の r です。舌先が歯茎に当たって2回、3回、またはそれ以上震えます。母音の間では rr と書きます：perro（犬）/ˈpero/、carro（荷車）/ˈkaro/。語頭の r と、n、l、s のあとの r も震え音です：rosa（バラ）/ˈrosa/、la rosa /la ˈrosa/、Enrique /enˈrike/、alrededor（周りに）/alreðeˈðoɾ/、Israel /israˈel/。rr という二重の文字は、子音のあとや語頭には決して書きません。",
+					"2つの音で単語が変わるので、最小対立のペアを練習する価値があります：pero（しかし）と perro（犬）、caro（高い）と carro（荷車、スペインで「車」は el coche）、coro（合唱団）と corro（人の輪）。Es caro, pero me gusta（高いけれど気に入っています）ははじき音を2回すばやく、El perro come（犬が食べています）は長く巻き舌で言いましょう。",
+					"日本語話者に多い誤りは3つあります。1つ目は、日本語では r と l を区別しないので、r の代わりに l を言ったり、l の代わりに r を言ったりすることです。pero（しかし）と pelo（髪）は別の単語なので、l では舌先を歯茎に付けたままにし、r でははじきましょう。2つ目は、語末の r のあとに母音を足して hablar を「アブラル」と言ったり、逆に r を落として habla（彼・彼女は話す）のように聞こえさせたりすることです。r ではじいたら、そこで止めましょう。3つ目は震え音です。巻き舌は練習が必要です。tres のような tr や dr から始めて、r を長く伸ばしてみましょう。できるようになるまでは、強めのはじき音で代用すれば十分に通じます。"
+				],
+				"examples": [
+					{
+						"id": "sounds-r-rr-1",
+						"text": "Es caro, pero me gusta.",
+						"reading": "/es ˈkaɾo ˈpeɾo me ˈɣusta/",
+						"translation": "高いけれど気に入っています。",
+						"focus": "pero",
+						"distractors": [
+							"perro",
+							"pelo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-2",
+						"text": "El perro come.",
+						"reading": "/el ˈpero ˈkome/",
+						"translation": "犬が食べています。",
+						"focus": "perro",
+						"distractors": [
+							"pero",
+							"perru"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-3",
+						"text": "tres",
+						"reading": "/tɾes/",
+						"translation": "3",
+						"focus": "tres",
+						"distractors": [
+							"tress",
+							"trez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-4",
+						"text": "la rosa",
+						"reading": "/la ˈrosa/",
+						"translation": "バラ",
+						"focus": "rosa",
+						"distractors": [
+							"rrosa",
+							"hrosa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-5",
+						"text": "Enrique",
+						"reading": "/enˈrike/",
+						"translation": "エンリケ（男性の名前）",
+						"focus": "Enrique",
+						"distractors": [
+							"Enrrique",
+							"Enrike"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-6",
+						"text": "Quiero hablar.",
+						"reading": "/ˈkjeɾo aˈβlaɾ/",
+						"translation": "話したいです。",
+						"focus": "hablar",
+						"distractors": [
+							"habla",
+							"hablarr"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-7",
+						"text": "Este coche es muy caro.",
+						"reading": "/ˈeste ˈkot͡ʃe es muj ˈkaɾo/",
+						"translation": "この車はとても高いです。",
+						"focus": "caro",
+						"distractors": [
+							"carro",
+							"karo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "ch、ñ、h と x",
+			"lesson": {
+				"id": "sounds-ch-n-h",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "ch、ñ、h と x",
+				"summary": "ch はいつも日本語の「チ」の子音に近い音、ñ は「ニャ」行の子音に近い1つの音で、h はいつも発音しません。x はふつう /ks/、子音の前ではしばしば /s/ だけで、México では jota の音です。",
+				"pattern": [
+					"ch → /t͡ʃ/（「チャ」行）：chico、coche、mucho、ñ → /ɲ/（「ニャ」行）：año、España、mañana",
+					"h はいつも発音しない：hola、hay、ahora、zanahoria（ch の中でのみ意味を持つ。外来語 hámster は jota）",
+					"x → 母音の間で /ks/：taxi、examen、子音の前ではしばしば /s/：extranjero、México では /x/"
+				],
+				"body": [
+					"ch は1つの音 /t͡ʃ/ で、日本語の「チャ」「チ」「チュ」「チェ」「チョ」の子音に近い音です：chico（男の子）/ˈt͡ʃiko/、coche（車）/ˈkot͡ʃe/、mucho（たくさん）/ˈmut͡ʃo/。決して「シャ」行の音にはなりません。ñ も1つの音 /ɲ/ で、舌の中ほどを上あごに押し当てて出します。日本語の「ニャ」「ニュ」「ニョ」の子音に近く、n のあとに長い y が続くのではなく、1回の動きで発音します：año（年）/ˈaɲo/、España /esˈpaɲa/、mañana（明日、朝）/maˈɲana/。カタカナの「エスパーニャ」のように母音を伸ばさないようにしましょう。上の波線を落としてはいけません。落とすと año は、口にしたくない別の単語になってしまいます。",
+					"h はいつも発音しません：hola（こんにちは）/ˈola/、hay（〜がある）/aj/、ahora（今）/aˈoɾa/、zanahoria（ニンジン）/θanaˈoɾja/、hablar /aˈβlaɾ/。h が意味を持つのは ch の一部としてだけで、hámster のような少数の外来語は jota で発音されます。h は発音しないので、hola と ola（波）は同じ音で、hay と ay（痛っ）も同じ音です。",
+					"x は母音の間では /ks/ です：taxi /ˈtaksi/、examen（試験）/ekˈsamen/。子音の前では、スペインの多くの人が日常会話で /s/ だけを発音します：extranjero（外国の、外国で）/estɾanˈxeɾo/、explicar（説明する）/espliˈkaɾ/。改まった話し方では /ks/ を保つ人もいて、どちらも正しい発音です。México、Texas、Oaxaca といくつかの古い名前では、x は jota を表す古い綴りです：México /ˈmexiko/、mexicano。",
+					"日本語話者は、ローマ字の感覚で h を「ハ」行で読みがちです。hola は「ホラ」ではなく「オラ」に近く、hoy（今日）や hablar（話す）もいきなり母音から始めます。また、ñ をただの n で読むと、España が「Espana」に、año が先ほどの別の単語になってしまいます。México は日本語では「メキシコ」ですが、スペイン語では jota の音で /ˈmexiko/ です。taxi も「タクシー」のように k のあとに母音を入れず、/ˈtaksi/ と言いましょう。"
+				],
+				"examples": [
+					{
+						"id": "sounds-ch-n-h-1",
+						"text": "el coche",
+						"reading": "/el ˈkot͡ʃe/",
+						"translation": "車",
+						"focus": "coche",
+						"distractors": [
+							"coce",
+							"cotche"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-2",
+						"text": "el año",
+						"reading": "/el ˈaɲo/",
+						"translation": "年",
+						"focus": "año",
+						"distractors": [
+							"anio",
+							"anyo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-3",
+						"text": "España",
+						"reading": "/esˈpaɲa/",
+						"translation": "スペイン",
+						"focus": "España",
+						"distractors": [
+							"Espana",
+							"Españia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-4",
+						"text": "Hola, ¿qué tal?",
+						"reading": "/ˈola ke tal/",
+						"translation": "やあ、元気？",
+						"focus": "Hola",
+						"distractors": [
+							"Ola",
+							"Jola"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-5",
+						"text": "Ahora no.",
+						"reading": "/aˈoɾa no/",
+						"translation": "今はだめ。",
+						"focus": "Ahora",
+						"distractors": [
+							"Aora",
+							"Ajora"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-6",
+						"text": "el taxi",
+						"reading": "/el ˈtaksi/",
+						"translation": "タクシー",
+						"focus": "taxi",
+						"distractors": [
+							"tasi",
+							"taksi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-7",
+						"text": "Vivo en el extranjero.",
+						"reading": "/ˈbiβo en el estɾanˈxeɾo/",
+						"translation": "私は外国に住んでいます。",
+						"focus": "extranjero",
+						"distractors": [
+							"estranjero",
+							"extrangero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-8",
+						"text": "México",
+						"reading": "/ˈmexiko/",
+						"translation": "メキシコ",
+						"focus": "México",
+						"distractors": [
+							"Mexico",
+							"Méksico"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "二重母音と母音分立",
+			"lesson": {
+				"id": "sounds-diphthongs",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "二重母音と母音分立：1音節か2音節か",
+				"summary": "弱母音の i と u は強母音と結びついて1つの音節になります：bueno、tiene、aire。強母音どうしは別々の音節のままで（leer）、i や u にアクセント記号が付くと組み合わせが分かれます：día、país、Raúl。",
+				"pattern": [
+					"a、e、o の隣の i・u、または i と u の組み合わせ → 1音節：bueno、tiene、aire、ciudad、hoy",
+					"強母音（a、e、o）どうし → 2音節：le-er、ma-es-tro、pa-se-o",
+					"i・u のアクセント記号で組み合わせが分かれる：dí-a、pa-ís、rí-o、ba-úl、Ra-úl、ただし cau-sa"
+				],
+				"body": [
+					"スペイン語には強母音 a、e、o と、弱母音 i、u があります。弱母音が強母音の隣に来るとき、または i と u が並ぶとき、2つは1つの音節にまとまり、二重母音になります。弱母音は短いわたり音になり、発音表記では /j/（「ヤ」行の子音）と /w/（「ワ」の子音）と書きます：bueno（よい）/ˈbweno/、tiene（彼・彼女は持っている）/ˈtjene/、aire（空気）/ˈajɾe/、ciudad（都市）/θjuˈðað/、causa（原因）/ˈkawsa/、seis（6）/sejs/、euro /ˈewɾo/、hoy（今日）/oj/。アクセントの規則では、二重母音は1つの音節として数えます：bueno は bue-no の2音節です。動詞の形によっては、estudiáis（君たちは勉強する）/estuˈðjajs/ のように3つの母音が1つの音節に入ることもあります。",
+					"単語の中では、丁寧な発音の場合、強母音どうしは結びつきません。それぞれが自分の音節を持ち、完全な音を保ちます（速い話し方や単語の境目では、連結の課で見るように、まとまって発音されることもあります）。leer（読む）は le-er /leˈeɾ/、maestro（先生）は ma-es-tro /maˈestɾo/、paseo（散歩）は pa-se-o /paˈseo/、teatro（劇場）は te-a-tro です。",
+					"弱母音にアクセント記号が付くと、二重母音は分かれます。i や u がアクセントのある完全な母音になり、独立した音節を作ります。día（日）は dí-a /ˈdia/、país（国）は pa-ís /paˈis/、río（川）/ˈrio/、frío（寒い）/ˈfɾio/、baúl（大型トランク）/baˈul/、tenía（私・彼は持っていた）は te-ní-a /teˈnia/ です。このアクセント記号は、ふつうの規則では必要ない場合でも書かれます。母音が分かれていることを示すためです。Raúl は2音節で u にアクセントがある /raˈul/、それに対して causa では au が1音節 /ˈkawsa/ です。",
+					"日本語では「アイ」「ウエ」のような母音の連続も1つずつ拍を数えるので、日本語話者は二重母音を2つの音節に分けて、bueno を「ブ・エ・ノ」と3つに言いがちです。bue は「ブエ」ではなく、/w/ から e へすばやく移る1つの音節です。もう1つ気をつけたいのは、日本語の「先生」の「せい」が「セー」と発音されるように、ei を長い e にしてしまうことです。seis は「セース」ではなく、e のあとにはっきり短い i が聞こえます。また、euro は日本語の「ユーロ」とは違い、e のあとに u が続く /ˈewɾo/ です。スペイン語ではそれぞれの文字が自分の音を保ちます。"
+				],
+				"examples": [
+					{
+						"id": "sounds-diphthongs-1",
+						"text": "muy bueno",
+						"reading": "/muj ˈβweno/",
+						"translation": "とてもよい",
+						"focus": "bueno",
+						"distractors": [
+							"bweno",
+							"buweno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-2",
+						"text": "Tiene seis años.",
+						"reading": "/ˈtjene sejs ˈaɲos/",
+						"translation": "彼は6歳です。",
+						"focus": "seis",
+						"distractors": [
+							"sais",
+							"seys"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-3",
+						"text": "el euro",
+						"reading": "/el ˈewɾo/",
+						"translation": "ユーロ",
+						"focus": "euro",
+						"distractors": [
+							"oiro",
+							"euró"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-4",
+						"text": "el día",
+						"reading": "/el ˈdia/",
+						"translation": "日",
+						"focus": "día",
+						"distractors": [
+							"dia",
+							"diá"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-5",
+						"text": "el país",
+						"reading": "/el paˈis/",
+						"translation": "国",
+						"focus": "país",
+						"distractors": [
+							"pais",
+							"páis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-6",
+						"text": "la ciudad",
+						"reading": "/la θjuˈðað/",
+						"translation": "都市",
+						"focus": "ciudad",
+						"distractors": [
+							"siudad",
+							"ciudád"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-7",
+						"text": "Raúl",
+						"reading": "/raˈul/",
+						"translation": "ラウル（男性の名前）",
+						"focus": "Raúl",
+						"distractors": [
+							"Raul",
+							"Rául"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-8",
+						"text": "Quiero leer.",
+						"reading": "/ˈkjeɾo leˈeɾ/",
+						"translation": "読みたいです。",
+						"focus": "leer",
+						"distractors": [
+							"ler",
+							"lér"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "話し言葉での単語の連結",
+			"lesson": {
+				"id": "sounds-linking",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "話し言葉での単語の連結",
+				"summary": "スペイン語では、句の中の単語が続けて発音されます。語末の子音は次の母音とつながり、単語の境目の母音は1つになったりまとまったりします。n は b、p、m の前で m になり、柔らかい b、d、g は単語の境目でも現れます。",
+				"pattern": [
+					"語末の子音 + 母音 → 1つの音節：los amigos（lo-sa-mi-gos）、el agua、un euro",
+					"同じ母音は1つになり、違う母音はまとまる：la amiga、de España、mi amigo、todo el día",
+					"n → b、v、p、m の前で /m/：un poco、en Barcelona、母音のあとは柔らかい /β ð ɣ/：la boca、mi dedo"
+				],
+				"body": [
+					"スペイン語では、句の中の単語が切れ目なく流れるようにつながり、まるで句全体が1つの長い単語のように聞こえます。語末の子音は、次の単語の最初の母音とつながります：los amigos（友人たち）/los‿aˈmiɣos/ は lo-sa-mi-gos、el agua は e-la-gua、un euro は u-neu-ro のように聞こえます。発音表記では、このつながりを ‿ で示します。母音で始まる単語の前で、喉を一瞬締めて息を止めるように区切ると、話し方がぶつ切れで不自然に聞こえます。子音をそのまま次の母音にすべり込ませましょう。日本語の「ん」は、「恋愛」のように母音の前では鼻にかかった母音のようになりますが、スペイン語の un euro では、はっきりした n が次の母音とつながって「ウネウロ」のように聞こえます。",
+					"母音もつながります。単語の境目で同じ母音が2つ並ぶと、少し長めの1つの母音になります：la amiga（女友達）/la‿aˈmiɣa/ はほとんど「lamiga」のように、de España /de‿esˈpaɲa/ は「des-pa-ña」のように聞こえます。違う母音は、二重母音と同じように1つの音節にまとまります：mi amigo（私の友人）/mi‿aˈmiɣo/、todo el día（一日中）/ˈtoðo‿el ˈdia/ は to-doel-dí-a のように聞こえます。",
+					"b、v、d、g の規則は、単語の中と同じように単語の境目でも働きます。母音のあとでは柔らかくなります：la boca（口）/la ˈβoka/、mi dedo（私の指）/mi ˈðeðo/、la gata（雌猫）/la ˈɣata/。n のあとでは閉じた音になり、d は l のあとでも閉じた音です：un dedo /un ˈdeðo/、el dedo /el ˈdeðo/、un gato /un ˈɡato/。",
+					"n も次の音によって変わります。b、v、p、m の前では、綴りは n のままでも /m/ になります：un poco（少し）/um ˈpoko/、en Barcelona /em baɾθeˈlona/、un vaso /um ˈbaso/、con Pedro /kom ˈpeðɾo/。ca、co、cu、qu の /k/ の前と、g や j の前では、口の奥で発音されます：tengo（私は持っている）、cinco（5）、un gato（発音表記では n と書きます）。日本語の「ん」もよく似た変化をし、「さんぽ」や「しんぶん」の最初の「ん」は m、「りんご」の「ん」は口の奥の音になります。滑らかに話せば自然に起こる変化なので、逆らわずに日本語の感覚を生かしましょう。"
+				],
+				"examples": [
+					{
+						"id": "sounds-linking-1",
+						"text": "los amigos",
+						"reading": "/los‿aˈmiɣos/",
+						"translation": "友人たち",
+						"focus": "amigos",
+						"distractors": [
+							"amigo",
+							"hamigos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-2",
+						"text": "Soy de España.",
+						"reading": "/soj ðe‿esˈpaɲa/",
+						"translation": "私はスペイン出身です。",
+						"focus": "de",
+						"distractors": [
+							"del",
+							"d'"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-3",
+						"text": "mi amigo",
+						"reading": "/mi‿aˈmiɣo/",
+						"translation": "私の友人",
+						"focus": "amigo",
+						"distractors": [
+							"amigos",
+							"hamigo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-4",
+						"text": "todo el día",
+						"reading": "/ˈtoðo‿el ˈdia/",
+						"translation": "一日中",
+						"focus": "día",
+						"distractors": [
+							"dia",
+							"días"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-5",
+						"text": "un poco",
+						"reading": "/um ˈpoko/",
+						"translation": "少し",
+						"focus": "un",
+						"distractors": [
+							"um",
+							"uno"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-6",
+						"text": "Vivo en Barcelona.",
+						"reading": "/ˈbiβo em baɾθeˈlona/",
+						"translation": "私はバルセロナに住んでいます。",
+						"focus": "en",
+						"distractors": [
+							"em",
+							"a"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-7",
+						"text": "Me duele el dedo.",
+						"reading": "/me ˈðwele‿el ˈdeðo/",
+						"translation": "指が痛いです。",
+						"focus": "dedo",
+						"distractors": [
+							"dedos",
+							"deddo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-8",
+						"text": "la boca",
+						"reading": "/la ˈβoka/",
+						"translation": "口",
+						"focus": "boca",
+						"distractors": [
+							"voca",
+							"boka"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "平叙文と疑問文のイントネーション",
+			"lesson": {
+				"id": "sounds-intonation",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "イントネーション：平叙文と疑問文",
+				"summary": "平叙文と疑問詞のある疑問文は文末で下がり、はい・いいえで答える疑問文は上がります。この疑問文は平叙文と同じ語順のことがよくあります。書くときは疑問文を ¿ で、感嘆文を ¡ で始め、スペインでは文の終わりに ¿verdad?、¿no?、¿vale? をよく付けます。",
+				"pattern": [
+					"平叙文と疑問詞のある疑問文は文末で下がる：Tienes hambre. ¿Dónde vives?",
+					"はい・いいえ疑問文は文末で上がる、平叙文と同じ語順が多い：¿Tienes hambre?",
+					"¿ ? と ¡ ! で始めて閉じる、付加疑問 ¿verdad?、¿no? は上がり、提案を締める ¿vale? はわずかに上がるか下がる"
+				],
+				"body": [
+					"スペイン語の平叙文は、文末で声の高さが下がります：Tienes hambre（君はお腹がすいている）では、ham-bre で声が下がります。疑問詞のある疑問文も下がります：¿Dónde vives?（どこに住んでるの？）、¿Cómo te llamas?（名前は何ていうの？）。疑問詞がいちばん高く、そこから声が下がっていきます。日本語では「どこに住んでるの？」のように疑問詞のある疑問文でも文末を上げることが多いので、日本語話者はつい上げてしまいがちです。スペイン語でこの種の疑問文の文末を上げると、驚いているように、または質問を聞き返しているように聞こえます。",
+					"はい・いいえで答える疑問文は、平叙文とまったく同じ単語のことがよくあり、メロディーだけで疑問文になります。最後のアクセントのある音節で声が少し下がり、文末に向かって上がります。Tienes hambre は下がり、¿Tienes hambre?（お腹すいてる？）は ham- で低く、-bre で上がります。日本語の話し言葉でも「お腹すいてる？」は文末を上げるだけで疑問文になるので、この点は日本語の感覚がそのまま使えます。スペイン語には「か」のような疑問の助詞はなく、語順を変える必要もありません：¿Vives en Madrid?（マドリードに住んでるの？）は、平叙文 Vives en Madrid を上げ調子で言ったものです。疑問詞の文法は、A1の疑問文の課で学びます。",
+					"書くときは、疑問文を ¿ で始めて ? で閉じ、感嘆文を ¡ で始めて ! で閉じます：¡Qué bien!（いいね！）。始まりの記号は、文の途中でも疑問文や感嘆文が始まる位置に置きます：Y tú, ¿de dónde eres?（それで、君はどこの出身？）。",
+					"スペインでは、平叙文の後ろに短い付加疑問を付けます。¿Verdad? と ¿no? は相手に確認を求める言い方で、日本語の「〜よね？」「〜でしょ？」に近く、上がり調子になります：Eres de Madrid, ¿verdad?（君はマドリード出身だよね？）、Hace frío, ¿no?（寒いよね？）。¿Vale?（いい？）は提案や指示を締めくくる言葉で、「はい」の答えを予想しているので、本当の質問とは違って少しだけ上がるか、下がることさえあります：Quedamos a las ocho, ¿vale?（8時に会おう、いい？）。答えはただ Vale と言い、これは下がり調子です。vale はとてもスペインらしい言葉で、ラテンアメリカではあまり使われず、代わりに ¿está bien? や ¿ok? と言います。"
+				],
+				"examples": [
+					{
+						"id": "sounds-intonation-1",
+						"text": "¿Dónde vives?",
+						"reading": "/ˈdonde ˈβiβes/",
+						"translation": "どこに住んでるの？",
+						"focus": "Dónde",
+						"distractors": [
+							"Donde",
+							"Adónde"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-2",
+						"text": "¿Tienes hambre?",
+						"reading": "/ˈtjenes ˈambɾe/",
+						"translation": "お腹すいてる？",
+						"focus": "hambre",
+						"distractors": [
+							"hambres",
+							"ambre"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-3",
+						"text": "Tienes hambre.",
+						"reading": "/ˈtjenes ˈambɾe/",
+						"translation": "君はお腹がすいているね。",
+						"focus": "hambre",
+						"distractors": [
+							"hanbre",
+							"hambres"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-4",
+						"text": "¿Vives en Madrid?",
+						"reading": "/ˈbiβes em maˈðɾið/",
+						"translation": "マドリードに住んでるの？",
+						"focus": "Vives",
+						"distractors": [
+							"Bives",
+							"Vivis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-5",
+						"text": "Eres de Madrid, ¿verdad?",
+						"reading": "/ˈeɾes ðe maˈðɾið beɾˈðað/",
+						"translation": "君はマドリード出身だよね？",
+						"focus": "verdad",
+						"distractors": [
+							"verdat",
+							"berdad"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-6",
+						"text": "Hace frío, ¿no?",
+						"reading": "/ˈaθe ˈfɾio no/",
+						"translation": "寒いよね？",
+						"focus": "no",
+						"distractors": [
+							"ni",
+							"non"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-7",
+						"text": "Quedamos a las ocho, ¿vale?",
+						"reading": "/keˈðamos a las ˈot͡ʃo ˈbale/",
+						"translation": "8時に会おう、いい？",
+						"focus": "vale",
+						"distractors": [
+							"bale",
+							"valle"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-8",
+						"text": "¡Qué bien!",
+						"reading": "/ke βjen/",
+						"translation": "いいね！",
+						"focus": "bien",
+						"distractors": [
+							"vien",
+							"bién"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

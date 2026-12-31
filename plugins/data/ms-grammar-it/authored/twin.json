@@ -1,0 +1,11 @@
+{
+  "of": "ms",
+  "heading": "# Malay grammar explained in Italian — coverage",
+  "source": "Malay grammar explained in Italian, for Italian speakers: the lessons of ms-grammar under the same ids, with the same Malay examples. The CEFR describes what a learner can do, not which grammar to teach: the selection and order of grammar points per level are qinqin’s own, and the levels are estimates. Explanations, translations and exercises were written by an AI model (Claude, Anthropic) and reviewed by agents acting as Italian-speaking teachers of Malay, not yet by a person (REVIEW.md).",
+  "levels": {
+    "sounds": "Suoni e ortografia",
+    "a1": "Livello A1 · Prime frasi",
+    "a2": "Livello A2 · Il malese di tutti i giorni",
+    "b1": "Livello B1 · Parlare con scioltezza"
+  }
+}

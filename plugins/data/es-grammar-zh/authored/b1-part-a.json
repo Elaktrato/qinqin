@@ -1,0 +1,2134 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "讲述过去：perfecto、indefinido、imperfecto",
+			"lesson": {
+				"id": "b1-past-narration",
+				"level": "b1",
+				"title": "讲述过去：perfecto、indefinido 和 imperfecto 一起用",
+				"summary": "真实的对话里三种过去时交替出现：现在完成时（perfecto）用于今天、这周，简单过去时（indefinido）讲已经结束的时间里发生的事，未完成过去时（imperfecto）描写事件周围的背景和习惯。",
+				"pattern": [
+					"hoy, esta semana, este fin de semana → he ido / ayer, el año pasado, en 2019 → fui",
+					"事件：fui, llegamos, empezó / 背景：hacía calor, había mucha gente, estaba cerrado",
+					"estuve estudiando toda la tarde（一段已结束的时间）/ estaba estudiando cuando...（正在进行）"
+				],
+				"body": [
+					"这三种过去时你已经一个一个学过了，现在要把它们放在一起用，因为真实的对话里三种都会出现。Este fin de semana he ido a Toledo. — ¿Sí? Yo fui el año pasado con mis padres y hacía un calor horrible. 每个动词各司其职。He ido：对西班牙人来说，este fin de semana 这段时间还属于“现在”，所以和 hoy、esta semana 一样用现在完成时。Fui：el año pasado 已经结束，所以用简单过去时讲这件事。Hacía：天气热不是一个事件，而是事件周围的情况，所以用未完成过去时来描写。每个动词都问自己两个问题：这段时间还没结束（perfecto），还是已经结束（indefinido）？我是在讲发生了什么（indefinido 或 perfecto），还是在描写当时的情况（imperfecto）？",
+					"西班牙人常常先用现在完成时说出新消息，一旦把事情放到已经结束的时间里，就改用简单过去时和未完成过去时来讲经过：¿Sabes qué? Me han ofrecido el trabajo. Me llamaron el viernes: yo estaba en el supermercado y casi no lo oí. 新消息（me han ofrecido）跟现在有关；经过（me llamaron、estaba、oí）属于星期五。你也这样做：第一句交代新消息，时间词把你带进故事。",
+					"estar + 副动词（gerundio）也按同样的方法区分。Estuve haciendo 表示在一段已经结束的时间里持续做某事，常常说明持续了多久：Ayer estuve estudiando toda la tarde（昨天我学了一整个下午）。Estaba haciendo 表示另一件事发生时某个动作正在进行：Estaba estudiando cuando me llamaste（你给我打电话的时候，我正在学习）。说今天的事，西班牙用现在完成时：Esta mañana he estado limpiando la casa。",
+					"典型的错误是整段话只用一种时态。中文的“了”“过”不区分这三种情况，所以很多中国学生什么都用简单过去时，连背景也用它来讲；描写背景要用未完成过去时，比如 estaba cerrado、hacía calor。反过来，也不要把整个故事都用现在完成时讲：在西班牙，“El año pasado he ido a Toledo” 是错的。“Hoy fui al médico” 这种说法在拉丁美洲、加那利群岛和西北部（如加利西亚、阿斯图里亚斯、莱昂）很常见，但不是马德里的说法；说今天、这周的事，用 he ido 这样的现在完成时。也别把每个“正在做”都说成 estaba：一段已经结束的时间用 estuve。下一课讲“过去的过去”：过去完成时（pluscuamperfecto）。"
+				],
+				"examples": [
+					{
+						"id": "b1-past-narration-1",
+						"text": "Este fin de semana he ido a Toledo con unos amigos.",
+						"translation": "这个周末我和几个朋友去了托莱多。",
+						"focus": "Este fin de semana",
+						"distractors": [
+							"El año pasado",
+							"Hace un mes",
+							"En 2019"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-narration-2",
+						"text": "El año pasado fui con mis padres y hacía un calor horrible.",
+						"translation": "去年我是和父母一起去的，当时热得要命。",
+						"focus": "fui",
+						"distractors": [
+							"he ido",
+							"voy",
+							"iré"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-narration-3",
+						"text": "Cuando llegamos al museo, estaba cerrado.",
+						"translation": "我们到博物馆的时候，博物馆关着门。",
+						"focus": "estaba",
+						"distractors": [
+							"estuvo",
+							"ha estado",
+							"esté"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-narration-4",
+						"text": "Ayer estuve estudiando toda la tarde.",
+						"translation": "昨天我学了一整个下午。",
+						"focus": "estuve estudiando",
+						"distractors": [
+							"he estado estudiando",
+							"estoy estudiando",
+							"estuve estudiar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-narration-5",
+						"text": "Estaba duchándome cuando sonó el móvil.",
+						"translation": "手机响的时候，我正在洗澡。",
+						"focus": "Estaba duchándome",
+						"distractors": [
+							"Estuve duchándome",
+							"He estado duchándome",
+							"Estoy duchándome"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-narration-6",
+						"text": "Esta mañana he estado limpiando la casa.",
+						"translation": "今天上午我一直在打扫房子。",
+						"focus": "Esta mañana",
+						"distractors": [
+							"Ayer por la mañana",
+							"El lunes pasado",
+							"Hace dos semanas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-narration-7",
+						"text": "¿Sabes qué? Me han ofrecido el trabajo.",
+						"translation": "你猜怎么着？他们给我提供了那份工作。",
+						"focus": "han ofrecido",
+						"distractors": [
+							"han ofrecer",
+							"han ofrecida",
+							"hemos ofrecido"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-narration-8",
+						"text": "Me llamaron el viernes, cuando estaba en el supermercado.",
+						"translation": "他们星期五给我打了电话，当时我在超市。",
+						"focus": "llamaron",
+						"distractors": [
+							"han llamado",
+							"llamarán",
+							"llamen"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "过去完成时：过去的过去",
+			"lesson": {
+				"id": "b1-pluscuamperfecto",
+				"level": "b1",
+				"title": "过去完成时（pluscuamperfecto）：había hecho",
+				"summary": "过去完成时由 había + 过去分词构成，从过去的某个时刻往回看，说那时已经发生的事：Cuando llegué, la película ya había empezado.",
+				"pattern": [
+					"había, habías, había, habíamos, habíais, habían + 过去分词",
+					"Cuando llegué al cine, la película ya había empezado.",
+					"No fui porque había quedado con Ana. / Nunca antes había visto el mar."
+				],
+				"body": [
+					"过去完成时由 haber 的未完成过去时加上过去分词构成，这个过去分词就是你在现在完成时里学过的那个：había, habías, había, habíamos, habíais, habían + hablado, comido, visto, hecho。它从过去的某个时刻往回看，说那时已经完成的事：Cuando llegué al cine, la película ya había empezado（我到电影院的时候，电影已经开始了）。先是电影开始，然后我才到。如果说 ya empezó，两件事就并排摆在一起，先后顺序就丢了。中文靠“已经……了”来表示先后，西班牙语则要靠动词形式本身。",
+					"它常和 ya（已经）、todavía no（还没）、nunca 和 nunca antes（以前从来没有）一起用：Nunca antes habíamos visto el mar, Todavía no habían cenado。它也是用来解释的时态，说明过去某件事背后的原因：No fui a la cena porque había quedado con Ana（我没去吃晚饭，因为我已经和安娜约好了）。如果只是按发生的顺序讲事情，用简单过去时就够了：Llegué, cené y me acosté。只有在时间上往回退一步时，才需要过去完成时。",
+					"haber 和过去分词一般要连在一起。宾语代词和自反代词放在 había 前面，绝不放在两者中间：Me había prestado el libro, Se había ido。ya、todavía、nunca 和 antes 一般放在 había 前面或过去分词后面：Ya habías estado en Sevilla 或 Habías estado ya en Sevilla。ya 放在两部分中间（habías ya estado）在书面语里能见到，但在口语中显得很书面；nunca 放在中间（había nunca visto）是错的。过去分词永远不变：说 la película había empezado，不说 empezada。中文习惯把“已经”“从来没”放在整个动词前面，照这个习惯把 ya、nunca 放在 había 前面，正好是对的。",
+					"中国学生容易省掉过去完成时，用简单过去时代替，因为中文的动词没有这种变化，有“已经”就够了。可是在西班牙语里，凡是先后顺序重要的地方，这样说就明显错了。本级后面还会讲间接引语中的过去完成时。"
+				],
+				"examples": [
+					{
+						"id": "b1-pluscuamperfecto-1",
+						"text": "Cuando llegué al cine, la película ya había empezado.",
+						"translation": "我到电影院的时候，电影已经开始了。",
+						"focus": "había empezado",
+						"distractors": [
+							"ha empezado",
+							"había empezada",
+							"habió empezado"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pluscuamperfecto-2",
+						"text": "No fui a la cena porque había quedado con Ana.",
+						"translation": "我没去吃晚饭，因为我已经和安娜约好了。",
+						"focus": "había quedado",
+						"distractors": [
+							"he quedado",
+							"había quedada",
+							"hube quedado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pluscuamperfecto-3",
+						"text": "Nunca antes habíamos visto el mar.",
+						"translation": "我们以前从来没见过大海。",
+						"focus": "habíamos",
+						"distractors": [
+							"habemos",
+							"habíanos",
+							"teníamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pluscuamperfecto-4",
+						"text": "Mis padres todavía no habían cenado cuando llegué.",
+						"translation": "我到的时候，我父母还没吃晚饭。",
+						"focus": "habían cenado",
+						"distractors": [
+							"han cenado",
+							"habían cenados",
+							"habéis cenado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pluscuamperfecto-5",
+						"text": "¿Ya habías estado en Sevilla antes del viaje?",
+						"translation": "这次旅行之前，你就已经去过塞维利亚了吗？",
+						"focus": "Ya habías estado",
+						"distractors": [
+							"Ya habiste estado",
+							"Ya habías estada",
+							"Ya hubiste estado"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pluscuamperfecto-6",
+						"text": "Le devolví el libro que me había prestado.",
+						"translation": "我把他借给我的书还给了他。",
+						"focus": "me había prestado",
+						"distractors": [
+							"había me prestado",
+							"había prestádome",
+							"me había prestada"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pluscuamperfecto-7",
+						"text": "Estaba cansadísima porque había dormido muy mal.",
+						"translation": "我累坏了，因为我睡得很不好。",
+						"focus": "había dormido",
+						"distractors": [
+							"ha dormido",
+							"había dormida",
+							"había durmido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "llevar、seguir、ir + 副动词",
+			"lesson": {
+				"id": "b1-gerund-periphrases",
+				"level": "b1",
+				"title": "llevar、seguir 和 ir + 副动词",
+				"summary": "llevar + 时间 + 副动词说明某事已经持续了多久（llevo tres años viviendo aquí），seguir + 副动词说明某事仍在继续（sigo trabajando allí），ir + 副动词说明某事在一点点推进（voy entendiendo）。",
+				"pattern": [
+					"llevar + 时间 + 副动词：Llevo tres años viviendo en Madrid. / llevar + 时间 + sin + 原形动词",
+					"seguir + 副动词：Sigo trabajando allí. / seguir sin + 原形动词：Sigo sin entenderlo.",
+					"ir + 副动词：Poco a poco voy entendiendo."
+				],
+				"body": [
+					"要说某件事到现在为止已经持续了多久，西班牙语用现在时的 llevar + 时间 + 副动词：Llevo tres años viviendo en Madrid（我在马德里住了三年了），Llevamos una hora esperándote（我们等你等了一个小时了）。时间也可以放在副动词后面：Llevo viviendo tres años en Madrid。代词可以连写在副动词末尾（esperándote），也可以放在 llevar 前面（te llevamos esperando una hora）。如果说的是一种状态而不是一个活动，llevar 可以不带副动词：Llevo tres años en Madrid。讲过去的故事时用 llevaba：Cuando la conocí, llevaba cinco años trabajando en Londres。你已经学过的另外两种说法也是对的：Vivo en Madrid desde hace tres años, Hace tres años que vivo en Madrid。llevar 句的思路和中文“住了三年了”很像：动作一直延续到现在。",
+					"某件事已经有一段时间没发生了，用 llevar + 时间 + sin + 原形动词：Mi hermano lleva dos semanas sin fumar（我哥哥已经两个星期没抽烟了）。seguir + 副动词表示某事仍在继续：Sigo trabajando en la misma empresa（我还在同一家公司工作）。seguir sin + 原形动词表示某事仍然没有发生：¿Seguís sin tener coche? seguir 是词根变化动词（e 变 i）：sigo, sigues, sigue, seguimos, seguís, siguen。",
+					"ir + 副动词描述逐渐的进展，即某事一点一点地发生，相当于中文的“渐渐”“越来越”：Poco a poco voy entendiendo el subjuntivo, La ciudad va cambiando。注意这里没有 a：说 voy entendiendo，不说 “voy a entendiendo”，那是把它和表示打算的 ir a + 原形动词混在一起了。",
+					"中文说“继续工作”，动词直接跟在“继续”后面，所以中国学生容易说成 “sigo trabajar”；seguir 后面要用副动词：sigo trabajando。学过英语的人还常把 I've been living 直译成现在完成时 + 副动词：he estado viviendo aquí tres años。这句话合乎语法，但听起来像翻译出来的，还可能让人以为这三年已经结束了；对仍在继续的事，要说 llevo tres años viviendo aquí 或 vivo aquí desde hace tres años。在西班牙，llevar 是说“多久了”最自然的方式，要多用它。"
+				],
+				"examples": [
+					{
+						"id": "b1-gerund-periphrases-1",
+						"text": "Llevo tres años viviendo en Madrid.",
+						"translation": "我在马德里住了三年了。",
+						"focus": "viviendo",
+						"distractors": [
+							"vivir",
+							"vivido",
+							"vivo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-2",
+						"text": "Llevamos una hora esperándote.",
+						"translation": "我们等你等了一个小时了。",
+						"focus": "esperándote",
+						"distractors": [
+							"esperarte",
+							"esperadote",
+							"esperando a te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-3",
+						"text": "Mi hermano lleva dos semanas sin fumar.",
+						"translation": "我哥哥已经两个星期没抽烟了。",
+						"focus": "sin fumar",
+						"distractors": [
+							"no fumando",
+							"sin fumando",
+							"sin fumado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-4",
+						"text": "Sigo trabajando en la misma empresa.",
+						"translation": "我还在同一家公司工作。",
+						"focus": "Sigo trabajando",
+						"distractors": [
+							"Sigo a trabajar",
+							"Sigo trabajar",
+							"Sigo de trabajar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-5",
+						"text": "¿Seguís sin tener coche?",
+						"translation": "你们还是没有车吗？",
+						"focus": "Seguís",
+						"distractors": [
+							"Siguéis",
+							"Seguéis",
+							"Siguís"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-6",
+						"text": "Poco a poco voy entendiendo el subjuntivo.",
+						"translation": "我渐渐开始懂虚拟式了。",
+						"focus": "voy entendiendo",
+						"distractors": [
+							"voy a entendiendo",
+							"voy entender",
+							"voy entendido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-7",
+						"text": "Cuando la conocí, llevaba cinco años trabajando en Londres.",
+						"translation": "我认识她的时候，我已经在伦敦工作五年了。",
+						"focus": "llevaba",
+						"distractors": [
+							"llevo",
+							"llevé",
+							"ha llevado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "表示推测的将来时和将来完成时",
+			"lesson": {
+				"id": "b1-future-probability",
+				"level": "b1",
+				"title": "Estará en el atasco：用将来时来推测",
+				"summary": "西班牙语用将来时推测现在的情况（estará en un atasco，他大概在堵车），用将来完成时 habré + 过去分词推测刚刚发生的事，或者表示到将来某个时间已经完成的事。",
+				"pattern": [
+					"推测现在：Estará en un atasco. Tendrá unos cuarenta años.",
+					"habré, habrás, habrá, habremos, habréis, habrán + 过去分词",
+					"推测今天：Habrá salido ya. / 到时已完成：Para junio habré terminado."
+				],
+				"body": [
+					"你知道将来时表示将要发生的事。它还有一个非常常用的功能：推测现在的情况。Juan no ha llegado todavía. Estará en un atasco 的意思是“他大概在堵车”，跟将来毫无关系。同样：¿Cuántos años tiene? — Tendrá unos cuarenta（他应该四十岁左右吧）。¿Qué hora es? — Serán las cinco（大概五点吧）。在疑问句里，它相当于中文的“会……呢”：¿Dónde estará mi móvil?（我的手机会在哪儿呢？）如果你很确定，就用现在时：Está en un atasco。",
+					"将来完成时由 haber 的将来时 + 过去分词构成：habré, habrás, habrá, habremos, habréis, habrán + salido, hecho, visto。它用来推测刚刚发生的事；在西班牙，推测今天发生的事很自然地用它，因为它和现在完成时相对应：Ha llegado ya（确定）变成 Habrá llegado ya（大概）。No contesta al móvil. Se habrá quedado sin batería（她的手机大概没电了）。¿Quién habrá llamado a estas horas?（这么晚了，会是谁打来的电话呢？）",
+					"它也有字面上的意思：表示在将来某个时刻之前会完成的动作。Para junio habré terminado la tesis（到六月我就会写完论文了）。para + 时间（para junio、para el lunes）是它的典型搭配。",
+					"中文用“大概”“应该……吧”“可能”来推测，动词不变，所以中国学生一般会说 probablemente + 现在时（probablemente está en casa）。这样说没错，但西班牙人更常说的是将来时：estará en casa。在这种句子里，不要把 estará 理解成真正的将来。凡是中文想说“大概……吧”“应该……吧”的地方，都可以试着用将来时。用条件式推测过去（serían las tres）在两课之后讲。"
+				],
+				"examples": [
+					{
+						"id": "b1-future-probability-1",
+						"text": "Juan no ha llegado todavía. Estará en un atasco.",
+						"translation": "胡安还没到。他大概在堵车。",
+						"focus": "Estará",
+						"distractors": [
+							"Estaría",
+							"Estuvo",
+							"Esté"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-probability-2",
+						"text": "No sé cuántos años tiene; tendrá unos cuarenta.",
+						"translation": "我不知道他多大了；应该四十岁左右吧。",
+						"focus": "tendrá",
+						"distractors": [
+							"tenerá",
+							"tenía",
+							"tenga"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-probability-3",
+						"text": "Son las diez. Habrá salido ya del trabajo.",
+						"translation": "十点了。她应该已经下班了。",
+						"focus": "Habrá salido",
+						"distractors": [
+							"Haberá salido",
+							"Habrá salida",
+							"Habrá saliendo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-probability-4",
+						"text": "No contesta al móvil. Se habrá quedado sin batería.",
+						"translation": "她不接手机。大概是手机没电了。",
+						"focus": "habrá quedado",
+						"distractors": [
+							"habrá quedada",
+							"haya quedado",
+							"habrá quedando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-probability-5",
+						"text": "Para junio habré terminado la tesis.",
+						"translation": "到六月我就会写完论文了。",
+						"focus": "habré terminado",
+						"distractors": [
+							"he terminado",
+							"habré terminando",
+							"haya terminado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-probability-6",
+						"text": "¿Quién habrá llamado a estas horas?",
+						"translation": "这么晚了，会是谁打来的电话呢？",
+						"focus": "habrá llamado",
+						"distractors": [
+							"habrá llamada",
+							"ha llamará",
+							"habrán llamado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-probability-7",
+						"text": "—¿Qué hora es? —No sé, serán las cinco.",
+						"translation": "“几点了？”“不知道，大概五点吧。”",
+						"focus": "serán",
+						"distractors": [
+							"serían",
+							"estarán",
+							"será"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "ser 和 estar：被动、结果和活动",
+			"lesson": {
+				"id": "b1-ser-estar-advanced",
+				"level": "b1",
+				"title": "ser 和 estar：被动、结果和活动",
+				"summary": "ser + 过去分词构成正式的被动语态（el puente fue construido en 1880），estar + 过去分词表示结果状态（está terminado）；说活动在哪里、什么时候举行用 ser（el concierto es en el Teatro Real），estar de 表示临时的工作和状态。",
+				"pattern": [
+					"ser + 过去分词 = 被动（动作）：El puente fue construido en 1880.",
+					"estar + 过去分词 = 结果（状态）：El puente ya está terminado.",
+					"活动 + ser + 地点/时间：La fiesta es en mi casa. / estar de vacaciones, de camarero, de mal humor"
+				],
+				"body": [
+					"ser + 过去分词构成被动语态，从承受动作的一方来叙述这个动作：El puente fue construido en 1880（这座桥建于1880年）。过去分词像形容词一样要和名词的性数一致（la catedral fue construida）；如果说出施动者，用 por 引出：fue diseñado por un ingeniero francés。这种被动语态属于正式的书面语：新闻、历史、导游手册。口语中西班牙人更喜欢用主动句（construyeron el puente en 1880）或 se（el puente se construyó en 1880）。中文口语也多说“这座桥是1880年建的”，而不说“被建造”，道理相近。",
+					"estar + 过去分词描述一个动作所产生的状态：El puente ya está terminado（这座桥现在已经建好了），La tienda está cerrada, Los deberes están hechos。比较：La puerta fue abierta por el portero（一个动作，正式）和 La puerta está abierta（一个状态，日常）。中文分别对应“门被门卫打开了”和“门开着”；所以每次都要问自己：你说的是动作，还是结果？",
+					"你知道人和物的位置用 estar。活动不一样：说一个活动在哪里、什么时候举行，西班牙语用 ser。El concierto es en el Teatro Real, La reunión es a las diez, ¿Dónde es la fiesta? 但要说 ¿Dónde está el Teatro Real?，因为剧院是一栋建筑，不是一个活动。中文两种情况都用“在”，所以要特别注意这个区别。",
+					"estar de + 名词描述临时的工作或处境：Este verano mi primo está de camarero en Ibiza（他这个夏天在当服务员），Estamos de vacaciones, Hoy mi jefe está de mal humor。比较 es camarero，那是他真正的职业。不要每个被动的意思都用 ser 被动（“fue decidido”“es hablado”）；西班牙语在这些地方会说 se decidió 或 se habla。本级后面还会再讲表示被动的 se。"
+				],
+				"examples": [
+					{
+						"id": "b1-ser-estar-advanced-1",
+						"text": "El puente fue construido en 1880.",
+						"translation": "这座桥建于1880年。",
+						"focus": "fue construido",
+						"distractors": [
+							"estaba construyendo",
+							"fue construida",
+							"era construyendo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ser-estar-advanced-2",
+						"text": "Ahora el puente ya está terminado.",
+						"translation": "这座桥现在已经建好了。",
+						"focus": "está",
+						"distractors": [
+							"es",
+							"hay",
+							"estuvo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ser-estar-advanced-3",
+						"text": "El concierto es en el Teatro Real.",
+						"translation": "音乐会在皇家剧院举行。",
+						"focus": "es",
+						"distractors": [
+							"está",
+							"hay",
+							"estará"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ser-estar-advanced-4",
+						"text": "¿Dónde es la boda de Marta?",
+						"translation": "玛尔塔的婚礼在哪儿办？",
+						"focus": "es",
+						"distractors": [
+							"está",
+							"hay",
+							"esté"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ser-estar-advanced-5",
+						"text": "Este verano mi primo está de camarero en Ibiza.",
+						"translation": "这个夏天我表哥在伊维萨岛当服务员。",
+						"focus": "está de camarero",
+						"distractors": [
+							"es de camarero",
+							"está camarero",
+							"es en camarero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ser-estar-advanced-6",
+						"text": "Estamos de vacaciones hasta el lunes.",
+						"translation": "我们放假到星期一。",
+						"focus": "Estamos de vacaciones",
+						"distractors": [
+							"Somos de vacaciones",
+							"Estamos en vacación",
+							"Estamos vacaciones"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ser-estar-advanced-7",
+						"text": "Hoy mi jefe está de mal humor.",
+						"translation": "我老板今天心情不好。",
+						"focus": "está",
+						"distractors": [
+							"es",
+							"tiene",
+							"hay"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "条件式：假设和推测",
+			"lesson": {
+				"id": "b1-conditional",
+				"level": "b1",
+				"title": "条件式：假设、推测和过去的将来",
+				"summary": "条件式表示在某种情况下会发生什么（en tu lugar, no lo haría），推测过去（serían las tres），以及从过去看的将来（dijo que vendría）。Habría hecho 是条件完成时。",
+				"pattern": [
+					"原形动词（或将来时词根）+ -ía, -ías, -ía, -íamos, -íais, -ían：hablaría, haríais",
+					"假设：En tu lugar, no lo haría. / 推测过去：Serían las tres.",
+					"过去的将来：Dijo que vendría. / habría + 过去分词：Habría preferido quedarme."
+				],
+				"body": [
+					"你已经会用条件式来礼貌地请求（¿Podrías...?）和提建议（deberías）了。它的词尾是 -ía, -ías, -ía, -íamos, -íais, -ían，加在整个原形动词后面（hablaría, comeríais）；不规则动词用将来时的词根：tendría, vendría, saldría, pondría, podría, sabría, querría, habría, haría, diría。注意 vosotros 的形式：haríais, tendríais，í 上有重音符号。",
+					"它的主要功能是假设，即在不真实的情况下会发生什么：Yo, en tu lugar, no lo haría（要是我是你，我就不会这么做）；Con más dinero, viajaríamos por todo el mundo；¿Qué haríais vosotros en mi situación? 就像将来时推测现在一样，条件式推测过去：Serían las tres cuando llegó（他到家的时候大概三点了），对比 Eran las tres（我知道是三点）。它还表示从过去某一时刻看的将来：Me dijo que vendría a la fiesta（他跟我说他会来参加聚会）。",
+					"条件完成时 habría + 过去分词表示本来会发生的事；现在先学会认出它：Habría preferido quedarme en casa（我本来更想待在家里）。",
+					"中文的“会”既能表示假设，也能表示过去的习惯（“小时候我每年夏天都会去村里”），但过去的习惯不用条件式：西班牙语用未完成过去时 iba，而不是 iría。条件式本身就是一个词：中文“会做”“就会做”在西班牙语里就是 haría，不需要再加别的动词。si 引导的条件句（si tuviera dinero, viajaría）在学完虚拟式未完成过去时之后再讲。"
+				],
+				"examples": [
+					{
+						"id": "b1-conditional-1",
+						"text": "Yo, en tu lugar, no lo haría.",
+						"translation": "要是我是你，我就不会这么做。",
+						"focus": "haría",
+						"distractors": [
+							"hacería",
+							"haré",
+							"haga"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditional-2",
+						"text": "Con más dinero, viajaríamos por todo el mundo, pero no lo tenemos.",
+						"translation": "要是钱多一点，我们就会去环游世界，可是我们没有那么多钱。",
+						"focus": "viajaríamos",
+						"distractors": [
+							"viajaremos",
+							"viajaríamo",
+							"viajeríamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditional-3",
+						"text": "Serían las tres cuando llegó a casa.",
+						"translation": "他到家的时候大概是三点。",
+						"focus": "Serían",
+						"distractors": [
+							"Serán",
+							"Estarían",
+							"Sería"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditional-4",
+						"text": "Me dijo que vendría a la fiesta.",
+						"translation": "他跟我说他会来参加聚会。",
+						"focus": "vendría",
+						"distractors": [
+							"venería",
+							"vinería",
+							"vendriá"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditional-5",
+						"text": "¿Qué haríais vosotros en mi situación?",
+						"reading": "/ke aˈɾiajs βoˈsotɾos en mi sitwaˈθjon/",
+						"translation": "要是你们处在我的位置，你们会怎么做？",
+						"focus": "haríais",
+						"distractors": [
+							"hacerías",
+							"harías",
+							"haríamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditional-6",
+						"text": "De pequeño, todos los veranos iba al pueblo de mis abuelos.",
+						"translation": "小时候，我每年夏天都去爷爷奶奶住的村子。",
+						"focus": "iba",
+						"distractors": [
+							"iría",
+							"voy",
+							"iré"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditional-7",
+						"text": "Habría preferido quedarme en casa.",
+						"translation": "我本来更想待在家里。",
+						"focus": "Habría preferido",
+						"distractors": [
+							"Haría preferido",
+							"Habría preferida",
+							"Habría preferir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "带介词的关系代词：en el que",
+			"lesson": {
+				"id": "b1-relatives-extended",
+				"level": "b1",
+				"title": "带介词的关系代词：en el que, con quien",
+				"summary": "在介词后面，西班牙语用 el que, la que, los que, las que（la empresa en la que trabajo），指人也可以用 quien（la persona con quien hablé）。介词总是放在前面，从不放在从句末尾。",
+				"pattern": [
+					"介词 + el/la/los/las + que：la empresa en la que trabajo, el chico con el que sale",
+					"指人：con quien, de quienes / 不带名词：los que vinieron, la que está allí",
+					"lo que 或 lo cual 指整句话的意思：Llegó tarde, lo cual me molestó."
+				],
+				"body": [
+					"你已经学过 que、donde 和 lo que。如果关系从句需要一个介词，西班牙语把介词放在最前面，然后是冠词，然后是 que：la empresa en la que trabajo（我工作的公司），el chico con el que sale mi hermana（我姐姐在交往的那个男孩），los amigos de los que te hablé（我跟你说过的那些朋友）。冠词要和它所指的名词保持一致：el chico → el que，la empresa → la que，los amigos → los que。用 en 时也可以省去冠词（la empresa en que trabajo），指地点时还可以用 donde（la empresa donde trabajo）。",
+					"指人时，介词后面可以用 quien（复数 quienes）代替 el que，语体稍微正式一些：la persona con quien hablé, los vecinos de quienes te hablé。quien 从不带冠词；在没有逗号的从句里，它也不能直接跟在名词后面：要说 el chico que vino，不说 “el chico quien vino”（在逗号后面、比较正式的语体中可以：Mi hermano, quien vive en Bilbao, viene mañana）。",
+					"el que, la que, los que, las que 也可以不带名词，意思是“……的那个（那些）人或东西”：Los que vinieron ayer eran compañeros de Luis, La que está allí es mi jefa, Me gusta más el que compraste ayer。lo que 指一个意思，而不是一个名词：No entiendo lo que dices。在逗号后面指代前面一整句话时，lo que 和 lo cual 都对，lo cual 更正式：Llegó tarde, lo cual me molestó mucho。",
+					"中文把修饰语放在名词前面，用“的”连接，而且常常根本不需要介词：“我工作的公司”“我跟你说过的朋友”。所以中国学生容易把介词丢掉，说成 “la empresa que trabajo”。西班牙语的关系从句放在名词后面，介词既不能省，也不能放在末尾：la empresa en la que trabajo。冠词要跟着西班牙语名词的性走：carta 是阴性，所以说 la carta en la que te lo explicaba。关系从句中的虚拟式（busco un piso que tenga terraza）在虚拟式各课之后再讲。"
+				],
+				"examples": [
+					{
+						"id": "b1-relatives-extended-1",
+						"text": "La empresa en la que trabajo está en Alcobendas.",
+						"translation": "我工作的公司在阿尔科文达斯。",
+						"focus": "en la que",
+						"distractors": [
+							"que",
+							"la que",
+							"en el que"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relatives-extended-2",
+						"text": "El chico con el que sale mi hermana es médico.",
+						"translation": "和我姐姐交往的那个男孩是医生。",
+						"focus": "con el que",
+						"distractors": [
+							"con la que",
+							"que",
+							"con lo que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relatives-extended-3",
+						"text": "Estos son los amigos de los que te hablé.",
+						"translation": "这些就是我跟你说过的朋友。",
+						"focus": "de los que",
+						"distractors": [
+							"que",
+							"de las que",
+							"de lo que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relatives-extended-4",
+						"text": "La persona con quien hablé no sabía nada.",
+						"translation": "跟我谈话的那个人什么都不知道。",
+						"focus": "quien",
+						"distractors": [
+							"el que",
+							"quienes",
+							"cual"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relatives-extended-5",
+						"text": "Los que vinieron ayer eran compañeros de Luis.",
+						"translation": "昨天来的那些人是路易斯的同事。",
+						"focus": "Los que",
+						"distractors": [
+							"Los cuales",
+							"Lo que",
+							"Que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relatives-extended-6",
+						"text": "Llegó tarde, lo cual me molestó mucho.",
+						"translation": "他迟到了，这让我很恼火。",
+						"focus": "lo cual",
+						"distractors": [
+							"el cual",
+							"que",
+							"cual"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relatives-extended-7",
+						"text": "La que está allí es mi jefa.",
+						"translation": "那边那位女士是我的上司。",
+						"focus": "La que",
+						"distractors": [
+							"Lo que",
+							"La cual",
+							"Que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "虚拟式现在时：变位",
+			"lesson": {
+				"id": "b1-subjunctive-forms",
+				"level": "b1",
+				"title": "虚拟式现在时的变位",
+				"summary": "虚拟式现在时把词尾的元音换掉（hable, coma, viva），不规则动词以 yo 的现在时形式为基础（tenga, haga, diga），另有六个动词要单独记：sea, vaya, esté, dé, sepa, haya。其实你在 usted 命令式和否定命令式里已经用过它了。",
+				"pattern": [
+					"-ar → -e：hable, hables, hable, hablemos, habléis, hablen / -er, -ir → -a：coma, viva, comáis",
+					"yo 的形式：tengo → tenga, hago → haga, conozco → conozca / ser → sea, ir → vaya, saber → sepa",
+					"词根变化：quiera, pueda；-ir：pidamos, durmáis, sintáis / 拼写变化：busque, llegue, empiece"
+				],
+				"body": [
+					"西班牙语还有第二套现在时形式，叫虚拟式（subjuntivo），用在某些动词和表达之后；它的用法从下一课开始讲，先把形式学会。你认识的形式其实比你想象的多：每个 usted 的命令式（hable, tenga, vaya）和每个否定命令式（no hables, no comáis）都是虚拟式现在时。规则是“换成另一个元音”：-ar 动词用 -e（hable, hables, hable, hablemos, habléis, hablen），-er 和 -ir 动词用 -a（coma, comas, coma, comamos, comáis, coman；viva, vivas, viva, vivamos, viváis, vivan）。",
+					"不规则动词从陈述式现在时的 yo 形式出发，去掉 -o，再加词尾：tengo → tenga, hago → haga, digo → diga, salgo → salga, pongo → ponga, conozco → conozca, veo → vea。有六个动词不遵守这条规则，必须单独记：ser → sea, ir → vaya, estar → esté, dar → dé, saber → sepa, haber → haya。",
+					"词根变化动词在和现在时相同的那几个人称里保留词根变化，也就是除 nosotros 和 vosotros 以外的四个人称：quiera, quieras, quiera, queramos, queráis, quieran；pueda, podamos。-ir 动词在 nosotros 和 vosotros 里也要变，e 变 i，o 变 u：pedir → pida, pidamos, pidáis；dormir → duerma, durmamos, durmáis；sentir → sienta, sintamos, sintáis。拼写变化是为了保持辅音的读音：buscar → busque, llegar → llegue, empezar → empiece, coger → coja。",
+					"中文动词没有变位，也没有语式的变化，所以虚拟式对中国学生来说是全新的东西，很多人干脆跳过这些形式，处处用陈述式。不要这样做：先通过你已经熟悉的命令式来练这些形式，接下来的几课会告诉你什么时候用它们。"
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-forms-1",
+						"text": "No habléis tan alto, que está durmiendo el niño.",
+						"translation": "你们别这么大声说话，孩子在睡觉呢。",
+						"focus": "habléis",
+						"distractors": [
+							"hablad",
+							"hablíais",
+							"hablaseis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-forms-2",
+						"text": "No comas tanto chocolate.",
+						"translation": "别吃那么多巧克力。",
+						"focus": "comas",
+						"distractors": [
+							"comeas",
+							"comé",
+							"comis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-forms-3",
+						"text": "Tenga cuidado con el escalón, señora.",
+						"translation": "女士，您小心台阶。",
+						"focus": "Tenga",
+						"distractors": [
+							"Tened",
+							"Tena",
+							"Tenge"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-forms-4",
+						"text": "No le des más vueltas.",
+						"translation": "别再琢磨这件事了。",
+						"focus": "des",
+						"distractors": [
+							"dés",
+							"dees",
+							"dad"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-forms-5",
+						"text": "No seáis tan pesados.",
+						"translation": "你们别这么烦人。",
+						"focus": "seáis",
+						"distractors": [
+							"sed",
+							"seas",
+							"seís"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-forms-6",
+						"text": "Vaya todo recto y gire a la izquierda.",
+						"translation": "您一直往前走，然后向左拐。",
+						"focus": "Vaya",
+						"distractors": [
+							"Va",
+							"Vaye",
+							"Ida"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-forms-7",
+						"text": "No pidáis más vino, por favor.",
+						"translation": "请你们别再点酒了。",
+						"focus": "pidáis",
+						"distractors": [
+							"pedáis",
+							"pidéis",
+							"pedid"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-forms-8",
+						"text": "No busques excusas.",
+						"reading": "/no ˈβuskes eksˈkusas/",
+						"translation": "别找借口。",
+						"focus": "busques",
+						"distractors": [
+							"buskes",
+							"busces",
+							"buscues"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "虚拟式：愿望和 ojalá",
+			"lesson": {
+				"id": "b1-subjunctive-wishes",
+				"level": "b1",
+				"title": "表示愿望的虚拟式：quiero que vengas, ojalá",
+				"summary": "想要、希望或宁愿别人做某事时，用 que + 虚拟式（quiero que vengas）；说自己，用原形动词（quiero venir）。ojalá 和西班牙常用的固定祝愿语（¡que aproveche!）也用虚拟式。",
+				"pattern": [
+					"主语不同：Quiero que vengas. / 主语相同：Quiero venir.",
+					"querer, esperar, preferir, desear + que + 虚拟式 / Ojalá + 虚拟式",
+					"¡Que aproveche! ¡Que te mejores! ¡Que lo paséis bien! ¡Que tengas buen viaje!"
+				],
+				"body": [
+					"虚拟式的第一个用法是对别人的愿望。在 querer、esperar（希望）、preferir 和 desear 后面，如果怀有愿望的人和要去做这件事的人不是同一个人，西班牙语用 que + 虚拟式：Quiero que vengas a mi cumpleaños（我想让你来参加我的生日聚会），Mis padres prefieren que cenemos en casa, Esperamos que tengáis buen viaje。如果是同一个人，就用原形动词，不加 que：Quiero ir al concierto（我想去听音乐会），Espero aprobar。规则很简单：一个主语，用原形动词；两个主语，用 que + 虚拟式。",
+					"ojalá 来自一个阿拉伯语短语，意思是“如果真主愿意”，表示一种希望，后面总是用虚拟式：Ojalá haga buen tiempo el sábado（希望星期六天气好），Ojalá no llueva。",
+					"西班牙有很多固定的祝愿语，其实就是省掉了表示愿望的动词、只剩下 que + 虚拟式：¡Que aproveche!（请慢用！对正在吃饭的人说），¡Que te mejores!（早日康复！），¡Que lo paséis bien!（祝你们玩得开心！），¡Que tengas buen viaje!（一路顺风！），¡Que descanses! 把它们当作固定说法来记；这些都是日常用语。",
+					"中文说“我想你来”“我希望你来”，两个动词直接连在一起，所以中国学生常说出 “quiero tú vienes” 或 “quiero que tú vienes”；西班牙语需要 que 和虚拟式：quiero que vengas。也不要用原形动词来表示别人的动作：quiero venir 只能是“我想来”，不能表示“我想让你来”；有两个人时必须用 que。ojalá 加虚拟式未完成过去时（ojalá tuviera tiempo）等学到那一课再讲。"
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-wishes-1",
+						"text": "Quiero que vengas a mi cumpleaños.",
+						"translation": "我想让你来参加我的生日聚会。",
+						"focus": "vengas",
+						"distractors": [
+							"vienes",
+							"venir",
+							"vendrás"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-wishes-2",
+						"text": "Quiero ir al concierto.",
+						"translation": "我想去听音乐会。",
+						"focus": "ir",
+						"distractors": [
+							"vaya",
+							"voy",
+							"que voy"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-wishes-3",
+						"text": "Mis padres prefieren que cenemos en casa.",
+						"translation": "我父母更希望我们在家吃晚饭。",
+						"focus": "cenemos",
+						"distractors": [
+							"cenamos",
+							"cenar",
+							"cenaremos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-wishes-4",
+						"text": "Ojalá haga buen tiempo el sábado.",
+						"translation": "希望星期六天气好。",
+						"focus": "haga",
+						"distractors": [
+							"hace",
+							"hará",
+							"hago"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-wishes-5",
+						"text": "¡Que aproveche!",
+						"translation": "请慢用！",
+						"focus": "aproveche",
+						"distractors": [
+							"aprovecha",
+							"aprovechar",
+							"aprovechará"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-wishes-6",
+						"text": "¡Que te mejores pronto!",
+						"translation": "祝你早日康复！",
+						"focus": "mejores",
+						"distractors": [
+							"mejoras",
+							"mejorar",
+							"mejorarás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-wishes-7",
+						"text": "¡Que lo paséis muy bien en la boda!",
+						"translation": "祝你们在婚礼上玩得开心！",
+						"focus": "paséis",
+						"distractors": [
+							"pasáis",
+							"pasad",
+							"pasaréis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-wishes-8",
+						"text": "Esperamos que tengáis buen viaje.",
+						"translation": "我们希望你们旅途愉快。",
+						"focus": "tengáis",
+						"distractors": [
+							"tenéis",
+							"tener",
+							"tenáis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "虚拟式：请求、建议、允许",
+			"lesson": {
+				"id": "b1-subjunctive-influence",
+				"level": "b1",
+				"title": "表示请求、建议和允许的虚拟式",
+				"summary": "请求、建议、吩咐、允许或禁止别人做某事时，那个动作用 que + 虚拟式：te pido que me ayudes，os recomiendo que probéis el cocido。decir que + 陈述式是转述，decir que + 虚拟式是下命令。",
+				"pattern": [
+					"pedir, decir, aconsejar, recomendar, necesitar + que + 虚拟式：Te pido que me ayudes.",
+					"dejar, permitir, prohibir + 原形动词，或 + que + 虚拟式：Te prohíbo salir / que salgas.",
+					"Dice que está cansada.（转述）/ Me dice que vaya.（命令）"
+				],
+				"body": [
+					"试图让别人去做某事的动词后面用 que + 虚拟式：pedir（请求别人做某事）、decir（吩咐别人做）、aconsejar（建议）、recomendar、necesitar、rogar。Te pido que me ayudes con la mudanza（我请你帮我搬家），Mi médico me ha aconsejado que haga más deporte, Os recomiendo que probéis el cocido, Necesito que me llames esta tarde。接受请求的人常常用间接宾语代词（te, os, le）表示，放在主句动词前面。",
+					"dejar（让）、permitir 和 prohibir 也可以直接加原形动词，因为代词已经指出了是谁：Mis padres no me dejan salir entre semana, Te prohíbo salir esta noche。两种说法都对：te prohíbo que salgas 意思一样。recomendar 和 aconsejar 也可以加原形动词（te recomiendo salir），但 que + 虚拟式更常见。",
+					"decir 有两个意思，后面用哪种语式就表明是哪个意思。用陈述式，是转述信息：Ana dice que está cansada（安娜说她累了）。用虚拟式，是传达命令或请求：Mi madre siempre me dice que me ponga el abrigo（我妈妈总是叫我穿上外套）。比较 Me dice que viene（他说他要来）和 Me dice que venga（他叫我来）。中文用“说”和“叫、让”两个不同的词来区分，西班牙语只用一个 decir，区别全在后面动词的语式上。",
+					"中文“请你帮我”“叫他来”“劝他多运动”都是动词直接相连，所以中国学生容易说 “le pido venir” 或 “le dije venir”；西班牙语要说 le pido que venga。如果用陈述式（“me dice que vengo”），命令就变成了转述：只有虚拟式才能表示命令。过去时的说法如 me pidió que viniera 需要虚拟式未完成过去时，后面再学。"
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-influence-1",
+						"text": "Mi médico me ha aconsejado que haga más deporte.",
+						"translation": "医生建议我多做运动。",
+						"focus": "haga",
+						"distractors": [
+							"hago",
+							"hacer",
+							"haré"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-influence-2",
+						"text": "Te pido que me ayudes con la mudanza.",
+						"translation": "我请你帮我搬家。",
+						"focus": "ayudes",
+						"distractors": [
+							"ayudas",
+							"ayudar",
+							"ayudarás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-influence-3",
+						"text": "Mi madre siempre me dice que me ponga el abrigo.",
+						"translation": "我妈妈总是叫我穿上外套。",
+						"focus": "ponga",
+						"distractors": [
+							"poner",
+							"pona",
+							"pongue"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-influence-4",
+						"text": "Ana dice que está cansada.",
+						"translation": "安娜说她累了。",
+						"focus": "está",
+						"distractors": [
+							"esté",
+							"estar",
+							"estando"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-influence-5",
+						"text": "Mis padres no me dejan salir entre semana.",
+						"translation": "我父母不让我在平日出去玩。",
+						"focus": "salir",
+						"distractors": [
+							"salgo",
+							"saliendo",
+							"que salgo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-influence-6",
+						"text": "Os recomiendo que probéis el cocido.",
+						"translation": "我推荐你们尝尝 cocido（西班牙炖菜）。",
+						"focus": "probéis",
+						"distractors": [
+							"probáis",
+							"pruebéis",
+							"probar"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-influence-7",
+						"text": "Necesito que me llames esta tarde.",
+						"translation": "我需要你今天下午给我打电话。",
+						"focus": "llames",
+						"distractors": [
+							"llamas",
+							"llamar",
+							"llamarás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-influence-8",
+						"text": "Le he pedido al camarero que nos traiga la cuenta.",
+						"translation": "我已经请服务员把账单拿过来了。",
+						"focus": "traiga",
+						"distractors": [
+							"trae",
+							"traer",
+							"trayga"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "虚拟式：感受和反应",
+			"lesson": {
+				"id": "b1-subjunctive-emotion",
+				"level": "b1",
+				"title": "表示感受的虚拟式：me alegro de que estés bien",
+				"summary": "对别人的行为表达一种感受（高兴、恼火、难过、惊讶）时，那个动作用 que + 虚拟式：me molesta que la gente hable alto。说自己的动作，用原形动词：me alegro de verte。",
+				"pattern": [
+					"me alegra, me encanta, me molesta, me preocupa, me extraña, me da pena + que + 虚拟式",
+					"alegrarse de que, sentir que, es una pena que, ¡qué bien que! + 虚拟式",
+					"主语相同：Me alegro de verte. / 主语不同：Me alegro de que estés mejor."
+				],
+				"body": [
+					"对别人所做的事表达感受时，用 que + 虚拟式，即使那是确定的事实：Me molesta que la gente hable alto en el metro（地铁里有人大声说话，让我很烦）。事情是真的，但这句话说的是你的反应，而不是事实本身。me encanta que、me preocupa que、me da pena que（……让我难过）、me extraña que（……让我觉得奇怪）、siento que（我很遗憾……；用陈述式时，siento que 的意思是“我感觉……”：Siento que no me escuchas）、es una pena que（……真可惜）以及感叹句 ¡qué bien que...!（这个感叹句里你也会听到陈述式：¡Qué bien que has venido!）也都是这样：Es una pena que no podáis venir, Me extraña que Pablo no conteste al móvil。",
+					"有两个动词都表示“高兴”。me alegra que 的用法和 gustar 一样：Me alegra que estés mejor。alegrarse 是自反动词，需要 de：Me alegro de que estés mejor, Nos alegramos mucho de que os caséis。口语中常省掉 de（me alegro que），但正确的形式要保留它。",
+					"有感受的人和做事的人是同一个人时，用原形动词，不加 que：Me alegro de verte（见到你我很高兴），Me encanta viajar, Siento llegar tarde。比较 Me alegro de verte（是我见到你）和 Me alegro de que vengas（是你来）。",
+					"中文“很高兴你好多了”里动词没有任何变化，所以中国学生在表示感受的句子里往往用陈述式：“me alegro que estás bien” 错了两处，既缺了 de，又没用虚拟式。要说 me alegro de que estés bien。过去时的说法（me alegró que vinieras）要用虚拟式未完成过去时。"
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-emotion-1",
+						"text": "Me molesta que la gente hable alto en el metro.",
+						"translation": "地铁里有人大声说话，让我很烦。",
+						"focus": "hable",
+						"distractors": [
+							"habla",
+							"hablar",
+							"hablen"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-emotion-2",
+						"text": "Nos alegramos mucho de que os caséis.",
+						"translation": "你们要结婚了，我们真为你们高兴。",
+						"focus": "de que",
+						"distractors": [
+							"en que",
+							"a que",
+							"que de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-emotion-3",
+						"text": "Me alegro de que estés mejor.",
+						"translation": "你好些了，我很高兴。",
+						"focus": "estés",
+						"distractors": [
+							"estás",
+							"estar",
+							"eres"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-emotion-4",
+						"text": "Me alegro mucho de verte.",
+						"translation": "见到你我真高兴。",
+						"focus": "verte",
+						"distractors": [
+							"que te veo",
+							"veote",
+							"te ver"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-emotion-5",
+						"text": "Es una pena que no podáis venir.",
+						"translation": "你们来不了，真可惜。",
+						"focus": "podáis",
+						"distractors": [
+							"podéis",
+							"poder",
+							"puedáis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-emotion-6",
+						"text": "Me da pena que se vaya Lucía.",
+						"translation": "露西娅要走了，我很难过。",
+						"focus": "se vaya",
+						"distractors": [
+							"se va",
+							"irse",
+							"se irá"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-emotion-7",
+						"text": "¡Qué bien que estéis aquí!",
+						"translation": "你们在这儿，真好！",
+						"focus": "estéis",
+						"distractors": [
+							"sois",
+							"estar",
+							"seáis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-emotion-8",
+						"text": "Me extraña que Pablo no conteste al móvil.",
+						"translation": "巴勃罗不接手机，我觉得很奇怪。",
+						"focus": "conteste",
+						"distractors": [
+							"contesta",
+							"contestar",
+							"contestará"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "虚拟式：es importante que, es verdad que",
+			"lesson": {
+				"id": "b1-subjunctive-impersonal",
+				"level": "b1",
+				"title": "Es importante que 还是 es verdad que",
+				"summary": "表示评价的表达（es importante, mejor, normal, posible que）用虚拟式；陈述事实的表达（es verdad, es evidente, está claro que）用陈述式。没有指明是谁时，用原形动词。",
+				"pattern": [
+					"es importante, necesario, mejor, normal, lógico, raro, posible, probable + que + 虚拟式",
+					"es verdad, es cierto, es evidente, es obvio, está claro + que + 陈述式",
+					"不指人：Es importante descansar. / 指人：Es importante que descanses."
+				],
+				"body": [
+					"很多句子以 es + 形容词 + que 开头，用什么语式由形容词决定。如果它是在评价或判断这个动作（重要、必要、更好、正常、合乎情理、奇怪、可能、很可能），动词用虚拟式：Es importante que durmáis bien antes del examen, Es mejor que cojáis un taxi, Es normal que estés nervioso, Es posible que llueva mañana。动作是不是真的并不重要；你是在表达你对它的看法。",
+					"如果这个表达是在说某事是真的（es verdad, es cierto, es evidente, es obvio, está claro），动词仍然用陈述式，因为句子陈述的是一个事实：Es verdad que el piso tiene poca luz, Está claro que no quiere venir, Es obvio que Carlos sabe la respuesta。一个简单的检验方法：如果把这个表达去掉，直接陈述事实（El piso tiene poca luz），而你所断言的内容不变，那么用陈述式就是对的。",
+					"如果句子是泛泛而谈，没有指明是谁，就用原形动词，不加 que：Es importante descansar（休息很重要），Es mejor no decir nada。一旦出现某个人，就需要 que + 虚拟式：Es importante que descanses。",
+					"中文“你们考试前睡好觉很重要”里动词不变，所以中国学生很容易处处用陈述式：“es importante que dormís” 是错的。被否定的事实（no es verdad que...）用虚拟式，这在下一课“怀疑”里讲。"
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-impersonal-1",
+						"text": "Es importante que durmáis bien antes del examen.",
+						"translation": "考试前你们好好睡一觉很重要。",
+						"focus": "durmáis",
+						"distractors": [
+							"dormáis",
+							"dormís",
+							"duermáis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-2",
+						"text": "Es verdad que el piso tiene poca luz.",
+						"translation": "这套公寓采光确实不太好。",
+						"focus": "tiene",
+						"distractors": [
+							"tenga",
+							"tener",
+							"tiena"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-3",
+						"text": "Es mejor que cojáis un taxi.",
+						"reading": "/es meˈxoɾ ke koˈxajs un ˈtaksi/",
+						"translation": "你们最好打车去。",
+						"focus": "cojáis",
+						"distractors": [
+							"cogéis",
+							"cogáis",
+							"coger"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-4",
+						"text": "Es normal que estés nervioso.",
+						"translation": "你紧张是很正常的。",
+						"focus": "estés",
+						"distractors": [
+							"estás",
+							"eres",
+							"estar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-5",
+						"text": "Está claro que no quiere venir.",
+						"translation": "很明显她不想来。",
+						"focus": "quiere",
+						"distractors": [
+							"quiera",
+							"querer",
+							"queriendo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-6",
+						"text": "Es importante descansar.",
+						"translation": "休息很重要。",
+						"focus": "descansar",
+						"distractors": [
+							"descansa",
+							"descanse",
+							"descansando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-7",
+						"text": "Es posible que llueva mañana.",
+						"translation": "明天可能会下雨。",
+						"focus": "llueva",
+						"distractors": [
+							"llueve",
+							"lloverá",
+							"llover"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-8",
+						"text": "Es obvio que Carlos sabe la respuesta.",
+						"translation": "显然卡洛斯知道答案。",
+						"focus": "sabe",
+						"distractors": [
+							"sepa",
+							"saba",
+							"saber"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "虚拟式：怀疑、看法和 quizás",
+			"lesson": {
+				"id": "b1-subjunctive-doubt",
+				"level": "b1",
+				"title": "怀疑和看法：creo que 还是 no creo que",
+				"summary": "表示看法的动词在肯定时用陈述式（creo que viene），否定时用虚拟式（no creo que venga）。dudar que 用虚拟式；quizás 和 tal vez 两种语式都可以；a lo mejor 总是用陈述式。",
+				"pattern": [
+					"creo, pienso, me parece, estoy seguro de + que + 陈述式：Creo que viene.",
+					"no creo, no pienso, no me parece, dudo, no es verdad + que + 虚拟式：No creo que venga.",
+					"quizás / tal vez + 两种语式均可 / a lo mejor + 陈述式：A lo mejor vamos."
+				],
+				"body": [
+					"用 creer、pensar、parecer 或 estar seguro de 表达看法时，que 后面的动词用陈述式，因为你把它当作真的来说：Creo que Marta viene esta noche, Me parece que tienes razón, Estoy seguro de que vais a aprobar。把看法否定以后，你就不再把它当作真的，动词改用虚拟式：No creo que Marta venga esta noche, No pienso que sea tan difícil, No me parece que esta película sea para niños。",
+					"dudar（怀疑）总是用虚拟式：Dudo que sea verdad。上一课那些陈述事实的表达，否定以后也用虚拟式：No es verdad que..., No es cierto que los españoles cenen a las once。在 ¿Crees que vendrá? 这样的疑问句里，两种语式都可以，一般默认用陈述式。",
+					"表示“也许”，西班牙语有三种说法。quizás（也写作 quizá）和 tal vez 两种语式都可以用：虚拟式让这个想法显得更不确定，陈述式显得可能性更大（Quizás tengas razón, Quizás tienes razón）。quizás 和 tal vez 放在动词后面时用陈述式：Tienes razón, tal vez。a lo mejor 在西班牙非常常用，总是用陈述式：A lo mejor vamos al cine esta tarde，绝不说 “a lo mejor vayamos”。",
+					"中文常说“我觉得她不会来”，把否定放在后面的从句里；照这个思路说 Creo que Marta no viene esta noche 也是对的，动词仍然用陈述式。只有当你否定的是 creo 本身时（no creo que...），后面才必须用虚拟式：“no creo que viene” 是错的。反过来，也不要刚学了虚拟式就在肯定的 creo que 后面用它（“creo que venga”）：肯定的看法用陈述式。"
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-doubt-1",
+						"text": "Creo que Marta viene esta noche.",
+						"translation": "我觉得玛尔塔今晚会来。",
+						"focus": "viene",
+						"distractors": [
+							"venga",
+							"venir",
+							"vengo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-doubt-2",
+						"text": "No creo que Marta venga esta noche.",
+						"translation": "我不觉得玛尔塔今晚会来。",
+						"focus": "venga",
+						"distractors": [
+							"viene",
+							"venir",
+							"vengo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-doubt-3",
+						"text": "Dudo que sea verdad.",
+						"translation": "我不太相信这是真的。",
+						"focus": "sea",
+						"distractors": [
+							"es",
+							"está",
+							"ser"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-doubt-4",
+						"text": "No es cierto que los españoles cenen a las once.",
+						"translation": "说西班牙人晚上十一点吃晚饭，这不是真的。",
+						"focus": "cenen",
+						"distractors": [
+							"cenien",
+							"cenar",
+							"cenando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-doubt-5",
+						"text": "A lo mejor vamos al cine esta tarde.",
+						"translation": "我们今天下午说不定会去看电影。",
+						"focus": "vamos",
+						"distractors": [
+							"vayamos",
+							"vayáis",
+							"ir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-doubt-6",
+						"text": "Tal vez tengas razón.",
+						"translation": "也许你说得对。",
+						"focus": "tengas",
+						"distractors": [
+							"tener",
+							"tengues",
+							"teniendo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-doubt-7",
+						"text": "Estoy seguro de que vais a aprobar.",
+						"translation": "我肯定你们会通过的。",
+						"focus": "vais",
+						"distractors": [
+							"vayáis",
+							"vayas",
+							"ir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-doubt-8",
+						"text": "No me parece que esta película sea para niños.",
+						"translation": "我觉得这部电影不适合孩子看。",
+						"focus": "sea",
+						"distractors": [
+							"es",
+							"está",
+							"ser"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "虚拟式：cuando 表示将来",
+			"lesson": {
+				"id": "b1-subjunctive-time",
+				"level": "b1",
+				"title": "Cuando tenga tiempo：表示将来的时间从句",
+				"summary": "在 cuando 和其他时间词后面，将来的事用虚拟式（cuando tenga tiempo, te llamaré），习惯和过去的事用陈述式（cuando tengo tiempo, leo）。cuando 后面从不用将来时；antes de que 总是用虚拟式。",
+				"pattern": [
+					"将来：Cuando tenga tiempo, te llamaré. / Cuando llegues, avísame.",
+					"习惯：Cuando tengo tiempo, leo. / 过去：Cuando llegué, no conocía a nadie.",
+					"hasta que, en cuanto, mientras, después de que：规则相同 / antes de que 总是 + 虚拟式"
+				],
+				"body": [
+					"当 cuando 引出一件还没发生的事时，动词用虚拟式现在时，主句用将来时、命令式或表示将来的现在时：Cuando tenga tiempo, te llamaré（等我有时间，我给你打电话）；Cuando llegues a casa, avísame。cuando 后面绝不用将来时：“cuando tendré tiempo” 是错的。疑问句里带重音符号的 cuándo 是另一个词，后面可以正常用将来时：¿Cuándo vendrás?",
+					"当 cuando 说的是习惯或过去的事时，事情是已知的，所以动词用陈述式：Normalmente, cuando tengo tiempo, leo en el parque（习惯，现在）；Cuando llegué a Madrid, no conocía a nadie（过去）。问问自己：这件事还在将来吗？用虚拟式。是习惯还是过去的事？用陈述式。",
+					"hasta que（直到）、en cuanto（一……就）和 mientras（在……期间、只要）遵守同样的规则。después de que（在……之后）说将来时用虚拟式（después de que cenemos），说过去时也常用虚拟式，这一点你以后会学到。Espera aquí hasta que vuelva tu padre, Te mandaré un mensaje en cuanto sepa algo, Mientras estéis en Madrid, podéis quedaros en mi piso。antes de que（在……之前）是例外：它总是用虚拟式，因为“之前”的那件事当时还不是事实：Recoged la cocina antes de que lleguen los invitados。",
+					"中文“等我有时间的时候”里动词没有时态变化，所以中国学生要么一想到“将来”就用将来时（“cuando tendré tiempo”），要么直接用陈述式现在时（“cuando tengo tiempo, te llamaré”）。对将来的事，这两种说法都是错的：要说 cuando tenga tiempo。过去语境中的虚拟式未完成过去时（dijo que me llamaría cuando llegara）以后再学。"
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-time-1",
+						"text": "Cuando tenga tiempo, te llamaré.",
+						"translation": "等我有时间，我给你打电话。",
+						"focus": "tenga",
+						"distractors": [
+							"tendré",
+							"tengo",
+							"tener"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-time-2",
+						"text": "Normalmente, cuando tengo tiempo, leo en el parque.",
+						"translation": "平时我有时间的时候，会在公园里看书。",
+						"focus": "tengo",
+						"distractors": [
+							"tenga",
+							"tendré",
+							"tuve"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-time-3",
+						"text": "Cuando llegues a casa, avísame.",
+						"translation": "你到家了告诉我一声。",
+						"focus": "llegues",
+						"distractors": [
+							"llegarás",
+							"llegaste",
+							"llegar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-time-4",
+						"text": "Cuando llegué a Madrid, no conocía a nadie.",
+						"translation": "我刚到马德里的时候，谁都不认识。",
+						"focus": "llegué",
+						"distractors": [
+							"llegue",
+							"llegaré",
+							"llego"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-time-5",
+						"text": "Espera aquí hasta que vuelva tu padre.",
+						"translation": "在这儿等着，等你爸爸回来。",
+						"focus": "vuelva",
+						"distractors": [
+							"vuelve",
+							"volverá",
+							"volver"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-time-6",
+						"text": "Te mandaré un mensaje en cuanto sepa algo.",
+						"translation": "我一有消息就给你发信息。",
+						"focus": "sepa",
+						"distractors": [
+							"sé",
+							"sabré",
+							"saba"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-time-7",
+						"text": "Recoged la cocina antes de que lleguen los invitados.",
+						"translation": "客人到之前，你们把厨房收拾好。",
+						"focus": "lleguen",
+						"distractors": [
+							"llegan",
+							"lleguan",
+							"llegarán"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-time-8",
+						"text": "Mientras estéis en Madrid, podéis quedaros en mi piso.",
+						"translation": "你们在马德里期间，可以住在我的公寓。",
+						"focus": "estéis",
+						"distractors": [
+							"estaréis",
+							"sois",
+							"estar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

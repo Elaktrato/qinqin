@@ -1,0 +1,2365 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 18,
+			"label": "曜日・月・日付・大きな数",
+			"lesson": {
+				"id": "a1-days-dates",
+				"level": "a1",
+				"title": "曜日、月、日付と100万までの数",
+				"summary": "曜日と月は小文字で書きます。「月曜日に」は el lunes、「毎週月曜日に」は los lunes です。日付は el 3 de mayo の形、年は一つの数として読み（dos mil veintiséis）、百の位は名詞と一致します：doscientas personas。",
+				"pattern": [
+					"el lunes（月曜日に）、los lunes（毎週月曜日に）；hoy es lunes, tres de mayo",
+					"el + 日 + de + 月 + de + 年：el doce de octubre de 2026；el uno（または el primero）de enero",
+					"cien, ciento uno, doscientos/as, quinientos/as, setecientos/as, novecientos/as, mil, un millón de"
+				],
+				"body": [
+					"曜日は lunes, martes, miércoles, jueves, viernes, sábado, domingo です。すべて男性名詞で、月の名前と同じく小文字で書きます：enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre。英語を知っていると Lunes や Mayo と大文字にしがちなので注意しましょう。「月曜日に」と言うとき、日本語では「に」を付けますが、スペイン語では前置詞を使わず、定冠詞だけを付けます：El lunes tengo un examen（月曜日に試験があります）。複数形の定冠詞にすると「毎週〜曜日に」という意味になります：Los lunes tengo clase de inglés（毎週月曜日は英語の授業があります）。-s で終わる曜日は複数でも形が変わらず（el martes, los martes）、sábado と domingo は -s を付けます（los sábados, los domingos）。今日が何曜日かを言うときは ser を使い、冠詞は付けません：Hoy es viernes。「週末」は el fin de semana で、スペインでは短く el finde ともよく言います。",
+					"日付は el + 数 + de + 月 の順で言います：el tres de mayo, el veinticinco de diciembre。日本語の「5月3日」とは逆に、日が先、月が後です。「今日は何日？」は ¿Qué día es hoy? と聞き、Hoy es tres de mayo、またはスペインではとてもよく Estamos a tres de mayo と答えます。序数を使えるのは月の最初の日だけで、el uno de enero とも el primero de enero とも言います。スペインでは el uno のほうが一般的で、primero も聞かれますが、中南米でより多く使われます。ほかの日はすべてふつうの数で言います：el dos, el tres。el tercero de mayo とは言いません。年は一つの数として読みます：1970 は mil novecientos setenta、2026 は dos mil veintiséis です。日本語で「千九百七十年」と読むのと同じ考え方なので、この点は日本語の感覚に頼って大丈夫です。二つに区切って diecinueve setenta と読むことはなく、それではスペイン語として意味をなしません。年は点を入れずに書き（2026）、完全な日付では de を2回使います：el doce de octubre de 2026。日本語の「2026年10月12日」とは順序が正反対になります。",
+					"Cien は単独で、また名詞や mil の前で「100」を表します：cien euros, cien mil personas。101 から 199 までは ciento になります：ciento uno, ciento veinte euros（cien veinte とは言いません）。200 から 900 までの百の位は名詞の性と一致します：doscientos libros ですが doscientas personas, trescientas casas。不規則な三つを覚えましょう：quinientos（500。cincocientos ではありません）、setecientos（700。sietecientos ではありません）、novecientos（900。nuevecientos ではありません）。Mil（1000）は数としては un を付けず、複数形にもなりません：mil euros, dos mil, tres mil quinientos（miles de「何千もの」は名詞です：miles de personas）。Millón は名詞なので un millón, dos millones となり、名詞の前では de が必要です：un millón de euros, tres millones de habitantes。Y は十の位と一の位をつなぐときだけ使います：ciento treinta y dos。ciento y treinta とは言いません。また、日本語は「万」の単位で数えますが、スペイン語は千ごとに区切ります。1万は diez mil、10万は cien mil、100万が un millón です。小数点にはスペインではコンマを使います：2,5 kilos。千の位の区切りにはよく点が使われますが（1.500 euros）、RAE（スペイン王立アカデミー）は現在、4桁の数には区切りを入れず、それより長い数には空白を入れるよう勧めています：1500 euros, 25 000 habitantes。",
+					"間違いやすい点をまとめます。日本語の「月曜日に」につられて en lunes と言わないこと。一つ目の対比例 El lunes tengo un examen のように、スペイン語では冠詞だけで表します。また「5月3日」の語順のまま mayo tres としたり、de を落として el tres mayo としたりしないようにしましょう。もう一つの落とし穴は、二つ目の対比例 doscientas personas が示すとおり、百の位は形容詞のように働き、女性名詞と性が一致するということです。doscientos personas は誤りです。"
+				],
+				"examples": [
+					{
+						"id": "a1-days-dates-1",
+						"text": "El lunes tengo un examen.",
+						"translation": "月曜日に試験がある。",
+						"focus": "El lunes",
+						"distractors": [
+							"En lunes",
+							"En el lunes",
+							"A lunes"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-2",
+						"text": "Los sábados trabajo en un bar.",
+						"translation": "毎週土曜日はバルで働いている。",
+						"focus": "Los sábados",
+						"distractors": [
+							"En sábados",
+							"Los sábado",
+							"En los sábados"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-3",
+						"text": "Hoy es jueves, tres de mayo.",
+						"translation": "今日は5月3日、木曜日だ。",
+						"focus": "tres de mayo",
+						"distractors": [
+							"tres mayo",
+							"tercero de mayo",
+							"tres de Mayo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-4",
+						"text": "Mi cumpleaños es el uno de enero.",
+						"translation": "私の誕生日は1月1日だ。",
+						"focus": "el uno de enero",
+						"distractors": [
+							"el un de enero",
+							"el uno enero",
+							"la una de enero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-5",
+						"text": "Mi piso es de mil novecientos setenta.",
+						"translation": "私のマンションは1970年築だ。",
+						"focus": "mil novecientos setenta",
+						"distractors": [
+							"diecinueve setenta",
+							"mil nuevecientos setenta",
+							"un mil novecientos setenta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-6",
+						"text": "En la boda hay doscientas personas.",
+						"translation": "結婚式には200人が来ている。",
+						"focus": "doscientas",
+						"distractors": [
+							"doscientos",
+							"dos cientas",
+							"doscientes"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-7",
+						"text": "Son ciento veinte euros.",
+						"translation": "120ユーロになります。",
+						"focus": "ciento",
+						"distractors": [
+							"cien",
+							"cientos",
+							"un ciento"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-8",
+						"text": "Madrid tiene más de tres millones de habitantes.",
+						"translation": "マドリードの人口は300万人を超える。",
+						"focus": "millones de",
+						"distractors": [
+							"millón de",
+							"millones",
+							"millón"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "語幹母音変化動詞 e > ie",
+			"lesson": {
+				"id": "a1-stem-e-ie",
+				"level": "a1",
+				"title": "語幹母音変化動詞 e > ie（quiero, queremos）",
+				"summary": "一部の動詞では、語幹のアクセントのある e が ie になります：quiero, quieres, quiere, quieren。nosotros と vosotros ではアクセントが語尾に来るので e のままです：queremos, queréis。語尾そのものは規則どおりです。",
+				"pattern": [
+					"querer：quiero, quieres, quiere, queremos, queréis, quieren",
+					"同じ型：pensar（pienso）, empezar（empiezo）, cerrar（cierro）, entender（entiendo）, preferir（prefiero）",
+					"querer / preferir + 不定詞：quiero aprender español, prefiero ir en metro"
+				],
+				"body": [
+					"よく使う動詞のあるグループでは、語幹の最後の e にアクセントが来ると、それが ie に変わります。現在形では yo、tú、él・ella・usted、ellos・ustedes の四つの形で起こります。nosotros と vosotros ではアクセントが語尾に移るので、e はそのままです：quiero, quieres, quiere, queremos, queréis, quieren。六つの形を2列に書き（左に yo, tú, él、右に nosotros, vosotros, ellos）、変化する四つの形を線で囲んでみましょう。nosotros と vosotros が外に残り、線はブーツの形になります。そのため、こうした動詞は「ブーツ動詞」とも呼ばれます。語尾は -ar, -er, -ir のふつうの規則変化です：pensar は pienso, piensas, piensa, pensamos, pensáis, piensan、empezar は empiezo, empezamos、cerrar は cierro, cerramos、entender は entiendo, entendemos、preferir は prefiero, preferimos, preferís, prefieren となります。",
+					"不定詞を見ただけでは変化する動詞かどうかわからないので、これらの動詞は yo の形と一緒に覚えるか、多くの辞書にある（ie）の印で確かめましょう。Querer は「欲しい、〜したい」、人に対して使うと「愛している」という意味です：Te quiero（愛してる）。Querer と preferir は前置詞なしで直接不定詞を続けます：Quiero aprender español. Prefiero ir en metro. Pensar + 不定詞は「〜するつもりだ」という予定や意図を表します：Pensamos ir a Sevilla en abril. Empezar は不定詞の前に a を置きます：Empiezo a trabajar a las nueve. Cerrar は店の営業時間の話でよく使います：¿A qué hora cierra la farmacia?",
+					"よくある間違いは正反対の二通りです。一つは nosotros や vosotros にまで変化を持ち込むこと：quieréis, empiezáis, piensamos。もう一つは単数で変化を忘れ、ポルトガル語のように quero や penso と言ってしまうことです。決め手はアクセントの位置です。que-RÉIS や pen-SA-mos ではアクセントが語尾にあるので、e は変わりません。対比例の ¿Queréis tomar algo?（何か飲む？）は友人のグループに向けた質問で、ie にならない vosotros の形を示しています。中南米では vosotros を使わないので、グループへの質問は ustedes を使って ¿Quieren tomar algo? となります。"
+				],
+				"examples": [
+					{
+						"id": "a1-stem-e-ie-1",
+						"text": "¿Queréis tomar algo?",
+						"translation": "何か飲む？（友人数人に）",
+						"focus": "Queréis",
+						"distractors": [
+							"Quieréis",
+							"Quierís",
+							"Querís"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-ie-2",
+						"text": "Mi hermana quiere estudiar Medicina.",
+						"translation": "妹は医学を勉強したがっている。",
+						"focus": "quiere",
+						"distractors": [
+							"quere",
+							"quiero",
+							"quieres"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-ie-3",
+						"text": "Pensamos ir a Sevilla en abril.",
+						"translation": "私たちは4月にセビーリャへ行くつもりだ。",
+						"focus": "Pensamos",
+						"distractors": [
+							"Piensamos",
+							"Piensáis",
+							"Pensimos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-ie-4",
+						"text": "La farmacia cierra a las nueve.",
+						"translation": "その薬局は9時に閉まる。",
+						"focus": "cierra",
+						"distractors": [
+							"cerra",
+							"cierran",
+							"cierro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-ie-5",
+						"text": "¿Empezáis a trabajar a las ocho?",
+						"translation": "君たち、8時に仕事を始めるの？（友人数人に）",
+						"focus": "Empezáis",
+						"distractors": [
+							"Empiezáis",
+							"Empiezís",
+							"Empezan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-ie-6",
+						"text": "Yo no entiendo la pregunta.",
+						"translation": "私はその質問がわからない。",
+						"focus": "entiendo",
+						"distractors": [
+							"entendo",
+							"entiendes",
+							"entiende"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-ie-7",
+						"text": "Prefiero ir en metro.",
+						"translation": "地下鉄で行くほうがいい。",
+						"focus": "Prefiero ir",
+						"distractors": [
+							"Prefiero a ir",
+							"Prefero ir",
+							"Prefiero que ir"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "語幹母音変化動詞 o > ue",
+			"lesson": {
+				"id": "a1-stem-o-ue",
+				"level": "a1",
+				"title": "語幹母音変化動詞 o > ue（puedo, podemos）",
+				"summary": "poder, volver, dormir, costar のような動詞では、アクセントのある o が ue になります：puedo, puedes, puede, pueden。e > ie と同じく、nosotros と vosotros は o のままです：podemos, podéis。u が ue になる動詞は jugar だけです：juego。",
+				"pattern": [
+					"poder：puedo, puedes, puede, podemos, podéis, pueden",
+					"同じ型：volver, dormir, costar（cuesta, cuestan）, encontrar, recordar；jugar：juego, jugamos",
+					"poder + 不定詞：¿Puedo pagar con tarjeta? No puedo venir el sábado."
+				],
+				"body": [
+					"これらの動詞は quiero と queremos と同じブーツの形で変化しますが、語幹のアクセントのある o が ue になります：puedo, puedes, puede, podemos, podéis, pueden。volver（vuelvo, volvemos）、dormir（duermo, dormimos, dormís）、encontrar（encuentro, encontramos）、recordar（recuerdo, recordamos）も同じです。Costar（値段が〜する）はほとんど3人称でしか使いません：¿Cuánto cuesta?（いくらですか？）¿Cuánto cuestan las patatas? u が ue に変わる動詞は jugar だけです：juego, juegas, juega, jugamos, jugáis, juegan。ただし、o を含む動詞がすべて変化するわけではありません。comer, comprar, tomar, tocar は規則動詞です（como, compro, tomo, toco）。ブーツ動詞は一つずつ覚えるか、辞書で（ue）の印を確かめましょう。",
+					"Poder + 不定詞は「〜できる」「〜してもよい」を表し、間に前置詞は入りません：No puedo venir el sábado（土曜日は来られません）。¿Puedo pagar con tarjeta?（カードで払えますか？）¿Podéis venir el sábado? は友人のグループを誘うときの典型的な言い方です。スペインでは、スポーツやゲームの前で jugar は a と定冠詞を取り、a + el は al になります：Juego al fútbol, Mi hijo juega al tenis, Jugamos a las cartas。日本語では「サッカーをする」と「を」で言いますが、スペイン語では a が入る点に注意しましょう。中南米の多くの地域では a と冠詞をよく省きますが（juego fútbol）、スペインでは付けます。",
+					"典型的な間違いは二つです。一つ目は nosotros や vosotros まで変化させること：puedéis, puedemos, duermís。po-DÉIS や dor-MÍS ではアクセントが語尾にあるので、o は変わりません。二つ目は、o を含む動詞すべてに ue を入れて cuempro や cuemo と言うことです。二つ目の対比例 Compro el pan en esta panadería は、comprar が規則動詞であることを思い出させてくれます。一つ目の対比例 ¿Podéis venir el sábado? は、ue にならない vosotros の形を示しています。"
+				],
+				"examples": [
+					{
+						"id": "a1-stem-o-ue-1",
+						"text": "¿Puedo pagar con tarjeta?",
+						"translation": "カードで払えますか？",
+						"focus": "Puedo",
+						"distractors": [
+							"Podo",
+							"Puedio",
+							"Podio"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-o-ue-2",
+						"text": "¿Podéis venir el sábado?",
+						"translation": "土曜日に来られる？（友人数人に）",
+						"focus": "Podéis",
+						"distractors": [
+							"Puedéis",
+							"Puedís",
+							"Podís"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-o-ue-3",
+						"text": "¿Cuánto cuestan estas patatas?",
+						"translation": "このジャガイモはいくら？",
+						"focus": "cuestan",
+						"distractors": [
+							"costan",
+							"cuesta",
+							"cuestas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-o-ue-4",
+						"text": "Los niños duermen ocho horas.",
+						"translation": "子どもたちは8時間眠る。",
+						"focus": "duermen",
+						"distractors": [
+							"dormen",
+							"duermon",
+							"durmen"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-o-ue-5",
+						"text": "Vuelvo a casa a las siete.",
+						"translation": "7時に家に帰る。",
+						"focus": "Vuelvo",
+						"distractors": [
+							"Volvo",
+							"Vuelvio",
+							"Vuelbo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-o-ue-6",
+						"text": "Mi hijo juega al fútbol los sábados.",
+						"translation": "息子は毎週土曜日にサッカーをする。",
+						"focus": "juega al",
+						"distractors": [
+							"juga al",
+							"juega el",
+							"jugue al"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-o-ue-7",
+						"text": "No recuerdo su nombre.",
+						"translation": "彼の名前を思い出せない。",
+						"focus": "recuerdo",
+						"distractors": [
+							"recordo",
+							"ricuerdo",
+							"recuerdio"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-o-ue-8",
+						"text": "Compro el pan en esta panadería.",
+						"translation": "パンはこのパン屋で買っている。",
+						"focus": "Compro",
+						"distractors": [
+							"Cuempro",
+							"Compruo",
+							"Cumpro"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "語幹母音変化動詞 e > i",
+			"lesson": {
+				"id": "a1-stem-e-i",
+				"level": "a1",
+				"title": "語幹母音変化動詞 e > i（pido, pedimos）",
+				"summary": "いくつかの -ir 動詞では、アクセントのある e が i になります：pedir（pido, pides, pide, piden）、repetir, servir, seguir（sigo）。nosotros と vosotros は e のままです：pedimos, pedís。pedir は「何かを頼む」、preguntar は「質問する」です。",
+				"pattern": [
+					"pedir：pido, pides, pide, pedimos, pedís, piden",
+					"同じ型：repetir（repito）, servir（sirvo）, seguir（sigo, sigues, seguimos）",
+					"pedir algo（頼む、注文する）≠ preguntar（質問する、尋ねる）：pido la cuenta, pregunto dónde está"
+				],
+				"body": [
+					"三つ目のブーツ型は -ir 動詞だけに見られます。語幹のアクセントのある e が i になり、nosotros と vosotros では e のままです。Pedir（頼む、注文する）は pido, pides, pide, pedimos, pedís, piden と変化します。Repetir は最後の e だけが変わります：repito, repites, repite, repetimos, repetís, repiten。Servir は sirvo, sirves, sirve となります。Seguir（後について行く、続ける、まだ〜している）にはつづりの変化も加わります。sigo では gu の u が落ちます。o の前の g はもともと /ɡ/ と読むからです。そのため sigo, sigues, sigue, seguimos, seguís, siguen となります。Vestirse（me visto）も同じ型で、再帰動詞の課で出てきます。なお preferir は e が ie に変わる（prefiero）ので、不定詞だけではどの変化をするのかわからないことを覚えておきましょう。",
+					"Pedir はバルやレストランで注文するときの動詞です。友人同士では ¿Qué pedís?（何にする？）と聞き、だれかが Pedimos unas cañas y unas bravas（生ビールを何杯かとパタタス・ブラバスを頼もう）と答えます。pedir la cuenta（お会計を頼む）、pedir ayuda（助けを求める）、pedir un taxi（タクシーを呼ぶ）のように、前置詞は付けません：pido un café であって、pido por un café ではありません。Preguntar は「質問する、尋ねる」です：Pregunto dónde está el baño. Pregunto el precio. 人について「〜のことを尋ねる、様子を聞く」は preguntar por です：Mi madre pregunta por ti。",
+					"日本語でも「頼む・注文する」と「尋ねる」は別の言葉なので、この区別は日本語話者には比較的わかりやすいはずです。ただ、英語の ask は両方に使うため、英語の発想で考えると pregunto la cuenta と言ってしまいがちです。対比例の Cuando terminamos, pido la cuenta が正しい動詞を示しています。もう一つの対比例 ¿Qué pedís? では vosotros の形に注意しましょう。e はそのままです（pedís。pidís ではありません）。そして pido の i を決して忘れないように。規則変化のように見える pedo は実在するスペイン語で、「おなら」という意味です。"
+				],
+				"examples": [
+					{
+						"id": "a1-stem-e-i-1",
+						"text": "¿Qué pedís?",
+						"translation": "何にする？（友人数人に）",
+						"focus": "pedís",
+						"distractors": [
+							"pidís",
+							"pedéis",
+							"pidéis"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-i-2",
+						"text": "Pedimos unas cañas y unas bravas.",
+						"translation": "生ビールを何杯かとパタタス・ブラバスを頼もう。",
+						"focus": "Pedimos",
+						"distractors": [
+							"Pidimos",
+							"Pidemos",
+							"Pedemos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-i-3",
+						"text": "El profesor repite la pregunta.",
+						"translation": "先生は質問を繰り返す。",
+						"focus": "repite",
+						"distractors": [
+							"repete",
+							"repiti",
+							"ripite"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-i-4",
+						"text": "Cuando terminamos, pido la cuenta.",
+						"translation": "食べ終わったら、私がお会計を頼む。",
+						"focus": "pido",
+						"distractors": [
+							"pregunto",
+							"pedo",
+							"pidio"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-i-5",
+						"text": "Pregunto dónde está el baño.",
+						"translation": "トイレはどこか尋ねる。",
+						"focus": "Pregunto",
+						"distractors": [
+							"Pido",
+							"Pido por",
+							"Pidio"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-i-6",
+						"text": "¿Sigues en Madrid?",
+						"translation": "まだマドリードにいるの？",
+						"focus": "Sigues",
+						"distractors": [
+							"Siges",
+							"Segues",
+							"Siguis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-i-7",
+						"text": "Yo sigo la receta de mi abuela.",
+						"reading": "/ʝo ˈsiɣo la reˈθeta ðe mi aˈβwela/",
+						"translation": "私は祖母のレシピどおりに作る。",
+						"focus": "sigo",
+						"distractors": [
+							"siguo",
+							"sego",
+							"seguo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-i-8",
+						"text": "Este bar sirve tapas gratis.",
+						"translation": "このバルは無料でタパスを出してくれる。",
+						"focus": "sirve",
+						"distractors": [
+							"serve",
+							"sierve",
+							"servi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "yo の形が不規則な動詞",
+			"lesson": {
+				"id": "a1-yo-irregulars",
+				"level": "a1",
+				"title": "yo の形が不規則な動詞：hago, pongo, salgo, conozco",
+				"summary": "よく使う動詞の多くは、yo の形だけが不規則です：hago, pongo, salgo, traigo, veo, doy, sé, conozco。tener, venir, decir は語幹も変わり（tengo, vienes；digo, dices）、oír は oigo, oyes となります。saber は事実や技能、conocer は人や場所に使います。",
+				"pattern": [
+					"-go：hago, pongo, salgo, traigo；語幹も変わるもの：tengo, vengo, digo；oír：oigo, oyes",
+					"-zco：conozco, conduzco, traduzco, parezco；ほかに veo, doy, sé",
+					"saber + 事実・不定詞（sé nadar）；conocer + 場所、または a + 人（conozco a Ana）"
+				],
+				"body": [
+					"ごく頻繁に使う動詞のいくつかは、yo の形だけが不規則で、残りの五つの形は規則どおりです。Hacer（する、作る）：hago, haces, hace, hacemos, hacéis, hacen。Poner（置く）：pongo, pones。Salir（出かける、出る）：salgo, sales。Traer（持って来る）：traigo, traes。Ver（見る）：veo, ves, ve, vemos, veis, ven。Dar（与える）：doy, das, da, damos, dais, dan。Saber（知っている）：sé, sabes, sabe。sé には、代名詞の se と区別するためにアクセント記号が付きます。母音の後に -cer, -cir が来る動詞の多くは -zco になります（hacer と decir は例外）：conocer（conozco, conoces）、conducir（conduzco）、traducir（traduzco）、parecer（parezco）。次の三つの動詞は、yo が -go になるうえに、ブーツの部分で語幹も変わります：tener（tengo, tienes）、venir（vengo, vienes, viene, venimos, venís, vienen）、decir（digo, dices, dice, decimos, decís, dicen）。Oír（聞こえる）は oigo となり、母音にはさまれた oyes, oye, oyen では y が入ります。oímos, oís も覚えておきましょう。",
+					"日本語の「知っている」一つに対して、スペイン語には二つの動詞があります。Saber は事実や情報を知っていることに使います（No sé dónde vive Marta, ¿Sabes a qué hora cierra?）。不定詞を伴うと、身につけた技能、つまり「（習って）〜できる」を表します：Sé nadar（泳げます）、¿Sabes conducir?（運転できる？）。日本語の「泳げる」につられて poder を使いたくなりますが、技能には saber を使います。Conocer は場所をよく知っている、人と知り合いであるという意味です：Conozco Barcelona。人の場合は a を付けます。これは人が目的語になるときにその前に置く「人の a」です：Conozco a tu hermano。Hacer は天気にも使います：hace frío（寒い）、hace calor, hace sol, hace viento, hace buen tiempo；¿Qué tiempo hace? 雨と雪にはそれぞれ専用の動詞があります：llueve, nieva。",
+					"学習者はこれらの動詞を規則的に変化させてしまいがちです：hacio, poneo, salo, conoco。いちばんよく口にする語なので、yo の形はリストにして覚えましょう。日本語ではどちらも「知っている」なので、事実にも conocer を使ってしまう人がよくいます。対比例の No sé dónde vive Marta では、彼女がどこに住んでいるかは事実なので saber しか使えません。もう一つの落とし穴は天気です。日本語の「寒い」は形容詞なので es frío や está frío と言いたくなりますが、天気には hacer を使います。二つ目の対比例 Hoy hace mucho frío のとおりです。"
+				],
+				"examples": [
+					{
+						"id": "a1-yo-irregulars-1",
+						"text": "Los sábados hago la compra.",
+						"translation": "毎週土曜日は買い物をする。",
+						"focus": "hago",
+						"distractors": [
+							"hacio",
+							"hazo",
+							"haco"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yo-irregulars-2",
+						"text": "¿Dónde pongo las llaves?",
+						"translation": "鍵はどこに置けばいい？",
+						"focus": "pongo",
+						"distractors": [
+							"poneo",
+							"pono",
+							"puengo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yo-irregulars-3",
+						"text": "Salgo de casa a las ocho.",
+						"translation": "8時に家を出る。",
+						"focus": "Salgo",
+						"distractors": [
+							"Salo",
+							"Salgio",
+							"Saligo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yo-irregulars-4",
+						"text": "No sé dónde vive Marta.",
+						"translation": "マルタがどこに住んでいるか知らない。",
+						"focus": "sé",
+						"distractors": [
+							"conozco",
+							"sabo",
+							"se"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yo-irregulars-5",
+						"text": "Conozco a tu hermano.",
+						"reading": "/koˈnoθko a tu eɾˈmano/",
+						"translation": "君のお兄さんを知っているよ。",
+						"focus": "Conozco a",
+						"distractors": [
+							"Sé a",
+							"Conozco",
+							"Conoco a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yo-irregulars-6",
+						"text": "Hoy hace mucho frío.",
+						"translation": "今日はとても寒い。",
+						"focus": "hace",
+						"distractors": [
+							"es",
+							"está",
+							"hacen"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yo-irregulars-7",
+						"text": "¿Oyes la música?",
+						"reading": "/ˈoʝes la ˈmusika/",
+						"translation": "音楽、聞こえる？",
+						"focus": "Oyes",
+						"distractors": [
+							"Oigues",
+							"Oies",
+							"Oyés"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yo-irregulars-8",
+						"text": "Yo traigo el vino y tú traes el postre.",
+						"translation": "ワインは私が持って行き、デザートは君が持って来る。",
+						"focus": "traigo",
+						"distractors": [
+							"traio",
+							"traego",
+							"traygo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "ir と a/al、de/del",
+			"lesson": {
+				"id": "a1-ir-contractions",
+				"level": "a1",
+				"title": "ir と a/al、de/del：voy al cine, vengo del trabajo",
+				"summary": "ir は不規則動詞です：voy, vas, va, vamos, vais, van。行き先には a を使い、a + el は必ず al に、de + el は del になります：voy al cine, vengo del trabajo。交通手段には en を使いますが（en metro, en coche）、「歩いて」は a pie です。",
+				"pattern": [
+					"ir：voy, vas, va, vamos, vais, van；ir a + 場所：voy a Madrid, vamos a la playa",
+					"a + el = al（voy al cine）；de + el = del（vengo del trabajo）；a la, a los, de la, de los は2語のまま",
+					"en coche, en metro, en tren, en autobús, en bici；ただし a pie"
+				],
+				"body": [
+					"Ir（行く）は現在形で完全に不規則です：voy, vas, va, vamos, vais, van。行き先は a の後に置きます。日本語の「〜に行く」「〜へ行く」の「に・へ」にあたるのが a です：Voy a Madrid. Vamos a la playa. Van a casa（「家に」。冠詞は付けません）。「どこに行くの？」は ¿Adónde vas? または ¿A dónde vas? です。来た場所、つまり「〜から」には de を使います：Vengo de Sevilla. ¿De dónde venís?",
+					"a や de が定冠詞 el と出会うと、話すときも書くときも必ず一つになります：a + el = al、de + el = del。Voy al cine, al médico, al trabajo；vengo del trabajo, del centro；la casa del vecino。一つになるのは el だけなので、a la, a los, a las, de la, de los, de las は2語のままです：voy a la oficina, vengo de los Pirineos。代名詞の él は縮約せず（un regalo de él）、地名の一部である El も縮約しません：Vamos a El Escorial。交通手段には en を使います。日本語の「電車で」「車で」の「で」にあたります：en coche, en metro, en tren, en autobús, en avión, en bici。例外は a pie（歩いて）で、日常会話では andando とも言います。",
+					"Vamos は「行こう」という意味にもなります：¡Vamos! 夜の集まりの終わりにだれかが ¿Vamos?（そろそろ行く？）と聞くと、スペインでは Vale（いいよ）と答えます。¿Vamos al cine? Vale. よくある間違いは voy a el cine や voy en pie で、一つ目の対比例 Esta tarde voy al cine が正しい形を示しています。もう一つ、日本語の「に」は「マドリードに行く」にも「マドリードにいる」にも使いますが、スペイン語では行き先が a、いる場所が en と分かれます：Voy a Madrid ですが、Estoy en Madrid です。voy en Madrid とは言いません。二つ目の対比例 Mis padres van a Madrid en tren は、行き先に a、交通手段に en を使う例です。予定を表す ir a + 不定詞は二つ後の課で学びます。"
+				],
+				"examples": [
+					{
+						"id": "a1-ir-contractions-1",
+						"text": "Esta tarde voy al cine.",
+						"translation": "今日の午後は映画に行く。",
+						"focus": "al",
+						"distractors": [
+							"a el",
+							"en el",
+							"el"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-contractions-2",
+						"text": "Vengo del trabajo.",
+						"translation": "仕事から帰ってきたところだ。",
+						"focus": "del",
+						"distractors": [
+							"de el",
+							"de lo",
+							"dal"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-contractions-3",
+						"text": "¿Vais a la playa este fin de semana?",
+						"translation": "今週末、海に行くの？（友人数人に）",
+						"focus": "Vais",
+						"distractors": [
+							"Váis",
+							"Vayáis",
+							"Vaes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-contractions-4",
+						"text": "Mis padres van a Madrid en tren.",
+						"translation": "両親は電車でマドリードに行く。",
+						"focus": "a Madrid",
+						"distractors": [
+							"en Madrid",
+							"al Madrid",
+							"a la Madrid"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-contractions-5",
+						"text": "Voy a la oficina a pie.",
+						"translation": "会社には歩いて行く。",
+						"focus": "a pie",
+						"distractors": [
+							"en pie",
+							"con pie",
+							"por pie"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-contractions-6",
+						"text": "Vamos al centro en metro.",
+						"translation": "地下鉄で街の中心部に行く。",
+						"focus": "en metro",
+						"distractors": [
+							"con metro",
+							"con el metro",
+							"a metro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-contractions-7",
+						"text": "Es tarde. ¿Vamos?",
+						"translation": "もう遅いね。そろそろ行こうか？",
+						"focus": "Vamos",
+						"distractors": [
+							"Imos",
+							"Vayamos",
+							"Vamosnos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ir",
+					"al",
+					"del"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "場所の前置詞と副詞",
+			"lesson": {
+				"id": "a1-prepositions-place",
+				"level": "a1",
+				"title": "ものの位置：en, al lado de, enfrente de, entre",
+				"summary": "特定のものがどこにあるかは estar、何があるかは hay で言います。位置を表す表現の多くは de で終わり、de は el と合わさって del になります：al lado del banco。en だけで「〜の中に」「〜の上に」「〜に」を表せます：en la mesa, en la pared。",
+				"pattern": [
+					"estar / hay + en, entre, encima de, debajo de, delante de, detrás de, al lado de, enfrente de",
+					"cerca de, lejos de, a la derecha de, a la izquierda de；de + el = del：al lado del cine",
+					"aquí（ここ）、ahí（そこ、相手の近く）、allí（あそこ）"
+				],
+				"body": [
+					"ものがどこにあるかを言うとき、特定のものには estar、何があるかには hay を使います：El metro está cerca de mi piso（地下鉄の駅はうちのマンションの近くです）。Hay un bar enfrente de mi casa（家の向かいにバルがあります）。位置を表す語の多くは、de で終わる句です：encima de（〜の上に）、debajo de（〜の下に）、delante de（〜の前に）、detrás de（〜の後ろに）、al lado de（〜の隣に）、enfrente de（〜の向かいに）、cerca de（〜の近くに）、lejos de（〜から遠くに）、a la derecha de（〜の右に）、a la izquierda de（〜の左に）。日本語の「銀行の隣に」では基準になるもの（銀行）が先に来ますが、スペイン語では位置の語が先で、基準は de の後に来ます。Entre（〜の間に）には de が付きません：entre el banco y el bar。後ろに名詞が続かないときは de を落とします：El metro está cerca. El baño está a la derecha. Vivo lejos.",
+					"これらの句の de も、いつもどおり el と合わさって del になります：al lado del banco, detrás del autobús, enfrente del ayuntamiento。ただし al lado de la farmacia, cerca de los bares です。日本語では「机の上に」「壁に」「家に」と言い分けますが、スペイン語では単純な前置詞 en だけで済みます：Las llaves están en la mesa（机の上に）、El cuadro está en la pared（壁に）、Estoy en casa, en el trabajo, en el centro。Sobre la mesa も「机の上に」として正しいのですが、日常的には en を使い、encima de は「上に乗っている」ことを強調します。Delante de は単に「〜の前に」、enfrente de は「〜と向かい合って」で、通りをはさんだ向かい側によく使います：Hay una panadería enfrente de mi piso。中南米では adelante de や atrás de も聞かれますが、スペインでは delante de と detrás de を使いましょう。",
+					"Aquí, ahí, allí は este, ese, aquel に対応します。aquí は話し手の近くの「ここ」、ahí は相手の近くの「そこ」、allí は二人から遠い「あそこ」です：Mi coche está allí。日本語の「ここ・そこ・あそこ」（「この・その・あの」）とよく似た仕組みなので、その感覚に頼ることができます。よくある間違いは de を落として al lado el banco と言うことで、一つ目の対比例 La farmacia está al lado del banco が de と縮約の両方を示しています。また日本語の「〜の上に」をそのまま訳そうとして、いつも encima de や sobre を使う必要はありません。二つ目の対比例 Las llaves están en la mesa のように、机や壁の「上・面」にあるものには、スペインでは en がふつうです。"
+				],
+				"examples": [
+					{
+						"id": "a1-prepositions-place-1",
+						"text": "La farmacia está al lado del banco.",
+						"translation": "薬局は銀行の隣にある。",
+						"focus": "al lado del",
+						"distractors": [
+							"al lado el",
+							"al lado de el",
+							"a lado del"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-2",
+						"text": "Hay un bar enfrente de mi piso.",
+						"translation": "うちのマンションの向かいにバルがある。",
+						"focus": "enfrente de",
+						"distractors": [
+							"enfrente",
+							"frente de",
+							"en frente del"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-3",
+						"text": "Las llaves están en la mesa.",
+						"translation": "鍵は机の上にある。",
+						"focus": "en la mesa",
+						"distractors": [
+							"a la mesa",
+							"de la mesa",
+							"entre la mesa"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-4",
+						"text": "El gato duerme debajo de la cama.",
+						"translation": "猫はベッドの下で寝る。",
+						"focus": "debajo de",
+						"distractors": [
+							"debajo",
+							"bajo de",
+							"debajo a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-5",
+						"text": "El metro está muy cerca de aquí.",
+						"translation": "地下鉄の駅はここからすぐ近くだ。",
+						"focus": "cerca de",
+						"distractors": [
+							"cerca",
+							"cercano de",
+							"en cerca de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-6",
+						"text": "El baño está entre la cocina y el salón.",
+						"translation": "トイレはキッチンとリビングの間にある。",
+						"focus": "entre",
+						"distractors": [
+							"entre de",
+							"en entre",
+							"dentro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-7",
+						"text": "Mi coche está allí, detrás del autobús.",
+						"translation": "私の車はあそこ、バスの後ろにある。",
+						"focus": "detrás del",
+						"distractors": [
+							"detrás el",
+							"detrás de el",
+							"delante el"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "ir a + 不定詞：予定",
+			"lesson": {
+				"id": "a1-ir-a-infinitive",
+				"level": "a1",
+				"title": "予定：ir a + 不定詞（voy a estudiar）",
+				"summary": "ir a + 不定詞は、予定やこれから起こりそうなことを表します：esta tarde voy a estudiar（今日の午後は勉強するつもりです）。変化するのは ir だけで、a は必ず入ります。確定した予定はふつうの現在形でも言えます：mañana trabajo。",
+				"pattern": [
+					"voy, vas, va, vamos, vais, van + a + 不定詞：voy a estudiar",
+					"mañana, esta tarde, esta noche, el fin de semana, la semana que viene, el próximo verano",
+					"確定した予定は現在形で：mañana trabajo hasta las tres"
+				],
+				"body": [
+					"ir a + 不定詞は、スペインで未来のことを話すときのいちばん日常的な言い方です。変化するのは ir だけで、a は決して落ちず、不定詞はそのままの形です：voy a estudiar, vas a comer, vamos a salir, vais a ver。予定や意図（Esta tarde voy a estudiar）、近い未来、そしてすでに兆しが見えている予測を表します：Creo que va a llover（雨が降りそうだ）。金曜日によく聞く質問は ¿Qué vais a hacer el finde?（週末は何するの？）です。どこかへ行く予定を言うときは ir が2回出てくることもあります：Mañana vamos a ir a la playa。ただし Mañana vamos a la playa もまったく自然です。否定では no を ir の前に置きます：No voy a salir esta noche。",
+					"便利な時の表現：mañana（明日）、esta tarde（今日の午後、夕方）、esta noche（今夜）、el fin de semana（週末に）、la semana que viene と el mes que viene（来週、来月）、el próximo verano または el verano que viene（今度の夏）。時刻表や約束のように決まっていることなら、ふつうの現在形でも未来を表せることを覚えておきましょう：Mañana trabajo hasta las tres. El tren sale a las ocho. ¿Qué haces esta noche? スペイン語には未来形（直説法未来）もありますが、それは後で学びます。話し言葉では ir a と現在形のほうがずっとよく使われます。",
+					"日本語では「明日働く」「明日行く」のように、未来のことも現在形（非過去形）で言えるので、日本語話者はこの形を避けて何でも現在形で言いがちです。現在形が正しいのは、二つ目の対比例 Mañana trabajo hasta las tres のように確定した予定の場合です。計画や意図を言うとき、スペイン人はふつう ir a を使います。また、a を落として voy estudiar と言う間違いもよく見られます。一つ目の対比例 Esta tarde voy a estudiar では a がきちんと入っています。"
+				],
+				"examples": [
+					{
+						"id": "a1-ir-a-infinitive-1",
+						"text": "Esta tarde voy a estudiar.",
+						"translation": "今日の午後は勉強するつもりだ。",
+						"focus": "voy a estudiar",
+						"distractors": [
+							"voy estudiar",
+							"voy a estudio",
+							"voy de estudiar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-a-infinitive-2",
+						"text": "¿Qué vais a hacer el finde?",
+						"translation": "週末は何するの？（友人数人に）",
+						"focus": "a hacer",
+						"distractors": [
+							"hacer",
+							"de hacer",
+							"a hacemos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-a-infinitive-3",
+						"text": "Mañana vamos a ir a la playa.",
+						"translation": "明日、私たちは海に行くつもりだ。",
+						"focus": "a ir",
+						"distractors": [
+							"ir",
+							"a vamos",
+							"a va"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-a-infinitive-4",
+						"text": "Creo que va a llover.",
+						"translation": "雨が降りそうだ。",
+						"focus": "va a llover",
+						"distractors": [
+							"va llover",
+							"va a llueve",
+							"van a llover"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-a-infinitive-5",
+						"text": "La semana que viene mis padres van a visitar Toledo.",
+						"translation": "来週、両親はトレドを訪れる予定だ。",
+						"focus": "van a visitar",
+						"distractors": [
+							"van visitar",
+							"va a visitar",
+							"van a visitan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-a-infinitive-6",
+						"text": "El próximo verano voy a trabajar en un hotel.",
+						"translation": "今度の夏はホテルで働くつもりだ。",
+						"focus": "El próximo verano",
+						"distractors": [
+							"Próximo verano",
+							"Al próximo verano",
+							"Para próximo verano"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-a-infinitive-7",
+						"text": "Mañana trabajo hasta las tres.",
+						"translation": "明日は3時まで仕事だ。",
+						"focus": "trabajo",
+						"distractors": [
+							"trabajar",
+							"trabajado",
+							"voy trabajar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "義務：tener que と hay que",
+			"lesson": {
+				"id": "a1-tener-que-hay-que",
+				"level": "a1",
+				"title": "義務：tener que と hay que",
+				"summary": "tener que + 不定詞は、ある人がしなければならないことを表します：tengo que trabajar el sábado。hay que + 不定詞は、人を特定しない一般的な決まりです：hay que reservar。no tener que は「〜しなくてもよい」で、「〜してはいけない」は no se puede で言います。",
+				"pattern": [
+					"tener que + 不定詞：tengo que trabajar, ¿tenéis que madrugar?",
+					"hay que + 不定詞（形は一つだけ、主語なし）：hay que reservar mesa",
+					"necesitar + 不定詞；no tener que（その必要はない）≠ no se puede（してはいけない）"
+				],
+				"body": [
+					"tener que + 不定詞は個人の義務、つまりだれかが何かをしなければならないことを表します。tener はふつうどおり変化し（tengo, tienes, tiene, tenemos, tenéis, tienen）、que は必ず入ります：Tengo que trabajar el sábado. ¿Tenéis que madrugar mañana?（明日、早起きしなきゃいけないの？）Los niños tienen que hacer los deberes（子どもたちは宿題をしなければなりません）。Necesitar + 不定詞は意味が近く、「〜する必要がある」です：Necesito dormir más。",
+					"hay que + 不定詞は一般的で非人称の義務、つまり「（だれでも）〜しなければならない」を表します。hay un bar の hay と同じ語で、形は決して変わらず、主語もありません：Para este restaurante hay que reservar. Hay que llevar el DNI（身分証明書を携帯しなければなりません）。規則、みんなへの助言、手順の説明には hay que を、だれがしなければならないかを言うときは tener que を使います。",
+					"否定の no tener que は「その必要はない」という意味です：Mañana es fiesta, así que no tienes que ir a clase（授業に行かなくてもいい）。何かを禁止しているわけではありません。何かが許されていないと言うには no se puede を使います：Aquí no se puede fumar。日本語でも「〜しなくてもいい」と「〜してはいけない」ははっきり別の表現なので、その区別のとおりに考えれば大丈夫です：no tener que が「〜しなくてもいい」、no se puede が「〜してはいけない」です。よくある間違いは que を落として tengo trabajar と言うことで、対比例の Tengo que trabajar el sábado では que が入っています。二つ目の対比例は、no tener que が「必要がない」という意味であることを示しています。助言を表す deber は A2 で学びます。"
+				],
+				"examples": [
+					{
+						"id": "a1-tener-que-hay-que-1",
+						"text": "Tengo que trabajar el sábado.",
+						"translation": "土曜日は働かなければならない。",
+						"focus": "Tengo que",
+						"distractors": [
+							"Tengo",
+							"Tengo de",
+							"Tengo a"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-que-hay-que-2",
+						"text": "Para este restaurante hay que reservar.",
+						"translation": "このレストランは予約が必要だ。",
+						"focus": "hay que",
+						"distractors": [
+							"hay",
+							"hay de",
+							"hayan que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-que-hay-que-3",
+						"text": "¿Tenéis que madrugar mañana?",
+						"translation": "明日は早起きしなきゃいけないの？（友人数人に）",
+						"focus": "Tenéis",
+						"distractors": [
+							"Tienéis",
+							"Tenís",
+							"Teneís"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-que-hay-que-4",
+						"text": "Mañana es fiesta, así que no tienes que ir a clase.",
+						"translation": "明日は祝日だから、授業に行かなくてもいいよ。",
+						"focus": "no tienes que ir",
+						"distractors": [
+							"no tienes ir",
+							"no tienes que vas",
+							"tienes no que ir"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-que-hay-que-5",
+						"text": "Aquí no se puede fumar.",
+						"translation": "ここではたばこを吸ってはいけない。",
+						"focus": "se puede",
+						"distractors": [
+							"se pueden",
+							"puede se",
+							"se puedo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-que-hay-que-6",
+						"text": "Necesito dormir más.",
+						"translation": "もっと眠る必要がある。",
+						"focus": "Necesito dormir",
+						"distractors": [
+							"Necesito que dormir",
+							"Necesito a dormir",
+							"Necesito dormo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-que-hay-que-7",
+						"text": "Los niños tienen que hacer los deberes.",
+						"translation": "子どもたちは宿題をしなければならない。",
+						"focus": "tienen que",
+						"distractors": [
+							"tienen",
+							"tiene que",
+							"tenen que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "再帰動詞と一日の生活",
+			"lesson": {
+				"id": "a1-reflexive-verbs",
+				"level": "a1",
+				"title": "再帰動詞と一日の生活：me levanto, os acostáis",
+				"summary": "再帰動詞には、主語に合わせた代名詞が付きます：me levanto, te duchas, se viste, nos acostamos, os acostáis, se llaman。代名詞は活用した動詞の前に置くか、不定詞の後ろに付けます：voy a ducharme。",
+				"pattern": [
+					"me levanto, te levantas, se levanta, nos levantamos, os levantáis, se levantan",
+					"活用した動詞の前（me ducho）、または不定詞の後ろに付ける（voy a ducharme）",
+					"体の部分には定冠詞：me lavo los dientes（mis dientes ではない）"
+				],
+				"body": [
+					"再帰動詞は不定詞の最後に -se が付き、主語を指し返す代名詞を伴う動詞です：levantarse（起きる）、ducharse（シャワーを浴びる）、vestirse（服を着る）、acostarse（寝る、床につく）、llamarse（〜という名前である）、irse（立ち去る）。代名詞は人称によって変わります：me levanto, te levantas, se levanta, nos levantamos, os levantáis, se levantan。動詞そのものの変化はそのまま残るので、vestirse は me visto、acostarse は me acuesto となりますが、nos acostamos, os acostáis です。名前を言うときは llamarse を使います：Me llamo Lucía. ¿Cómo te llamas? Irse は「帰る、行ってしまう」です：Es tarde, nos vamos。vosotros の代名詞はいつも os です：¿A qué hora os acostáis? vosotros の代わりに ustedes を使う中南米では、se acuestan となります。",
+					"代名詞は、活用した動詞の前では独立した語として置き、no はさらにその前に来ます：Me levanto a las siete. No me levanto pronto. 不定詞と使うときは、その後ろに付けて1語にします：Voy a ducharme. Tengo que levantarme pronto. 全体の前に置いて Me voy a duchar と言うこともでき、意味は同じです。",
+					"多くの動詞は、代名詞があってもなくても使えます。Lavo el coche（車を洗う）には目的語がありますが、me lavo（体を洗う）は動作が自分に返ってくることを表します。同じように levanto la mano（手を上げる）に対して me levanto（起きる）です。日本語の「起こす・起きる」「上げる・上がる」のような他動詞と自動詞の組に少し似ていると考えるとわかりやすいでしょう。体の部分や服には、スペイン語では所有詞ではなく定冠詞を使います。だれのものかは代名詞がすでに示しているからです：Me lavo los dientes（歯を磨く）、me pongo la chaqueta。日本語でも「私の歯を磨く」とは言わないので所有を言わない点は同じですが、冠詞は必要です。los を落とさないようにしましょう。よくある間違いは代名詞を落として levanto a las siete と言うことで、一つ目の対比例 Me levanto a las siete では代名詞が入っています。また、代名詞を動詞の後ろに置いて levanto me と言ったり、mis dientes と言ったりする間違いも見られます。二つ目の対比例 Me lavo los dientes después de comer は、mis の代わりに定冠詞を使う例です。"
+				],
+				"examples": [
+					{
+						"id": "a1-reflexive-verbs-1",
+						"text": "Me levanto a las siete.",
+						"translation": "7時に起きる。",
+						"focus": "Me levanto",
+						"distractors": [
+							"Levanto",
+							"Levanto me",
+							"Yo levanto"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-2",
+						"text": "¿A qué hora os acostáis?",
+						"translation": "何時に寝るの？（友人数人に）",
+						"focus": "os acostáis",
+						"distractors": [
+							"se acostáis",
+							"os acuestáis",
+							"nos acostáis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-3",
+						"text": "Mi hermano se ducha por la noche.",
+						"translation": "兄は夜にシャワーを浴びる。",
+						"focus": "se ducha",
+						"distractors": [
+							"ducha",
+							"ducha se",
+							"se ducho"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-4",
+						"text": "Voy a ducharme.",
+						"translation": "これからシャワーを浴びる。",
+						"focus": "ducharme",
+						"distractors": [
+							"duchar",
+							"me duchar",
+							"ducharse"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-5",
+						"text": "Me lavo los dientes después de comer.",
+						"translation": "昼食の後に歯を磨く。",
+						"focus": "los",
+						"distractors": [
+							"mis",
+							"mi",
+							"míos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-6",
+						"text": "¿Cómo te llamas?",
+						"translation": "名前は何ていうの？",
+						"focus": "te llamas",
+						"distractors": [
+							"llamas",
+							"se llamas",
+							"tú llamas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-7",
+						"text": "Es tarde, nos vamos.",
+						"translation": "もう遅いから、私たちは帰るね。",
+						"focus": "nos vamos",
+						"distractors": [
+							"vamos nos",
+							"se vamos",
+							"os vamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "頻度の表現",
+			"lesson": {
+				"id": "a1-frequency-adverbs",
+				"level": "a1",
+				"title": "頻度：siempre, a veces, todos los días",
+				"summary": "頻度を表す語は、何かがどのくらいよく起こるかを示します：siempre, normalmente, a menudo, a veces, de vez en cuando, casi nunca。ふつうは文頭か動詞の後に置き、me のような代名詞と動詞の間には決して入れません：siempre me levanto pronto。",
+				"pattern": [
+					"siempre, normalmente, a menudo, muchas veces, a veces, de vez en cuando, casi nunca",
+					"todos los días, los fines de semana, una vez a la semana, dos veces al mes",
+					"文頭または動詞の後：siempre me levanto pronto, me levanto siempre pronto"
+				],
+				"body": [
+					"頻度の高いものから順に：siempre（いつも）、normalmente（ふだんは。スペインでとてもよく使います）、a menudo と muchas veces（よく、しばしば）、a veces（ときどき）、de vez en cuando（たまに）、casi nunca（ほとんど〜ない）。もっと長い表現で、どのくらいの頻度かを正確に言えます：todos los días（毎日）、todas las semanas（毎週）、los fines de semana（週末には）、los lunes（毎週月曜日に）、una vez a la semana（週に1回）、dos veces al mes（月に2回）、tres veces al año（年に3回）。日本語の「週に」「月に」にあたる部分は a la, al で表します：dos veces a la semana。todos は名詞と性・数が一致します：todos los días, todas las semanas。",
+					"siempre, normalmente, a menudo のような短い副詞は、動詞の前かすぐ後に置きます：Siempre desayuno en casa、または Desayuno siempre en casa。長い表現はふつう文頭か文末に置きます：Los fines de semana me acuesto tarde. Voy al gimnasio dos veces a la semana. どの位置でも、me, te, se のような代名詞は動詞にぴったりくっついたままなので、副詞は代名詞の前か動詞の後に置きます：Siempre me levanto a las siete。me siempre levanto とは決して言いません。",
+					"日本語では「私はいつも7時に起きる」のように、副詞を動詞の前に比較的自由に置けます。しかしスペイン語では、me と levanto のあいだに副詞を入れることはできません。一つ目の対比例 Siempre me levanto a las siete が正しい語順を示しています。また日本語の名詞には性・数の一致がないので、todo los días と言ってしまいがちです。二つ目の対比例 Todos los días desayuno en casa が一致した形を示しています。ここでは casi nunca を動詞の前で使いましたが、否定語としての nunca には独自の規則があり、次の課で学びます。"
+				],
+				"examples": [
+					{
+						"id": "a1-frequency-adverbs-1",
+						"text": "Siempre me levanto a las siete.",
+						"translation": "いつも7時に起きる。",
+						"focus": "Siempre me levanto",
+						"distractors": [
+							"Me siempre levanto",
+							"Siempre levanto me",
+							"Siempre levanto"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-2",
+						"text": "Voy al gimnasio dos veces a la semana.",
+						"translation": "週に2回ジムに行く。",
+						"focus": "a la semana",
+						"distractors": [
+							"a semana",
+							"al semana",
+							"de la semana"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-3",
+						"text": "Todos los días desayuno en casa.",
+						"translation": "毎日家で朝食をとる。",
+						"focus": "Todos los días",
+						"distractors": [
+							"Todo los días",
+							"Todos días",
+							"Todo el días"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-4",
+						"text": "De vez en cuando comemos en un restaurante.",
+						"translation": "たまにレストランで食事をする。",
+						"focus": "De vez en cuando",
+						"distractors": [
+							"De vez a cuando",
+							"De una vez en cuando",
+							"De vez en cuanto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-5",
+						"text": "Los fines de semana me acuesto tarde.",
+						"translation": "週末は遅く寝る。",
+						"focus": "me acuesto",
+						"distractors": [
+							"me acosto",
+							"acuesto me",
+							"me acuestas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-6",
+						"text": "A veces voy al trabajo en bici.",
+						"translation": "ときどき自転車で通勤する。",
+						"focus": "A veces",
+						"distractors": [
+							"En veces",
+							"Algunas vez",
+							"A vez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-7",
+						"text": "Casi nunca veo la tele.",
+						"translation": "テレビはほとんど見ない。",
+						"focus": "Casi nunca",
+						"distractors": [
+							"Casi no nunca",
+							"Casi ningún",
+							"Casi nunca no"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-8",
+						"text": "Mis padres van a menudo al teatro.",
+						"translation": "両親はよく劇場に行く。",
+						"focus": "a menudo",
+						"distractors": [
+							"a menudos",
+							"de menudo",
+							"en menudo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "否定：nunca, nada, nadie, tampoco",
+			"lesson": {
+				"id": "a1-negative-words",
+				"level": "a1",
+				"title": "否定：nada, nadie, nunca, tampoco",
+				"summary": "スペイン語では否定語を重ねます。nada, nadie, nunca が動詞の後に来るときは、動詞の前に no が必要です（no veo nada, no viene nadie）。動詞の前に来るときは単独で使います：nunca voy, nadie sabe。tampoco は también の否定です。",
+				"pattern": [
+					"no + 動詞 + nada / nadie / nunca：no veo nada, no viene nadie, no voy nunca",
+					"nada / nadie / nunca / tampoco + 動詞（no なし）：nadie sabe, nunca voy, tampoco tengo coche",
+					"ni... ni：no bebo ni café ni té；yo también（私も）、yo tampoco（私も〜ない）"
+				],
+				"body": [
+					"否定語には nada（何も〜ない）、nadie（だれも〜ない）、nunca（一度も・決して〜ない）、tampoco（〜もまた〜ない）、ni... ni（〜も〜も〜ない）があります。これらが動詞の後に来るときも、動詞の前には no が必要です：No veo nada（何も見えません）。No viene nadie（だれも来ません）。No voy nunca a la playa. No bebo ni café ni té. 二つの否定は打ち消し合わず、協力して文全体を否定します。日本語の「何も見えない」「だれも来ない」が「何も」と「ない」を組み合わせるのとよく似ているので、この感覚に頼って大丈夫です。短い答えでは否定語だけで答えられます：¿Quieres algo? No, nada, gracias.",
+					"ただし日本語と違う点があります。否定語が動詞の前に来ると、それだけで no の役目を果たします：Nadie sabe la respuesta. Nunca voy al gimnasio. Tampoco tengo coche. Ni Ana ni Luis vienen. この場合に no を加えると誤りになります：nadie no sabe や nunca no voy は間違いです。日本語の「だれも知らない」には必ず「ない」が付くので、ここは気をつけましょう。つまり、同じ意味の正しい言い方が二つあるわけです：No voy nunca al gimnasio と Nunca voy al gimnasio。",
+					"相手の言ったことに反応するとき、肯定文に同意するなら también、否定文に同意するなら tampoco を使います：Tengo hambre. Yo también. No tengo coche. Yo tampoco. 反対の立場を言うときは yo sí、yo no と言います。日本語の「私も」は肯定にも否定にも使えるので、日本語話者は否定文の後でも yo también と言ってしまいがちです。二つ目の対比例 Yo tampoco は否定文への反応の例です。yo también は肯定文の後だけで使い、自分は車を持っていると言いたいなら yo sí と答えます。また、英語で「二重否定はいけない」と習った人は veo nada や no veo algo と言いがちですが、一つ目の対比例 No veo nada が示すとおり、スペイン語では両方が必要です。名詞の前に置く algún と ningún は A2 で学びます。"
+				],
+				"examples": [
+					{
+						"id": "a1-negative-words-1",
+						"text": "No veo nada.",
+						"translation": "何も見えない。",
+						"focus": "No veo nada",
+						"distractors": [
+							"Veo nada",
+							"Nada no veo",
+							"No veo nadie"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negative-words-2",
+						"text": "Nadie sabe la respuesta.",
+						"translation": "だれも答えを知らない。",
+						"focus": "Nadie sabe",
+						"distractors": [
+							"Nadie no sabe",
+							"No nadie sabe",
+							"Ningún sabe"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negative-words-3",
+						"text": "Los domingos no viene nadie a la tienda.",
+						"translation": "日曜日は店にだれも来ない。",
+						"focus": "nadie",
+						"distractors": [
+							"alguien",
+							"nadies",
+							"ningunos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negative-words-4",
+						"text": "Nunca voy al gimnasio.",
+						"translation": "ジムには一度も行かない。",
+						"focus": "Nunca voy",
+						"distractors": [
+							"Nunca no voy",
+							"No nunca voy",
+							"Voy nunca"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negative-words-5",
+						"text": "—No tengo coche. —Yo tampoco.",
+						"translation": "「車は持っていないんだ。」「私も（持っていない）。」",
+						"focus": "tampoco",
+						"distractors": [
+							"también",
+							"también no",
+							"no también"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negative-words-6",
+						"text": "No bebo ni café ni té.",
+						"translation": "コーヒーも紅茶も飲まない。",
+						"focus": "ni café ni té",
+						"distractors": [
+							"o café o té",
+							"ni café o té",
+							"no café no té"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negative-words-7",
+						"text": "—¿Quieres algo? —No, nada, gracias.",
+						"translation": "「何かいる？」「ううん、何もいらない、ありがとう。」",
+						"focus": "nada",
+						"distractors": [
+							"nadie",
+							"algo",
+							"ningún"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"nada",
+					"nadie",
+					"nunca",
+					"tampoco",
+					"ni"
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "gustar と encantar",
+			"lesson": {
+				"id": "a1-gustar",
+				"level": "a1",
+				"title": "gustar と encantar：me gusta, me gustan",
+				"summary": "gustar では好きなものが主語になり、好きだと感じる人は me, te, le, nos, os, les で表します：me gusta el café, me gustan las tapas。一つのものや不定詞には gusta、複数のものには gustan を使います。encantar も同じ仕組みです。",
+				"pattern": [
+					"me, te, le, nos, os, les + gusta + 単数名詞・不定詞：me gusta el café, nos gusta bailar",
+					"me, te, le, nos, os, les + gustan + 複数名詞：me gustan las tapas",
+					"a mí me gusta, a ti te gusta, a ella le gusta, a Pedro le gusta；a mí también, a mí tampoco"
+				],
+				"body": [
+					"gustar は「（人に）気に入られる」という意味の動詞で、me gusta el café は直訳すると「コーヒーが私に気に入られる」です。日本語の「私はコーヒーが好きです」で好きな対象に「が」が付くように、スペイン語では好きなものが文の主語になります。そのため動詞は、好きな人ではなく、好きなものに一致します。一つのものや不定詞には gusta、複数のものには gustan です。Me gusta el fútbol. Me gusta leer y bailar（不定詞が二つでも gusta）。Me gustan las tapas. 好きだと感じる人は me, te, le, nos, os, les で表します：¿Os gusta Madrid? A mis padres les gusta el cine. le は「彼に・彼女に・あなたに（usted）」、les は「彼らに・あなたがたに（ustedes）」です。一般的なものについて言うときも、名詞には定冠詞を付けます。日本語には冠詞がないので落としがちですが、Me gustan los perros と言い、me gustan perros とは言いません。",
+					"強調したいとき、または le や les がだれを指すのかをはっきりさせたいときは、a + 代名詞、または a + 名前を加えます：a mí me gusta, a ti te gusta, a él・a ella・a usted le gusta, a nosotros nos gusta, a vosotros os gusta, a ellos les gusta；A mi hermana le gusta bailar。その場合も短い代名詞は残ります：a mí me gusta であって、a mí gusta とは決して言いません。Encantar（大好きだ。ものや活動に使います）も同じ構文です：Me encanta el jamón. A mis padres les encantan los perros. もともと意味が強いので、muy は付けません：me encanta muy は誤りです。",
+					"反応するときは a mí の形を使います：Me gusta el café. A mí también. No me gustan las aceitunas. A mí tampoco. 反対の立場なら A mí sí. A mí no. と言います。よくある間違いは、yo gusto el café のように動詞を人に一致させたり、me gusta los churros のように複数形を忘れたりすることです。一つ目の対比例 Me gustan las tapas では、tapas が複数なので gustan になります。また a mí を付けたときに短い代名詞を落とす間違いも多く見られます。二つ目の対比例 A mí me encanta el jamón では両方が残っています。doler, apetecer, parecer のような同じ型の動詞は A2 で学びます。"
+				],
+				"examples": [
+					{
+						"id": "a1-gustar-1",
+						"text": "Me gustan las tapas.",
+						"translation": "タパスが好きだ。",
+						"focus": "gustan",
+						"distractors": [
+							"gusta",
+							"gusto",
+							"gustas"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gustar-2",
+						"text": "¿Os gusta Madrid?",
+						"translation": "マドリードは気に入った？（友人数人に）",
+						"focus": "Os gusta",
+						"distractors": [
+							"Vosotros gustáis",
+							"Os gustan",
+							"Os gustáis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gustar-3",
+						"text": "A mi hermana le gusta bailar.",
+						"translation": "姉は踊るのが好きだ。",
+						"focus": "le gusta",
+						"distractors": [
+							"gusta",
+							"le gustan",
+							"se gusta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gustar-4",
+						"text": "A mí me encanta el jamón.",
+						"translation": "私はハモンが大好きだ。",
+						"focus": "A mí me encanta",
+						"distractors": [
+							"A mí encanta",
+							"Yo encanto",
+							"A me encanta"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gustar-5",
+						"text": "—No me gustan las aceitunas. —A mí tampoco.",
+						"translation": "「オリーブは好きじゃないんだ。」「私も（好きじゃない）。」",
+						"focus": "A mí tampoco",
+						"distractors": [
+							"A mí también no",
+							"Me tampoco",
+							"A mí no tampoco"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gustar-6",
+						"text": "A mis padres les encantan los perros.",
+						"translation": "両親は犬が大好きだ。",
+						"focus": "les encantan",
+						"distractors": [
+							"les encanta",
+							"encantan",
+							"les encantas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gustar-7",
+						"text": "Nos gusta mucho cocinar.",
+						"translation": "私たちは料理をするのがとても好きだ。",
+						"focus": "gusta",
+						"distractors": [
+							"gustan",
+							"gustamos",
+							"gusto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"gustar",
+					"encantar"
+				]
+			}
+		},
+		{
+			"row": 31,
+			"label": "文をつなぐ：y, o, pero, porque",
+			"lesson": {
+				"id": "a1-connectors-basic",
+				"level": "a1",
+				"title": "文をつなぐ：y, o, pero, porque",
+				"summary": "y（〜と、そして）は i の音の前で e に、o（または）は o の音の前で u になります：padre e hijo, siete u ocho。pero は「しかし」、porque は「なぜなら、〜だから」です。疑問の ¿por qué?（なぜ）は2語で、アクセント記号が付きます。",
+				"pattern": [
+					"y（と、そして）、ただし i-, hi- の前では e：padre e hijo；o（または）、ただし o-, ho- の前では u：siete u ocho",
+					"pero（しかし）、también（〜も）、entonces（それなら、それで）、bueno（ええと、じゃあ）",
+					"¿Por qué...?（なぜ）Porque...（なぜなら）：¿Por qué estudias español? Porque vivo en Madrid."
+				],
+				"body": [
+					"y（〜と、そして）と o（または）は、同じ母音が続いて聞き取りにくくならないように、次の語の音によって形が変わります。y は、i の音で始まる語、つまり i- や hi- で始まる語の前では e になります：Juan e Isabel, padre e hijo, geografía e historia。hie- や hia- で始まる語は別の音で始まるので、y のままです：agua y hielo。o は、o の音で始まる語、つまり o- や ho- で始まる語の前では u になります：siete u ocho, mujeres u hombres。変わるのはこの小さな語だけで、理由は次の語の音だけです。",
+					"pero（しかし）は対立する二つの考えをつなぎます：El piso es pequeño, pero es muy bonito. también は「〜も」です：Hablo inglés y también un poco de francés. 理由を尋ねるときは ¿por qué? を使います。2語で、qué にアクセント記号が付きます。答えるときは porque を使い、こちらは1語でアクセント記号はありません：¿Por qué estudias español? Porque vivo en Madrid. 話し言葉では、スペイン人はよく bueno（ええと、まあ、じゃあ）で文を始め、「それなら」「それで」には entonces を使います：Bueno, entonces nos vemos a las ocho.",
+					"por qué と porque を同じように書いてしまう間違いがよくあります。一つ目の対比例 ¿Por qué estudias español? Porque vivo en Madrid が両方を示しています。もう一つの対比例 Juan e Isabel son hermanos は、y が e に変わる例です。また、否定の後で「AではなくB」と言うときは、pero ではなく sino を使います：no es rojo, sino azul（赤ではなく青だ）。日本語の「AではなくB」の「ではなく」にあたるのは sino で、pero ではありません。sino は後の課で学ぶので、今は「しかし」「でも」にあたる場面だけで pero を使ってください。aunque と sin embargo も後で学びます。"
+				],
+				"examples": [
+					{
+						"id": "a1-connectors-basic-1",
+						"text": "Juan e Isabel son hermanos.",
+						"reading": "/xwan e iˈsaβel son eɾˈmanos/",
+						"translation": "フアンとイサベルはきょうだいだ。",
+						"focus": "e Isabel",
+						"distractors": [
+							"y Isabel",
+							"i Isabel",
+							"u Isabel"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-2",
+						"text": "¿Quieres siete u ocho?",
+						"reading": "/ˈkjeɾes ˈsjete u ˈot͡ʃo/",
+						"translation": "7個がいい？それとも8個？",
+						"focus": "u ocho",
+						"distractors": [
+							"o ocho",
+							"e ocho",
+							"ou ocho"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-3",
+						"text": "El piso es pequeño, pero es muy bonito.",
+						"translation": "そのマンションは狭いけれど、とてもすてきだ。",
+						"focus": "pero",
+						"distractors": [
+							"sino",
+							"si no"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-4",
+						"text": "—¿Por qué estudias español? —Porque vivo en Madrid.",
+						"translation": "「どうしてスペイン語を勉強しているの？」「マドリードに住んでいるから。」",
+						"focus": "Porque",
+						"distractors": [
+							"Por qué",
+							"Porqué",
+							"Por que"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-5",
+						"text": "¿Por qué no vienes a la fiesta?",
+						"translation": "どうしてパーティーに来ないの？",
+						"focus": "Por qué",
+						"distractors": [
+							"Porqué",
+							"Por que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-6",
+						"text": "Hablo inglés y también un poco de francés.",
+						"translation": "英語を話すし、フランス語も少し話す。",
+						"focus": "también",
+						"distractors": [
+							"tampoco",
+							"tan bien",
+							"también no"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"y",
+					"e",
+					"o",
+					"u",
+					"pero",
+					"porque",
+					"también",
+					"entonces"
+				]
+			}
+		},
+		{
+			"row": 32,
+			"label": "estar + 現在分詞：進行中のこと",
+			"lesson": {
+				"id": "a1-estar-gerund",
+				"level": "a1",
+				"title": "estar + 現在分詞：estoy leyendo",
+				"summary": "estar + 現在分詞は、今まさに起こっていること、また今ごろ続いていることを表します：estoy leyendo, estamos viviendo en Madrid este año。現在分詞は -ar 動詞で -ando、-er・-ir 動詞で -iendo となり、形は変わりません。",
+				"pattern": [
+					"estoy, estás, está, estamos, estáis, están + -ando / -iendo：estoy hablando, estás comiendo",
+					"leyendo, oyendo；durmiendo, pidiendo, diciendo",
+					"代名詞：me estoy duchando = estoy duchándome"
+				],
+				"body": [
+					"現在分詞（gerundio）は、-ar 動詞では -ando（hablar → hablando；trabajar → trabajando）、-er 動詞と -ir 動詞では -iendo（comer → comiendo；vivir → viviendo）となります。人称によって変わるのは estar だけです：estoy, estás, está, estamos, estáis, están。現在分詞はいつも同じ形です。語幹が母音で終わるときは、-iendo の i が y になります：leer → leyendo；oír → oyendo；traer → trayendo。語幹母音が変化する -ir 動詞は、現在分詞でも小さな変化があります：dormir → durmiendo；pedir → pidiendo；decir → diciendo；repetir → repitiendo。",
+					"estar + 現在分詞は、まさに今進行中のことを表します：¿Qué estáis haciendo? Estoy cocinando. また、今ごろの一時的な状況にも使います：Este año estamos viviendo en Madrid. Estoy aprendiendo español. 代名詞は estar の前に置くか、現在分詞の後ろに付けます。後ろに付けるときは、アクセントの位置を保つためにアクセント記号が必要です：Me estoy duchando または Estoy duchándome。",
+					"日本語の「〜している」に似ていますが、使える範囲は同じではありません。「知っている」「持っている」のように状態を表す「〜ている」は、estar + 現在分詞では言えません。tener, querer, saber, conocer のような状態の動詞は単純な現在形のままです：Tengo dos hermanos（兄弟が二人います）。一つ目の対比例のとおり、estoy teniendo とは言いません。日本語の「マドリードに住んでいる」もふつうは vivo en Madrid で、estamos viviendo と言うと「今年は（一時的に）」という感じが出ます。未来のことにもこの形は使わず、現在形か ir a を使います：mañana trabajo, voy a cenar con Ana。逆に、ふつうの現在形で十分なことも多く（¿Qué haces? 何してるの？）、estar + 現在分詞は動作が続いている最中であることを強調します。二つ目の対比例 Los niños están durmiendo は語幹母音が変化する動詞の現在分詞の例で、dormiendo ではなく durmiendo です。"
+				],
+				"examples": [
+					{
+						"id": "a1-estar-gerund-1",
+						"text": "Ahora estoy leyendo un libro muy bueno.",
+						"reading": "/aˈoɾa esˈtoj leˈʝendo un ˈliβɾo muj ˈβweno/",
+						"translation": "今、とてもいい本を読んでいるところだ。",
+						"focus": "leyendo",
+						"distractors": [
+							"leiendo",
+							"leendo",
+							"leído"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-gerund-2",
+						"text": "¿Qué estáis haciendo?",
+						"translation": "何してるの？（友人数人に）",
+						"focus": "estáis haciendo",
+						"distractors": [
+							"estáis haciando",
+							"sois haciendo",
+							"estáis hacer"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-gerund-3",
+						"text": "Los niños están durmiendo.",
+						"translation": "子どもたちは眠っている。",
+						"focus": "durmiendo",
+						"distractors": [
+							"dormiendo",
+							"duermiendo",
+							"dormindo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-gerund-4",
+						"text": "Este año estamos viviendo en Madrid.",
+						"translation": "今年はマドリードに住んでいる。",
+						"focus": "estamos viviendo",
+						"distractors": [
+							"somos viviendo",
+							"estamos vivando",
+							"estamos vivir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-gerund-5",
+						"text": "Ahora no puedo, estoy duchándome.",
+						"translation": "今は無理、シャワーを浴びているところなんだ。",
+						"focus": "duchándome",
+						"distractors": [
+							"duchandome",
+							"duchándose",
+							"me duchando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-gerund-6",
+						"text": "Tengo dos hermanos.",
+						"translation": "私には兄弟が二人いる。",
+						"focus": "Tengo",
+						"distractors": [
+							"Estoy teniendo",
+							"Estoy tengo",
+							"Teniendo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-gerund-7",
+						"text": "¿Qué está diciendo el profesor?",
+						"translation": "先生は何と言っているの？",
+						"focus": "diciendo",
+						"distractors": [
+							"deciendo",
+							"diziendo",
+							"dicendo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 33,
+			"label": "現在完了：今日したこと",
+			"lesson": {
+				"id": "a1-preterito-perfecto",
+				"level": "a1",
+				"title": "現在完了（pretérito perfecto）：hoy me he levantado a las siete",
+				"summary": "スペインでは、今を含む期間の過去には haber + 過去分詞を使います：hoy, esta mañana, esta semana, este año, ya, todavía no。Hoy me he levantado a las siete。過去分詞は -ado か -ido で終わり、hecho, visto, dicho は不規則です。",
+				"pattern": [
+					"he, has, ha, hemos, habéis, han + 過去分詞：he hablado, has comido, hemos vivido",
+					"hoy, esta mañana, esta semana, este año, ya, todavía no",
+					"不規則：hecho（hacer）、visto（ver）、dicho（decir）；haber と過去分詞の間には何も入らない"
+				],
+				"body": [
+					"現在完了（pretérito perfecto）は haber の現在形と過去分詞でつくります：he, has, ha, hemos, habéis, han。-ar 動詞の過去分詞は -ado（hablar → hablado；trabajar → trabajado）、-er 動詞と -ir 動詞は -ido（comer → comido；vivir → vivido；ir → ido）です。この形では過去分詞は決して変化しません：Ana ha llegado, las chicas han llegado。よく使う三つの動詞は不規則な過去分詞を持ち、今すぐ必要です：hacer → hecho；ver → visto；decir → dicho。ほかの不規則な過去分詞は A2 で学びます。",
+					"スペイン、特にマドリードや中央部では、今日や今を含む期間の中での過去にこの時制を使います：hoy, esta mañana（午前がもう終わっていても）, esta tarde, esta semana, este mes, este año。Hoy me he levantado a las siete. Esta semana hemos trabajado mucho. また ya（もう）や todavía no（まだ〜ない）ともよく使います：¿Habéis comido ya? Todavía no he hecho los deberes. 中南米の大部分や、カナリア諸島やスペイン北西部などでは、ここで単純な過去形を使います（hoy me levanté）。この時制、点過去（indefinido）は、ayer のような終わった時について A2 で学びます。",
+					"haber と過去分詞は、何も割り込めない一つのまとまりです。代名詞や no は haber の前に置きます：me he levantado, no se ha levantado。he me levantado や ha no comido とは決して言いません。日本語では「今日7時に起きた」も「昨日7時に起きた」も同じ「た」で言えますが、スペインでは、今日を含む期間なら現在完了、ayer のように終わった時なら点過去と使い分けます。「た」につられて me levanté hoy と言うと、中南米の話し方にはなりますが、マドリードの規範ではありません。一つ目の対比例 Hoy me he levantado a las siete がスペインでの選び方です。逆に、何でも現在完了にして ayer にまで使うのも誤りで、スペインでも ayer には点過去が必要です。二つ目の対比例 Mi hijo no se ha levantado todavía は、no と se が ha の前に来る例です。"
+				],
+				"examples": [
+					{
+						"id": "a1-preterito-perfecto-1",
+						"text": "Hoy me he levantado a las siete.",
+						"translation": "今日は7時に起きた。",
+						"focus": "me he levantado",
+						"distractors": [
+							"he me levantado",
+							"me he levantar",
+							"me levantado"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-preterito-perfecto-2",
+						"text": "¿Habéis comido ya?",
+						"translation": "もうご飯食べた？（友人数人に）",
+						"focus": "Habéis",
+						"distractors": [
+							"Habís",
+							"Hais",
+							"Hayáis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-preterito-perfecto-3",
+						"text": "Esta semana hemos trabajado mucho.",
+						"translation": "今週はたくさん働いた。",
+						"focus": "hemos trabajado",
+						"distractors": [
+							"habemos trabajado",
+							"hemos trabajando",
+							"hemos trabajada"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-preterito-perfecto-4",
+						"text": "Todavía no he hecho los deberes.",
+						"translation": "まだ宿題をしていない。",
+						"focus": "hecho",
+						"distractors": [
+							"hacido",
+							"hechado",
+							"hecha"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-preterito-perfecto-5",
+						"text": "Esta mañana he visto a tu hermano en el metro.",
+						"translation": "今朝、地下鉄で君のお兄さんを見かけたよ。",
+						"focus": "visto",
+						"distractors": [
+							"vido",
+							"veído",
+							"vista"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-preterito-perfecto-6",
+						"text": "Mi hijo no se ha levantado todavía.",
+						"translation": "息子はまだ起きていない。",
+						"focus": "no se ha levantado",
+						"distractors": [
+							"no ha se levantado",
+							"se no ha levantado",
+							"no ha levantado se"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-preterito-perfecto-7",
+						"text": "¿Qué has dicho?",
+						"translation": "何て言ったの？",
+						"focus": "dicho",
+						"distractors": [
+							"decido",
+							"dicido",
+							"dichado"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"haber"
+				]
+			}
+		}
+	]
+}

@@ -14,17 +14,17 @@ import (
 func TestBundledPacksKeepEveryGrammarPackOfALanguage(t *testing.T) {
 	root := filepath.Join("..", "..", "..", "plugins", "data")
 	for language, want := range map[string][]string{
-		"zh": {"zh-grammar", "zh-grammar-de", "zh-grammar-hr", "zh-grammar-ja", "zh-grammar-ko", "zh-grammar-es"},
-		"ja": {"ja-grammar", "ja-grammar-de", "ja-grammar-hr", "ja-grammar-zh", "ja-grammar-ko", "ja-grammar-es"},
-		"ru": {"ru-grammar", "ru-grammar-de", "ru-grammar-hr", "ru-grammar-zh", "ru-grammar-lt", "ru-grammar-es", "ru-grammar-fr"},
-		"pt": {"pt-grammar", "pt-grammar-de", "pt-grammar-hr", "pt-grammar-es", "pt-grammar-fr", "pt-grammar-it", "pt-grammar-ru"},
-		"ko": {"ko-grammar", "ko-grammar-de", "ko-grammar-hr", "ko-grammar-ja", "ko-grammar-zh", "ko-grammar-es"},
-		"es": {"es-grammar", "es-grammar-de", "es-grammar-hr", "es-grammar-fr", "es-grammar-it", "es-grammar-pt", "es-grammar-ru"},
-		"ms": {"ms-grammar", "ms-grammar-de", "ms-grammar-hr", "ms-grammar-zh", "ms-grammar-es", "ms-grammar-fr"},
-		"lt": {"lt-grammar", "lt-grammar-de", "lt-grammar-hr", "lt-grammar-es", "lt-grammar-fr"},
+		"zh": {"zh-grammar", "zh-grammar-de", "zh-grammar-hr", "zh-grammar-ja", "zh-grammar-ko", "zh-grammar-es", "zh-grammar-ru"},
+		"ja": {"ja-grammar", "ja-grammar-de", "ja-grammar-hr", "ja-grammar-zh", "ja-grammar-ko", "ja-grammar-es", "ja-grammar-ru"},
+		"ru": {"ru-grammar", "ru-grammar-de", "ru-grammar-hr", "ru-grammar-zh", "ru-grammar-lt", "ru-grammar-es", "ru-grammar-fr", "ru-grammar-it", "ru-grammar-pt"},
+		"pt": {"pt-grammar", "pt-grammar-de", "pt-grammar-hr", "pt-grammar-es", "pt-grammar-fr", "pt-grammar-it", "pt-grammar-ru", "pt-grammar-zh", "pt-grammar-ja"},
+		"ko": {"ko-grammar", "ko-grammar-de", "ko-grammar-hr", "ko-grammar-ja", "ko-grammar-zh", "ko-grammar-es", "ko-grammar-ru"},
+		"es": {"es-grammar", "es-grammar-de", "es-grammar-hr", "es-grammar-fr", "es-grammar-it", "es-grammar-pt", "es-grammar-ru", "es-grammar-zh", "es-grammar-ja"},
+		"ms": {"ms-grammar", "ms-grammar-de", "ms-grammar-hr", "ms-grammar-zh", "ms-grammar-es", "ms-grammar-fr", "ms-grammar-it", "ms-grammar-pt"},
+		"lt": {"lt-grammar", "lt-grammar-de", "lt-grammar-hr", "lt-grammar-es", "lt-grammar-fr", "lt-grammar-it", "lt-grammar-pt"},
 		"en": {"en-grammar-de", "en-grammar-hr", "en-grammar-es", "en-grammar-zh", "en-grammar-ja", "en-grammar-ko", "en-grammar-pt", "en-grammar-ru", "en-grammar-fr", "en-grammar-it"},
-		"it": {"it-grammar", "it-grammar-de", "it-grammar-hr", "it-grammar-es", "it-grammar-fr", "it-grammar-pt", "it-grammar-ru"},
-		"fr": {"fr-grammar", "fr-grammar-de", "fr-grammar-hr", "fr-grammar-es", "fr-grammar-it", "fr-grammar-pt", "fr-grammar-ru"},
+		"it": {"it-grammar", "it-grammar-de", "it-grammar-hr", "it-grammar-es", "it-grammar-fr", "it-grammar-pt", "it-grammar-ru", "it-grammar-zh", "it-grammar-ja"},
+		"fr": {"fr-grammar", "fr-grammar-de", "fr-grammar-hr", "fr-grammar-es", "fr-grammar-it", "fr-grammar-pt", "fr-grammar-ru", "fr-grammar-zh", "fr-grammar-ja"},
 		"de": {"de-grammar-hr", "de-grammar-en", "de-grammar-ru", "de-grammar-es", "de-grammar-it", "de-grammar-fr", "de-grammar-pt", "de-grammar-zh", "de-grammar-ja", "de-grammar-ko"},
 	} {
 		found, err := bundledPacks([]string{root}, seedchoice.Choice{Languages: []string{language}}, "", nil)

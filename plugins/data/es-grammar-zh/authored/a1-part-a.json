@@ -1,0 +1,2560 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "主语人称代词：tú、vosotros、usted、ustedes",
+			"lesson": {
+				"id": "a1-subject-pronouns-address",
+				"level": "a1",
+				"title": "主语人称代词：yo、tú、vosotros、usted 以及“你”的四种说法",
+				"summary": "西班牙语每个人称都有对应的代词，“你/你们”有四种说法：tú 和 vosotros（非正式，对一个人/几个人），usted 和 ustedes（正式）。在西班牙，日常交往以非正式说法为主，而且主语代词通常省略。",
+				"pattern": [
+					"yo, tú, él / ella / usted, nosotros / nosotras, vosotros / vosotras, ellos / ellas / ustedes",
+					"对一个人：tú（非正式）、usted（正式）；对几个人：vosotros（非正式）、ustedes（正式）",
+					"usted 用 él 的动词形式：¿Cómo estás?（tú）/ ¿Cómo está usted?（usted）"
+				],
+				"body": [
+					"主语人称代词有：yo（我）、tú（你）、él（他）、ella（她）、nosotros（我们）、vosotros（你们）、ellos 和 ellas（他们、她们），以及礼貌形式 usted 和 ustedes（您、诸位）。yo 在句中小写。tú 和 él 带书写重音符号，以区别于 tu（你的）和 el（定冠词）。nosotros、vosotros 和 ellos 都有阴性形式 nosotras、vosotras、ellas，只在整个群体全是女性时使用。男女混合的群体用阳性：Ana 和 Pedro 是 ellos，九个女人加一个男人也还是 ellos。这一点和汉语书面语相似：男女混合时汉语也写“他们”，不写“她们”。书面上 usted 和 ustedes 常缩写为 Ud. 和 Uds.，或 Vd. 和 Vds.。",
+					"在西班牙，“你/你们”有四种说法。tú 用于一个熟人或平辈：朋友、家人、同事、同学、酒吧服务员，实际上对大约五十岁以下的多数人都用 tú。vosotros（对一群女性用 vosotras）是 tú 的复数：对一群朋友、对父母、对同事都用它。usted（一个人）和 ustedes（几个人）是正式说法：用于年长的陌生人、非常正式的场合或公函。西班牙用 usted 比拉丁美洲少得多，对年轻人或同事用 usted 会显得冷淡，甚至有点讽刺。中国学习者要特别注意：汉语里对陌生人、顾客或在服务场合说“您”很自然，但不要把“您”一律换成 usted；在西班牙，这些场合很多都用 tú。拿不准时，对年长的人先用 usted，再看对方：如果对方对你用 tú，你也改用 tú。拉丁美洲不用 vosotros：ustedes 是对所有人的复数，朋友也包括在内，有些国家还用 vos 代替 tú。在西班牙你必须会用 vosotros，而且会经常听到。",
+					"usted 和 ustedes 来自古代的尊称 vuestra merced（阁下），所以它们用 él 和 ellos 的动词形式，而不是 tú 和 vosotros 的形式。对朋友说 ¿Cómo estás?（你好吗？），对年长的陌生人说 ¿Cómo está usted?；对一群朋友说 ¿Cómo estáis?，对一群陌生人说 ¿Cómo están ustedes? 同样，¿Cómo te llamas?（tú）对应 ¿Cómo se llama usted?（您叫什么名字？）。各个动词形式会在后面的课里逐一学习；现在先记住：usted 和 él、ella 用同一个动词形式。",
+					"西班牙语动词的词尾随人称变化，词尾本身就说明了是谁在做事，所以主语代词通常省略。汉语的动词不随人称变化，从“说”这个字看不出主语是谁；西班牙语则不同，hablo 本身就表示“我说”。如果在每个动词前都加上 yo，听起来很强调，好像你一直在突出“我”。主语代词只在以下情况使用：表示对比或强调；单独用作简短回答（¿Quién? Yo. 谁？我。）；在 y 后面构成简短问句（Bien, ¿y tú? 很好，你呢？）；以及 usted，人们常保留它，以示礼貌，并避免和 él、ella 混淆。"
+				],
+				"examples": [
+					{
+						"id": "a1-subject-pronouns-address-1",
+						"text": "Bien, gracias. ¿Y tú?",
+						"translation": "很好，谢谢。你呢？",
+						"focus": "tú",
+						"distractors": [
+							"tu",
+							"ti",
+							"te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-address-2",
+						"text": "Buenos días, señora Martín. ¿Cómo está usted?",
+						"translation": "早上好，Martín 太太。您好吗？",
+						"focus": "usted",
+						"distractors": [
+							"tú",
+							"vosotros"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-address-3",
+						"text": "Muy bien. ¿Y vosotros, chicos?",
+						"translation": "很好。你们呢，伙计们？",
+						"focus": "vosotros",
+						"distractors": [
+							"vosotras",
+							"os",
+							"ti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-address-4",
+						"text": "—¿Quién? ¿Marta y Juan? —Sí, ellos.",
+						"translation": "“谁？Marta 和 Juan？”“对，就是他们。”",
+						"focus": "ellos",
+						"distractors": [
+							"ellas",
+							"él",
+							"nosotros"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-address-5",
+						"text": "Y tú, ¿cómo te llamas?",
+						"translation": "那你呢，你叫什么名字？",
+						"focus": "tú",
+						"distractors": [
+							"usted",
+							"ti",
+							"yo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-address-6",
+						"text": "Y usted, ¿cómo se llama?",
+						"translation": "那您呢，您叫什么名字？",
+						"focus": "usted",
+						"distractors": [
+							"tú",
+							"vosotros",
+							"ti"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-address-7",
+						"text": "Buenas tardes, señores. ¿Cómo están ustedes?",
+						"translation": "各位先生，下午好。各位都好吗？",
+						"focus": "ustedes",
+						"distractors": [
+							"vosotros",
+							"usted",
+							"tú"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Ser：你是谁、从哪里来",
+			"lesson": {
+				"id": "a1-ser",
+				"level": "a1",
+				"title": "Ser：你是谁、从哪里来（soy, eres, es, somos, sois, son）",
+				"summary": "ser（是）用来说明你是谁：名字、来自哪里、国籍和职业；说职业时不加冠词（soy profesora）。ser 也用来描述人和事物的特点。主语代词通常省略：soy de Valencia。",
+				"pattern": [
+					"yo soy, tú eres, él / ella / usted es, nosotros somos, vosotros sois, ellos / ellas / ustedes son",
+					"Soy Ana. Soy de Valencia. Soy española. Soy profesora.",
+					"职业前不加冠词：Laura es médica（不说 es una médica）"
+				],
+				"body": [
+					"ser 是不规则动词：soy（我是）、eres（你是）、es（他、她、它是，以及 usted es，您是）、somos（我们是）、sois（你们是，对几个朋友）、son（他们是，以及 ustedes son）。sois 和 vosotros 搭配，在西班牙用得非常多：¿Sois de aquí?（你们是本地人吗？对一群朋友说）。在拉丁美洲则会听到 ustedes son。记住上一课讲的：usted 用第三人称形式：Usted es el señor García, ¿verdad?（您是 García 先生，对吧？）。",
+					"ser 用来介绍自己和别人。说名字：Soy Ana（我是 Ana）；你也会听到 Me llamo Ana，同样常用。说来自哪里，用 ser + de：Soy de Valencia（我来自巴伦西亚），Somos de Londres（我们来自伦敦）。说国籍时，形容词要和你的性别一致：男人说 Soy inglés, soy alemán, soy español；女人说 Soy inglesa, soy alemana, soy española。说职业，用 ser + 职业名词，不加冠词：Soy profesora（我是老师），Luis es camarero（Luis 是服务员）。汉语可以说“我是一名老师”，但西班牙语只是陈述职业时，说 soy una profesora 听起来不对。职业名词也随女性变化：profesor, profesora；médico, médica；camarero, camarera。ser 还用来描述人或事物的特点：Las chicas son simpáticas（女孩们很友善），La casa es grande（房子很大）。汉语说“房子很大”时不用“是”，西班牙语却必须有动词：La casa es grande，不能省掉 es。",
+					"因为词尾已经表明人称，所以一般省略主语代词：Soy de Bilbao 是常规说法；Yo soy de Bilbao 不算错，但强调了“我”。只在对比时才加代词：Ella es de Sevilla, pero yo soy de Bilbao（她是塞维利亚人，而我是毕尔巴鄂人）。es 可以表示“他是”“她是”“它是”或“您是”（usted），所以上下文不清楚时，要加上名字或代词。说包括你自己在内的两个人时，动词用 nosotros 的形式：Mark y yo somos de Londres（我和 Mark 来自伦敦）。注意西班牙语习惯把 yo 放在后面：Mark y yo。"
+				],
+				"examples": [
+					{
+						"id": "a1-ser-1",
+						"text": "Me llamo Carmen y soy de Valencia.",
+						"translation": "我叫 Carmen，我来自巴伦西亚。",
+						"focus": "soy",
+						"distractors": [
+							"eres",
+							"es",
+							"sois"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-2",
+						"text": "¿Vosotros sois de Madrid?",
+						"translation": "你们是马德里人吗？（对几个朋友）",
+						"focus": "sois",
+						"distractors": [
+							"son",
+							"somos",
+							"eres"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-3",
+						"text": "Laura es profesora.",
+						"translation": "Laura 是老师。",
+						"focus": "es profesora",
+						"distractors": [
+							"es profesor",
+							"son profesora",
+							"somos profesora"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-4",
+						"text": "¿Eres inglesa, Sarah?",
+						"translation": "Sarah，你是英国人吗？",
+						"focus": "Eres",
+						"distractors": [
+							"Sois",
+							"Somos",
+							"Son"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-5",
+						"text": "Mark y yo somos de Londres.",
+						"translation": "我和 Mark 来自伦敦。",
+						"focus": "somos",
+						"distractors": [
+							"son",
+							"sois",
+							"soy"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-6",
+						"text": "Ella es de Sevilla, pero yo soy de Bilbao.",
+						"translation": "她是塞维利亚人，而我是毕尔巴鄂人。",
+						"focus": "yo soy",
+						"distractors": [
+							"yo es",
+							"yo eres",
+							"me soy"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-7",
+						"text": "Usted es el señor García, ¿verdad?",
+						"translation": "您是 García 先生，对吧？",
+						"focus": "es",
+						"distractors": [
+							"eres",
+							"sois",
+							"soy"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-8",
+						"text": "Las chicas son simpáticas.",
+						"translation": "女孩们都很友善。",
+						"focus": "son",
+						"distractors": [
+							"es",
+							"eres",
+							"soy"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ser"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "名词的性和冠词",
+			"lesson": {
+				"id": "a1-gender-articles",
+				"level": "a1",
+				"title": "名词的性和冠词：el, la, un, una",
+				"summary": "西班牙语每个名词都有阳性或阴性，表示事物的名词也不例外。词尾通常能提供线索（-o 多为阳性；-a、-ción、-dad 多为阴性），但有例外，所以每个名词都要连同冠词一起记：el coche, la casa, un día, una mano。",
+				"pattern": [
+					"el + 阳性名词：el coche, el libro, el día；un coche, un día",
+					"la + 阴性名词：la casa, la canción, la ciudad；una casa, una mano",
+					"重读 a- 开头的阴性名词前用 el：el agua, el aula（但仍是阴性）"
+				],
+				"body": [
+					"西班牙语每个名词都是阳性或阴性，事物和抽象概念也一样，冠词会显示名词的性。定冠词（指特定的、已知的事物）阳性用 el，阴性用 la：el libro（书），la mesa（桌子）。不定冠词（“一个”）阳性用 un，阴性用 una：un libro, una mesa。西班牙语没有中性名词，所以表示事物也没有第三种冠词。汉语既没有冠词，也没有语法上的性，这是中国学习者最容易出错的地方：名词前常常需要冠词，而冠词必须和名词的性一致。",
+					"词尾是很好的线索。以 -o 结尾的名词大多是阳性（el libro, el piso, el vaso），以 -a 结尾的大多是阴性（la casa, la mesa, la playa）。以 -ción、-sión 和 -dad 结尾的名词是阴性：la canción（歌），la estación（车站），la televisión, la ciudad（城市），la universidad。以 -e 或辅音结尾的名词没有线索，只能逐个记：el coche（汽车），el café, el hotel, la calle（街道），la noche（夜晚），la luz（光、灯）。有些非常常用的词不符合规则。el día（天），el mapa（地图），el problema, el programa, el idioma（语言）和 el sistema 以 -a 结尾，却是阳性。la mano（手）以 -o 结尾，却是阴性；la foto 和 la moto 也是阴性，因为它们是 la fotografía 和 la motocicleta 的缩写。所以要说 el problema es el precio 和 la foto es de Toledo。",
+					"以重读 a- 开头的阴性名词前用 el 而不用 la，只是为了避免两个 a 音连在一起：el agua（水），el aula（教室）；通常也用 un 代替 una（un águila，一只鹰；una águila 也正确）。名词本身仍是阴性，所以后面的形容词用阴性：el agua fría（冷水）。名词的性纯属语法，往往和事物本身没有关系，也无法从意义推出来：el coche 并不是“男性的”东西。养成连同冠词一起记每个名词的习惯：不是 coche，而是 el coche；不是 mano，而是 la mano。复数在下一课讲。"
+				],
+				"examples": [
+					{
+						"id": "a1-gender-articles-1",
+						"text": "El coche es nuevo.",
+						"translation": "这辆车是新的。",
+						"focus": "El coche",
+						"distractors": [
+							"La coche",
+							"Lo coche"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-2",
+						"text": "La canción es preciosa.",
+						"translation": "这首歌很美。",
+						"focus": "La canción",
+						"distractors": [
+							"El canción",
+							"Lo canción"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-3",
+						"text": "El problema es el precio.",
+						"translation": "问题在于价格。",
+						"focus": "El problema",
+						"distractors": [
+							"La problema",
+							"Lo problema"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-4",
+						"text": "La foto es de Toledo.",
+						"translation": "这张照片是在托莱多拍的。",
+						"focus": "La foto",
+						"distractors": [
+							"El foto",
+							"Lo foto"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-5",
+						"text": "La ciudad es bonita.",
+						"translation": "这座城市很漂亮。",
+						"focus": "La ciudad",
+						"distractors": [
+							"El ciudad",
+							"Lo ciudad"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-6",
+						"text": "Es un mapa de Madrid.",
+						"translation": "这是一张马德里地图。",
+						"focus": "un mapa",
+						"distractors": [
+							"una mapa",
+							"uno mapa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-7",
+						"text": "El agua de Madrid es buena.",
+						"reading": "/el ˈaɣwa ðe maˈðɾið es ˈβwena/",
+						"translation": "马德里的水很好。",
+						"focus": "El agua",
+						"distractors": [
+							"La agua",
+							"Lo agua"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-8",
+						"text": "Es una universidad.",
+						"translation": "这是一所大学。",
+						"focus": "una universidad",
+						"distractors": [
+							"un universidad",
+							"uno universidad"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "名词和冠词的复数",
+			"lesson": {
+				"id": "a1-plural",
+				"level": "a1",
+				"title": "名词和冠词的复数：los, las, unos, unas",
+				"summary": "以元音结尾的名词加 -s（casas, cafés），以辅音结尾的加 -es（ciudades, canciones）。冠词也要变成复数：los, las, unos, unas。男女混合的群体用阳性复数：los padres。",
+				"pattern": [
+					"元音 + s：la casa, las casas；el café, los cafés",
+					"辅音 + es：la ciudad, las ciudades；la canción, las canciones；la luz, las luces",
+					"el, la, un, una → los, las, unos, unas"
+				],
+				"body": [
+					"以元音结尾的名词加 -s：la casa, las casas（房子）；el libro, los libros；el café, los cafés；la calle, las calles。以辅音结尾的名词加 -es：la ciudad, las ciudades（城市）；el mes, los meses（月份）；el hotel, los hoteles；el color, los colores。汉语名词一般没有复数形式（“们”只用于指人，而且有数字时不用），“三本书”里的“书”不变，所以中国学习者常常忘记加复数词尾。在西班牙语里，复数名词一般都要有词尾，前面有数字也不例外：dos libros，不说 dos libro。词尾的 z 在 -es 前变成 c：la luz, las luces（灯）；el lápiz, los lápices。以 -ción 和 -sión 结尾的名词在复数中去掉书写重音符号，因为重音仍在同一个音节上，而这个音节已不再是最后一个：la canción, las canciones；la estación, las estaciones。",
+					"冠词也要变：el 变 los，la 变 las，un 变 unos，una 变 unas：los coches, las casas, unos amigos, unas amigas。学习者常常只把名词变成复数，忘了冠词，说成 la casas：冠词和名词必须一起变。unos 和 unas 表示“一些、几个”：Son unos amigos de Ana（他们是 Ana 的几个朋友）。用在数字前表示“大约”：Son unos veinte euros（大约二十欧元）。",
+					"群体中有男有女时，西班牙语用阳性复数。los padres 指父母（父亲和母亲），los hermanos 指兄弟们，或兄弟姐妹；mis tíos（我的叔叔、舅舅们）也可以指我的叔叔和阿姨。因此 ¿Tienes hermanos? 问的是你有没有兄弟姐妹。las madres 只指母亲们，las hermanas 只指姐妹们。"
+				],
+				"examples": [
+					{
+						"id": "a1-plural-1",
+						"text": "Las casas son grandes.",
+						"translation": "这些房子很大。",
+						"focus": "Las casas",
+						"distractors": [
+							"La casas",
+							"Los casas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-2",
+						"text": "Los cafés son baratos.",
+						"translation": "这些咖啡很便宜。",
+						"focus": "cafés",
+						"distractors": [
+							"cafées",
+							"café"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-3",
+						"text": "Madrid y Barcelona son ciudades grandes.",
+						"translation": "马德里和巴塞罗那都是大城市。",
+						"focus": "ciudades",
+						"distractors": [
+							"ciudads",
+							"ciudadas",
+							"ciudad"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-4",
+						"text": "Las canciones son preciosas.",
+						"translation": "这些歌很美。",
+						"focus": "canciones",
+						"distractors": [
+							"canciónes",
+							"cancións",
+							"canción"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-5",
+						"text": "Las luces son nuevas.",
+						"translation": "这些灯是新的。",
+						"focus": "luces",
+						"distractors": [
+							"luzes",
+							"luzs",
+							"luz"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-6",
+						"text": "Los padres de Ana son de Cádiz.",
+						"translation": "Ana 的父母是加的斯人。",
+						"focus": "Los padres",
+						"distractors": [
+							"Las padres",
+							"Los padre"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-7",
+						"text": "Son unos veinte euros.",
+						"translation": "大约二十欧元。",
+						"focus": "unos",
+						"distractors": [
+							"unas",
+							"uno",
+							"un"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "形容词：性数一致和位置",
+			"lesson": {
+				"id": "a1-adjective-agreement",
+				"level": "a1",
+				"title": "形容词：性数一致和位置（un piso pequeño, una casa pequeña）",
+				"summary": "形容词要和它修饰的名词保持性和数的一致，而且通常放在名词后面：un piso pequeño, unas casas pequeñas。以 -e 或辅音结尾的形容词阴阳同形：grande, azul, joven。",
+				"pattern": [
+					"以 -o 结尾的形容词：pequeño, pequeña, pequeños, pequeñas",
+					"以 -e 或辅音结尾：grande, grandes；azul, azules；joven, jóvenes",
+					"国籍：español, española；alemán, alemana；inglés, inglesa"
+				],
+				"body": [
+					"西班牙语的形容词要和名词保持性和数的一致。以 -o 结尾的形容词有四种形式：un piso pequeño（一套小公寓），una casa pequeña, unos pisos pequeños, unas casas pequeñas。以 -e 或辅音结尾的形容词阳性和阴性同形，复数只加 -s 或 -es：un coche grande, una casa grande, unas casas grandes；un coche azul, unas camisetas azules；un chico joven, unas chicas jóvenes（jóvenes 需要书写重音符号，才能让重音保持在 jo- 上）。在大多数情况下，形容词放在名词后面：un coche rojo（一辆红色的车），una ciudad bonita（一座漂亮的城市），unos amigos simpáticos（几个友善的朋友）。汉语的形容词放在名词前面（“红色的车”），所以中国学习者容易说成 un rojo coche，这是错的。有些形容词也可以放在名词前，语气略有不同，但目前先一律放在后面。",
+					"即使在 ser 后面、离名词较远，形容词也仍然要一致：La casa es pequeña，不说 la casa es pequeño；Los pisos son caros。还要注意，汉语说“房子很小”，既不用“是”，又习惯加“很”；西班牙语必须用动词 ser，而 muy 真的表示“非常”，不想强调时就不用：La casa es pequeña 就是“房子很小”。颜色词和其他形容词一样变化：rojo, roja, rojos, rojas（红色）；blanco（白色）；negro（黑色）；amarillo（黄色）；但 azul（蓝色）、verde（绿色）和 gris（灰色）阴阳同形。描述人和地方的其他常用形容词有：alto 和 bajo（高、矮），simpático（友善、讨人喜欢），antiguo（古老，指建筑），moderno, bonito（漂亮），feo（丑），caro 和 barato（贵、便宜），grande, pequeño, nuevo 和 viejo（旧、老）。",
+					"以辅音结尾的国籍形容词不一样：阴性要加 -a。español, española（西班牙的）；alemán, alemana（德国的）；inglés, inglesa（英国的）；francés, francesa（法国的）。alemán、inglés 和 francés 的书写重音符号在阴性和复数中消失，因为重音不再落在最后一个音节上：Emma es inglesa, los chicos son ingleses。在西班牙语里，国籍和语言名称都用小写字母书写。"
+				],
+				"examples": [
+					{
+						"id": "a1-adjective-agreement-1",
+						"text": "Es un piso pequeño.",
+						"translation": "这是一套小公寓。",
+						"focus": "pequeño",
+						"distractors": [
+							"pequeña",
+							"pequeños"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-2",
+						"text": "Son unas casas pequeñas.",
+						"translation": "那是几栋小房子。",
+						"focus": "pequeñas",
+						"distractors": [
+							"pequeños",
+							"pequeña",
+							"pequeñes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-3",
+						"text": "La casa es pequeña.",
+						"translation": "房子很小。",
+						"focus": "pequeña",
+						"distractors": [
+							"pequeño",
+							"pequeños"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-4",
+						"text": "Es un coche azul.",
+						"translation": "这是一辆蓝色的车。",
+						"focus": "azul",
+						"distractors": [
+							"azula",
+							"azulo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-5",
+						"text": "Las chicas son jóvenes.",
+						"translation": "女孩们很年轻。",
+						"focus": "jóvenes",
+						"distractors": [
+							"jóvenas",
+							"joven",
+							"jovenes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-6",
+						"text": "Anna es alemana.",
+						"translation": "Anna 是德国人。",
+						"focus": "alemana",
+						"distractors": [
+							"alemán",
+							"alemána",
+							"alemanes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-7",
+						"text": "Emma es inglesa y Tom es inglés.",
+						"translation": "Emma 是英国人，Tom 也是英国人。",
+						"focus": "inglesa",
+						"distractors": [
+							"inglés",
+							"inglésa",
+							"ingleses"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-8",
+						"text": "Es una mesa grande.",
+						"translation": "这是一张大桌子。",
+						"focus": "grande",
+						"distractors": [
+							"granda",
+							"grando"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "问句和疑问词",
+			"lesson": {
+				"id": "a1-question-words",
+				"level": "a1",
+				"title": "问句和疑问词：qué, quién, dónde, cómo, cuál, cuánto",
+				"summary": "一般疑问句和陈述句用词相同，只是语调上扬。疑问词总带书写重音符号，动词紧跟在疑问词后面：¿De dónde eres? 和 ser 连用时要用 cuál，而不是 qué：¿Cuál es tu número?",
+				"pattern": [
+					"一般疑问句：¿Eres de Madrid?（语调上扬）",
+					"疑问词 + 动词：¿De dónde eres? ¿Quiénes son? ¿Cuántas personas sois?",
+					"¿Cuál es tu número? 但 ¿Qué día es hoy? / ¿Por qué? Porque..."
+				],
+				"body": [
+					"书面上，西班牙语问句以 ¿ 开头，以 ? 结尾。一般疑问句通常和陈述句用词相同，只是句末语调上扬：Eres de Madrid（你是马德里人）变成 ¿Eres de Madrid?（你是马德里人吗？）。汉语通常在句末加“吗”，西班牙语没有这样的疑问语气词，靠语调和问号就够了。疑问词有：qué（什么），quién 和 quiénes（谁），dónde（哪里），de dónde（从哪里），cómo（怎么样、如何），cuál 和 cuáles（哪个、什么），cuánto, cuánta, cuántos, cuántas（多少），cuándo（什么时候）和 por qué（为什么）。它们在问句中总带书写重音符号。汉语的疑问词留在原来的位置（“Lucía 是哪里人？”），西班牙语的疑问词则放在句首，动词紧跟其后，如果有主语，主语放在动词后面：¿De dónde es Lucía?（Lucía 是哪里人？）。介词放在疑问词前面，并且留在那里：¿De dónde eres?，绝不说 ¿Dónde eres de?。¿Cómo te llamas?（你叫什么名字？）是固定说法，整体记住即可。",
+					"cuánto 要和所问的名词一致：¿Cuántas personas sois?（你们一共几个人？），¿Cuántos años...?（多少年……？）。问不止一个人时，quién 变成 quiénes：¿Quiénes son Pedro y Lola? qué 和 cuál 都可以对应汉语的“什么”。名词前用 qué：¿Qué día es hoy?（今天星期几？），¿Qué número? 在拉丁美洲你可能会听到名词前用 cuál，但在西班牙用 qué。和 ser 连用、询问某一项具体信息时，用 cuál：¿Cuál es tu número de móvil?（你的手机号码是多少？），¿Cuál es la capital de Australia? 说 Qué es tu número 是错的；¿Qué es? 是问定义，例如 ¿Qué es un pincho?（pincho 是什么？）。汉语这里一律说“什么”或“多少”，所以要特别留意：问号码、名字、首都这类信息时，西班牙语用 cuál。",
+					"表示“为什么”的 por qué 和表示“因为”的 porque 发音相近，但写法不同。问句用 por qué，两个词，带重音符号：¿Por qué es tan caro?（为什么这么贵？）。回答用 porque，一个词，没有重音符号：Porque es nuevo（因为是新的）。口语中两者的重音不同：por qué 重读 qué，porque 重读 por。"
+				],
+				"examples": [
+					{
+						"id": "a1-question-words-1",
+						"text": "¿De dónde eres?",
+						"translation": "你是哪里人？",
+						"focus": "De dónde",
+						"distractors": [
+							"Dónde",
+							"De donde",
+							"Dónde de"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-2",
+						"text": "¿Cómo te llamas?",
+						"translation": "你叫什么名字？",
+						"focus": "Cómo",
+						"distractors": [
+							"Qué",
+							"Cuál",
+							"Como"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-3",
+						"text": "¿Cuál es tu número de móvil?",
+						"translation": "你的手机号码是多少？",
+						"focus": "Cuál",
+						"distractors": [
+							"Qué",
+							"Cuáles",
+							"Quién"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-4",
+						"text": "¿Qué día es hoy?",
+						"translation": "今天星期几？",
+						"focus": "Qué",
+						"distractors": [
+							"Cuál",
+							"Quién",
+							"Cómo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-5",
+						"text": "¿Quiénes son Pedro y Lola?",
+						"translation": "Pedro 和 Lola 是谁？",
+						"focus": "Quiénes",
+						"distractors": [
+							"Quién",
+							"Cuál",
+							"Dónde"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-6",
+						"text": "¿Cuántas personas sois?",
+						"translation": "你们一共几个人？",
+						"focus": "Cuántas",
+						"distractors": [
+							"Cuántos",
+							"Cuánta",
+							"Cuánto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-7",
+						"text": "—¿Por qué es tan caro? —Porque es nuevo.",
+						"reading": "/poɾ ˈke es tan ˈkaɾo ˈpoɾke es ˈnweβo/",
+						"translation": "“为什么这么贵？”“因为是新的。”",
+						"focus": "Por qué",
+						"distractors": [
+							"Porque",
+							"Por que",
+							"Porqué"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-8",
+						"text": "¿Cuándo es tu cumpleaños?",
+						"translation": "你的生日是什么时候？",
+						"focus": "Cuándo",
+						"distractors": [
+							"Cuando",
+							"Quién",
+							"Quiénes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "现在时：-ar 动词",
+			"lesson": {
+				"id": "a1-present-ar",
+				"level": "a1",
+				"title": "现在时：规则 -ar 动词（hablo, hablas, habla, hablamos, habláis, hablan）",
+				"summary": "规则 -ar 动词去掉 -ar，加上 -o、-as、-a、-amos、-áis、-an。否定句在动词前加 no：no hablo alemán。现在时也用于习惯和计划：mañana trabajo。",
+				"pattern": [
+					"hablar: hablo, hablas, habla, hablamos, habláis, hablan",
+					"no + 动词：No hablo alemán.（不用助动词，也不加别的词）",
+					"习惯和计划：Trabajo en un banco. Mañana Lucía trabaja en casa."
+				],
+				"body": [
+					"西班牙语的大多数动词不定式以 -ar 结尾：hablar（说），trabajar（工作），estudiar（学习），comprar（买），tomar（拿；喝饮料），llegar（到达）。去掉 -ar，加上词尾：hablo（我说），hablas（你说），habla（他、她说；usted habla），hablamos（我们说），habláis（你们说，对几个朋友），hablan（他们说；ustedes hablan）。vosotros 的形式 habláis 在 á 上有书写重音符号，学习者常常漏写：重音落在 -áis 上，/aˈβlajs/。正如学 ser 时看到的，词尾表明人称，所以代词通常省略：Me llamo Tom y trabajo en un banco（我叫 Tom，在一家银行工作）。Me llamo 目前当作固定说法记住。yo 只在对比时用：Yo tomo un café con leche, ¿y tú?（我要一杯牛奶咖啡，你呢？）。汉语动词不变位，西班牙语动词却每个人称都有自己的词尾，这是要多下功夫练习的地方。",
+					"表示否定，把 no 直接放在动词前面：No hablo alemán（我不会说德语），Lucía no trabaja hoy（Lucía 今天不上班）。这和汉语把“不”放在动词前一样，你可以放心依靠这一点。西班牙语不需要任何助动词，也不需要额外的词。疑问句同样不需要助动词，也没有“吗”这样的词：¿Hablas inglés?（你会说英语吗？）。",
+					"西班牙语现在时的用途很广：表示事实和习惯，Estudiamos inglés los lunes（我们每周一学英语）；表示正在发生的事，¿Qué compras?（你在买什么？）；还表示近期已定好的计划，常常带时间词：Mañana trabajo en casa（我明天在家办公）。这一点和汉语相似：汉语也常常只加时间词来表示将来，动词不变，“我明天在家工作”。有些很常用的 -ar 动词词干会变化，许多动词是自反动词，这两点都在后面的课里讲。"
+				],
+				"examples": [
+					{
+						"id": "a1-present-ar-1",
+						"text": "Me llamo Tom y trabajo en un banco.",
+						"translation": "我叫 Tom，在一家银行工作。",
+						"focus": "trabajo",
+						"distractors": [
+							"trabajas",
+							"trabajáis",
+							"trabajan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-2",
+						"text": "¿Vosotros habláis inglés?",
+						"reading": "/boˈsotɾos aˈβlajs inˈɡles/",
+						"translation": "你们会说英语吗？（对几个朋友）",
+						"focus": "habláis",
+						"distractors": [
+							"hablais",
+							"hablan",
+							"hablamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-3",
+						"text": "No hablo alemán.",
+						"translation": "我不会说德语。",
+						"focus": "No hablo",
+						"distractors": [
+							"Hablo no",
+							"No hago hablar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-4",
+						"text": "Mañana Lucía trabaja en casa.",
+						"translation": "Lucía 明天在家办公。",
+						"focus": "trabaja",
+						"distractors": [
+							"trabajas",
+							"trabajo",
+							"trabajan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-5",
+						"text": "Pablo y yo estudiamos inglés.",
+						"translation": "我和 Pablo 在学英语。",
+						"focus": "estudiamos",
+						"distractors": [
+							"estudian",
+							"estudiáis",
+							"estudio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-6",
+						"text": "Ana y Marta compran fruta en el mercado.",
+						"translation": "Ana 和 Marta 在市场买水果。",
+						"focus": "compran",
+						"distractors": [
+							"compra",
+							"compráis",
+							"compramos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-7",
+						"text": "Yo tomo un café con leche, ¿y tú?",
+						"translation": "我要一杯牛奶咖啡，你呢？",
+						"focus": "tomo",
+						"distractors": [
+							"toma",
+							"tomas",
+							"tomamos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "现在时：-er 和 -ir 动词",
+			"lesson": {
+				"id": "a1-present-er-ir",
+				"level": "a1",
+				"title": "现在时：规则 -er 和 -ir 动词（como, comes；vivo, vives）",
+				"summary": "规则 -er 动词的词尾是 -o、-es、-e、-emos、-éis、-en；-ir 动词词尾相同，只有 nosotros 和 vosotros 不同：vivimos, vivís。所以是 coméis，但 vivís。",
+				"pattern": [
+					"comer: como, comes, come, comemos, coméis, comen",
+					"vivir: vivo, vives, vive, vivimos, vivís, viven",
+					"只有 nosotros 和 vosotros 不同：comemos, coméis / vivimos, vivís"
+				],
+				"body": [
+					"第二类动词以 -er 结尾：comer（吃），beber（喝），leer（读），aprender（学），comprender（理解）。去掉 -er，加上 -o、-es、-e、-emos、-éis、-en：como（我吃），comes, come, comemos, coméis, comen。第三类动词以 -ir 结尾：vivir（住、生活），escribir（写），abrir（打开）。它们有四个人称的词尾和 -er 动词相同：vivo, vives, vive, viven。只有 nosotros 和 vosotros 不同，保留不定式里的 i：vivimos（我们住），vivís（你们住，对几个朋友）。",
+					"vosotros 的形式最容易出错。-er 动词是 -éis：coméis, bebéis, leéis, aprendéis。-ir 动词是 -ís：vivís, escribís, abrís。vivéis 和 escribéis 这样的形式不存在；¿Dónde vivís?（你们住在哪里？）是问一群朋友的说法。两种词尾都带书写重音符号，因为重音落在最后一个音节上：/koˈmejs/, /biˈβis/。在拉丁美洲用 ustedes viven 代替 vosotros vivís，但在西班牙，你每天都会用到这些形式。",
+					"-er 和 -ir 动词的第三人称单数以 -e 结尾，没有 -s：Lucía lee el periódico（Lucía 读报纸），不能说 lees，那是 tú 的形式。否定句和疑问句和 -ar 动词一样：Marta no bebe café（Marta 不喝咖啡），¿Vosotros coméis en casa?（你们在家吃饭吗？）。许多常用的 -er 和 -ir 动词是不规则的，后面再学。"
+				],
+				"examples": [
+					{
+						"id": "a1-present-er-ir-1",
+						"text": "¿Vosotros vivís en Madrid?",
+						"reading": "/boˈsotɾos βiˈβis em maˈðɾið/",
+						"translation": "你们住在马德里吗？（对几个朋友）",
+						"focus": "vivís",
+						"distractors": [
+							"vivéis",
+							"viven",
+							"vivimos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-2",
+						"text": "¿Vosotros coméis en casa?",
+						"translation": "你们在家吃饭吗？（对几个朋友）",
+						"focus": "coméis",
+						"distractors": [
+							"comís",
+							"comen",
+							"comeis"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-3",
+						"text": "Yo vivo en Madrid y mis padres viven en Toledo.",
+						"translation": "我住在马德里，我父母住在托莱多。",
+						"focus": "viven",
+						"distractors": [
+							"vive",
+							"vivís",
+							"vivimos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-4",
+						"text": "Lucía lee el periódico.",
+						"translation": "Lucía 读报纸。",
+						"focus": "lee",
+						"distractors": [
+							"lees",
+							"leen",
+							"leo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-5",
+						"text": "Nosotros comemos a las dos.",
+						"translation": "我们两点吃午饭。",
+						"focus": "comemos",
+						"distractors": [
+							"comen",
+							"coméis",
+							"como"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-6",
+						"text": "Mis amigos y yo escribimos en español.",
+						"translation": "我和朋友们用西班牙语写作。",
+						"focus": "escribimos",
+						"distractors": [
+							"escribemos",
+							"escriben",
+							"escribís"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-7",
+						"text": "Marta no bebe café.",
+						"translation": "Marta 不喝咖啡。",
+						"focus": "bebe",
+						"distractors": [
+							"bebes",
+							"beben",
+							"bebo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-8",
+						"text": "Las tiendas abren a las diez.",
+						"translation": "商店十点开门。",
+						"focus": "abren",
+						"distractors": [
+							"abre",
+							"abrís",
+							"abrimos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "数字 0–100",
+			"lesson": {
+				"id": "a1-numbers-0-100",
+				"level": "a1",
+				"title": "0 到 100 的数字",
+				"summary": "三十以内的数字都是一个词（dieciséis, veintidós）；从三十一起，十位和个位之间用 y 连接：treinta y uno, cuarenta y cinco。uno 在阳性名词前变成 un，在阴性名词前变成 una。",
+				"pattern": [
+					"0–15：cero, uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, diez, once, doce, trece, catorce, quince",
+					"16–29 写成一个词：dieciséis, diecisiete, veinte, veintiuno, veintidós, veintitrés",
+					"30–100：treinta y uno, cuarenta y cinco, cincuenta, sesenta, setenta, ochenta, noventa, cien"
+				],
+				"body": [
+					"从 cero 到 quince，每个数字都有自己的词：cero, uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, diez, once, doce, trece, catorce, quince。从 16 到 29 写成一个词：dieciséis, diecisiete, dieciocho, diecinueve, veinte, veintiuno, veintidós, veintitrés, veinticuatro, veinticinco, veintiséis, veintisiete, veintiocho, veintinueve。dieciséis、veintidós、veintitrés 和 veintiséis 在最后一个音节上带书写重音符号，/djeθiˈsejs/, /bejntiˈðos/。写成三个词的 veinte y dos 是旧式写法：要写 veintidós。",
+					"十位数是 treinta, cuarenta, cincuenta, sesenta, setenta, ochenta, noventa，100 是 cien。从 31 起，个位放在十位后面，用 y（和）连接：treinta y uno, cuarenta y cinco, noventa y nueve。顺序和汉语一样，先说十位再说个位（四十五：cuarenta y cinco），这一点可以放心依靠；但不要忘了中间的 y，不能说 cuarenta cinco。cien 就是 cien，前面不加 un：Son cien euros（一百欧元）。汉语说“一百”，但西班牙语不说 un cien。一百以上的数字和日期一起学。",
+					"uno 以及所有以 uno 结尾的数字，在名词前要变化：阳性名词前变成 un，阴性名词前变成 una。Veintiún euros（二十一欧元），treinta y un años（三十一岁），但 veintiuna personas（二十一个人）。单独使用时仍是 uno：¿Cuántos? Veintiuno。数字用于价格，Son treinta y cinco euros（三十五欧元），也用于年龄，Mi abuela tiene noventa y un años（我奶奶九十一岁）。在西班牙，电话号码通常两位一组地读：645 28 19 07 读作 seis, cuarenta y cinco, veintiocho, diecinueve, cero siete（有人把第一组读成 seiscientos cuarenta y cinco）。汉语习惯一位一位地读电话号码，所以听西班牙人报号码时要特别留心。"
+				],
+				"examples": [
+					{
+						"id": "a1-numbers-0-100-1",
+						"text": "Son veintidós euros.",
+						"translation": "二十二欧元。",
+						"focus": "veintidós",
+						"distractors": [
+							"veinte dos",
+							"veintedós",
+							"veintidos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-2",
+						"text": "Somos dieciséis en clase.",
+						"reading": "/ˈsomos ðjeθiˈsejs en ˈklase/",
+						"translation": "我们班有十六个人。",
+						"focus": "dieciséis",
+						"distractors": [
+							"diesiséis",
+							"dieciseis",
+							"dieceséis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-3",
+						"text": "Son treinta y cinco euros.",
+						"translation": "三十五欧元。",
+						"focus": "treinta y cinco",
+						"distractors": [
+							"treinta cinco",
+							"cinco y treinta",
+							"treintecinco"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-4",
+						"text": "Son veintiún euros.",
+						"reading": "/son bejnˈtjun ˈewɾos/",
+						"translation": "二十一欧元。",
+						"focus": "veintiún",
+						"distractors": [
+							"veintiuno",
+							"veintiuna",
+							"veintiunos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-5",
+						"text": "Somos veintiuna personas.",
+						"translation": "我们一共二十一个人。",
+						"focus": "veintiuna",
+						"distractors": [
+							"veintiuno",
+							"veintiunas",
+							"veinte una"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-6",
+						"text": "Es el seis, cuarenta y cinco, veintiocho, diecinueve, cero siete.",
+						"translation": "号码是 645 28 19 07。",
+						"focus": "cuarenta y cinco",
+						"distractors": [
+							"cinco y cuarenta",
+							"cuarenta cinco",
+							"cuarentaycinco"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-7",
+						"text": "Mi abuela tiene noventa y un años.",
+						"translation": "我奶奶九十一岁了。",
+						"focus": "noventa y un",
+						"distractors": [
+							"noventa y uno",
+							"noventa y una",
+							"uno y noventa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-8",
+						"text": "Son cien euros.",
+						"translation": "一百欧元。",
+						"focus": "cien",
+						"distractors": [
+							"ciento",
+							"un cien",
+							"un ciento"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Tener：拥有、年龄和感受",
+			"lesson": {
+				"id": "a1-tener",
+				"level": "a1",
+				"title": "Tener：拥有、年龄和身体感受（tengo, tienes, tiene）",
+				"summary": "tener（有）是不规则动词：tengo, tienes, tiene, tenemos, tenéis, tienen。西班牙语用它表示年龄，tengo treinta años，也用它表示饿、渴、冷、热等：tengo hambre, tengo frío。",
+				"pattern": [
+					"tengo, tienes, tiene, tenemos, tenéis, tienen",
+					"年龄：Tengo treinta años. ¿Cuántos años tienes?（绝不说 soy treinta）",
+					"tener hambre, sed, frío, calor, sueño, prisa, miedo；tengo mucha hambre"
+				],
+				"body": [
+					"tener（有）是不规则动词。yo 的形式是 tengo；在重音落在词干上的形式中，e 变成 ie：tienes, tiene, tienen。tenemos 和 tenéis 保留不定式的 e：tengo（我有），tienes（你有），tiene（他、她有；usted tiene），tenemos（我们有），tenéis（你们有，对几个朋友），tienen（他们有；ustedes tienen）。它用来表示拥有的东西和家人：Mis padres tienen una casa en el pueblo（我父母在村里有一栋房子），¿Vosotros tenéis coche?（你们有车吗？），Tengo dos hermanos（我有两个兄弟，或者兄弟姐妹各一个）。",
+					"在西班牙语里，年龄是“有”的：Tengo treinta años（我三十岁，字面意思是“我有三十年”），¿Cuántos años tienes?（你多大了？）。汉语说“我三十岁”，不用“有”，学习者容易套用“是”，说成 soy treinta 或 estoy treinta，这些都是错的：年龄要用 tener。一定要加上 años，除非问句已经说明了是年龄。",
+					"许多身体上的感受也用 tener 加名词表达，汉语则直接用形容词或动词：tener hambre（饿），tener sed（渴），tener frío（冷），tener calor（热），tener sueño（困），tener prisa（赶时间），tener miedo（害怕）。所以要说 Tengo frío，不说 estoy frío；Lo siento, tengo prisa（对不起，我赶时间）；Los niños tienen sueño（孩子们困了）。Estoy hambriento 这个说法存在，但听起来很夸张，像“我快饿死了”：日常说法是 tengo hambre。因为这些词是名词，“很”要用 mucho，并且和名词保持一致，不能用 muy：tengo mucho frío, tengo mucho calor；hambre 和 sed 是阴性名词，所以说 tengo mucha hambre, tengo mucha sed。汉语说“我很饿”，很容易让人说成 muy hambre，要特别注意。tener que（必须）后面有专门的一课。"
+				],
+				"examples": [
+					{
+						"id": "a1-tener-1",
+						"text": "Tengo treinta años.",
+						"translation": "我三十岁。",
+						"focus": "Tengo",
+						"distractors": [
+							"Soy",
+							"Estoy",
+							"Hay"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-2",
+						"text": "¿Cuántos años tienes?",
+						"translation": "你多大了？",
+						"focus": "tienes",
+						"distractors": [
+							"eres",
+							"estás"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-3",
+						"text": "¿Vosotros tenéis coche?",
+						"translation": "你们有车吗？（对几个朋友）",
+						"focus": "tenéis",
+						"distractors": [
+							"tienéis",
+							"tienes",
+							"tenemos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-4",
+						"text": "Tengo mucha hambre.",
+						"translation": "我很饿。",
+						"focus": "mucha hambre",
+						"distractors": [
+							"mucho hambre",
+							"muy hambre"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-5",
+						"text": "Mis padres tienen una casa en el pueblo.",
+						"translation": "我父母在村里有一栋房子。",
+						"focus": "tienen",
+						"distractors": [
+							"tiene",
+							"tenen",
+							"tienéis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-6",
+						"text": "—¿Tienes frío? —No, tengo calor.",
+						"translation": "“你冷吗？”“不冷，我热。”",
+						"focus": "tengo calor",
+						"distractors": [
+							"estoy calor",
+							"soy calor",
+							"tengo caliente"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-7",
+						"text": "Lo siento, tengo prisa.",
+						"translation": "对不起，我赶时间。",
+						"focus": "tengo prisa",
+						"distractors": [
+							"estoy prisa",
+							"soy prisa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-8",
+						"text": "Los niños tienen sueño.",
+						"translation": "孩子们困了。",
+						"focus": "tienen sueño",
+						"distractors": [
+							"están sueño",
+							"son sueño"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"tener"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Estar：在哪里、状态如何",
+			"lesson": {
+				"id": "a1-estar",
+				"level": "a1",
+				"title": "Estar：事物在哪里、你状态如何（estoy, estás, está）",
+				"summary": "estar 是表示“是/在”的第二个动词。它用于说明人或事物在哪里，Madrid está en el centro，也用于说明某人此刻的感受或状态：estoy cansado, ¿cómo estás?",
+				"pattern": [
+					"estoy, estás, está, estamos, estáis, están",
+					"位置：Madrid está en el centro. ¿Dónde estás? Estoy en el trabajo.",
+					"状态：Estoy cansado. Elena está cansada. ¿Cómo estás? Estoy bien."
+				],
+				"body": [
+					"estar 在 yo 的形式和重音上不规则：estoy（我在、我处于），estás（你在），está（他、她、它在；usted está），estamos（我们在），estáis（你们在，对几个朋友），están（他们在；ustedes están）。está、están 和 estás 在最后一个音节上带书写重音符号。没有重音符号时，esta 和 estas 是另外的词（这个、这些），所以重音符号一定要写。",
+					"estar 的第一个用途是表示位置：人、东西或地方在哪里。Madrid está en el centro de España（马德里在西班牙中部），Mis padres están en Sevilla（我父母在塞维利亚），¿Dónde estás? Estoy en el trabajo（你在哪儿？我在上班）。这一点和汉语很一致：汉语说位置用“在”，不用“是”；西班牙语说位置也用 estar，不用 ser。所以不要说 es en la calle。",
+					"第二个用途是表示状态和感受，即某人此刻怎么样：Estoy cansado（我累了），Elena está enfadada（Elena 生气了），Estamos contentos（我们很高兴）。问候语 ¿Cómo estás?（你好吗？）问的就是这个，回答是 Estoy bien, gracias，或者只说 Bien。形容词要和人一致：男人说 estoy cansado，女人说 estoy cansada，一群人说 estamos cansados。bien 和 mal 是副词，不变：estamos bien。描述人时什么时候用 ser、什么时候用 estar，很快会有专门的一课。"
+				],
+				"examples": [
+					{
+						"id": "a1-estar-1",
+						"text": "Madrid está en el centro de España.",
+						"translation": "马德里在西班牙中部。",
+						"focus": "está",
+						"distractors": [
+							"es",
+							"esta",
+							"hay"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-2",
+						"text": "—¿Cómo estás? —Muy bien, gracias.",
+						"translation": "“你好吗？”“很好，谢谢。”",
+						"focus": "estás",
+						"distractors": [
+							"eres",
+							"estas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-3",
+						"text": "Hoy Elena está cansada.",
+						"translation": "Elena 今天累了。",
+						"focus": "está cansada",
+						"distractors": [
+							"es cansada",
+							"está cansado",
+							"está cansados"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-4",
+						"text": "Mis padres están en Sevilla.",
+						"translation": "我父母在塞维利亚。",
+						"focus": "están",
+						"distractors": [
+							"son",
+							"estan",
+							"estáis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-5",
+						"text": "¿Vosotros estáis bien?",
+						"translation": "你们还好吗？（对几个朋友）",
+						"focus": "estáis",
+						"distractors": [
+							"estás",
+							"estan",
+							"sois"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-6",
+						"text": "Marta y Luis están enfadados.",
+						"translation": "Marta 和 Luis 生气了。",
+						"focus": "enfadados",
+						"distractors": [
+							"enfadado",
+							"enfadadas",
+							"enfadada"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-7",
+						"text": "—Ana, ¿dónde estás? —Estoy en el trabajo.",
+						"translation": "“Ana，你在哪儿？”“我在上班。”",
+						"focus": "Estoy",
+						"distractors": [
+							"Soy",
+							"Estás",
+							"Es"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"estar"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Hay 和 estar",
+			"lesson": {
+				"id": "a1-hay",
+				"level": "a1",
+				"title": "Hay 还是 estar：“有”与事物所在的位置",
+				"summary": "hay 表示某处“有”某物，单复数同形。它用于前面没提到过的事物（hay un bar, no hay leche）；说明已知的特定事物在哪里，则用 estar（el bar está en la plaza）。",
+				"pattern": [
+					"hay + un / una / unos / 数字 / 不带冠词的名词：Hay un bar. Hay dos farmacias. No hay leche.",
+					"el / la / 专有名词 + estar：El bar está en la plaza. El Museo del Prado está en Madrid.",
+					"¿Hay un cajero por aquí? / ¿Dónde está el cajero?"
+				],
+				"body": [
+					"hay 既表示“有一个”，也表示“有几个”，形式永远不变：Hay un bar en la plaza（广场上有一家酒吧），Hay dos farmacias en la calle Mayor（Mayor 街上有两家药店）。否定是 no hay：No hay leche（没有牛奶）。疑问句就是 ¿Hay...?：¿Hay un cajero por aquí?（这附近有取款机吗？）。hay 来自动词 haber，但目前只需要这一个形式。hay 单复数同形，前面没有主语，所以不说 están dos bancos。这和汉语表示存在的“有”很像：“广场上有一家酒吧”。但要注意，汉语的“有”还表示拥有（“我有车”），这个意思在西班牙语里用 tener：Tengo coche。",
+					"hay 引出新的事物：你在问或第一次提到的东西。estar 说明某个特定事物在哪里：已知的东西，前面带 el、la、los、las、专有名词，或 mi、tu。比较 Hay un bar en la plaza（广场上有一家酒吧：我告诉你它存在）和 El bar está en la plaza（那家酒吧在广场上：你知道是哪家，我告诉你它在哪儿）。这个经验法则几乎总是有效：hay 后面接 un、una、unos、unas、数字、mucho 或不带冠词的名词；estar 前面是 el、la、los、las 或专有名词。所以要说 Hay un museo，但 El Museo del Prado está en el paseo del Prado。hay el museo 和 están dos bancos 都是典型错误。汉语也有类似的区别：新事物用“有”引出（“广场上有一家酒吧”），已知事物放在句首再说它在哪儿（“那家酒吧在广场上”）。",
+					"所以问句也不同。¿Hay una farmacia por aquí? 问的是附近有没有药店；¿Dónde está la farmacia? 问的是某一家药店在哪里。haber 的其他时态要很晚才学。"
+				],
+				"examples": [
+					{
+						"id": "a1-hay-1",
+						"text": "Hay un bar en la plaza.",
+						"translation": "广场上有一家酒吧。",
+						"focus": "Hay",
+						"distractors": [
+							"Está",
+							"Ha",
+							"Están"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-hay-2",
+						"text": "El bar está en la plaza.",
+						"translation": "那家酒吧在广场上。",
+						"focus": "está",
+						"distractors": [
+							"hay",
+							"es",
+							"están"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-hay-3",
+						"text": "Hay dos farmacias en la calle Mayor.",
+						"translation": "Mayor 街上有两家药店。",
+						"focus": "Hay",
+						"distractors": [
+							"Están",
+							"Hayan",
+							"Ha"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-hay-4",
+						"text": "No hay leche.",
+						"translation": "没有牛奶了。",
+						"focus": "hay",
+						"distractors": [
+							"está",
+							"están",
+							"hayan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-hay-5",
+						"text": "¿Hay un cajero por aquí?",
+						"translation": "这附近有取款机吗？",
+						"focus": "Hay",
+						"distractors": [
+							"Está",
+							"Es",
+							"Están"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-hay-6",
+						"text": "El Museo del Prado está en el paseo del Prado.",
+						"translation": "普拉多博物馆在普拉多大道上。",
+						"focus": "está",
+						"distractors": [
+							"hay",
+							"es",
+							"están"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-hay-7",
+						"text": "Hay muchos turistas en Madrid.",
+						"translation": "马德里有很多游客。",
+						"focus": "Hay",
+						"distractors": [
+							"Es",
+							"Ha",
+							"Hayan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Ser 还是 estar：基本区别",
+			"lesson": {
+				"id": "a1-ser-estar-basics",
+				"level": "a1",
+				"title": "Ser 还是 estar：基本区别",
+				"summary": "ser 说明人或事物是什么：身份、来源、职业、特征、材料、时间。estar 说明事物在哪里以及此刻处于什么状态：Carlos es guapo，但 hoy Carlos está muy guapo。",
+				"pattern": [
+					"ser：身份、来源、职业、特征、材料、时间：Es de Granada. Son las tres.",
+					"estar：位置和状态：Estamos en Toledo. Estoy enfadada.",
+					"es guapo（一向如此）/ está guapo hoy（今天看起来很帅）"
+				],
+				"body": [
+					"西班牙语有两个相当于“是”的动词，不能靠翻译来选择，因为汉语的“是”“在”以及不用动词的形容词谓语，都和它们对不上。ser 描述人或事物是什么。它表示身份，Soy Ana；来源，Lucía es de Granada；职业，Marta y yo somos profesoras；界定人或事物的特征，Carlos es alto, La casa es grande；材料，La mesa es de madera（桌子是木头做的）；以及时间，Son las tres（三点了）。",
+					"estar 描述事物在哪里以及此刻的状态。它表示位置，Marta y yo estamos en Toledo（我和 Marta 在托莱多），也表示会改变的状态和感受，Hoy estoy enfadada con Luis（我今天在生 Luis 的气），El café está frío（咖啡凉了，已经变凉了）。学习者常说 soy cansado 或 es en Madrid：累是一种状态，马德里是一个地点，所以两者都要用 estar。汉语里能用“在”的位置句用 estar；带“了”、表示变成某种状态的说法（“累了”“凉了”），在西班牙语里也往往用 estar。",
+					"有些形容词两个动词都能用，动词不同，意思也不同。Carlos es guapo 是说 Carlos 长得帅：描述他这个人。¡Hoy estás muy guapa! 是说“你今天真漂亮！”：说的是你此刻的样子。同样，La película es aburrida（这部电影很无聊）描述电影，而 Estoy aburrido（我觉得无聊）描述你的感受。可以问自己：我是在说这个东西是什么样的，还是在说它现在怎么样？有些形容词和 ser 或 estar 连用时意思完全不同，A2 阶段再学。"
+				],
+				"examples": [
+					{
+						"id": "a1-ser-estar-basics-1",
+						"text": "¡Hoy estás muy guapa!",
+						"translation": "你今天真漂亮！",
+						"focus": "estás",
+						"distractors": [
+							"eres",
+							"estáis"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-2",
+						"text": "Lucía es de Granada.",
+						"translation": "Lucía 是格拉纳达人。",
+						"focus": "es",
+						"distractors": [
+							"está",
+							"hay"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-3",
+						"text": "Hoy estoy enfadada con Luis.",
+						"translation": "我今天在生 Luis 的气。",
+						"focus": "estoy",
+						"distractors": [
+							"soy",
+							"es"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-4",
+						"text": "¡Uf! El café está frío.",
+						"translation": "呃！咖啡凉了。",
+						"focus": "está",
+						"distractors": [
+							"es",
+							"hay"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-5",
+						"text": "La mesa es de madera.",
+						"translation": "这张桌子是木头做的。",
+						"focus": "es de madera",
+						"distractors": [
+							"está de madera",
+							"hay de madera"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-6",
+						"text": "Son las tres.",
+						"translation": "三点了。",
+						"focus": "Son",
+						"distractors": [
+							"Están",
+							"Hay",
+							"Es"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-7",
+						"text": "Marta y yo somos profesoras.",
+						"translation": "我和 Marta 都是老师。",
+						"focus": "somos",
+						"distractors": [
+							"estamos",
+							"son",
+							"sois"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-8",
+						"text": "Marta y yo estamos en Toledo.",
+						"translation": "我和 Marta 在托莱多。",
+						"focus": "estamos",
+						"distractors": [
+							"somos",
+							"son",
+							"están"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "指示词：este, ese, aquel",
+			"lesson": {
+				"id": "a1-demonstratives",
+				"level": "a1",
+				"title": "指示词：este, ese, aquel 以及 esto, eso, aquello",
+				"summary": "西班牙语有三组指示词：este（这，靠近我），ese（那，靠近你或不太远），aquel（那，远处那边）。它们都要和名词一致。指不知道是什么的东西时，用 esto, eso, aquello：¿Qué es esto?",
+				"pattern": [
+					"este, esta, estos, estas（aquí：靠近我）",
+					"ese, esa, esos, esas（ahí：靠近你）/ aquel, aquella, aquellos, aquellas（allí：远处）",
+					"esto, eso, aquello 指不明的东西或一件事：¿Qué es esto?"
+				],
+				"body": [
+					"汉语只有“这”和“那”两个，西班牙语却有三个。este（这）指靠近说话人的东西，和 aquí（这里）对应：Este libro es muy bueno（这本书很好）。ese（那）指靠近听话人或不太远的东西，和 ahí（那里）对应：Esas gafas son de Ana（那副眼镜是 Ana 的）。aquel（那，远处的那个）指离你们俩都远的东西，和 allí（那边）对应：Aquella casa de allí es de mis abuelos（那边那栋房子是我祖父母的）。它们都要和名词保持一致：este, esta, estos, estas；ese, esa, esos, esas；aquel, aquella, aquellos, aquellas。注意阳性形式 este 和 ese 以 -e 结尾，阳性复数是 estos 和 esos。",
+					"在西班牙的日常口语中，ese 用得很多，许多人在可以用 aquel 的地方也用 ese。它也用于时间，指已经提到过的某个时刻：Ese día no trabajo（那天我不上班）。习惯“这/那”两分法的学习者往往完全不用 aquel；你不需要经常用它，但明显很远的东西要用它：aquellas montañas（远处那些山）。",
+					"不知道某物是什么，或者指一种情况、一件事时，没有名词可以一致，西班牙语就用中性形式 esto、eso 和 aquello，它们永不变化：¿Qué es esto?（这是什么？），¿Qué es aquello de allí?（那边那个是什么？），Eso es（就是这样）。学习者常对叫不出名字的东西说 ¿Qué es este?；este 要求心里有一个阳性名词，所以指不明的东西要用 esto。指示词单独使用时过去要带重音符号（éste）；按照 RAE（西班牙皇家语言学院）现行的拼写规范，不再加重音符号：Este es mi hermano（这是我的兄弟）。"
+				],
+				"examples": [
+					{
+						"id": "a1-demonstratives-1",
+						"text": "¿Qué es esto?",
+						"translation": "这是什么？",
+						"focus": "esto",
+						"distractors": [
+							"estos",
+							"estas",
+							"ésto"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-2",
+						"text": "Este libro es muy bueno.",
+						"translation": "这本书很好。",
+						"focus": "Este",
+						"distractors": [
+							"Esto",
+							"Esta",
+							"Estos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-3",
+						"text": "Esas gafas son de Ana.",
+						"translation": "那副眼镜是 Ana 的。",
+						"focus": "Esas",
+						"distractors": [
+							"Esos",
+							"Esa",
+							"Eso"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-4",
+						"text": "Aquella casa de allí es de mis abuelos.",
+						"translation": "那边那栋房子是我祖父母的。",
+						"focus": "Aquella",
+						"distractors": [
+							"Aquel",
+							"Aquello",
+							"Aquellas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-5",
+						"text": "Ese día no trabajo.",
+						"translation": "那天我不上班。",
+						"focus": "Ese",
+						"distractors": [
+							"Esa",
+							"Eso",
+							"Esos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-6",
+						"text": "¿Qué es aquello de allí?",
+						"translation": "那边那个是什么？",
+						"focus": "aquello",
+						"distractors": [
+							"aquellos",
+							"aquellas",
+							"aquéllo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-7",
+						"text": "Estos zapatos son nuevos.",
+						"translation": "这双鞋是新的。",
+						"focus": "Estos",
+						"distractors": [
+							"Estas",
+							"Este",
+							"Estes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "物主形容词：mi, tu, su, vuestro",
+			"lesson": {
+				"id": "a1-possessives",
+				"level": "a1",
+				"title": "物主形容词：mi, tu, su, nuestro, vuestro",
+				"summary": "物主形容词和所属的东西一致，而不是和拥有者一致：mis amigos, nuestras casas, vuestro piso。su 可以表示他的、她的、它的、他们的或您的（usted, ustedes）；意思不清楚时加上 de + 人。",
+				"pattern": [
+					"mi / mis, tu / tus, su / sus（只有数的一致）",
+					"nuestro, nuestra, nuestros, nuestras；vuestro, vuestra, vuestros, vuestras",
+					"su casa = la casa de él, de ella, de usted, de ellos, de ustedes"
+				],
+				"body": [
+					"物主形容词放在名词前面，这和汉语“我的书”的顺序一样：mi（我的），tu（你的），su（他的、她的、它的；对 usted 是“您的”），nuestro（我们的），vuestro（你们的，对几个朋友），还有 su（他们的；对 ustedes 是“诸位的”）。mi、tu 和 su 只在名词为复数时加 -s：mi amigo, mis amigos；tu llave, tus llaves（你的钥匙）。nuestro 和 vuestro 有四种形式：nuestro piso, nuestra casa, nuestros amigos, nuestras casas。物主形容词 tu 没有重音符号；带重音符号的 tú 是代词“你”。",
+					"物主形容词和所属的东西一致，而不是和拥有者一致。Ana vive con sus padres（Ana 和她父母住在一起）：用复数 sus 是因为 padres 是复数，和 Ana 无关。Nuestra casa（我们的房子）是阴性，因为 casa 是阴性，即使我们全是男人也一样。汉语的“的”从不变化，所以中国学习者容易忘记这种一致：要看后面的名词，而不是看谁拥有它。su 一个词就包括了他的、她的、它的、他们的，以及礼貌的“您的”。",
+					"因为 su 的意思太多，上下文不够清楚时，西班牙语会加上 de + 人：Es su coche 可以是他的、她的、他们的或您的车，所以可以说 el coche de él, el coche de ella, el coche de usted。对 usted 说话时，su 是“您的”的常规说法：¿Este es su coche, señor Martín?（Martín 先生，这是您的车吗？）。对一群朋友，物主形容词用 vuestro，和 vosotros 配对：Chicos, ¿dónde están vuestras mochilas?（伙计们，你们的背包在哪儿？），¿Vuestro piso es grande? 拉丁美洲不用 vosotros，所以这里用 su 和 sus，但在西班牙 vuestro 是常规形式。mío 和 el mío 这类形式在 A2 阶段学习。"
+				],
+				"examples": [
+					{
+						"id": "a1-possessives-1",
+						"text": "Nuestra casa es pequeña.",
+						"translation": "我们的房子很小。",
+						"focus": "Nuestra",
+						"distractors": [
+							"Nuestro",
+							"Nuestras",
+							"Nuestros"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-2",
+						"text": "¿Vuestro piso es grande?",
+						"translation": "你们的公寓大吗？（对几个朋友）",
+						"focus": "Vuestro",
+						"distractors": [
+							"Vuestra",
+							"Vuestros",
+							"Vosotros"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-3",
+						"text": "Mis amigos son de Bilbao.",
+						"translation": "我的朋友们是毕尔巴鄂人。",
+						"focus": "Mis",
+						"distractors": [
+							"Mi",
+							"Míos",
+							"Mías"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-4",
+						"text": "Ana vive con sus padres.",
+						"translation": "Ana 和她父母住在一起。",
+						"focus": "sus",
+						"distractors": [
+							"su",
+							"suyos",
+							"ses"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-5",
+						"text": "¿Este es su coche, señor Martín?",
+						"translation": "Martín 先生，这是您的车吗？",
+						"focus": "su",
+						"distractors": [
+							"sus",
+							"suyo",
+							"vuestro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-6",
+						"text": "Tus llaves están en la mesa.",
+						"translation": "你的钥匙在桌子上。",
+						"focus": "Tus",
+						"distractors": [
+							"Tu",
+							"Tús",
+							"Tuyas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-7",
+						"text": "Chicos, ¿dónde están vuestras mochilas?",
+						"translation": "伙计们，你们的背包在哪儿？",
+						"focus": "vuestras",
+						"distractors": [
+							"vuestros",
+							"vuestra",
+							"vosotras"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Muy 还是 mucho",
+			"lesson": {
+				"id": "a1-muy-mucho",
+				"level": "a1",
+				"title": "Muy 还是 mucho：很、非常、很多",
+				"summary": "muy（很、非常）放在形容词或副词前：muy grande, muy bien。mucho 放在动词后（trabaja mucho），放在名词前时要和名词一致（mucha gente, muchos amigos）。绝不说 muy mucho。",
+				"pattern": [
+					"muy + 形容词或副词：muy grande, muy bien, muy cerca",
+					"动词 + mucho：Trabaja mucho. / mucho, mucha, muchos, muchas + 名词：mucha gente",
+					"poco 和 bastante 也一样：poca leche, pocos amigos, bastante grande"
+				],
+				"body": [
+					"muy 表示“很、非常”，只放在形容词或副词前面：Madrid es muy grande（马德里非常大），Estoy muy bien（我很好），Vivimos muy cerca del centro（我们住得离市中心很近）。它的形式永不变化。注意汉语在形容词前习惯加“很”，即使并不强调（“房子很小”）；西班牙语的 muy 真有“非常”的意思，不强调时就不用：La casa es pequeña。",
+					"mucho 有两种用法。放在动词后面表示“很多、很”，形式不变：Mi padre trabaja mucho（我父亲工作量很大），Lees mucho（你读得很多）。放在名词前面表示“很多”，要和名词一致：mucho dinero（很多钱），mucha gente（很多人；gente 是阴性单数），muchos amigos（很多朋友），muchas casas。mucho 还可以单独用作回答：—¿Estás cansado? —Sí, mucho（“你累吗？”“对，很累。”）。muy 绝不能单独使用：sí, muy 是错的。",
+					"因为汉语说“很饿”“很忙”，学习者容易说出 muy hambre 或 muy trabajo。但在 tengo hambre 中，hambre 是名词，所以要用 mucha：Tengo mucha hambre（我很饿），Tengo mucho trabajo（我有很多工作）。“非常多”也不说 muy mucho，西班牙语只说 mucho：Trabaja mucho。poco（少、不多）的用法和 mucho 完全一样：Como poco（我吃得不多），poca leche, pocos amigos。bastante（相当、挺多、足够）在形容词前的用法和 muy 一样，La casa es bastante grande（房子相当大），放在名词前时只有数的一致：bastantes bares。-ísimo 词尾（grandísimo）以后再学。"
+				],
+				"examples": [
+					{
+						"id": "a1-muy-mucho-1",
+						"text": "Madrid es muy grande.",
+						"translation": "马德里非常大。",
+						"focus": "muy",
+						"distractors": [
+							"mucho",
+							"mucha",
+							"muchos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-2",
+						"text": "Mi padre trabaja mucho.",
+						"translation": "我父亲工作量很大。",
+						"focus": "mucho",
+						"distractors": [
+							"muy",
+							"mucha",
+							"muchos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-3",
+						"text": "Hay mucha gente en la plaza.",
+						"translation": "广场上有很多人。",
+						"focus": "mucha",
+						"distractors": [
+							"mucho",
+							"muy",
+							"muchas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-4",
+						"text": "Tengo muchos amigos en Sevilla.",
+						"translation": "我在塞维利亚有很多朋友。",
+						"focus": "muchos",
+						"distractors": [
+							"muy",
+							"mucho",
+							"muchas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-5",
+						"text": "Tengo mucho trabajo.",
+						"translation": "我有很多工作要做。",
+						"focus": "mucho",
+						"distractors": [
+							"muy",
+							"mucha"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-6",
+						"text": "—¿Estás cansado? —Sí, mucho.",
+						"translation": "“你累吗？”“对，很累。”",
+						"focus": "mucho",
+						"distractors": [
+							"muy",
+							"mucha"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-7",
+						"text": "La casa es bastante grande.",
+						"translation": "房子相当大。",
+						"focus": "bastante",
+						"distractors": [
+							"bastantes",
+							"mucho",
+							"mucha"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-8",
+						"text": "Vivimos muy cerca del centro.",
+						"translation": "我们住得离市中心很近。",
+						"focus": "muy",
+						"distractors": [
+							"mucho",
+							"mucha"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "时间表达",
+			"lesson": {
+				"id": "a1-telling-time",
+				"level": "a1",
+				"title": "时间表达：¿Qué hora es? Son las dos y media",
+				"summary": "¿Qué hora es? Es la una；son las dos, las tres……再加上 y cuarto、y media、menos cuarto 或分钟数。¿A qué hora...? A las ocho。在西班牙，la tarde 从大约下午两点持续到晚上九点。",
+				"pattern": [
+					"¿Qué hora es? Es la una. Son las dos. Son las tres y cuarto / y media / menos cuarto.",
+					"¿A qué hora...? A la una, a las ocho, a las 17:30",
+					"de la mañana, de la tarde（到晚上九点左右）, de la noche"
+				],
+				"body": [
+					"问时间说 ¿Qué hora es?（几点了？）。回答用 ser 加冠词 la 或 las，因为省略了的 hora（钟点）是阴性：Es la una（一点了），“一”是单数，所以用 es 和 la；其他钟点都用 son las：Son las dos, son las diez。冠词不能省，不能说 son dos。整点之后的分钟用 y（和）加上去：Son las dos y cinco, y cuarto（一刻）, y veinte, y media（半）。整点之前的分钟用 menos（减）减去：Son las ocho menos cuarto（差一刻八点），Son las ocho menos diez（差十分八点）。汉语也说“差一刻八点”，思路相同，只是西班牙语先说钟点，再说 menos 和分钟。",
+					"注意“半”。Son las dos y media 是两点半，2:30，和汉语的“两点半”一样，是从已经过去的那个钟点算起，这一点可以放心依靠。问某事几点发生，用 ¿A qué hora...?（几点……？），回答用 a la 或 a las：El autobús llega a las ocho（公共汽车八点到），a la una。时刻表、商店和广播用 24 小时制：El autobús llega a las 17:30，读作 a las diecisiete treinta。",
+					"口语中人们会加上 de la mañana（上午）、de la tarde（下午或傍晚）或 de la noche（夜里）。西班牙划分一天的方式和中国不同：la mañana 一直持续到午饭前，大约两点；mediodía 是午饭时间，大约两点；la tarde 一直持续到大约九点，所以 las ocho de la tarde 是晚上八点，汉语说“晚上”，西班牙语却说 de la tarde；la noche 在那之后才开始。具体钟点后面用 de la tarde。没有具体钟点时用 por：Trabajo por la mañana（我上午工作），Por la tarde estudio（下午我学习；在拉丁美洲这里也会听到 en la tarde）。西班牙人吃饭很晚：En España comemos a las dos（在西班牙我们两点吃午饭），晚饭常在九点或十点。¿A qué hora cenáis?（你们几点吃晚饭？）是问朋友的普通问题。"
+				],
+				"examples": [
+					{
+						"id": "a1-telling-time-1",
+						"text": "—¿Qué hora es? —Es la una.",
+						"translation": "“几点了？”“一点。”",
+						"focus": "Es la una",
+						"distractors": [
+							"Son la una",
+							"Es una",
+							"Son las una"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-2",
+						"text": "Son las dos y cuarto.",
+						"translation": "两点一刻。",
+						"focus": "Son las",
+						"distractors": [
+							"Es las",
+							"Son",
+							"Están las"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-3",
+						"text": "Son las dos y media.",
+						"translation": "两点半。",
+						"focus": "las dos y media",
+						"distractors": [
+							"las media tres",
+							"las dos media",
+							"la media dos"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-4",
+						"text": "Son las ocho menos cuarto.",
+						"translation": "差一刻八点。",
+						"focus": "menos cuarto",
+						"distractors": [
+							"menos de cuarto",
+							"cuarto menos",
+							"antes cuarto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-5",
+						"text": "El autobús llega a las 17:30.",
+						"translation": "公共汽车 17:30 到。",
+						"focus": "a las",
+						"distractors": [
+							"en las",
+							"a la",
+							"las"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-6",
+						"text": "En España comemos a las dos.",
+						"translation": "在西班牙，我们两点吃午饭。",
+						"focus": "a las dos",
+						"distractors": [
+							"en las dos",
+							"a dos",
+							"las dos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-7",
+						"text": "Lucía trabaja hasta las ocho de la tarde.",
+						"translation": "Lucía 工作到晚上八点。",
+						"focus": "de la tarde",
+						"distractors": [
+							"de las tarde",
+							"en la tarde",
+							"a la tarde"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-8",
+						"text": "¿A qué hora cenáis?",
+						"translation": "你们几点吃晚饭？（对几个朋友）",
+						"focus": "A qué hora",
+						"distractors": [
+							"Qué hora",
+							"En qué hora",
+							"A cuál hora"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

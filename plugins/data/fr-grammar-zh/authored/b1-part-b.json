@@ -1,0 +1,2311 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 15,
+			"label": "Ce qui, ce que, ce dont",
+			"lesson": {
+				"id": "b1-ce-qui-ce-que",
+				"level": "b1",
+				"title": "Ce qui, ce que, ce dont：“……的东西／……的事”",
+				"summary": "当“什么”表示“……的东西、……的事”时，法语用 ce + 关系代词：作后面动词的主语用 ce qui，作宾语用 ce que，动词要求介词 de 时（avoir besoin de、parler de）用 ce dont。",
+				"pattern": [
+					"ce qui + 动词：Ce qui compte, c'est la santé.（主语）",
+					"ce que + 主语 + 动词：Je fais ce que je veux.（宾语）",
+					"ce dont + 带 de 的动词：ce dont j'ai besoin, ce dont on parle"
+				],
+				"body": [
+					"汉语说“我知道你想要什么”“重要的是健康”，用的是“什么”或“……的”。法语在这类句子里不用疑问词 quoi 或 qu'est-ce que，而是用 ce（“那个东西、那件事”）加上后面从句所需要的关系代词。选择方法和名词后面的 qui、que、dont 完全一样（la chose qui、la chose que、la chose dont）：ce qui 作后面动词的主语（ce qui m'intéresse：是那件事让我感兴趣），ce que 作宾语，后面要有自己的主语（ce que tu dis：你说的是那件事），ce dont 代替 de + 事物，用于由 de 构成的动词和短语（avoir besoin de、parler de、se souvenir de、avoir envie de）。que 在元音前省音为 qu'：ce qu'il veut、ce qu'elle pense。",
+					"这些形式常放在句首，用来突出某件事：Ce qui me plaît, c'est le calme. Ce que je ne comprends pas, c'est pourquoi il est parti. 注意其中的逗号，以及承接这个意思的 c'est。跟在 tout 后面表示“所有……的、凡是……的”：tout ce qui brille、tout ce que tu veux。在逗号之后，ce qui 和 ce que 还可以概括前面整个分句，相当于汉语的“这（一点）”：Il est parti sans rien dire, ce qui m'a surpris（他一声不吭就走了，这让我很吃惊）。单用 qui 只能指代一个名词，所以这里必须加 ce。",
+					"口语中 ce qu'il 和 ce qui 听起来几乎一样（/skil/ 和 /ski/），所以要听清有没有主语：ce qu'il veut（他想要的东西），而 ce qui va arriver（将要发生的事）。学习者常在这些位置用 quoi 或 qu'est-ce que：Je ne sais pas quoi tu veux、Dis-moi qu'est-ce que tu veux 在随意的口语里能听到，但不规范，书面上要写 ce que。汉语的“什么”和“……的”不区分主语和宾语，法语却要按它在从句中的作用分成 ce qui、ce que 和 ce dont，这正是中国学习者最容易出错的地方。"
+				],
+				"examples": [
+					{
+						"id": "b1-ce-qui-ce-que-1",
+						"text": "Ce qui m'intéresse, c'est l'histoire.",
+						"translation": "让我感兴趣的是历史。",
+						"focus": "Ce qui",
+						"distractors": [
+							"Ce que",
+							"Ce dont",
+							"Qu'est-ce qui"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ce-qui-ce-que-2",
+						"text": "Je ne comprends pas ce que tu dis.",
+						"translation": "我不明白你在说什么。",
+						"focus": "ce que",
+						"distractors": [
+							"ce qui",
+							"ce dont",
+							"quoi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ce-qui-ce-que-3",
+						"text": "Dis-moi ce dont tu as besoin.",
+						"translation": "告诉我你需要什么。",
+						"focus": "ce dont",
+						"distractors": [
+							"ce que",
+							"ce qui",
+							"dont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ce-qui-ce-que-4",
+						"text": "Tout ce qui brille n'est pas or.",
+						"translation": "闪闪发光的并不都是金子。",
+						"focus": "ce qui",
+						"distractors": [
+							"ce que",
+							"ce dont",
+							"qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ce-qui-ce-que-5",
+						"text": "Prends tout ce que tu veux.",
+						"translation": "你想要什么就拿什么吧。",
+						"focus": "ce que",
+						"distractors": [
+							"ce qui",
+							"ce dont",
+							"que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ce-qui-ce-que-6",
+						"text": "Il est parti sans prévenir, ce qui m'a beaucoup surpris.",
+						"translation": "他没打招呼就走了，这让我非常吃惊。",
+						"focus": "ce qui",
+						"distractors": [
+							"qui",
+							"ce que",
+							"lequel"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ce-qui-ce-que-7",
+						"text": "Ce dont je me souviens, c'est son sourire.",
+						"translation": "我记得的是她的微笑。",
+						"focus": "Ce dont",
+						"distractors": [
+							"Ce que",
+							"Ce qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ce-qui-ce-que-8",
+						"text": "Je sais exactement ce qu'il veut.",
+						"translation": "我很清楚他想要什么。",
+						"focus": "ce qu'il",
+						"distractors": [
+							"ce qui",
+							"qu'il",
+							"ce dont il"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ce",
+					"qui",
+					"que",
+					"dont",
+					"tout",
+					"besoin",
+					"souvenir"
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "代词式动词：相互义和被动义",
+			"lesson": {
+				"id": "b1-pronominal-verbs",
+				"level": "b1",
+				"title": "代词式动词：ils se parlent, ça se dit",
+				"summary": "代词式动词不一定是自反的。主语为复数时，se 可以表示“互相”（ils se parlent）；主语是事物时，它常带被动意味：ça se dit、ce vin se boit frais、les billets se vendent en ligne。",
+				"pattern": [
+					"相互义：nous nous voyons, ils s'écrivent, elles se sont rencontrées",
+					"被动义：Ça se dit. Ce plat se mange chaud. Ça ne se fait pas.",
+					"复合过去时用 être；只有 se 是直接宾语时过去分词才配合"
+				],
+				"body": [
+					"你已经学过 se laver、se lever 这类自反动词，动作回到主语自身。主语为复数时，同样的形式可以表示人与人之间相互做的动作：Ils se téléphonent tous les soirs（他们每天晚上互相打电话），Nous nous voyons le samedi，Marc et Julie s'aiment。如果意思可能不清楚，法语会加上 l'un l'autre 或 mutuellement：Ils se regardent l'un l'autre。汉语一般要说“互相”“彼此”，法语单靠代词 se 就能表达。许多以人为宾语的动词（直接宾语或带 à 的间接宾语）都可以这样用：s'aider、se comprendre、se quitter、se rencontrer、se téléphoner。",
+					"主语是事物时，代词式常相当于没有施动者的被动句，表示一般的做法或普遍的情况：Ce mot ne se dit plus（这个词已经没人说了），Ce vin se boit frais，Les billets se vendent en ligne，Ça ne se fait pas（这种事不能做）。汉语在这里通常不用“被”，而是用意念被动句：“这种酒要冰着喝”“票在网上卖”。这种表被动的代词式在说明、规则和习惯描述中非常常见，往往比 être + 过去分词更自然（Ce vin est bu frais 听起来很别扭）。动词要和这个事物配合：les billets se vendent，而不是 se vend。",
+					"在复合过去时中，所有代词式动词都用 être 作助动词：Nous nous sommes rencontrés à Lyon，绝不能说 nous nous avons rencontrés。只有当 se 是直接宾语时，过去分词才与 se 配合。se rencontrer、se voir、s'aimer 的原动词带直接宾语（rencontrer quelqu'un），所以写成 elles se sont rencontrées、ils se sont vus。而 écrire、parler、téléphoner、dire 要用 à + 人，se 是间接宾语，分词不配合：Elles se sont écrit，Ils se sont parlé，Nous nous sommes téléphoné。拿不准时，先想想原动词是 rencontrer quelqu'un 那一类，还是 parler à quelqu'un 那一类。"
+				],
+				"examples": [
+					{
+						"id": "b1-pronominal-verbs-1",
+						"text": "Ils se téléphonent tous les soirs.",
+						"translation": "他们每天晚上都互相打电话。",
+						"focus": "se téléphonent",
+						"distractors": [
+							"se téléphone",
+							"se téléphonons",
+							"nous téléphonent"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-2",
+						"text": "Nous nous sommes rencontrés à Lyon.",
+						"translation": "我们是在里昂认识的。",
+						"focus": "sommes rencontrés",
+						"distractors": [
+							"avons rencontrés",
+							"avons rencontré"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-3",
+						"text": "Ce mot ne se dit plus.",
+						"translation": "这个词现在已经不用了。",
+						"focus": "se dit",
+						"distractors": [
+							"se disent",
+							"se dis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-4",
+						"text": "Ce vin se boit frais.",
+						"translation": "这种葡萄酒要冰镇着喝。",
+						"focus": "se boit",
+						"distractors": [
+							"se boivent",
+							"boit",
+							"se bois"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-5",
+						"text": "Les billets se vendent en ligne.",
+						"translation": "票在网上出售。",
+						"focus": "se vendent",
+						"distractors": [
+							"se vend",
+							"vendent",
+							"se vendant"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-6",
+						"text": "Ça ne se fait pas !",
+						"translation": "这种事可不能做！",
+						"focus": "se fait",
+						"distractors": [
+							"se font",
+							"se faire"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-7",
+						"text": "Elles se sont écrit pendant toute la guerre.",
+						"translation": "整个战争期间她们一直互相写信。",
+						"focus": "écrit",
+						"distractors": [
+							"écrites",
+							"écrite"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-8",
+						"text": "Marc et Julie s'aiment depuis le lycée.",
+						"translation": "Marc 和 Julie 从高中起就相爱了。",
+						"focus": "s'aiment",
+						"distractors": [
+							"s'aime",
+							"se aiment",
+							"aiment"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"se",
+					"parler",
+					"téléphoner",
+					"rencontrer",
+					"écrire",
+					"dire",
+					"vendre",
+					"boire",
+					"aimer"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "原因和结果的连接词",
+			"lesson": {
+				"id": "b1-cause-consequence",
+				"level": "b1",
+				"title": "原因与结果：car, puisque, comme, grâce à, donc",
+				"summary": "表示原因，从句前用 parce que、car、puisque 和 comme，名词前用 grâce à 和 à cause de。表示结果用 donc、alors 和 c'est pourquoi。comme 放在句首，car 绝不放在句首。",
+				"pattern": [
+					"原因 + 从句：parce que, car（书面）, puisque（已知原因）, Comme...（句首）",
+					"原因 + 名词：grâce à（好结果）, à cause de（坏结果）",
+					"结果：donc, alors, c'est pourquoi"
+				],
+				"body": [
+					"parce que 是回答 pourquoi 的日常说法，可以单独成句：Pourquoi tu ris ? – Parce que c'est drôle. car 意思相同，但属于书面语和正式口语；它总是放在主句之后、逗号后面，不能用在句首，也不能用来回答问题：Je prends un parapluie, car il va pleuvoir. puisque 引出听话人已经知道或无法否认的原因，相当于汉语的“既然”：Puisque tu es là, aide-moi. comme 也表示“由于、因为”，但必须放在句首、主句之前：Comme il pleuvait, nous sommes restés à la maison. 这个位置绝不能用 car，而 parce que 放在句首较少见，会特别强调原因。parce que 和 puisque 中的 que 在元音前省音：parce qu'il、puisqu'elle。",
+					"名词或代词前面要用介词，不能用连词：带来好结果的原因用 grâce à（Grâce à toi, j'ai réussi），带来坏结果的原因用 à cause de（Le match a été annulé à cause de la pluie）。别忘了缩合：à cause du bruit、grâce au soleil、à cause des grèves。坏事用 grâce à 会显得带讽刺，好事用 à cause de 则像在抱怨。汉语的“因为”后面既可以接句子，也可以接名词（“因为下雨”），但法语的 parce que + 名词（parce que la pluie）是错的，要说 à cause de la pluie。",
+					"表示结果时，donc 语气中性，放在逗号之后或动词之后（Il était malade, donc il n'est pas venu；Il n'est donc pas venu；Je pense, donc je suis）。alors 是口语中最常用的：J'avais faim, alors j'ai mangé une pomme. c'est pourquoi（“这就是为什么、所以”）稍正式，适合书面语。不要把两个方向弄混：car 引出原因，donc 引出结果，二者互换，句子的因果就颠倒了。大致可以这样对应：parce que 是“因为”，放在句首的 comme 是“由于”，puisque 是“既然”，donc 和 alors 是“所以”。但法语不像汉语那样“因为……所以……”成对使用：用了 comme 或 parce que，主句就不再加 donc。"
+				],
+				"examples": [
+					{
+						"id": "b1-cause-consequence-1",
+						"text": "Comme il pleuvait, nous sommes restés à la maison.",
+						"translation": "由于下雨，我们待在了家里。",
+						"focus": "Comme",
+						"distractors": [
+							"Car",
+							"Donc",
+							"Alors"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-consequence-2",
+						"text": "Je prends un parapluie, car il va pleuvoir.",
+						"translation": "我带上雨伞，因为要下雨了。",
+						"focus": "car",
+						"distractors": [
+							"à cause",
+							"grâce",
+							"pourquoi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-consequence-3",
+						"text": "Puisque tu es là, aide-moi un peu.",
+						"translation": "既然你在这儿，就帮我一下吧。",
+						"focus": "Puisque",
+						"distractors": [
+							"Car",
+							"À cause",
+							"Grâce"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-consequence-4",
+						"text": "Grâce à toi, j'ai réussi mon examen.",
+						"translation": "多亏了你，我考试通过了。",
+						"focus": "Grâce à",
+						"distractors": [
+							"Car",
+							"Puisque",
+							"Parce que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-consequence-5",
+						"text": "Le match a été annulé à cause de la pluie.",
+						"translation": "比赛因为下雨被取消了。",
+						"focus": "à cause de",
+						"distractors": [
+							"car",
+							"parce que",
+							"puisque"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-consequence-6",
+						"text": "Il était malade, donc il n'est pas venu.",
+						"translation": "他病了，所以没来。",
+						"focus": "donc",
+						"distractors": [
+							"à cause",
+							"grâce",
+							"comme"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-consequence-7",
+						"text": "Le train avait du retard, c'est pourquoi je suis arrivé tard.",
+						"translation": "火车晚点了，这就是我来晚的原因。",
+						"focus": "pourquoi",
+						"distractors": [
+							"pour",
+							"parce",
+							"car"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-consequence-8",
+						"text": "J'avais faim, alors j'ai mangé une pomme.",
+						"translation": "我饿了，于是吃了一个苹果。",
+						"focus": "alors",
+						"distractors": [
+							"à cause",
+							"parce",
+							"grâce"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"parce que",
+					"car",
+					"puisque",
+					"comme",
+					"grâce",
+					"cause",
+					"donc",
+					"alors",
+					"pourquoi"
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "对比和让步的连接词",
+			"lesson": {
+				"id": "b1-contrast",
+				"level": "b1",
+				"title": "对比与让步：pourtant, cependant, bien que, même si",
+				"summary": "pourtant 和 cependant（“然而、可是”）连接两个句子。bien que（“虽然”）后接虚拟式，même si（“即使”）后接直陈式，alors que（“而”）对比两个事实，malgré（“尽管”）后接名词。",
+				"pattern": [
+					"..., pourtant / cependant + 分句（然而、可是）",
+					"bien que + 虚拟式 · même si + 直陈式（si 后面绝不用将来时或条件式）",
+					"alors que + 直陈式（而）· malgré + 名词（尽管）"
+				],
+				"body": [
+					"pourtant 和 cependant 是副词：它们把第二个陈述和第一个连起来，表示鉴于前者，后者出人意料。pourtant 是日常用词（Il a beaucoup travaillé, pourtant il a raté son examen），cependant 更正式，常放在分号或句号之后，并用逗号隔开：Le projet est intéressant ; cependant, il coûte trop cher. mais（“但是”）是最简单的连接词；pourtant 则多了一层“可偏偏、然而”的意味。alors que 把两个事实并列对比，相当于“而、却”：Elle adore la mer, alors que son mari préfère la montagne. 它后接直陈式。alors que 还可以表示时间上的“正当……的时候”：Il est arrivé alors que je partais.",
+					"bien que（较正式的说法是 quoique）意为“虽然、尽管”，后接虚拟式：Bien qu'il soit fatigué, il continue. Bien que nous ayons réservé, il n'y avait plus de table. même si 意为“即使、就算”，后接直陈式，时态规则和 si 相同：用现在时表示将来（Même s'il pleut, nous sortirons），si 后面绝不直接用将来时或条件式。两者意思相近，陷阱在于语式：bien qu'il est fatigué 和 même s'il soit fatigué 都是错的。汉语“虽然”“即使”后面的动词没有任何变化，所以要特别记住 bien que 必须接虚拟式。",
+					"名词前面以上连接词都不能用，要用 malgré（“尽管、不顾”）：Malgré la pluie, nous sommes allés à la plage. malgré que + 虚拟式在口语中存在，但在规范法语中仍不被认可，最好用 bien que。汉语习惯说“虽然……但是……”，法语用了 bien que，主句前就不再加 mais：Bien qu'il soit fatigué, il continue. 这里也正好可以练习虚拟式 soit、ait、fasse、puisse。"
+				],
+				"examples": [
+					{
+						"id": "b1-contrast-1",
+						"text": "Bien qu'il soit fatigué, il continue à travailler.",
+						"translation": "虽然他很累，但他还在继续工作。",
+						"focus": "soit",
+						"distractors": [
+							"est",
+							"était",
+							"serait"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-2",
+						"text": "Même s'il pleut, nous sortirons.",
+						"translation": "即使下雨，我们也要出去。",
+						"focus": "pleut",
+						"distractors": [
+							"pleuve",
+							"pleuvra"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-3",
+						"text": "Il a beaucoup travaillé, pourtant il a raté son examen.",
+						"translation": "他很用功，可还是没考过。",
+						"focus": "pourtant",
+						"distractors": [
+							"malgré",
+							"à cause",
+							"bien que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-4",
+						"text": "Le projet est intéressant ; cependant, il coûte trop cher.",
+						"translation": "这个项目很有意思，然而成本太高了。",
+						"focus": "cependant",
+						"distractors": [
+							"malgré",
+							"bien que",
+							"puisque"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-5",
+						"text": "Elle adore la mer, alors que son mari préfère la montagne.",
+						"translation": "她特别喜欢大海，而她丈夫更喜欢山。",
+						"focus": "alors que",
+						"distractors": [
+							"malgré",
+							"pourtant que",
+							"donc que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-6",
+						"text": "Malgré la pluie, nous sommes allés à la plage.",
+						"translation": "尽管下着雨，我们还是去了海滩。",
+						"focus": "Malgré",
+						"distractors": [
+							"Bien que",
+							"Même si",
+							"Pourtant"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-7",
+						"text": "Nous partirons demain, même si le temps est mauvais.",
+						"translation": "我们明天出发，即使天气不好也走。",
+						"focus": "même si",
+						"distractors": [
+							"bien que",
+							"malgré",
+							"quoique"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-8",
+						"text": "Bien que nous ayons réservé, il n'y avait plus de table.",
+						"translation": "虽然我们预订过了，可已经没有空桌了。",
+						"focus": "ayons",
+						"distractors": [
+							"avons",
+							"avions",
+							"aurions"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"pourtant",
+					"cependant",
+					"bien que",
+					"même",
+					"si",
+					"alors que",
+					"malgré",
+					"quoique"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "目的的表达：pour, afin de, pour que, afin que",
+			"lesson": {
+				"id": "b1-purpose",
+				"level": "b1",
+				"title": "目的：pour + 不定式，pour que + 虚拟式",
+				"summary": "说明做某事的目的时，主语不变用 pour 或 afin de + 不定式（Je travaille pour gagner ma vie），主语改变用 pour que 或 afin que + 虚拟式（Je t'explique pour que tu comprennes）。",
+				"pattern": [
+					"主语相同：pour / afin de + 不定式（pour ne pas + 不定式）",
+					"主语不同：pour que / afin que + 虚拟式",
+					"Je parle fort pour que tu m'entendes. · Je me dépêche pour arriver à l'heure."
+				],
+				"body": [
+					"法语表达目的有两种方式，选哪一种取决于第二个动作由谁来做。如果和主句是同一个人，就用 pour + 不定式：Je travaille pour gagner ma vie，Je me dépêche pour arriver à l'heure。afin de 意思相同，更正式：Elle économise afin de partir en voyage（元音前写作 afin d'）。否定形式是 pour ne pas + 不定式，否定的两部分都放在不定式前面：pour ne pas avoir froid、afin de ne pas déranger。汉语常常直接把两个动作连在一起（“我工作挣钱”），不说“为了”；法语则除了 aller、venir 这类可以直接接不定式的动词以外，都要加 pour：Je travaille pour gagner，不能说 Je travaille gagner。",
+					"如果第二个动作由别人来做，法语就要用 pour que 或 afin que 引导的完整从句，而且从句动词一律用虚拟式，因为目的还不是事实：Je t'explique pour que tu comprennes，Parle plus fort pour que tout le monde t'entende，Je te prête ma voiture pour que tu puisses venir。que 在 il、elle、on 前省音为 qu'：pour qu'il m'appelle。很多 -er 动词的直陈式和虚拟式形式相同（qu'il appelle、qu'il réveille），所以练习时要选形式不同的动词：comprennes、puisses、fasse、aille、soit。",
+					"主语相同时不要用 pour que：Je me dépêche pour que j'arrive à l'heure 是错的，要说 pour arriver。反过来，别人的动作也不能用 pour + 不定式：Je t'explique pour comprendre 的意思是想弄明白的是我自己。汉语的“为了”“好让”后面主语可有可无，法语却必须按主语是否相同来选择结构。在正式书面语中还会遇到 de peur que 和 de crainte que（“生怕、以免”），后接虚拟式，常带一个没有否定意义的 ne：de peur qu'il ne se perde。总之，主语相同用 pour + 不定式，主语不同用 pour que + 虚拟式：pour partir、pour qu'il parte。"
+				],
+				"examples": [
+					{
+						"id": "b1-purpose-1",
+						"text": "Nous avons fermé la fenêtre pour ne pas avoir froid.",
+						"translation": "我们关上了窗户，免得受冻。",
+						"focus": "ne pas avoir",
+						"distractors": [
+							"n'avons pas",
+							"ne avoir pas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-2",
+						"text": "Je t'explique pour que tu comprennes.",
+						"translation": "我给你解释，好让你明白。",
+						"focus": "comprennes",
+						"distractors": [
+							"comprends",
+							"comprendras",
+							"comprendre"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-3",
+						"text": "Parle plus fort pour que tout le monde t'entende.",
+						"translation": "大声点说，让大家都能听见你。",
+						"focus": "entende",
+						"distractors": [
+							"entend",
+							"entendra",
+							"entendre"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-4",
+						"text": "Elle économise afin de partir en voyage.",
+						"translation": "她在攒钱，为的是去旅行。",
+						"focus": "afin de",
+						"distractors": [
+							"afin que",
+							"pour que",
+							"afin"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-5",
+						"text": "Nous parlons bas afin que le bébé ne se réveille pas.",
+						"translation": "我们小声说话，免得把宝宝吵醒。",
+						"focus": "afin que",
+						"distractors": [
+							"afin de",
+							"pour",
+							"de peur"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-6",
+						"text": "Je te prête ma voiture pour que tu puisses venir.",
+						"translation": "我把车借给你，这样你就能来了。",
+						"focus": "puisses",
+						"distractors": [
+							"peux",
+							"pourras",
+							"pouvoir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-7",
+						"text": "Je me dépêche pour arriver à l'heure.",
+						"translation": "我得抓紧，好准时到达。",
+						"focus": "pour",
+						"distractors": [
+							"pour que",
+							"afin que",
+							"afin"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-8",
+						"text": "Je lui ai donné mon numéro pour qu'il m'appelle.",
+						"translation": "我把我的号码给了他，好让他给我打电话。",
+						"focus": "pour qu'il",
+						"distractors": [
+							"pour il",
+							"pour lui",
+							"afin d'il"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"pour",
+					"afin",
+					"que",
+					"comprendre",
+					"pouvoir",
+					"entendre",
+					"gagner"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "时间从句：quand, lorsque, dès que, avant que, après que",
+			"lesson": {
+				"id": "b1-time-clauses",
+				"level": "b1",
+				"title": "时间从句：quand, dès que, avant que, après que",
+				"summary": "动作发生在将来时，quand、lorsque 和 dès que 后面用将来时（Quand tu arriveras, appelle-moi）。avant que 和 jusqu'à ce que 后接虚拟式，après que 后接直陈式。主语相同时用 avant de 和 après + 不定式。",
+				"pattern": [
+					"quand / lorsque / dès que / aussitôt que + 简单将来时（指将来）",
+					"avant que, jusqu'à ce que, en attendant que + 虚拟式",
+					"après que + 直陈式 · avant de + 不定式 · après avoir / être + 过去分词"
+				],
+				"body": [
+					"quand 和 lorsque（更正式）意为“当……时”，dès que 和 aussitôt que 意为“一……就……”。关键在时态：动作发生在将来时，法语在时间从句里也用将来时。汉语动词没有时态变化，说“你到了给我打电话”，很容易照搬成现在时，但法语要说：Quand tu arriveras, appelle-moi，Je t'écrirai dès que j'aurai des nouvelles。如果一个将来的动作在另一个之前完成，就用先将来时：Dès que j'aurai fini, je t'appellerai。在过去的叙述中，lorsque 和 quand 后面用复合过去时表示事件，用未完成过去时表示背景：Lorsque nous sommes entrés, tout le monde s'est tu。",
+					"avant que（“在……之前”）、jusqu'à ce que（“直到”）和 en attendant que（“在等……的时候”）指向尚未发生的事，所以后接虚拟式：Rentrons avant qu'il ne pleuve，Attendez jusqu'à ce que le feu soit vert，Lis un livre en attendant que je revienne。在 avant que 之后，规范法语常加一个没有否定意义的 ne（赘词 ne，ne explétif）：avant qu'il ne pleuve 的意思是“在下雨之前”。après que（“在……之后”）回顾一个已成的事实，所以后接直陈式：Après qu'il est parti, nous avons rangé la cuisine。受 avant que 类推的影响，Après qu'il soit parti 在口语中极为普遍，但语法书仍把它算作错误。",
+					"两个分句主语相同时，法语倾向于用不定式：avant de partir（主语也是 je 时，不说 avant que je parte），après avoir mangé，après être sortis。après 后面要用过去不定式（avoir 或 être + 过去分词），不能用简单不定式：Après avoir mangé, ils sont sortis。再强调一次：quand 和 dès que 引出将来的动作时，从句里要用将来时，写 arriveras（口语中常听到 quand tu arrives，但书面上以将来时为准）。pendant que 意为“在……期间、当……的时候”，后接直陈式：pendant que tu dors。"
+				],
+				"examples": [
+					{
+						"id": "b1-time-clauses-1",
+						"text": "Quand tu arriveras, appelle-moi.",
+						"translation": "你到了就给我打电话。",
+						"focus": "arriveras",
+						"distractors": [
+							"arriverais",
+							"arrivais",
+							"arriverez"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-2",
+						"text": "Lorsque nous sommes entrés, tout le monde s'est tu.",
+						"translation": "我们进去的时候，大家都不说话了。",
+						"focus": "Lorsque",
+						"distractors": [
+							"Pendant",
+							"Dès",
+							"Avant"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-3",
+						"text": "Je t'écrirai dès que j'aurai des nouvelles.",
+						"translation": "我一有消息就给你写信。",
+						"focus": "aurai",
+						"distractors": [
+							"aurais",
+							"aie",
+							"avais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-4",
+						"text": "Rentrons avant qu'il ne pleuve.",
+						"translation": "趁还没下雨，我们回家吧。",
+						"focus": "pleuve",
+						"distractors": [
+							"pleut",
+							"pleuvra",
+							"pleuvait"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-5",
+						"text": "Après qu'il est parti, nous avons rangé la cuisine.",
+						"translation": "他走了以后，我们收拾了厨房。",
+						"focus": "est",
+						"distractors": [
+							"a",
+							"sera"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-6",
+						"text": "Lis un livre en attendant que je revienne.",
+						"translation": "看本书等我回来吧。",
+						"focus": "revienne",
+						"distractors": [
+							"reviens",
+							"reviendrai",
+							"revenir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-7",
+						"text": "Après avoir mangé, ils sont sortis.",
+						"translation": "吃完饭后，他们出去了。",
+						"focus": "avoir mangé",
+						"distractors": [
+							"mangeant",
+							"avoir manger",
+							"mangé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-8",
+						"text": "Attendez jusqu'à ce que le feu soit vert.",
+						"translation": "请等到绿灯亮起。",
+						"focus": "soit",
+						"distractors": [
+							"est",
+							"sera"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"quand",
+					"lorsque",
+					"dès",
+					"avant",
+					"après",
+					"attendre",
+					"jusque",
+					"pendant"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Faire + 不定式：使役结构",
+			"lesson": {
+				"id": "b1-faire-causatif",
+				"level": "b1",
+				"title": "Faire + 不定式：je fais réparer ma voiture",
+				"summary": "faire + 不定式表示让人做某事或请人做某事：Je fais réparer ma voiture（我请人修车），Ce film m'a fait pleurer（这部电影让我哭了）。不定式紧跟在 faire 后面，复合过去时中的 fait 不配合。",
+				"pattern": [
+					"faire + 不定式：Je fais réparer ma voiture. Il fait lire les élèves.",
+					"se faire + 不定式：Elle s'est fait couper les cheveux.",
+					"代词放在 faire 前面：Je les fais entrer. Je leur ai fait visiter la ville."
+				],
+				"body": [
+					"汉语用“让、叫、使、请人”来表达使役，法语则用 faire + 不定式：Je fais réparer ma voiture（我请人修车），Nous allons faire construire une maison，Tu devrais faire vérifier tes freins。同一结构也表示“使某人做某事”：Ce film m'a fait pleurer，Le professeur fait lire les élèves。和汉语“让学生读”的语序不同，法语中 faire 和不定式紧挨在一起，构成一个整体，名词放在两者之后：je fais réparer ma voiture，绝不能说 je fais ma voiture réparer。faire faire 完全正确：Je fais faire une robe（我请人做一条连衣裙）。",
+					"对自己身上做的事，用 se faire：Elle s'est fait couper les cheveux（她去剪了头发），Je me suis fait voler mon portable（我的手机被偷了）。后一句汉语常用“被”字句，法语却用 se faire + 不定式。宾语代词放在 faire 前面，而不是不定式前面：Je les fais entrer，Je l'ai fait réparer。如果不定式本身已有宾语，那么执行动作的人就变成间接宾语，用 à 或 lui、leur 这类代词表示：J'ai fait visiter la ville à mes parents → Je leur ai fait visiter la ville。",
+					"后面跟不定式的过去分词 fait 永远不配合：elle s'est fait couper、les fleurs que j'ai fait pousser、je les ai fait entrer。这一点连母语者也常写错（s'est faite couper）。laisser + 不定式的结构相同，表示“让、允许”：Laisse-moi parler，Je les ai laissé partir（与 fait 不同，这里的 laissé 也可以配合：laissés 是传统写法，laissé 是 1990 年起推荐的写法）。汉语的“让”既可以表示使役，也可以表示允许，法语则要区分：使人做或请人做用 faire（Ce film m'a fait pleurer：这部电影让我哭了；Je fais réparer ma voiture：我请人修车），允许别人做用 laisser（Laisse-moi parler：让我说）。"
+				],
+				"examples": [
+					{
+						"id": "b1-faire-causatif-1",
+						"text": "Je fais réparer ma voiture.",
+						"translation": "我找人修我的车。",
+						"focus": "réparer",
+						"distractors": [
+							"réparé",
+							"réparée",
+							"répare"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-faire-causatif-2",
+						"text": "Elle s'est fait couper les cheveux.",
+						"translation": "她去剪了头发。",
+						"focus": "fait",
+						"distractors": [
+							"faite",
+							"faits"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-faire-causatif-3",
+						"text": "Le professeur fait lire les élèves.",
+						"translation": "老师让学生们朗读。",
+						"focus": "lire",
+						"distractors": [
+							"lu",
+							"lisent",
+							"lit"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-faire-causatif-4",
+						"text": "Je les ai fait entrer.",
+						"translation": "我让他们进来了。",
+						"focus": "les",
+						"distractors": [
+							"leur",
+							"lui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-faire-causatif-5",
+						"text": "Je leur ai fait visiter la ville.",
+						"translation": "我带他们参观了这座城市。",
+						"focus": "leur",
+						"distractors": [
+							"les",
+							"leurs"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-faire-causatif-6",
+						"text": "Ce film m'a fait pleurer.",
+						"translation": "这部电影让我哭了。",
+						"focus": "pleurer",
+						"distractors": [
+							"pleuré",
+							"pleure",
+							"pleurant"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-faire-causatif-7",
+						"text": "Tu devrais faire vérifier tes freins.",
+						"translation": "你应该找人检查一下刹车。",
+						"focus": "faire vérifier",
+						"distractors": [
+							"faire vérifié",
+							"fais vérifier",
+							"faire vérifiés"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-faire-causatif-8",
+						"text": "Nous allons faire construire une maison.",
+						"translation": "我们要请人盖一栋房子。",
+						"focus": "construire",
+						"distractors": [
+							"construite",
+							"construit"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"faire",
+					"laisser",
+					"réparer",
+					"couper",
+					"entrer",
+					"visiter",
+					"pleurer",
+					"construire",
+					"vérifier"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "强调：c'est... qui, c'est... que；移位",
+			"lesson": {
+				"id": "b1-mise-en-relief",
+				"level": "b1",
+				"title": "强调：c'est moi qui..., moi, je...",
+				"summary": "法语强调某个词不是靠语音，而是靠句子结构：强调主语用 c'est... qui（C'est moi qui ai payé），强调其他成分用 c'est... que（C'est demain que je pars），或者把它移到句首或句末，再用代词复指（Ce film, je l'ai vu）。",
+				"pattern": [
+					"c'est + 主语 + qui + 与之配合的动词：C'est nous qui avons gagné.",
+					"c'est + 其他成分 + que：C'est à Paris qu'ils se sont rencontrés.",
+					"移位：Moi, je... · Ce film, je l'ai déjà vu. · Je l'ai vu, ce film."
+				],
+				"body": [
+					"汉语可以靠重读来强调某个词，也可以用“是……的”句式：“是我付的钱”。法语的重音固定落在词组末尾，不能随意重读某个词，所以要改变句子结构。分裂句 c'est... qui 用来突出主语：C'est moi qui ai payé（是我付的钱）。它和汉语的“是……的”很接近，可以借此理解。qui 后面的动词与被突出的人称配合，而不是与 c'est 配合：c'est moi qui ai、c'est toi qui as、c'est nous qui avons、c'est vous qui êtes。突出 eux 和 elles 时，规范法语用 ce sont：Ce sont eux qui ont raison（口语中说 c'est eux 很正常）。",
+					"主语以外的成分都用 c'est... que 来突出：宾语（C'est ce livre que je veux）、时间（C'est demain que je pars）、地点（C'est à Paris qu'ils se sont rencontrés）、原因（C'est pour toi que je le fais）。被突出的部分要保留介词。地点或时间之后用 où（c'est demain où...）在口语中能听到，但不规范，应写 que。句首的 ce qui 和 ce que 起类似作用：Ce qui me plaît, c'est le calme。",
+					"移位是另一个重要手段，在口语中尤其常见：把某个成分放到句首或句末，再在句子里用代词复指它。Moi, je préfère le thé. Lui, il ne dit jamais rien. Ce film, je l'ai déjà vu. Je l'ai déjà vu, ce film. 重读人称代词是 moi、toi、lui、elle、nous、vous、eux、elles；je、il 和 le 不能单独使用。移位并不是不规范的法语，它在对话和非正式书面语中都很自然。汉语也常把话题放在句首（“那部电影我已经看过了”），但不需要再用代词复指；法语则必须加上代词 l'，不能说 Ce film, j'ai déjà vu。"
+				],
+				"examples": [
+					{
+						"id": "b1-mise-en-relief-1",
+						"text": "C'est moi qui ai payé.",
+						"translation": "是我付的钱。",
+						"focus": "ai",
+						"distractors": [
+							"a",
+							"as"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mise-en-relief-2",
+						"text": "C'est nous qui avons gagné.",
+						"translation": "赢的是我们。",
+						"focus": "avons",
+						"distractors": [
+							"ont",
+							"a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mise-en-relief-3",
+						"text": "C'est demain que je pars.",
+						"translation": "我是明天走。",
+						"focus": "que",
+						"distractors": [
+							"qui",
+							"dont"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mise-en-relief-4",
+						"text": "C'est à Paris qu'ils se sont rencontrés.",
+						"translation": "他们是在巴黎认识的。",
+						"focus": "qu'ils",
+						"distractors": [
+							"qui",
+							"dont ils"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mise-en-relief-5",
+						"text": "Moi, je préfère le thé.",
+						"translation": "我呀，更喜欢喝茶。",
+						"focus": "Moi",
+						"distractors": [
+							"Je",
+							"Me"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mise-en-relief-6",
+						"text": "Ce film, je l'ai déjà vu.",
+						"translation": "那部电影我已经看过了。",
+						"focus": "l'ai",
+						"distractors": [
+							"ai",
+							"lui ai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mise-en-relief-7",
+						"text": "Ce qui me plaît, c'est le calme.",
+						"translation": "我喜欢的是那份宁静。",
+						"focus": "c'est",
+						"distractors": [
+							"il est",
+							"elle est"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mise-en-relief-8",
+						"text": "Lui, il ne dit jamais rien.",
+						"translation": "他呀，从来什么都不说。",
+						"focus": "Lui",
+						"distractors": [
+							"Il",
+							"Le"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ce",
+					"être",
+					"qui",
+					"que",
+					"moi",
+					"toi",
+					"lui",
+					"eux"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "简单过去时：在书面叙述中识别",
+			"lesson": {
+				"id": "b1-passe-simple",
+				"level": "b1",
+				"title": "简单过去时：il fut, elle vint, ils prirent",
+				"summary": "简单过去时（passé simple）是书面叙述用的过去时，见于小说、童话和历史书。你需要能认出它，而不必在口语中使用，口语中用复合过去时代替。大多数形式出现在第三人称：il parla、elle vint、ils prirent。",
+				"pattern": [
+					"-er：il parla, ils parlèrent · -ir / -re：il finit, il prit, ils prirent",
+					"être：il fut, ils furent · avoir：il eut, ils eurent · faire：il fit",
+					"venir：il vint, ils vinrent · voir：il vit · mourir：il mourut"
+				],
+				"body": [
+					"打开一本法语小说或历史书，事件都用简单过去时讲述，背景则用未完成过去时：Il faisait nuit. Elle ouvrit la porte et sortit. 在对话和书信中，同一件事会用复合过去时（elle a ouvert la porte）。在 B1 阶段，目标是认出这些形式，并知道它们来自哪个动词，很少需要自己写。由于叙述大多关于“他、她、他们”，第三人称形式最重要：il、elle 的词尾是 -a / -it / -ut / -int，ils、elles 的词尾是 -èrent / -irent / -urent / -inrent。nous 和 vous 的形式（nous eûmes、vous fûtes）很少见，今天听起来文绉绉的，甚至有喜剧效果。",
+					"主要有三种类型。-er 动词（包括 aller）单数用 -a，复数用 -èrent：il parla、il alla、ils arrivèrent。大多数 -ir 和 -re 动词用 -it、-irent：il finit、il sortit、il prit、il fit、il dit、ils prirent；voir 也属于这一类：il vit。许多过去分词以 -u 结尾的动词用 -ut、-urent：il eut（avoir）、il put、il voulut、il lut；être 和 mourir 也归入这一类：il fut、il mourut。venir、tenir 及其派生词自成一类：il vint、ils vinrent、il tint、il devint。注意 fut 是 être，eut 是 avoir：这两个形式长得很像，而它们的过去分词 été 和 eu 却不像，所以学习者常常搞混。",
+					"有些简单过去时形式和别的时态一模一样。il finit 和 il dit 也是现在时，要靠过去叙述的上下文来判断。带长音符的 fût、eût、vînt、fît 是虚拟式未完成过去时，是 que 后面的文学形式：“在他来之前”在古典作品中写作 avant qu'il vînt。不带长音符的才是简单过去时。汉语动词没有时态变化，过去的事靠时间词和上下文来表达；法语则用词形来区分，书面叙述用简单过去时，口语用复合过去时。"
+				],
+				"examples": [
+					{
+						"id": "b1-passe-simple-1",
+						"text": "Le roi mourut en 1715.",
+						"translation": "国王于1715年去世。",
+						"focus": "mourut",
+						"distractors": [
+							"mourit",
+							"mourrut",
+							"mourat"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passe-simple-2",
+						"text": "Elle ouvrit la porte et sortit.",
+						"translation": "她打开门走了出去。",
+						"focus": "ouvrit",
+						"distractors": [
+							"ouvra",
+							"ouvrut"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passe-simple-3",
+						"text": "Ils arrivèrent au village à la tombée de la nuit.",
+						"translation": "夜幕降临时，他们到达了村子。",
+						"focus": "arrivèrent",
+						"distractors": [
+							"arrivirent",
+							"arrivâmes",
+							"arriva"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passe-simple-4",
+						"text": "Il fut très surpris.",
+						"translation": "他非常吃惊。",
+						"focus": "fut",
+						"distractors": [
+							"eut",
+							"fit",
+							"fût"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passe-simple-5",
+						"text": "Nous eûmes peur.",
+						"translation": "我们害怕了。",
+						"focus": "eûmes",
+						"distractors": [
+							"fûmes",
+							"avâmes",
+							"eurent"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passe-simple-6",
+						"text": "Il fit un grand sourire.",
+						"translation": "他露出了灿烂的笑容。",
+						"focus": "fit",
+						"distractors": [
+							"faisa",
+							"fut",
+							"fît"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passe-simple-7",
+						"text": "Elle vint me voir le lendemain.",
+						"translation": "第二天她来看我。",
+						"focus": "vint",
+						"distractors": [
+							"venit",
+							"vina",
+							"vînt"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passe-simple-8",
+						"text": "Ils prirent le premier train.",
+						"translation": "他们坐上了头班火车。",
+						"focus": "prirent",
+						"distractors": [
+							"prenèrent",
+							"prendirent",
+							"prit"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"être",
+					"avoir",
+					"faire",
+					"venir",
+					"prendre",
+					"ouvrir",
+					"arriver",
+					"mourir"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "名词和形容词：不规则的阴性和复数",
+			"lesson": {
+				"id": "b1-irregular-forms",
+				"level": "b1",
+				"title": "不规则形式：gentille, blanche, vieil, journaux, yeux",
+				"summary": "除了加 -e 和 -s，很多阴性和复数形式遵循固定规律：gentil → gentille，blanc → blanche，actif → active，acteur → actrice；journal → journaux，但 festival → festivals；œil → yeux。beau、nouveau 和 vieux 在元音前有特殊形式：un vieil ami。",
+				"pattern": [
+					"阴性：-el → -elle, gentil → gentille, -f → -ve, -c → -che, -teur → -trice, -eux → -euse",
+					"复数：-al → -aux（但 festivals, bals, carnavals）, -eau → -eaux, œil → yeux",
+					"元音前：un bel homme, un nouvel ami, un vieil ami"
+				],
+				"body": [
+					"汉语的名词和形容词没有阴阳性和单复数的词形变化，所以这些形式要专门记。阴性形容词常常双写词尾辅音：gentil → gentille、bon → bonne、cruel → cruelle、ancien → ancienne、gros → grosse。有些则改变辅音：actif → active、neuf → neuve、heureux → heureuse、blanc → blanche、frais → fraîche、long → longue。许多以 -teur 结尾的名词变成 -trice（acteur → actrice、directeur → directrice），但也有一些变成 -euse，大多数以 -eur 结尾的名词都是这样（chanteur → chanteuse、vendeur → vendeuse）。这些变化往往听得出来：gentil /ʒɑ̃ti/，gentille /ʒɑ̃tij/；actif /aktif/，active /aktiv/；blanc /blɑ̃/，blanche /blɑ̃ʃ/。",
+					"大多数以 -al 结尾的名词和形容词，复数为 -aux：un journal, des journaux；un animal, des animaux；social, sociaux。少数常用词保留 -als：festivals、bals、carnavals、récitals，以及形容词 banals、fatals、navals。以 -eau 和 -eu 结尾的词加 -x：des bateaux、de beaux jeux、des cheveux（但 pneus、bleus）。有七个以 -ou 结尾的名词加 -x（bijoux、cailloux、choux、genoux、hiboux、joujoux、poux）。un œil 的复数不规则，是 des yeux，读作 /jø/，并有联诵：les‿yeux /lez‿jø/。",
+					"beau、nouveau 和 vieux 有第二个阳性形式 bel、nouvel 和 vieil，用在以元音或哑音 h 开头的阳性单数名词前：un bel homme、un nouvel appartement、un vieil ami。它的读音和阴性完全一样（vieil 和 vieille 都读 /vjɛj/），所以 un vieux ami 是错的，却是很自然的口误。复数时恢复普通形式：de vieux amis、de beaux arbres。"
+				],
+				"examples": [
+					{
+						"id": "b1-irregular-forms-1",
+						"text": "Ma voisine est très gentille.",
+						"translation": "我的女邻居人很好。",
+						"focus": "gentille",
+						"distractors": [
+							"gentile",
+							"gentil"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-irregular-forms-2",
+						"text": "Elle porte une robe blanche.",
+						"translation": "她穿着一条白色连衣裙。",
+						"focus": "blanche",
+						"distractors": [
+							"blanc",
+							"blance",
+							"blanque"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-irregular-forms-3",
+						"text": "Je dîne ce soir avec un vieil ami.",
+						"translation": "今晚我和一位老朋友吃饭。",
+						"focus": "vieil",
+						"distractors": [
+							"vieux",
+							"vieille"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-irregular-forms-4",
+						"text": "Les journaux parlent de cette affaire.",
+						"translation": "各家报纸都在报道这件事。",
+						"focus": "journaux",
+						"distractors": [
+							"journals",
+							"journeaux"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-irregular-forms-5",
+						"text": "Il a de beaux yeux bleus.",
+						"translation": "他有一双漂亮的蓝眼睛。",
+						"focus": "yeux",
+						"distractors": [
+							"œils",
+							"yeuxs"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-irregular-forms-6",
+						"text": "Les festivals d'été attirent beaucoup de monde.",
+						"translation": "夏季的节庆活动吸引了大量人群。",
+						"focus": "festivals",
+						"distractors": [
+							"festivaux",
+							"festivales"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-irregular-forms-7",
+						"text": "C'est une nouvelle actrice.",
+						"translation": "她是一位新女演员。",
+						"focus": "actrice",
+						"distractors": [
+							"acteuse",
+							"actrise",
+							"acteure"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-irregular-forms-8",
+						"text": "Ma grand-mère est encore très active.",
+						"translation": "我奶奶依然很活跃。",
+						"focus": "active",
+						"distractors": [
+							"actif",
+							"actife"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"gentil",
+					"blanc",
+					"vieux",
+					"journal",
+					"œil",
+					"festival",
+					"acteur",
+					"actif",
+					"beau",
+					"nouveau"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "不定代词、不定形容词和否定词：aucun, nul, n'importe qui/quoi/où",
+			"lesson": {
+				"id": "b1-indefinites-more",
+				"level": "b1",
+				"title": "Aucun, nul, n'importe qui, n'importe quoi",
+				"summary": "aucun(e) 表示“一个也没有、没有任何”，要与 ne 连用：Je n'ai aucune idée。nul 是它的正式说法：Nul ne sait。n'importe qui、quoi、où、quand、comment 表示“任何人、任何事、任何地方、任何时候、随便怎样”，带有“哪个都无所谓”的意味。",
+				"pattern": [
+					"ne... aucun(e) + 名词：Je n'ai aucune idée. · Aucun élève n'a répondu.",
+					"nul ne + 动词（正式）· ne... nulle part（哪儿都不）",
+					"n'importe qui / quoi / où / quand / comment / lequel"
+				],
+				"body": [
+					"aucun 是语气更强的“没有、一个也没有”，通常用单数，并与所修饰的名词配合：Je n'ai aucune idée，Il n'y a aucun problème。和 personne、rien 一样，它要求动词前有 ne，并取代 pas：绝不能说 ne... pas aucun。作主语时放在句首，仍然要有 ne：Aucun élève n'a répondu（没有一个学生回答）。不带名词时，它可以单独作代词：Aucun de mes amis n'est venu. – Tu as des questions ? – Aucune. 复数 aucuns 只用于少数只有复数形式的名词（aucuns frais），你几乎用不到。",
+					"nul 和 aucun 意思相同，但属于正式或文学语言：nul ne sait（谁也不知道）、sans nul doute。在日常口语中，nul 是形容词，意思是“没用、很差劲”：Ce film est nul，Je suis nul en maths。nulle part 表示“哪儿都不、任何地方都没有”，也需要 ne：Je ne l'ai vu nulle part。口语中 ne 常被省掉（J'ai aucune idée），但书面上必须保留，考试作文里漏掉会算错。",
+					"n'importe + 疑问词表示“随便哪个、无论哪个都行”：n'importe qui（随便谁）、n'importe quoi（随便什么）、n'importe où（随便哪儿）、n'importe quand（随时）、n'importe comment（随随便便地）、n'importe lequel（随便哪一个）。它们常带有评价意味：Il dit n'importe quoi（他胡说八道），Ne parle pas à n'importe qui（别随便跟什么人都说话），C'est fait n'importe comment（做得马马虎虎）。这些词不和 ne 连用，它们不是否定词。"
+				],
+				"examples": [
+					{
+						"id": "b1-indefinites-more-1",
+						"text": "Je n'ai aucune idée.",
+						"translation": "我毫无头绪。",
+						"focus": "aucune",
+						"distractors": [
+							"aucun",
+							"aucunes",
+							"rien"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinites-more-2",
+						"text": "Aucun élève n'a répondu.",
+						"translation": "没有一个学生回答。",
+						"focus": "n'a",
+						"distractors": [
+							"n'a pas",
+							"n'ont"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinites-more-3",
+						"text": "Tu peux m'appeler n'importe quand.",
+						"translation": "你随时都可以给我打电话。",
+						"focus": "n'importe quand",
+						"distractors": [
+							"importe quand",
+							"n'importe qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinites-more-4",
+						"text": "Il dit n'importe quoi.",
+						"translation": "他在胡说八道。",
+						"focus": "n'importe quoi",
+						"distractors": [
+							"n'importe qui",
+							"n'importe où"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinites-more-5",
+						"text": "Ne parle pas à n'importe qui.",
+						"translation": "别随便跟什么人都说话。",
+						"focus": "n'importe qui",
+						"distractors": [
+							"n'importe où",
+							"n'importe quand"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinites-more-6",
+						"text": "On peut s'asseoir n'importe où.",
+						"translation": "我们坐哪儿都行。",
+						"focus": "n'importe où",
+						"distractors": [
+							"n'importe qui",
+							"n'importe quoi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinites-more-7",
+						"text": "Nul ne sait ce qui va se passer.",
+						"translation": "谁也不知道会发生什么。",
+						"focus": "Nul",
+						"distractors": [
+							"Non",
+							"Pas",
+							"Jamais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinites-more-8",
+						"text": "Je ne l'ai vu nulle part.",
+						"translation": "我哪儿都没看见他。",
+						"focus": "nulle part",
+						"distractors": [
+							"nul part",
+							"nulles parts",
+							"n'importe où"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"aucun",
+					"nul",
+					"importer",
+					"qui",
+					"quoi",
+					"où",
+					"quand",
+					"part"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "副词和副词短语",
+			"lesson": {
+				"id": "b1-adverbs-nuance",
+				"level": "b1",
+				"title": "表达细微语气的词：tout à fait, plutôt, à peine, d'ailleurs",
+				"summary": "一些小副词决定了句子的语气：tout à fait（完全、确实）、plutôt（相当、宁可）、à peine（几乎不、刚刚）、d'ailleurs（况且）、quand même（还是、毕竟）、en fait（其实）。不要把 plutôt 和 plus tôt 混淆，也不要把 en fait 和 actuellement 混淆。",
+				"pattern": [
+					"tout à fait（完全；pas tout à fait = 不完全）· plutôt（相当、宁可）≠ plus tôt（更早）",
+					"à peine（几乎不；à peine... que = 刚……就……）· d'ailleurs（况且、顺便说）",
+					"quand même（还是、毕竟）· en fait（其实）≠ actuellement（目前）"
+				],
+				"body": [
+					"tout à fait 意为“完全、绝对”，也是礼貌而肯定的“是的、没错”：Vous avez tout à fait raison. – Tout à fait. 用在否定句中则语气变弱：Ce n'est pas tout à fait fini（还没完全结束）。plutôt 意为“相当、比较”（Il fait plutôt froid）或“还是……吧、宁可”（Prends plutôt le train）；plutôt que 意为“而不是、与其……不如”。它和 plus tôt（“更早”）读音完全一样（/plyto/），只能靠拼写区分：Je préfère partir plus tôt。一个简单的检验方法：如果能换成 plus tard，就写 plus tôt。",
+					"à peine 意为“几乎不、勉强”：Il parle à peine français。与过去时和 que 连用时，表示“刚……就……”：J'avais à peine fermé les yeux que le téléphone a sonné。d'ailleurs 用来补充一个理由，意为“况且、再说”：Je n'ai pas envie de sortir ; d'ailleurs, il pleut。par ailleurs 更正式，意为“此外、另一方面”。ailleurs 单用意为“别处”。quand même 意为“还是、仍然、毕竟”：Il était malade, mais il est venu quand même。它也可以表示惊讶或不满：Tu exagères quand même ! 写成 comme même 是常见错误。",
+					"en fait（/ɑ̃ fɛt/，t 要发音）意为“其实、实际上”，用来纠正或补充：En fait, je ne suis pas d'accord。注意 actuellement，它的意思是“目前、现在”：Actuellement, il vit à Lyon。学过英语的人要特别小心这个假朋友：英语的 actually 对应 en fait 或 en réalité，绝不是 actuellement。在复合时态中，这些小词通常放在变位动词之后（j'ai à peine dormi、il est quand même venu），或放在句首；quand même 也很常放在句末（il est venu quand même）。"
+				],
+				"examples": [
+					{
+						"id": "b1-adverbs-nuance-1",
+						"text": "Vous avez tout à fait raison.",
+						"translation": "您说得完全正确。",
+						"focus": "tout à fait",
+						"distractors": [
+							"tout fait",
+							"toute à fait",
+							"à tout fait"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-adverbs-nuance-2",
+						"text": "Il fait plutôt froid aujourd'hui.",
+						"translation": "今天挺冷的。",
+						"focus": "plutôt",
+						"distractors": [
+							"plus tôt",
+							"plu tôt"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-adverbs-nuance-3",
+						"text": "J'avais à peine fermé les yeux que le téléphone a sonné.",
+						"translation": "我刚闭上眼睛，电话就响了。",
+						"focus": "à peine",
+						"distractors": [
+							"à pein",
+							"de peine",
+							"peine"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-adverbs-nuance-4",
+						"text": "Il parle à peine français.",
+						"translation": "他几乎不会说法语。",
+						"focus": "à peine",
+						"distractors": [
+							"de peine",
+							"en peine"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-adverbs-nuance-5",
+						"text": "Je n'ai pas envie de sortir ; d'ailleurs, il pleut.",
+						"translation": "我不想出门，再说外面在下雨。",
+						"focus": "d'ailleurs",
+						"distractors": [
+							"à ailleurs",
+							"de ailleurs",
+							"d'ailleur"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-adverbs-nuance-6",
+						"text": "Il était malade, mais il est venu quand même.",
+						"translation": "他病了，但还是来了。",
+						"focus": "quand même",
+						"distractors": [
+							"comme même",
+							"même quand",
+							"quand"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-adverbs-nuance-7",
+						"text": "En fait, je ne suis pas d'accord.",
+						"translation": "其实我不同意。",
+						"focus": "En fait",
+						"distractors": [
+							"En fais",
+							"En faite"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-adverbs-nuance-8",
+						"text": "Ce n'est pas tout à fait fini.",
+						"translation": "还没有完全结束。",
+						"focus": "tout à fait",
+						"distractors": [
+							"tout fait",
+							"toute à fait"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"tout",
+					"fait",
+					"plutôt",
+					"peine",
+					"ailleurs",
+					"quand",
+					"même",
+					"actuellement"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "动词和形容词后的介词",
+			"lesson": {
+				"id": "b1-prepositions-verbs",
+				"level": "b1",
+				"title": "带 à 或 de 的动词和形容词：penser à, content de",
+				"summary": "许多动词和形容词在名词或不定式前要求用 à 或 de，必须和词一起记：penser à（想着）、penser de（对……的看法）、content de、prêt à、décider de、réussir à、oublier de、se souvenir de。",
+				"pattern": [
+					"penser à qqn / qqch（想着、想到）· penser qqch de（看法）：Qu'est-ce que tu penses de... ?",
+					"+ à：prêt à, réussir à, commencer à, s'intéresser à, ressembler à",
+					"+ de：content de, décider de, oublier de, essayer de, se souvenir de, avoir besoin de"
+				],
+				"body": [
+					"汉语动词后面一般直接接宾语或另一个动词（“决定换工作”“想念爷爷奶奶”），法语却常常需要 à 或 de，所以要把每个动词和它的介词当作一个整体来记：penser à、décider de、réussir à。penser 有两个意思。penser à 表示“想着、想到、记得”：Je pense souvent à mes grands-parents，Pense à acheter du pain（记得买面包）。penser de 只用来询问或表达看法：Qu'est-ce que tu penses de ce film ? – J'en pense du bien。这个意义上不存在 penser sur，所以“我想着这件事呢”是 j'y pense，“你对此怎么看？”是 qu'est-ce que tu en penses ?",
+					"接不定式时，许多动词用 de：décider de、essayer de、oublier de、refuser de、finir de、arrêter de、avoir envie de。另一些用 à：réussir à、commencer à、apprendre à、hésiter à、s'habituer à、continuer à。形容词也一样：content de、fier de、triste de、sûr de，但 prêt à、habitué à、difficile à（c'est difficile à dire，但 il est difficile de dire la vérité）。de 和 à 照常缩合（content du résultat、penser aux vacances），de 在元音前省音：N'oublie pas d'acheter du pain。",
+					"介词决定用哪个代词：à + 事物变成 y（J'y pense），de + 事物变成 en（Je m'en souviens，J'en ai besoin），à + 人通常变成 lui 或 leur（Il lui ressemble），但在 penser 之后保留 à lui、à elle（Je pense à elle）。se souvenir de 和 se rappeler 意思相同，但在规范法语中 se rappeler 带直接宾语：Je me souviens de cette soirée，Je me rappelle cette soirée。记住：“记得”是 se souvenir de，不是 se souvenir à。"
+				],
+				"examples": [
+					{
+						"id": "b1-prepositions-verbs-1",
+						"text": "Je pense souvent à mes grands-parents.",
+						"translation": "我常常想念我的祖父母。",
+						"focus": "à",
+						"distractors": [
+							"de",
+							"sur"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prepositions-verbs-2",
+						"text": "Qu'est-ce que tu penses de ce film ?",
+						"translation": "你觉得这部电影怎么样？",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"sur"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prepositions-verbs-3",
+						"text": "Je suis très content de te voir.",
+						"translation": "见到你我非常高兴。",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"pour"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prepositions-verbs-4",
+						"text": "Nous sommes prêts à partir.",
+						"translation": "我们准备好出发了。",
+						"focus": "à",
+						"distractors": [
+							"de",
+							"en"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prepositions-verbs-5",
+						"text": "Elle a décidé de changer de travail.",
+						"translation": "她决定换份工作。",
+						"focus": "décidé de",
+						"distractors": [
+							"décidé à",
+							"décidé"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prepositions-verbs-6",
+						"text": "J'ai réussi à trouver un appartement.",
+						"translation": "我总算找到了一套公寓。",
+						"focus": "à",
+						"distractors": [
+							"de",
+							"pour"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prepositions-verbs-7",
+						"text": "N'oublie pas d'acheter du pain.",
+						"translation": "别忘了买面包。",
+						"focus": "d'acheter",
+						"distractors": [
+							"à acheter",
+							"acheter"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prepositions-verbs-8",
+						"text": "Je me souviens de cette soirée.",
+						"translation": "我记得那个晚上。",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"sur"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"penser",
+					"content",
+					"prêt",
+					"décider",
+					"réussir",
+					"oublier",
+					"souvenir",
+					"de",
+					"à"
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "语体：法语口语和书面语",
+			"lesson": {
+				"id": "b1-register",
+				"level": "b1",
+				"title": "语体：on 代替 nous、省略 ne、tu 和 vous、ça 和 cela",
+				"summary": "法语口语和书面语有几处规律性的差别：on 代替 nous（on va），省略 ne（je sais pas），ça 代替 cela，疑问句用升调而不用倒装。tu 和 vous 体现人际关系。两种语体都要掌握，并且不要混用。",
+				"pattern": [
+					"口语：on va, je sais pas, ça, Tu viens ?",
+					"书面语 / 正式口语：nous allons, je ne sais pas, cela, Venez-vous ?",
+					"tu（家人、朋友、孩子）· vous（陌生人、工作、礼貌、复数）"
+				],
+				"body": [
+					"在对话中，on 几乎总是代替 nous：On va au cinéma ce soir ? On est allés au marché. 动词用第三人称单数（on va、on est），但形容词和过去分词通常与实际所指的人配合（on est allés、on est contentes）。书面语中一般用 nous，不过在非正式的邮件里用 on 也可以。否定的 ne 在口语中常被省略：je sais pas、c'est pas grave、il y a pas de problème，还常进一步缩成 j'sais pas /ʃepa/ 和 y a pas。这很正常，不算俚语，但在书面语和正式场合中必须用 ne：Je ne sais pas où il habite。",
+					"ça 是 cela（以及 ceci）的口语形式：口语说 Ça me paraît difficile，书面语写 Cela me paraît difficile。疑问句也有同样的区别。日常口语用语调（Tu viens avec nous ?）或 est-ce que（Est-ce que tu viens ?），而倒装（Viens-tu ? Avez-vous réservé une table ?）听起来像书面语或很正式；动词以元音结尾、后面接 il 或 elle 时，要插入 -t-：A-t-il compris ? Parle-t-elle anglais ? 口语中重读代词常与 on 连用：Nous, on préfère rester ici。",
+					"tu 和 vous 的选择关乎人际关系，而不仅仅是语法。这和汉语“你”与“您”的区别相似，但法语用 vous 的场合比汉语用“您”多得多：对家人、朋友、孩子，以及在非正式场合对同龄人，一般用 tu；对陌生人、在工作中（除非对方提议用 tu）、对长辈以及在商店里，都用 vous。此外 vous 也是复数的“你们”，而汉语的“您”一般不用来称呼多人。要前后一致：用 vous 时说 s'il vous plaît，用 tu 时说 s'il te plaît。从 vous 改为 tu 往往会明确提出来：On se tutoie ?"
+				],
+				"examples": [
+					{
+						"id": "b1-register-1",
+						"text": "On va au cinéma ce soir ?",
+						"translation": "我们今晚去看电影吧？",
+						"focus": "va",
+						"distractors": [
+							"allons",
+							"vont"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-2",
+						"text": "On est allés au marché ce matin.",
+						"translation": "今天早上我们去了市场。",
+						"focus": "est",
+						"distractors": [
+							"sommes",
+							"a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-3",
+						"text": "Je ne sais pas où il habite.",
+						"translation": "我不知道他住在哪儿。",
+						"focus": "ne",
+						"distractors": [
+							"pas",
+							"non"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-4",
+						"text": "Vous pouvez m'aider, s'il vous plaît ?",
+						"translation": "您能帮我一下吗？",
+						"focus": "s'il vous plaît",
+						"distractors": [
+							"s'il te plaît",
+							"s'il vous plaisez"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-5",
+						"text": "Cela me paraît difficile.",
+						"translation": "我觉得这很难。",
+						"focus": "Cela",
+						"distractors": [
+							"Celle",
+							"Ce"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-6",
+						"text": "Avez-vous réservé une table ?",
+						"translation": "您订好桌位了吗？",
+						"focus": "Avez-vous",
+						"distractors": [
+							"Avez-tu",
+							"Vous-avez"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-7",
+						"text": "A-t-il compris ?",
+						"translation": "他明白了吗？",
+						"focus": "A-t-il",
+						"distractors": [
+							"A-il",
+							"Il a-t-il"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-8",
+						"text": "Nous, on préfère rester ici.",
+						"translation": "我们呢，更想待在这儿。",
+						"focus": "on",
+						"distractors": [
+							"nous",
+							"ils"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"on",
+					"nous",
+					"ne",
+					"ça",
+					"cela",
+					"tu",
+					"vous",
+					"tutoyer",
+					"vouvoyer"
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,14 @@
+{
+	"of": "zh",
+	"heading": "# Chinese grammar explained in Russian — HSK coverage",
+	"source": "Chinese grammar explained in Russian, for Russian speakers. Topic coverage follows the grammar outline (语法大纲) of the 《HSK 考试大纲》 / Syllabus for the\nChinese Proficiency Test, CLEC/CTI, 2025-11 (effective 2026-07). The outline is used as a topic\nindex only: the lesson grouping and order, explanations, examples and exercises are qinqin’s own,\nand no syllabus text is reproduced. The syllabus grants no reuse licence.",
+	"levels": {
+		"hsk-1": "Уровень 1 · Первые фразы",
+		"hsk-2": "Уровень 2 · Основы повседневной речи",
+		"hsk-3": "Уровень 3 · Уверенно в быту",
+		"hsk-4": "Уровень 4 · Свободная речь",
+		"hsk-5": "Уровень 5 · Оттенки и отношение",
+		"hsk-6": "Уровень 6 · Книжная речь",
+		"hsk-7-9": "Уровень 7 · Мастерство"
+	}
+}

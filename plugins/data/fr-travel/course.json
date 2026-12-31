@@ -29,8 +29,10 @@
    "es": "fr-grammar-es",
    "hr": "fr-grammar-hr",
    "it": "fr-grammar-it",
+   "ja": "fr-grammar-ja",
    "pt": "fr-grammar-pt",
-   "ru": "fr-grammar-ru"
+   "ru": "fr-grammar-ru",
+   "zh": "fr-grammar-zh"
   }
  },
  "sections": [
