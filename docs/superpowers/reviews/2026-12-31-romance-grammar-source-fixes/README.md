@@ -13,5 +13,4 @@ The writers and reviewers of the Korean lessons listed 120 lines of mistakes and
 
 In all 136 points fixed and 5 rejected, then 27 fixes in review, 2 of them blocking.
 
-Not done: the same statements in the lessons explained in other languages (twins of these packs), and the reading of *porque* in
-`a1-question-words` example 7 (/ˈpoɾke/, better unstressed /poɾke/), which all Spanish twins share.
+The other languages followed in [2026-12-31-romance-grammar-translation-fixes](../2026-12-31-romance-grammar-translation-fixes/README.md).

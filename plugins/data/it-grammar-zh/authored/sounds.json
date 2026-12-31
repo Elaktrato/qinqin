@@ -175,15 +175,15 @@
 					"pronunciation"
 				],
 				"title": "重音落在哪里：parole piane、sdrucciole 和 tronche",
-				"summary": "大多数意大利语单词的重音在倒数第二个音节（parlo），不少在倒数第三个（tavolo、parlano），还有一些在最后一个，这时要写重音符号（città）。词中间的重音不写出来，所以要连同单词一起记住重音位置。",
+				"summary": "大多数意大利语单词的重音在倒数第二个音节（parlo），不少在倒数第三个（tavolo、parlano），还有一些在词尾元音上，这时要写重音符号（città）。词中间的重音不写出来，所以要连同单词一起记住重音位置。",
 				"pattern": [
 					"piana，重音在倒数第二个音节（大多数词）：parlo、amico、ragazza",
 					"sdrucciola，重音在倒数第三个音节：tavolo、telefono、macchina；parla → parlano，abita → abitano",
-					"tronca，重音在最后一个音节，必须写重音符号：città、perché、lunedì；词中间不写：tavolo，不写 tàvolo"
+					"tronca，重音在词尾元音上，必须写重音符号：città、perché、lunedì；词中间不写：tavolo，不写 tàvolo"
 				],
 				"body": [
-					"意大利语的重音没有统一的规则，但有很强的倾向。大多数词是 parole piane，重音在倒数第二个音节：parlo（我说）/ˈparlo/、amico /aˈmiko/、ragazza /raˈɡatt͡sa/。很多常用词是 parole sdrucciole，重音在倒数第三个音节：tavolo（桌子）/ˈtavolo/、telefono /teˈlɛfono/、macchina（汽车）/ˈmakkina/、piccolo /ˈpikkolo/。parole tronche 的重音在最后一个音节，这类词一定要写重音符号：città /t͡ʃitˈta/、perché、caffè、lunedì /luneˈdi/。在动词里，loro（他们）的形式保持单数形式的重音位置，所以重音离词尾又远了一个音节：parla /ˈparla/，而 parlano /ˈparlano/；abita，而 abitano /ˈabitano/；telefona，而 telefonano /teˈlɛfonano/，后者的重音在倒数第四个音节。",
-					"意大利语在词中间不写重音符号（这一点和西班牙语不同）：tavolo、telefono、macchina 都不加符号，重音位置要随词记住，意大利人也是这样学的。词典会标出重音；如果上下文分不清，书写者也可以加符号区分两个词：àncora（锚）/ˈankora/ 和 ancora（再、还）/anˈkora/，prìncipi（王子们）和 princìpi（原则）。日常书写中连这些也不标。而重读词尾元音上的符号是拼写的一部分，不能省略：citta 是错的，città 才是这个词。",
+					"意大利语的重音没有统一的规则，但有很强的倾向。大多数词是 parole piane，重音在倒数第二个音节：parlo（我说）/ˈparlo/、amico /aˈmiko/、ragazza /raˈɡatt͡sa/。很多常用词是 parole sdrucciole，重音在倒数第三个音节：tavolo（桌子）/ˈtavolo/、telefono /teˈlɛfono/、macchina（汽车）/ˈmakkina/、piccolo /ˈpikkolo/。parole tronche 是重音在最后一个音节的多音节词，以元音结尾时一定要写重音符号：città /t͡ʃitˈta/、perché、caffè、lunedì /luneˈdi/。在现在时里，loro（他们）的形式保持单数形式的重音位置，所以重音离词尾又远了一个音节：parla /ˈparla/，而 parlano /ˈparlano/；abita，而 abitano /ˈabitano/；telefona，而 telefonano /teˈlɛfonano/，后者的重音在倒数第四个音节。",
+					"意大利语在词中间不写重音符号（这一点和西班牙语不同）：tavolo、telefono、macchina 都不加符号，重音位置要随词记住，意大利人也是这样学的。词典会标出重音；如果上下文分不清，书写者也可以加符号区分两个词：àncora（锚）/ˈankora/ 和 ancora（再、还）/anˈkora/，prìncipi（王子们）和 princìpi（原则）。日常书写中连这些也不标。而 parola tronca 词尾元音上的符号是拼写的一部分，不能省略：citta 是错的，città 才是这个词。",
 					"汉语主要靠声调区分字义，所以说汉语的人容易把意大利语的每个音节读得一样重，或者把重音放错位置。意大利语的重音要清楚、放对：telefono 读 te-LE-fo-no，Milano 读 mi-LA-no，Napoli 读 NA-po-li；会英语的人还要小心别受 telephone 这类英语词的影响。最常见的错误出在动词的 loro 形式：parlano、abitano、lavorano 的重音和 parlo、abito、lavoro 在同一个音节上，不能读成 parLAno 或 abiTAno。重音不同，词也可能不同：papa（教皇）/ˈpapa/ 和 papà（爸爸）/paˈpa/，parlo（我说）和 parlò（他说了，一种主要用于书面语的过去时），ancora 和 àncora。由于非重读元音仍然饱满，重音是靠重读元音更长、更响、更高来体现的，而不是把其他元音吞掉。也不要把重读音节读成某个固定的声调，比如像第四声那样急降：重音只是让这个音节更突出。"
 				],
 				"examples": [
@@ -338,12 +338,12 @@
 				"title": "c 和 g：硬音与软音，ch 和 gh，以及不发音的 i",
 				"summary": "c 和 g 在 a、o、u 前读硬音（/k/、/ɡ/），在 e、i 前读软音（/t͡ʃ/、/d͡ʒ/）：casa、cena、gatto、gelato。加 h 让它们在 e、i 前保持硬音（chi、ghiaccio）；加一个不发音的 i 让它们在 a、o、u 前变成软音（ciao、giallo）。",
 				"pattern": [
-					"c、g + a、o、u 或辅音 → 硬音 /k/、/ɡ/：casa、cuore、classe；gatto、gola、grande",
+					"c、g + a、o、u 或辅音（gli、gn 除外）→ 硬音 /k/、/ɡ/：casa、cuore、classe；gatto、gola、grande",
 					"c、g + e、i → 软音 /t͡ʃ/、/d͡ʒ/：cena、cinema；gelato、giro",
 					"ch、gh + e、i → 硬音：chi、che、ghiaccio；ci、gi + a、o、u → 软音，i 不发音：ciao、giallo、giorno"
 				],
 				"body": [
-					"字母 c 和 g 各有两个音，由后面的字母决定。在 a、o、u 前和辅音前读硬音：c 是 /k/，如 casa（房子）/ˈkasa/、cosa、classe；g 是 /ɡ/，如 gatto（猫）/ˈɡatto/、gola、grande。在 e 和 i 前读软音：c 是 /t͡ʃ/，如 cena（晚饭）/ˈt͡ʃena/ 和 cinema /ˈt͡ʃinema/；g 是 /d͡ʒ/，如 gelato /d͡ʒeˈlato/ 和 giro /ˈd͡ʒiro/。同一个词的不同形式里，同一个字母的读音可能不同：amico /aˈmiko/，复数 amici /aˈmit͡ʃi/。",
+					"字母 c 和 g 各有两个音，由后面的字母决定。在 a、o、u 前和辅音前读硬音：c 是 /k/，如 casa（房子）/ˈkasa/、cosa、classe；g 是 /ɡ/，如 gatto（猫）/ˈɡatto/、gola、grande；只有 gli 和 gn 另有自己的读音。在 e 和 i 前读软音：c 是 /t͡ʃ/，如 cena（晚饭）/ˈt͡ʃena/ 和 cinema /ˈt͡ʃinema/；g 是 /d͡ʒ/，如 gelato /d͡ʒeˈlato/ 和 giro /ˈd͡ʒiro/。同一个词的不同形式里，同一个字母的读音可能不同：amico /aˈmiko/，复数 amici /aˈmit͡ʃi/。",
 					"有两个拼写手段可以改变这条规则。要让 c 和 g 在 e 或 i 前保持硬音，就在后面加 h：chi（谁）/ki/、che /ke/、chiave（钥匙）/ˈkjave/、ghiaccio（冰）/ˈɡjatt͡ʃo/、spaghetti /spaˈɡetti/。h 本身不发音。要让 c 和 g 在 a、o、u 前变成软音，就加一个不发音的 i：ciao /ˈt͡ʃao/、cioccolato /t͡ʃokkoˈlato/、giallo（黄色）/ˈd͡ʒallo/、giorno（天、日子）/ˈd͡ʒorno/、giugno。ciao 是两个音节，不是三个；giorno 也是两个。一般来说，只有当 i 重读时才听得到它：farmacia（药店）/farmaˈt͡ʃia/、bugia（谎言）/buˈd͡ʒia/。",
 					"说汉语的人最大的陷阱是按拼音读这些字母。意大利语的 c 不是拼音 c（“擦”的声母），ci 也不是拼音 ci（“次”）：cinema 的 ci 读 /t͡ʃi/，带一个真正的 i；ch 也不是拼音 ch，而总是 /k/：Chianti 读 /ˈkjanti/，Michele 读 /miˈkɛle/（会英语的人也别按英语 ch 读）。硬音 /k/ 不送气，接近拼音 g（“哥”的声母），而不是送气的拼音 k。/ɡ/ 是浊音，发音时声带振动，普通话没有这个音：如果把 gatto 的 g 读成拼音 g，意大利人听起来更像 c，所以要在拼音 g 的基础上让声带同时振动。软音 /t͡ʃ/ 也不送气，舌位大致在拼音 j（“鸡”）和 zh（“知”）之间，但和两者都不完全相同；它永远不读成 ts 或 s。/d͡ʒ/ 是与它对应的浊音，普通话同样没有。双写时，这些音要保持得更久：faccia（脸）/ˈfatt͡ʃa/，oggi（今天）/ˈɔdd͡ʒi/。",
 					"有两个地方特点值得了解，但不必模仿。在托斯卡纳，元音之间的 c 常常弱化成近似 h 的擦音，la casa 听起来几乎像 la hasa；在罗马和意大利中部的大部分地区，元音之间的单个软音 c 会变成 /ʃ/：la cena 听起来像 la shena。这两种都是地方口音；标准音保持 /k/ 和 /t͡ʃ/。"
@@ -502,11 +502,11 @@
 				"pattern": [
 					"gli /ʎ/：gli、figlio、famiglia；gl + a、e、o、u 读 /ɡl/：gloria、inglese",
 					"gn /ɲ/：bagno、signora、gnocchi",
-					"sc + e、i → /ʃ/：pesce、sci；sci + a、o、u → /ʃ/，i 不发音：sciarpa；sc + a、o、u、h → /sk/：scuola、schiena"
+					"sc + e、i → /ʃ/：pesce、sci；sci + a、o、u → /ʃ/，i 通常不发音：sciarpa；sc + a、o、u、h → /sk/：scuola、schiena"
 				],
 				"body": [
 					"gli 代表一个音 /ʎ/：舌面平贴硬腭，气流从舌头两侧流出。普通话没有这个音：可以把舌尖放在下齿背后，用舌面而不是舌尖贴住硬腭发 l，听起来像把 l 和 i 合成了一个音。冠词和代词 gli /ʎi/、figlio（儿子）/ˈfiʎʎo/、famiglia（家庭）/faˈmiʎʎa/、aglio（大蒜）/ˈaʎʎo/ 里都有这个音。在另一个元音前，i 只是拼写的一部分：figlio 是两个音节，fi-glio。没有 i 时，gl 就是普通的 g 加 l：gloria /ˈɡlɔrja/、inglese /iŋˈɡlese/；少数书面词即使在 i 前也读 /ɡl/，如 glicine（紫藤）。",
-					"gn 是 /ɲ/（学过西班牙语或法语的人可以想到西班牙语的 ñ 和法语 champagne 里的 gn）。普通话没有这个声母；它有点像“你”ni 开头的 n，但要用舌面贴住硬腭，一下发出，当作一个音：bagno（浴室）/ˈbaɲɲo/、signora /siɲˈɲora/、montagna（山）/monˈtaɲɲa/、gnocchi /ˈɲɔkki/。千万不要先读 g 再读 n。sc 在 e 或 i 前是 /ʃ/，舌位大致在拼音 x（“西”）和 sh（“诗”）之间，但和两者都不完全相同：pesce（鱼）/ˈpeʃʃe/、scena /ˈʃɛna/、uscire（出去）/uʃˈʃire/。在 a、o、u 前，拼写上加一个不发音的 i：sciarpa（围巾）/ˈʃarpa/、lasciare /laʃˈʃare/。其他情况下 sc 就是 s 加 k，中间不能加元音：scuola /ˈskwɔla/、scala；在 e 和 i 前要写 h：schiena（背）/ˈskjɛna/、scherzo（玩笑）/ˈskert͡so/。",
+					"gn 是 /ɲ/（学过西班牙语或法语的人可以想到西班牙语的 ñ 和法语 champagne 里的 gn）。普通话没有这个声母；它有点像“你”ni 开头的 n，但要用舌面贴住硬腭，一下发出，当作一个音：bagno（浴室）/ˈbaɲɲo/、signora /siɲˈɲora/、montagna（山）/monˈtaɲɲa/、gnocchi /ˈɲɔkki/。千万不要先读 g 再读 n。sc 在 e 或 i 前是 /ʃ/，舌位大致在拼音 x（“西”）和 sh（“诗”）之间，但和两者都不完全相同：pesce（鱼）/ˈpeʃʃe/、scena /ˈʃɛna/、uscire（出去）/uʃˈʃire/。在 a、o、u 前，拼写上加一个不发音的 i：sciarpa（围巾）/ˈʃarpa/、lasciare /laʃˈʃare/。（但 sciare“滑雪”来自 sci，其中的 i 要读出来。）其他情况下 sc 就是 s 加 k，中间不能加元音：scuola /ˈskwɔla/、scala；在 e 和 i 前要写 h：schiena（背）/ˈskjɛna/、scherzo（玩笑）/ˈskert͡so/。",
 					"意大利语的 sch 不是 /ʃ/：schiena 以 sk 开头。菜单上常见的 bruschetta 读 /bruˈsketta/，是 sk，不是 /ʃ/。gli 和 gn 也要读成一个音：famiglia 不是 fa-mig-lia，lasagne 以 /ɲe/ 结尾。",
 					"在两个元音之间，这三个音总是长音，比其他单辅音保持得稍久一些，虽然书写时只用一组字母。读音标注把它们写成双辅音：/ˈfiʎʎo/、/ˈbaɲɲo/、/ˈpeʃʃe/。在北方部分地区，它们读得较短；这是地方口音。"
 				],
@@ -829,7 +829,7 @@
 				],
 				"body": [
 					"字母 s 有两个音：清音 /s/，接近拼音 s（“思”的声母）；浊音 /z/，发音部位和 s 相同，但声带振动，普通话没有这个音。以下情况读清音：词首元音前（sole /ˈsole/、sera），双写时（rosso、passo），清辅音旁边（scuola、spesa、studio），以及辅音之后（penso /ˈpɛnso/、borsa /ˈborsa/）。在浊辅音 b、d、g、l、m、n、r、v 前读浊音，在词首也是如此：sbaglio（错误）/ˈzbaʎʎo/、smettere /ˈzmettere/、sveglia（闹钟）/ˈzveʎʎa/；s 和后面的辅音之间不能加元音。注意：意大利语里的 /z/ 总是写作 s，从不写作 z；字母 z 代表 /t͡s/ 或 /d͡z/。也别按拼音读 si：意大利语 si 里的 s 后面是真正的 i，不是“思”那样的元音。",
-					"单个 s 在两个元音之间时，意大利各地读法不一。传统标准来自托斯卡纳，逐词决定：casa /ˈkasa/、cosa、così、mese、naso 以及词尾 -oso 和 -ese（famoso、inglese）读清音；rosa /ˈrɔza/、chiesa、viso、musica 读浊音。在北方，这样的 s 几乎都读浊音（casa 听起来像 caza）；在中部和南部，大多读清音（rosa 读 /s/）。两种读法在全国性的电视节目里都能听到，也都被接受；本应用的读音标注依照传统标准。重要的是 s 和 ss 要分开：rosa（玫瑰）的 s 短，rossa（红色的）的 s 长。",
+					"单个 s 在两个元音之间时，意大利各地读法不一。传统标准来自托斯卡纳，逐词决定：casa /ˈkasa/、cosa、così、mese、naso 以及词尾 -oso 和 -ese（famoso、inglese）读清音，但 francese、cortese 等少数以 -ese 结尾的词读 /z/；rosa /ˈrɔza/、chiesa、viso、musica 读浊音。在北方，这样的 s 几乎都读浊音（casa 听起来像 caza）；在中部和南部，大多读清音（rosa 读 /s/）。两种读法在全国性的电视节目里都能听到，也都被接受；本应用的读音标注依照传统标准。重要的是 s 和 ss 要分开：rosa（玫瑰）的 s 短，rossa（红色的）的 s 长。",
 					"字母 z 也有两个音：清音 /t͡s/，接近拼音 z（“资”的声母），不送气；浊音 /d͡z/，是与它对应的浊音，普通话没有。没有简单的规则可以判断，要随词记住：/t͡s/ 如 zio（叔叔）/ˈt͡sio/、zucca、grazie /ˈɡratt͡sje/、stazione 以及所有以 -zione 结尾的词；/d͡z/ 如 zero /ˈd͡zɛro/、zaino、zona、mezzo（一半）/ˈmɛdd͡zo/。在词首，今天大多数人读 /d͡z/，只有少数词例外，如 zio、zucca、zitto。zio 的 zi 读 /t͡si/，带真正的 i，不是拼音 zi（“资”）。在两个元音之间，z 总是长音，不论写成 zz 还是 z：pizza /ˈpitt͡sa/、ragazzo /raˈɡatt͡so/、azione /atˈt͡sjone/。",
 					"还有两个地方习惯：在意大利中部和南部的大部分地区，n、l、r 后面的 s 会变成 ts（penso 说成 pentso，insalata 说成 intsalata）；在北方，元音之间的 z 可能读得短。两者都是地方口音；标准音在辅音后保持 /s/，z 保持长音。"
 				],
@@ -1153,7 +1153,7 @@
 				"body": [
 					"意大利语的字母 h 从不发音。它有三种作用。在 ch 和 gh 中，它让 c 和 g 保持硬音（chi、ghiaccio）。在动词 avere（有）的四个形式里，它在书面上区分同音词：ho（我有）/ɔ/、hai /ai/、ha /a/ 和 hanno /ˈanno/ 的读音分别与 o（或者）、ai（介词 a 与冠词 i 的缩合形式）、a（到、在）和 anno（年）相同；h 不增加任何音（在标准音里，ho 是开口 o，而 o（或者）是闭口 o）。此外，h 还出现在感叹词（ah、oh、eh、ahi）和外来词里，如 hotel /oˈtɛl/ 和 hobby，大多数意大利人在这些词里也不发 h。说汉语的人要特别注意，不要按拼音把 h 读成“喝”的声母：在 hanno 或 ho 里发出 h，立刻就带上了外国口音。ho 就是一个开口的 o。",
 					"在书写中，ha 和 a 是一个经典陷阱，意大利的小学生也常弄错。ha 是动词（Lei ha un cane，她有一条狗），a 是介词（Vado a Roma，我去罗马）。如果能换成 aveva，就写 ha；不能，就写 a。同样要区分的还有 hanno（他们有）和 anno（年），ho（我有）和 o（或者）。",
-					"q 后面总是跟着 u，qu 读 /kw/，接近“瓜”guā 开头的 gu，不送气：quando（什么时候）/ˈkwando/、quattro、questo、qui /kwi/。发 u 时嘴唇要收圆：quello，不要读成 v 音。千万不要按拼音读 qu：拼音 qu（“去”）是完全不同的音，意大利语的 qui 也不是拼音 qi。学过西班牙语或法语的人要注意，那里的 qu 常常只读 /k/（que、qui），意大利语里要把 u 读出来：qui 读 /kwi/，不是 /ki/。少数常用词用 cu 表示同样的 /kw/，大多在 uo 前：cuore（心）/ˈkwɔre/、cuoco（厨师）、scuola、cuocere。写成 quore 和 squola 是典型错误。长音 /kkw/ 写作 cqu：acqua（水）/ˈakkwa/、acquistare、nacque；只有 soqquadro 写 qq。也不要写成 aqua，那是拉丁语的拼法。",
+					"q 后面几乎总是跟着 u，qu 读 /kw/，接近“瓜”guā 开头的 gu，不送气：quando（什么时候）/ˈkwando/、quattro、questo、qui /kwi/。发 u 时嘴唇要收圆：quello，不要读成 v 音。千万不要按拼音读 qu：拼音 qu（“去”）是完全不同的音，意大利语的 qui 也不是拼音 qi。学过西班牙语或法语的人要注意，那里的 qu 常常只读 /k/（que、qui），意大利语里要把 u 读出来：qui 读 /kwi/，不是 /ki/。少数常用词用 cu 表示同样的 /kw/，大多在 cuo 这个组合里：cuore（心）/ˈkwɔre/、cuoco（厨师）、scuola、cuocere。写成 quore 和 squola 是典型错误。长音 /kkw/ 写作 cqu：acqua（水）/ˈakkwa/、acquistare、nacque；只有 soqquadro 写 qq。也不要写成 aqua，那是拉丁语的拼法。",
 					"qual è 不加撇号：qual 是一种截短形式，在辅音前也可以用（qual buon vento），并不是元音省略。写成 qual'è 是意大利语书写中最常见的错误之一。"
 				],
 				"examples": [

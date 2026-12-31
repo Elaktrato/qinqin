@@ -28,3 +28,10 @@ narrow a statement that is too sweeping in the English source as well; there the
 
 The briefs, the logs and the list of source issues are in
 `docs/superpowers/reviews/2026-12-31-romance-grammar-korean/`.
+
+## Corrections carried over from the English pack (2026-12-31)
+
+27 texts of `es-grammar` were corrected on 2026-12-31 (statements that were wrong or too absolute). One agent compared each with this
+pack: 6 made the same statement and were corrected, 21 did not. A fresh agent then reviewed the decisions of all
+Korean-explained Romance packs together (3 changed, 1 of them blocking), which were not reviewed again. Neither is a person. The unstressed *porque* in `a1-question-words` example 7 is now transcribed /poɾke/, as in every Spanish pack.
+Logs: `docs/superpowers/reviews/2026-12-31-romance-grammar-translation-fixes/`.

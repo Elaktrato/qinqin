@@ -36,3 +36,10 @@ fixed 5 more.
 
 The review logs are kept with the project's working files (`grammar-more-languages/review/` in the project files),
 not in the repository.
+
+## Corrections carried over from the English pack (2026-12-31)
+
+66 texts of `fr-grammar` were corrected on 2026-12-31 (statements that were wrong or too absolute). One agent compared each with this
+pack: 62 made the same statement and were corrected, 4 did not. A fresh agent then reviewed the decisions of all
+Italian-explained Romance packs together (6 changed, 0 of them blocking), which were not reviewed again. Neither is a person. The examples, answers and readings did not change.
+Logs: `docs/superpowers/reviews/2026-12-31-romance-grammar-translation-fixes/`.

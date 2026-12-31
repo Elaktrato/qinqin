@@ -168,7 +168,7 @@
 				"id": "b1-subjunctive-imperfect-uses",
 				"level": "b1",
 				"title": "时态配合：pensavo che fosse, credevo che fosse partito",
-				"summary": "主句动词是现在时，从句的虚拟式用现在时（penso che sia）。主句动词是过去时或条件式时，同时发生的事用虚拟式未完成过去时（pensavo che fosse），更早发生的事用虚拟式愈过去时（pensavo che fosse partito）。",
+				"summary": "主句动词是现在时，同时发生的事用虚拟式现在时（penso che sia），更早发生的事用虚拟式过去时（sia partito）。主句动词是过去时或条件式时，同时发生的事用虚拟式未完成过去时（pensavo che fosse），更早发生的事用虚拟式愈过去时（pensavo che fosse partito）。",
 				"pattern": [
 					"主句现在时：Penso che sia a casa. / Penso che sia già partito.",
 					"主句过去时：Pensavo che fosse a casa. / Pensavo che fosse già partito.",
@@ -966,7 +966,7 @@
 				"body": [
 					"引述动词是过去时（ha detto, disse, aveva scritto, mi ha chiesto）时，原话的时态要往过去推一步。现在时变成未完成过去时（imperfetto）：«Sono stanca» → Mi ha detto che quel giorno era stanca. 近过去时（passato prossimo）变成近愈过去时（trapassato prossimo）：«Ho perso le chiavi ieri» → Luca ha raccontato che aveva perso le chiavi il giorno prima. 将来时变成条件式过去时，即“过去将来”：«Verrò domani» → Ha detto che sarebbe venuto il giorno dopo. «Ti chiamerò» → Mi aveva promesso che mi avrebbe chiamato. 未完成过去时和近愈过去时保持不变。汉语转述时动词不变形（“他说他累了”），所以这些变化要专门记住。",
 					"疑问句遵循同样的规则：«Vuoi un caffè?» → Mi ha chiesto se volevo un caffè; «Dove hai parcheggiato?» → Gli ho chiesto dove aveva parcheggiato. 在较正式的意大利语中，转述的问句用虚拟式也正确：Gli ho chiesto dove avesse parcheggiato. 命令变成 di + 不定式：«Non copiate!» → Il professore ci ha detto di non copiare. 时间和地点的词随视角变化：oggi → quel giorno, domani → il giorno dopo, ieri → il giorno prima, adesso → allora, qui → lì, questo → quello。这和汉语转述时把“明天”改成“第二天”、把“这里”改成“那里”是一样的。如果所说的事在转述时仍然成立，可以保留现在时：Ha detto che è stanco（他现在仍然累）。",
-					"学习者常把“他说他会来”中的“会来”译成条件式现在时：ha detto che verrebbe。意大利语的“过去将来”用条件式过去时：ha detto che sarebbe venuto，即使“来”这件事还没有发生（如果事情仍在将来，也能听到 ha detto che verrà，但 sarebbe venuto 永远正确）。学习者也爱说 ha detto che è stanco；这只在情况仍然属实时才可以，用未完成过去时最保险。陈述句中 dire, raccontare, annunciare, promettere 之后不用虚拟式：要说 ha detto che era stanca，不说 che fosse stanca。"
+					"学习者常把“他说他会来”中的“会来”译成条件式现在时：ha detto che verrebbe。意大利语的“过去将来”用条件式过去时：ha detto che sarebbe venuto，即使“来”这件事还没有发生（如果事情仍在将来，也能听到 ha detto che verrà，但 sarebbe venuto 永远正确）。学习者也爱说 ha detto che è stanco；这只在情况仍然属实时才可以，用未完成过去时最保险。普通的肯定陈述句中 dire, raccontare, annunciare, promettere 之后不用虚拟式：要说 ha detto che era stanca，不说 che fosse stanca。"
 				],
 				"examples": [
 					{
@@ -1439,7 +1439,7 @@
 				],
 				"body": [
 					"Fare 直接加不定式，中间没有介词，表示请别人做某事，或使某人做某事，相当于汉语的“让、叫、使、请人……”：Domani faccio riparare la macchina（修车师傅来修）；Ho fatto venire l'idraulico; Il film mi ha fatto ridere. Fare 和不定式构成一个整体：宾语放在不定式后面，绝不能插在两个动词之间（只有简短的副词可以放在中间：mi fa sempre ridere），代词跟着 fare（farmi sapere）。汉语说“叫水管工来”，“水管工”夹在“叫”和“来”之间，意大利语却不能这样：要说 Ho fatto venire l'idraulico，名词放在最后。在不定式前，fare 常常去掉词尾的 e：far vedere, far sapere。为自己请人做某事时，用自反动词 farsi，复合时态用 essere：Mi faccio tagliare i capelli; Mi sono fatta tagliare i capelli; Si è fatto fare un vestito.",
-					"如果不定式本身没有宾语，做动作的人是直接宾语（L'ho fatto venire; Li faccio entrare）；如果不定式有自己的宾语，做动作的人就是间接宾语，用 a 引出：Ho fatto vedere le foto a Maria → Le ho fatto vedere le foto. 宾语代词放在 fare 前面，在不定式和命令式中则连写在 fare 后面，绝不连在第二个动词上：Glielo faccio vedere subito; Puoi farmi sapere quando arrivi? Fammi vedere! Lasciare + 不定式意为“让、允许”，而不是“使”：Non mi lasciano uscire la sera; Lasciami dormire!",
+					"如果不定式本身没有宾语，做动作的人是直接宾语（L'ho fatto venire; Li faccio entrare）；如果不定式有自己的宾语，做动作的人就是间接宾语，用 a 引出：Ho fatto vedere le foto a Maria → Le ho fatto vedere le foto. 宾语代词放在 fare 前面，在不定式和 tu、noi、voi 的肯定命令式中则连写在 fare 后面，绝不连在第二个动词上：Glielo faccio vedere subito; Puoi farmi sapere quando arrivi? Fammi vedere! Lasciare + 不定式意为“让、允许”，而不是“使”：Non mi lasciano uscire la sera; Lasciami dormire!",
 					"“我去剪了头发”的规范说法是 mi sono fatto（或 fatta）tagliare i capelli；学过英语的人要注意，照搬 I had my hair cut 说成 ho avuto i capelli tagliati 不是意大利语。在日常口语中，说去理发店时 mi sono tagliato（或 tagliata）i capelli 也很常见。汉语的“让”既可以表示“使”，也可以表示“允许”，意大利语却分得很清楚：“让人修车”是 faccio riparare la macchina（使、请人做），“让我睡吧”是 lasciami dormire（允许）。代词不能连在不定式上（不能说 faccio vederlo）；它要跟着 fare：lo faccio vedere。"
 				],
 				"examples": [
@@ -1596,7 +1596,7 @@
 					"命令：Non toccare!（tu）· 说明：Tagliare le cipolle. · decidere di, cominciare a"
 				],
 				"body": [
-					"不定式可以作句子的主语：Fumare fa male alla salute（吸烟有害健康）；Viaggiare apre la mente. 汉语里动词也可以直接作主语（“吸烟有害健康”“旅行开阔眼界”），意大利语用不定式，道理相同，可以直接对应。加上冠词，不定式就成了真正的名词：il mangiare（食物、吃）, il bere, il sapere（知识）, il dovere（义务）, il piacere（乐趣）；其中有些已是词典中的固定词。介词后面意大利语一律用不定式：prima di uscire（出门之前）, senza salutare nessuno, invece di lamentarti, per imparare。表示先完成的动作用不定式过去时，即 avere 或 essere + 过去分词：dopo aver mangiato, dopo essere arrivati。Avere 常常去掉词尾的 e：aver mangiato。",
+					"不定式可以作句子的主语：Fumare fa male alla salute（吸烟有害健康）；Viaggiare apre la mente. 汉语里动词也可以直接作主语（“吸烟有害健康”“旅行开阔眼界”），意大利语用不定式，道理相同，可以直接对应。加上冠词，不定式就成了真正的名词：il mangiare（食物、吃）, il bere, il sapere（知识）, il dovere（义务）, il piacere（乐趣）；其中有些已是词典中的固定词。介词后面接动词时，意大利语一律用不定式：prima di uscire（出门之前）, senza salutare nessuno, invece di lamentarti, per imparare。表示先完成的动作用不定式过去时，即 avere 或 essere + 过去分词：dopo aver mangiato, dopo essere arrivati。Avere 常常去掉词尾的 e：aver mangiato。",
 					"tu 的否定命令式是 non + 不定式：Non toccare, è caldo! Non preoccuparti!（或 non ti preoccupare）。对 Lei 和 voi，non 放在普通命令式前面：non tocchi, non toccate。面向所有人的指示，比如标牌、菜谱和说明书上的，也用不定式：Non fumare; Agitare prima dell'uso; Tagliare le cipolle e farle rosolare nell'olio. 许多动词后面接不定式时要带 di（decidere di, finire di, cercare di）、带 a（cominciare a, imparare a, riuscire a），或者不带介词（dovere, potere, volere, piacere）：Ho deciso di cambiare lavoro; Ho cominciato a studiare; Devo partire.",
 					"学过英语的人容易把英语的 -ing 形式对应成副动词（gerundio），说成 fumando fa male 或 prima di uscendo；作主语和在介词后，意大利语用不定式，绝不用副动词。学习者也容易把“别碰！”说成 non tocca!，即在肯定命令式 tocca! 前面加 non；对 tu 来说，否定形式是 non toccare。汉语动词连用时不需要介词（“决定换工作”“开始学习”），意大利语却要看前面的动词：decidere di, cominciare a，而 volere 后面什么都不加。作主语的“吸烟”在意大利语里通常就是不带冠词的不定式：Fumare fa male，而不说 Il fumare fa male，后者听起来很书面。"
 				],
@@ -1912,7 +1912,7 @@
 					"形似而实非：il postino, il bottone, il mattone, la focaccia 都是独立的词"
 				],
 				"body": [
-					"意大利语可以给名词加上后缀，表示东西小、大、可爱或糟糕。名词保持原来的性和数，词尾照常变化：-ino, -ina, -ini, -ine。表示小或亲昵：-ino（gatto → gattino, ragazzo → ragazzino, sorella → sorellina）、-etto（casa → casetta, libro → libretto）和 -ello（paese → paesello）。表示大：-one（libro → librone, naso → nasone）。表示坏或丑：-accio（tempo → tempaccio, parola → parolaccia，即脏话）。以 -co 和 -go 结尾的名词要加 h，以保持 /k/ 和 /ɡ/ 的发音：amico → amichetto, lago → laghetto。-accia 的复数是 -acce，没有 i：le parolacce, le ragazzacce。",
+					"意大利语可以给名词加上后缀，表示东西小、大、可爱或糟糕。名词保持原来的性和数，词尾照常变化：-ino, -ina, -ini, -ine。表示小或亲昵：-ino（gatto → gattino, ragazzo → ragazzino, sorella → sorellina）、-etto（casa → casetta, libro → libretto）和 -ello（paese → paesello）。表示大：-one（libro → librone, naso → nasone）。表示坏或丑：-accio（tempo → tempaccio, parola → parolaccia，即脏话）。以 -co 和 -go 结尾的名词在 e 和 i 前要加 h，以保持 /k/ 和 /ɡ/ 的发音：amico → amichetto, lago → laghetto（但 amicone）。-accia 的复数是 -acce，没有 i：le parolacce, le ragazzacce。",
 					"加 -one 时，很多阴性名词会变成阳性：la porta → il portone（楼房的大门）, la donna → il donnone, la palla → il pallone（足球）。有些变形名词已经成为意思不同的独立词：il tavolino（茶几）, il libretto（小册子，也指歌剧剧本）, il telefonino（手机）。还有一些只是看起来像变形名词，其实和所谓的基础词毫无关系：il postino（邮递员）不是“小 posto”，il bottone, il mattone, il burrone, la focaccia 和 il tacchino 都只是普通的词。并不是任何名词都能加任何后缀：只用你听到过的，并查词典确认。",
 					"汉语表达大小和感情色彩主要靠“小”“大”“老”等字或叠词、儿化（“小猫”“猫咪”“大部头”），所以中国学习者倾向于一律用 piccolo 和 grande；这样说没错，但日常口语中变形名词听起来自然得多，特别是 -ino 和 -etto。指小词保持原来的性（la casa → la casetta），只有 -one 例外。哪个后缀最自然部分取决于地区：-ino 和 -etto 到处都用，而 -uccio（casuccia，带有温情或略带怜惜）在意大利中部和南部更常见。"
 				],

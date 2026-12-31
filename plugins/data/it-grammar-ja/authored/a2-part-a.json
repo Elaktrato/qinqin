@@ -301,7 +301,7 @@
 					"両方を取る：cominciare, finire, cambiare, passare, aumentare, salire, scendere, correre"
 				],
 				"body": [
-					"たいていの動詞は、一つの目安で判断できます。直接目的語のある動詞は必ず avere を取ります：ho mangiato una pizza, ho visto Marco, ho comprato il pane。目的語のない動詞にも avere を取るものが多く、特に活動を表す動詞がそうです：ho dormito, ho lavorato, ho camminato, ho viaggiato, ho telefonato, ho riso。essere を取るのは、主語がある場所へ向かう・離れる・とどまる・変化することを表す動詞（sono andato, è rimasta, è diventato）と、物事が主語になり人がその影響を受ける動詞です：è costato, è durato, è bastato, è successo, mi è piaciuto。たとえば Quanto è costato?（いくらだった？）、Il concerto è durato tre ore（コンサートは3時間続いた）。",
+					"たいていの動詞は、一つの目安で判断できます。直接目的語のある動詞は、再帰動詞でなければ avere を取ります：ho mangiato una pizza, ho visto Marco, ho comprato il pane。目的語のない動詞にも avere を取るものが多く、特に活動を表す動詞がそうです：ho dormito, ho lavorato, ho camminato, ho viaggiato, ho telefonato, ho riso。essere を取るのは、主語がある場所へ向かう・離れる・とどまる・変化することを表す動詞（sono andato, è rimasta, è diventato）と、物事が主語になり人がその影響を受ける動詞です：è costato, è durato, è bastato, è successo, mi è piaciuto。たとえば Quanto è costato?（いくらだった？）、Il concerto è durato tre ore（コンサートは3時間続いた）。",
 					"再帰動詞と代名動詞は必ず essere を取り、過去分詞は主語に一致します：mi sono svegliata（女性が話す場合）、ti sei divertito?, ci siamo sposati nel 2010, si sono seduti。目的語があっても同じです：mi sono lavato le mani。代名詞が先、その後に essere の活用形が来ます：mi sono であって、ho mi や mi ho とは言いません。",
 					"両方を取り、それによって意味が変わる動詞もあります。cominciare, iniziare, finire, cambiare, passare, aumentare, diminuire, migliorare は、誰かが何かに対してその行為をするときは avere（Il professore ha cominciato la lezione, Ho cambiato casa）、物事そのものが始まる・終わる・変わるときは essere を取ります（La lezione è cominciata alle nove, Marco è cambiato molto）。日本語の「始める／始まる」「変える／変わる」のような他動詞と自動詞の区別に近く、「始める」型なら avere、「始まる」型なら essere と考えると分かりやすいでしょう。salire, scendere, correre は、ある場所への移動なら essere（Sono sceso dal treno, È corso a casa）、目的語があるときや行き先がないときは avere を取ります（Ho sceso le scale, Ho corso per un'ora）。天候の動詞はどちらも取り、è piovuto も ha piovuto も正しい形です。",
 					"よくある誤りは ho andato と mi ho alzato の二つです。どの学習者も意外に感じる動詞もあります：il film è cominciato, ho nuotato（行き先がないので avere）、è costato molto, mi è piaciuto。両方を取る動詞では、目的語があるかどうかを確かめましょう：il film è cominciato（目的語なし、essere）、ho cominciato il lavoro（目的語あり、avere）。"
@@ -584,7 +584,7 @@
 				"id": "a2-direct-object-pronouns",
 				"level": "a2",
 				"title": "直接目的語の代名詞：lo, la, li, le と l'ho vista の形",
-				"summary": "lo, la, li, le は直接目的語の代わりになります：Il pane? Lo compro io。活用した動詞の前に置き、不定詞には後ろにつなげます。近過去では lo と la が l' になり、過去分詞が一致します：l'ho vista, li ho visti。",
+				"summary": "lo, la, li, le は直接目的語の代わりになります：Il pane? Lo compro io。ふつう活用した動詞の前に置き、不定詞には後ろにつなげます。近過去では lo と la が l' になり、過去分詞が一致します：l'ho vista, li ho visti。",
 				"pattern": [
 					"mi, ti, lo, la, La, ci, vi, li, le + 動詞：lo compro, la conosco, non li vedo",
 					"不定詞と：voglio comprarlo = lo voglio comprare",
@@ -592,9 +592,9 @@
 				],
 				"body": [
 					"直接目的語の代名詞は mi, ti, lo（彼を、それを）、la（彼女を、それを）、La（あなたを、敬称）、ci, vi, li（彼らを、それらを：男性または男女混合）、le（彼女たちを、それらを：女性）です。イタリア語には中性の「それ」がなく、名詞の性で選びます：Il libro? Lo leggo stasera. La pizza? La mangio io. I biscotti? Li compro io. Le chiavi? Le ho io。lo は考えや文全体を受けることもあります：Lo so（知っている）、Non lo so（知らない）、Lo dico sempre（いつもそう言っている）。",
-					"代名詞は活用した動詞の前、non の後に置きます：Non la conosco。不定詞と使うときは語末につなげ、不定詞は最後の -e を落とします：Devo chiamarlo。dovere, potere, volere, sapere と使うときは、動詞のまとまり全体の前に置くこともできます：Lo devo chiamare。どちらも正しく、同じくらいよく使われます。それ以外の動詞の多くでは、つなげる形しか使えません：Ho deciso di comprarlo。ecco も代名詞を後ろにつけます：Eccolo!（ほら、彼が来た！）、Eccole!（ほら、ここにある！：女性複数の物）。",
+					"代名詞は活用した動詞の前、non の後に置きます：Non la conosco。tu, noi, voi に対する肯定命令では、Chiamalo! のように語末につなげます。不定詞と使うときは語末につなげ、不定詞は最後の -e を落とします：Devo chiamarlo。dovere, potere, volere, sapere と使うときは、動詞のまとまり全体の前に置くこともできます：Lo devo chiamare。どちらも正しく、同じくらいよく使われます。それ以外の動詞の多くでは、つなげる形しか使えません：Ho deciso di comprarlo。ecco も代名詞を後ろにつけます：Eccolo!（ほら、彼が来た！）、Eccole!（ほら、ここにある！：女性複数の物）。",
 					"近過去では、lo と la は avere の活用形の前でふつう母音を落とします：l'ho visto, l'ha chiamata, l'abbiamo vista。li と le は決して落としません：li ho visti, le ho viste。過去分詞は lo, la, li, le に一致します：Hai visto Maria? Sì, l'ho vista. I ragazzi? Li ho visti ieri. Le foto? Le ho già mandate。この語尾がなければ l'ho visto が「彼を」なのか「彼女を」なのか分からないので、一致は大切です。mi, ti, ci, vi では一致は任意で、女性が話すときは Mi hai visto? も Mi hai vista? も正しい形です。",
-					"日本語では「パン？私が買うよ」のように目的語を言わないのがふつうですが、イタリア語ではこの代名詞を省けません。Lo compro io の lo が「それを」にあたります。日本語でも目的語は動詞の前に来るので、代名詞を動詞の前に置く語順はなじみやすいでしょう。動詞の後ろには強勢形の lui, lei, loro しか置けず、それも対比するときだけです：Vedo lui, non lei。もう一つの落とし穴は「それ」の選び方で、物でも名詞の性で決まります。la porta は女性名詞なので la chiudo です。最後に、li と le との一致を忘れがちです。鍵（le chiavi）について le ho visto と言うのは誤りで、le ho viste が正しい形です。"
+					"日本語では「パン？私が買うよ」のように目的語を言わないのがふつうですが、イタリア語ではこの代名詞を省けません。Lo compro io の lo が「それを」にあたります。日本語でも目的語は動詞の前に来るので、代名詞を動詞の前に置く語順はなじみやすいでしょう。このような平叙文では、動詞の後ろには強勢形の lui, lei, loro しか置けず、それも対比するときだけです：Vedo lui, non lei。もう一つの落とし穴は「それ」の選び方で、物でも名詞の性で決まります。la porta は女性名詞なので la chiudo です。最後に、li と le との一致を忘れがちです。鍵（le chiavi）について le ho visto と言うのは誤りで、le ho viste が正しい形です。"
 				],
 				"examples": [
 					{
@@ -734,9 +734,9 @@
 				],
 				"body": [
 					"間接目的語とは、何かを与えられたり、言われたり、送られたりする相手のことで、日本語の「～に」にあたることが多い要素です。a を伴って間接目的語を取る動詞はたくさんあります：dare, dire, scrivere, mandare, regalare, prestare, chiedere, rispondere, telefonare, spiegare, insegnare。代名詞は「a + 人」の代わりになります：a Marco → gli（Gli scrivo una mail）、a Giulia → le（Le regalo un libro）、敬称の a Lei → Le（Le posso offrire un caffè?）。「彼らに」はふつう gli と言います：Ho visto i ragazzi e gli ho dato le chiavi。動詞の後に置く古い形の loro も今なお正しく、改まった響きや書き言葉の響きがあります：Ho dato loro le chiavi。",
-					"位置は直接目的語の代名詞と同じで、活用した動詞の前、不定詞なら後ろにつなげます：Gli devo telefonare = Devo telefonargli。例外は loro で、常に動詞の後に来ます（Devo telefonare loro）。近過去では過去分詞は間接目的語の代名詞に一致せず、le も母音を落としません：Le ho telefonato（彼女に電話した）。これに対して L'ho chiamata（彼女に電話した、彼女を呼んだ）では la が直接目的語なので、過去分詞が一致します。",
+					"位置は直接目的語の代名詞と同じで、活用した動詞の前、不定詞や、tu, noi, voi に対する肯定命令（Scrivigli!）なら後ろにつなげます：Gli devo telefonare = Devo telefonargli。例外は loro で、常に動詞の後に来ます（Devo telefonare loro）。近過去では過去分詞は間接目的語の代名詞に一致せず、le も母音を落としません：Le ho telefonato（彼女に電話した）。これに対して L'ho chiamata（彼女に電話した、彼女を呼んだ）では la が直接目的語なので、過去分詞が一致します。",
 					"難しいのは、どの動詞が a を取るかを知ることです。telefonare a qualcuno は間接目的語を取りますが（gli telefono）、chiamare qualcuno は直接目的語を取ります（lo chiamo）。chiedere, domandare, rispondere は間接（le chiedo, gli rispondo）、aiutare, ringraziare, ascoltare, aspettare は直接です（la aiuto, lo ringrazio, li ascolto, ti aspetto）。辞書の書き方にならって、telefonare a qualcuno, aiutare qualcuno のように、動詞を目的語の取り方とセットで覚えましょう。",
-					"日本語の「を」と「に」はよい目安になりますが、いつも一致するわけではありません。「彼女に電話した」は le ho telefonato ですが、chiamare を使うと l'ho chiamata と直接目的語になります。「彼女を手伝う」は la aiuto、「君を待つ」は ti aspetto、「彼女に尋ねる」は le chiedo、「彼女に本をあげた」は le ho dato un libro で、ここまでは日本語と同じです。一方、日本語では「彼に感謝する」と言いますが、イタリア語の ringraziare は直接目的語を取り、lo ringrazio となります。そして le は「彼女に」だけで、「彼に」はいつも gli です。"
+					"日本語の「を」と「に」はよい目安になりますが、いつも一致するわけではありません。「彼女に電話した」は le ho telefonato ですが、chiamare を使うと l'ho chiamata と直接目的語になります。「彼女を手伝う」は la aiuto、「君を待つ」は ti aspetto、「彼女に尋ねる」は le chiedo、「彼女に本をあげた」は le ho dato un libro で、ここまでは日本語と同じです。一方、日本語では「彼に感謝する」と言いますが、イタリア語の ringraziare は直接目的語を取り、lo ringrazio となります。そして間接目的語の代名詞の le は「彼女に」（大文字の Le なら敬称の「あなたに」）だけで、「彼に」はいつも gli です。"
 				],
 				"examples": [
 					{
@@ -876,8 +876,8 @@
 				],
 				"body": [
 					"二つの代名詞が並ぶときは、間接目的語のほうが先に来て母音が変わり、mi, ti, ci, vi は me, te, ce, ve になります：Mi presti la penna? Sì, te la presto（うん、貸してあげる）。Ci mandi le foto? Ve le mando domani。再帰代名詞の si も同じように se になります：Si mette il cappotto → Se lo mette（彼はそれを着る）。代名詞 ne も lo と同じように加わります：Me ne dai un po'?（それを少しくれる？）、Ce ne sono tanti（それがたくさんある）。",
-					"gli（彼に、彼らに）と le（彼女に、敬称であなたに）は、どちらも glie- になり、二つ目の代名詞と一語につながります：glielo, gliela, glieli, gliele, gliene。Il libro per Marco? Glielo do domani. La lettera per Sara? Gliela scrivo stasera。したがって glielo は「彼にそれを」「彼女にそれを」「彼らにそれを」「あなたにそれを」のどれにもなり、どれなのかは文脈で分かります。実際には誰も紛らわしいとは感じませんし、gli と le のどちらにするか迷わずにすみます。",
-					"二つ並んだ代名詞は、一つのときと同じ位置に来ます。活用した動詞の前か、不定詞の後ろに全部一語でつなげます：Te lo posso dare = Posso dartelo；Voglio regalargliela。近過去では lo と la が母音を落とし、過去分詞はそれに一致します：Te l'ho già detto（もう言ったでしょ）、Gliel'ho data ieri（それ、つまり la chiave を昨日彼に渡した）、Le foto? Te le ho mandate。よく使われる決まった言い方に ce l'ho（持っている）があります：Hai la patente? Sì, ce l'ho。",
+					"gli（彼に、彼らに）と le（彼女に、敬称であなたに）は、どちらも glie- になり、二つ目の代名詞と一語につながります：glielo, gliela, glieli, gliele, gliene。Il libro per Marco? Glielo do domani. La lettera per Sara? Gliela scrivo stasera。したがって glielo は「彼にそれを」「彼女にそれを」「彼らにそれを」「あなたにそれを」のどれにもなり、どれなのかは文脈で分かります。実際に紛らわしくなることはめったにありませんし、gli と le のどちらにするか迷わずにすみます。",
+					"二つ並んだ代名詞は、一つのときと同じ位置に来ます。活用した動詞の前か、不定詞や、tu, noi, voi に対する肯定命令（Dammelo!）の後ろに全部一語でつなげます：Te lo posso dare = Posso dartelo；Voglio regalargliela。近過去では lo と la が母音を落とし、過去分詞はそれに一致します：Te l'ho già detto（もう言ったでしょ）、Gliel'ho data ieri（それ、つまり la chiave を昨日彼に渡した）、Le foto? Te le ho mandate。よく使われる決まった言い方に ce l'ho（持っている）があります：Hai la patente? Sì, ce l'ho。",
 					"順番は必ず間接目的語が先で、母音の変わった形を使います：me lo dai。lo mi dai や mi lo dai とは言いません。日本語の「私にそれをくれる」と同じ順番だと考えると覚えやすいでしょう。gli lo や le lo という形は存在せず、どちらも一語の glielo になります。女性には le を残したくなりますが、「彼女にそれを」も glielo または gliela です。つづりにも注意しましょう。動詞の前の me lo, te la, ce ne は二語で書きますが、glielo は常に一語、不定詞につなげるときは全部が一語です：dirglielo, dartelo。"
 				],
 				"examples": [

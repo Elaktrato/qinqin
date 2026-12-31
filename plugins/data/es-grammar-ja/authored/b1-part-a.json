@@ -452,7 +452,7 @@
 			"lesson": {
 				"id": "b1-future-probability",
 				"level": "b1",
-				"title": "Estará en el atasco：推量を表す未来",
+				"title": "Estará en un atasco：推量を表す未来",
 				"summary": "スペイン語では未来形で現在のことを推量し（estará en un atasco「渋滞にはまっているのだろう」）、未来完了（habré + 過去分詞）で、たった今起きたことを推量したり、未来のある時点までに終わっていることを表したりします。",
 				"pattern": [
 					"現在の推量：Estará en un atasco. Tendrá unos cuarenta años.",
@@ -1827,7 +1827,7 @@
 				],
 				"body": [
 					"creer、pensar、parecer、estar seguro de で意見を述べるとき、que の後の動詞は直説法になります。内容を真実として示しているからです：Creo que Marta viene esta noche, Me parece que tienes razón, Estoy seguro de que vais a aprobar. 意見を否定すると、もう真実として示していないので、動詞は接続法になります：No creo que Marta venga esta noche, No pienso que sea tan difícil, No me parece que esta película sea para niños.",
-					"dudar（疑う）は常に接続法をとります：Dudo que sea verdad. 前の課の事実を表す表現を否定した形も同じです：No es verdad que..., No es cierto que los españoles cenen a las once. ¿Crees que vendrá? のような疑問文ではどちらの法も可能で、ふつうは直説法を使います。",
+					"dudar（疑う）は、否定されていなければ常に接続法をとります：Dudo que sea verdad. 前の課の事実を表す表現を否定した形も同じです：No es verdad que..., No es cierto que los españoles cenen a las once. ¿Crees que vendrá? のような疑問文ではどちらの法も可能で、ふつうは直説法を使います。",
 					"「もしかすると」を表す語は、スペイン語に三つあります。quizás（quizá とも）と tal vez はどちらの法もとり、接続法なら疑いが強く、直説法なら実現の見込みが高く感じられます（Quizás tengas razón, Quizás tienes razón）。動詞の後に置くと、quizás と tal vez は直説法をとります：Tienes razón, tal vez. スペインでとてもよく使われる a lo mejor は常に直説法をとります：A lo mejor vamos al cine esta tarde. a lo mejor vayamos とは決して言いません。",
 					"日本語では「来ないと思う」のように否定を「思う」の前の部分に置くのがふつうなので、creo que no viene と言いたくなるかもしれません。これも正しい言い方ですが、no creo que を使うなら接続法が必要で、no creo que viene は誤りです。逆に、接続法を覚えたばかりの人は no creo que からの類推で creo que の後にも接続法を使いがちです（creo que venga）。肯定の意見には直説法を使います。"
 				],

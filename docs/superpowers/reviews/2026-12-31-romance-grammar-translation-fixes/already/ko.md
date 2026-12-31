@@ -1,0 +1,125 @@
+# Korean: texts that did not have the slip
+
+- `es/a1-part-a/a1-adjective-agreement/summary`: says 보통 (usually) for adjectives in -e or a consonant
+- `es/a1-part-a/a1-adjective-agreement/body/0`: says 보통 for adjectives in -e or a consonant
+- `es/a1-part-a/a1-question-words/summary`: already says the verb 보통 comes right after the question word
+- `es/a1-part-a/a1-question-words/body/2`: says porque has no stress on que and is stronger on por only when read alone
+- `es/a1-part-a/a1-estar/body/0`: lists all four accented forms está, están, estás, estáis
+- `es/a1-part-a/a1-telling-time/body/1`: the sentence is about '반' (half) only, not about counting from the hour in general
+- `es/a1-part-b/a1-ir-contractions/body/2`: names voy en pie as a separate error; the contrast example is said to show only al
+- `es/a2-part-a/a2-leismo-de-persona/summary`: la for a woman, lo or la for things
+- `es/a2-part-b/a2-imperative-negative/body/1`: limits the missing accent to tú and vosotros (no des, no deis)
+- `es/b1-part-a/b1-subjunctive-doubt/body/1`: already has the exception for no dudo (de) que
+- `es/b1-part-a/b1-subjunctive-time/body/0`: already writes cuándo with the accent for the question word
+- `es/b1-part-b/b1-si-clauses/body/1`: ties the imperfect subjunctive to the present and gives the pluperfect for earlier events
+- `es/sounds/sounds-vowels/body/3`: already excepts the u of que, qui, gue, gui
+- `es/sounds/sounds-stress-accent/body/0`: says 대개 (mostly) has one stressed syllable
+- `es/sounds/sounds-stress-accent/body/2`: already says 보통 without the accent
+- `es/sounds/sounds-c-z-s/pattern/1`: already says before a vowel
+- `es/sounds/sounds-r-rr/pattern/0`: already says at the end of a syllable
+- `es/sounds/sounds-r-rr/body/0`: already says at the end of a syllable, before another consonant or at the end of the word
+- `es/sounds/sounds-diphthongs/summary`: already says i or u next to a strong vowel
+- `es/sounds/sounds-diphthongs/pattern/2`: already says i or u next to a strong vowel
+- `es/sounds/sounds-diphthongs/body/2`: already says a weak vowel next to a strong vowel
+- `pt/a1-part-a/a1-contractions-a-por/body/0`: already limited to sentences like these
+- `pt/a1-part-a/a1-contractions-a-por/body/1`: already limited to sentences like these
+- `pt/a1-part-b/a1-gostar-de/body/0`: speaks of a noun or an infinitive after de, which covers persons and places
+- `pt/a1-part-b/a1-numbers/body/1`: already says from 101 to 199
+- `pt/a1-part-b/a1-time/body/2`: says às from two o'clock on, and limits the singular to the one caused by uma
+- `pt/a1-part-b/a1-prepositions-place/body/0`: already says 보통 joins the article
+- `pt/a2-part-a/a2-direct-pronouns/body/2`: already says o after -r, -s, -z 보통 becomes lo
+- `pt/a2-part-a/a2-indirect-pronouns/body/2`: already says 기본적으로 (as a rule)
+- `pt/a2-part-a/a2-prepositional-pronouns/body/0`: gives menos and exceto as examples only (예를 들어), so the list is open
+- `pt/a2-part-b/a2-obligation/body/0`: compares only the two expressions (둘 가운데), no absolute 'only'
+- `pt/a2-part-b/a2-por-para/body/1`: no 'always' in the Korean sentence
+- `pt/a2-part-b/a2-indefinites/summary`: already says 보통 não goes before the verb
+- `pt/a2-part-b/a2-indefinites/body/1`: already has the condition that no other negative word stands before the verb
+- `pt/b1-part-b/b1-ser-estar-3/body/1`: already limited to these nouns with estar
+- `pt/sounds/sounds-ipa/body/1`: already says unstressed final -o
+- `pt/sounds/sounds-stress/body/2`: speaks of i or u next to another vowel
+- `pt/sounds/sounds-weak-e/pattern/1`: already has es- + consonant and the consonant condition for each prefix
+- `pt/sounds/sounds-weak-e/body/1`: already says before s + consonant
+- `pt/sounds/sounds-nasal/body/1`: already names the ㅇ-like nasal before /k/ and /ɡ/ beside m and n
+- `fr/a1-part-a/a1-subject-pronouns/summary`: already limited to statements; the Korean makes no claim about other sentence types
+- `fr/a1-part-a/a1-subject-pronouns/body/0`: already limited to statements
+- `fr/a1-part-a/a1-adjective-position/body/1`: already gives two adjectives in front as a separate possibility
+- `fr/a1-part-b/a1-modal-verbs/body/0`: says the ils vowel differs from the nous and vous forms, as the corrected text does
+- `fr/a1-part-b/a1-modal-verbs/body/3`: already says 주로 (mainly)
+- `fr/a1-part-b/a1-contractions/body/2`: already sets les clés de la voiture apart as not contracted
+- `fr/a1-part-b/a1-prepositions-place/pattern/0`: already says singular country names
+- `fr/a1-part-b/a1-prepositions-place/body/0`: already says singular country names
+- `fr/a1-part-b/a1-days-dates/body/2`: says from the 2nd on no ending is added
+- `fr/a1-part-b/a1-days-dates/body/3`: already says a vowel or mute h
+- `fr/a1-part-b/a1-reflexive-verbs/body/2`: already limited to such sentences, with the affirmative imperative set apart
+- `fr/a1-part-b/a1-stressed-pronouns/body/0`: already lists nous, vous, elle and elles
+- `fr/a2-part-a/a2-passe-compose-etre/body/0`: already names devenir and revenir with venu
+- `fr/a2-part-a/a2-passe-compose-etre/body/2`: says there are exceptions to come, not one single exception
+- `fr/a2-part-a/a2-direct-object-pronouns/body/3`: already excepts the affirmative imperative
+- `fr/a2-part-a/a2-pronoun-y/body/2`: says before the auxiliary (조동사), which covers avoir and être
+- `fr/a2-part-a/a2-superlatives/body/3`: says 보통 the article is needed
+- `fr/a2-part-a/a2-adverbs-ment/summary`: already says 보통 the masculine
+- `fr/a2-part-a/a2-adverbs-ment/body/0`: already says 보통 the masculine
+- `fr/a2-part-b/a2-negation-more/body/1`: limits the change to de to articles before a direct object, so être is not covered
+- `fr/a2-part-b/a2-indefinites/body/2`: already says 보통 followed by the article
+- `fr/a2-part-b/a2-cest-il-est/body/1`: already limits the list to il est ... de
+- `fr/b1-part-a/b1-subjonctif-forms/body/3`: already says regular -er verbs
+- `fr/b1-part-a/b1-subjonctif-uses/body/2`: says after such expressions, i.e. the ones of will and feeling just named
+- `fr/b1-part-a/b1-subjonctif-opinion/body/2`: already says 보통 for il semble que
+- `fr/b1-part-a/b1-plus-que-parfait/body/0`: already says 보통 agrees
+- `fr/b1-part-a/b1-passive/body/0`: already says 보통 only verbs with a direct object
+- `fr/b1-part-a/b1-passive/body/3`: already says 보통 the passive is not possible
+- `fr/b1-part-a/b1-relative-lequel/body/3`: the Korean compares with Korean and does not say English always keeps the preposition
+- `fr/b1-part-b/b1-pronominal-verbs/pattern/2`: limits agreement to a reflexive or reciprocal se that is the direct object
+- `fr/b1-part-b/b1-time-clauses/summary`: already says après + past infinitive
+- `fr/b1-part-b/b1-faire-causatif/body/1`: already excepts the affirmative imperative
+- `fr/b1-part-b/b1-faire-causatif/body/2`: says laisser is built similarly (비슷하게), not the same way
+- `fr/b1-part-b/b1-mise-en-relief/summary`: contrasts sentence structure with the voice without an absolute claim
+- `fr/b1-part-b/b1-mise-en-relief/body/0`: already says stress 보통 falls on the end of the group, so the sentence changes instead
+- `fr/b1-part-b/b1-indefinites-more/body/2`: says the expressions themselves need no ne
+- `fr/b1-part-b/b1-adverbs-nuance/body/2`: the repeated warning about actuellement is not in the Korean text
+- `fr/sounds/sounds-nasal-vowels/body/2`: says 대표적인 (main) exceptions and only some words in emm-, enn-
+- `fr/sounds/sounds-consonants/body/3`: already says 주로 words from Greek
+- `fr/sounds/sounds-c-g/body/0`: already sets ch and gn apart
+- `fr/sounds/sounds-c-g/body/2`: already says qu is 보통 /k/
+- `fr/sounds/sounds-accents/body/0`: already says 거의 언제나 (nearly always)
+- `fr/sounds/sounds-elision/body/3`: already excepts the cases above
+- `fr/sounds/sounds-rhythm/body/1`: appartement already stands apart, and the rule is called a rough one (대략의 규칙)
+- `it/a1-part-a/a1-definite-articles/body/0`: lo zucchero already stands with the z words
+- `it/a1-part-a/a1-adjectives/body/2`: already limits buon to where un is used and gives bello separately
+- `it/a1-part-a/a1-present-ere-ire/body/1`: already says these verbs
+- `it/a1-part-a/a1-questions/summary`: already says 보통 right after the question word
+- `it/a1-part-a/a1-questions/body/2`: already includes a noun with the question word (quanti anni)
+- `it/a1-part-a/a1-numbers/body/1`: already says numbers below a million
+- `it/a1-part-a/a1-irregular-present-1/body/1`: already says 보통 in with countries
+- `it/a1-part-b/a1-modal-verbs/body/1`: says volerei is not a form of volere and does not claim it does not exist
+- `it/a1-part-b/a1-articulated-prepositions/body/0`: already lists la, lo, le and l' with dell'
+- `it/a1-part-b/a1-possessives/body/0`: already limits the missing article to an indefinite number of people or things
+- `it/a1-part-b/a1-time/body/0`: already says one is the only singular among the hours told by number, with è for midday and midnight
+- `it/a1-part-b/a1-frequency-adverbs/summary`: limits the rule to mai in the sense of not at all
+- `it/a1-part-b/a1-stare-per/pattern/1`: already says a- and 보통 ad
+- `it/a1-part-b/a1-passato-prossimo-avere/body/2`: already says 보통 right after avere
+- `it/a2-part-a/a2-avere-or-essere/body/0`: already excepts reflexive verbs
+- `it/a2-part-a/a2-direct-object-pronouns/summary`: already says 보통 before a conjugated verb
+- `it/a2-part-a/a2-direct-object-pronouns/body/1`: already says 보통 before a conjugated verb
+- `it/a2-part-a/a2-direct-object-pronouns/body/3`: speaks only of the stressed forms standing apart after a conjugated verb
+- `it/a2-part-a/a2-indirect-object-pronouns/body/1`: already says 보통 before a conjugated verb
+- `it/a2-part-a/a2-indirect-object-pronouns/body/3`: already limited to small-letter le as a singular indirect object
+- `it/a2-part-a/a2-combined-pronouns/body/1`: says confusion is rare in practice, not that nobody is confused
+- `it/a2-part-a/a2-combined-pronouns/body/2`: already says 보통 before a conjugated verb
+- `it/a2-part-b/a2-ci-ne-more/body/2`: already limited to avere in the sense of having
+- `it/a2-part-b/a2-reflexive-reciprocal/body/1`: already says passato prossimo
+- `it/a2-part-b/a2-reflexive-reciprocal/body/3`: already says abbiamo sposato needs an object
+- `it/b1-part-a/b1-subjunctive-impersonal/body/0`: already says a particular person or event
+- `it/b1-part-a/b1-subjunctive-conjunctions/summary`: already limited to real or likely events
+- `it/b1-part-a/b1-subjunctive-conjunctions/body/1`: already limits the indicative to real or likely events
+- `it/b1-part-a/b1-relative-extended/body/0`: already limited to a clause added after a comma
+- `it/b1-part-b/b1-subjunctive-imperfect-uses/summary`: already says present subjunctive for the same time
+- `it/b1-part-b/b1-reported-speech-past/body/2`: already limited to affirmative statements
+- `it/b1-part-b/b1-infinitive-uses/body/0`: already says when a verb follows a preposition
+- `it/b1-part-b/b1-suffixes/body/0`: already limits the h to suffixes beginning with e or i
+- `it/sounds/sounds-stress/pattern/2`: already has the vowel and two-syllable conditions
+- `it/sounds/sounds-stress/body/0`: already has the vowel condition and speaks of the present tense
+- `it/sounds/sounds-c-g/pattern/0`: already sets gli and gn apart
+- `it/sounds/sounds-c-g/body/0`: already excepts gli and gn
+- `it/sounds/sounds-gl-gn-sc/pattern/2`: already says 대체로 silent
+- `it/sounds/sounds-s-z/body/1`: says many words with -ese, not all

@@ -1399,7 +1399,7 @@
 				"title": "접속사 뒤의 congiuntivo(접속법): benché, affinché, prima che, senza che, a patto che",
 				"summary": "어떤 접속사들은 언제나 congiuntivo와 함께 써요: benché와 sebbene(비록 ~지만), affinché(~하도록), prima che(~하기 전에), senza che(~하지 않게), a patto che와 purché(~한다는 조건으로), a meno che(~하지 않는 한). 실제 일이나 있을 법한 일을 말하는 anche se는 직설법과 함께 써요.",
 				"pattern": [
-					"benché, sebbene, nonostante + congiuntivo / anche se + indicativo(직설법)",
+					"benché, sebbene, nonostante + congiuntivo / anche se + 보통 indicativo(직설법)",
 					"affinché, prima che, senza che, a patto che, purché, a meno che non + congiuntivo",
 					"같은 주어: prima di partire, senza dire niente (동사 원형)"
 				],
@@ -1886,7 +1886,7 @@
 				"body": [
 					"il quale는 성과 수를 보여 주는 관계사이고 앞에 정관사가 붙어요: il quale, la quale, i quali, le quali. 전치사 뒤에서 cui를 대신하고, 이때 관사는 di, a, da, in, su와 합쳐져요(del quale, alla quale): la ditta per la quale lavoro(내가 일하는 회사, per cui lavoro와 같아요), i ragazzi con i quali vai in vacanza(네가 함께 휴가를 가는 친구들), il libro del quale ti ho parlato(내가 너한테 이야기한 책). 쉼표 뒤에서 덧붙이는 절에서는 주어로서 che를 대신할 수도 있어요. 주로 글에서 쓰고, che를 쓰면 누구인지 헷갈릴 때 쓸모가 있어요: La sorella di Marco, la quale vive a Londra, viene a trovarci a Natale(마르코의 여동생은 런던에 사는데, 크리스마스에 우리를 보러 와요). la quale가 여성이라서 런던에 사는 사람이 여동생이라는 것을 알 수 있어요. 일상 대화에서는 che와 cui가 더 자연스러워요.",
 					"chi는 ‘~하는 사람, ~하는 사람은 누구나’라는 뜻이에요. 선행사가 chi 안에 이미 들어 있어서 앞에 명사가 없고, 여러 사람을 가리켜도 동사는 언제나 단수예요: Chi trova un amico trova un tesoro(친구를 찾는 사람은 보물을 찾는 것이다); Chi vuole venire in gita deve iscriversi entro venerdì(소풍에 가고 싶은 사람은 금요일까지 신청해야 해요); Chi ha finito può uscire(다 한 사람은 나가도 돼요). 의문사와 헷갈리지 마세요. Chi è?(누구예요?)는 누구인지 묻는 말이고, 여기의 chi는 두 동사를 이어 줘요.",
-					"‘~하는 것’이라고 할 때는 quello che를 쓰고, 글에서는 ciò che도 써요: Non ho capito quello che hai detto(네가 한 말을 이해하지 못했어); Ciò che conta è la salute(중요한 것은 건강이에요). tutto(모든 것)와 함께 쓰면 tutto quello che, tutto ciò che예요: Puoi prendere tutto quello che vuoi(원하는 것은 다 가져가도 돼). 간접 의문문에서는 che cosa와 cosa도 써요(non so cosa vuoi, 네가 뭘 원하는지 모르겠어). 하지만 문장의 주어나 목적어로 ‘~하는 것’을 말할 때는 cosa가 아니라 quello che나 ciò che를 써야 해요: Quello che mi piace è il mare(내가 좋아하는 것은 바다예요).",
+					"‘~하는 것’이라고 할 때는 quello che를 쓰고, 글에서는 ciò che도 써요: Non ho capito quello che hai detto(네가 한 말을 이해하지 못했어); Ciò che conta è la salute(중요한 것은 건강이에요). tutto(모든 것)와 함께 쓰면 tutto quello che, tutto ciò che예요: Puoi prendere tutto quello che vuoi(원하는 것은 다 가져가도 돼). 간접 의문문에서는 che cosa와 cosa도 써요(non so cosa vuoi, 네가 뭘 원하는지 모르겠어). 하지만 문장의 주어나 목적어로 ‘~하는 것’을 말할 때는 cosa가 아니라 quello che나 ciò che(또는 quel che, 더 격식 있는 말로는 quanto)를 써야 해요: Quello che mi piace è il mare(내가 좋아하는 것은 바다예요).",
 					"“네가 한 말”, “원하는 모든 것”을 옮길 때 che hai detto나 tutto che vuoi라고 하기 쉬워요. 한국어의 ‘말’이나 ‘것’ 자리에 오는 quello를 빼먹은 거예요. 이탈리아어에는 quello che와 tutto quello che가 필요해요. “네게 필요한 것”도 quello che ti serve이고, che만으로는 안 돼요. chi에서는 ‘~하는 사람들’이라는 뜻만 생각하고 chi vogliono라고 쓰기 쉬운데, 동사는 단수 그대로예요: chi vuole. 말할 때 il quale는 아껴 쓰세요. che로 충분한 자리에 쓰면 격식을 차린, 거의 관공서 문서 같은 느낌이 나요."
 				],
 				"examples": [

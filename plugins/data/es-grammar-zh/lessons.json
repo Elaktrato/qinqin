@@ -34,9 +34,9 @@
       ],
       "body": [
         "西班牙语只有五个元音音素，每个书写的元音对应其中一个。本应用的注音标的是马德里的发音，用国际音标写在斜线之间，符号 ˈ 放在重读音节之前。/a/ 是开口的 a，和拼音 a（如“啊”）很接近，但要短：casa（房子）/ˈkasa/。/e/ 在普通话里没有单独对应的音：拼音 e（如“喝”）是另一个音，不能用；比较接近的是拼音 ei 开头的部分，或 ye、xie 里的 e，但舌位要稳住，不要滑向 i：mesa（桌子）/ˈmesa/。/i/ 接近拼音 yi 的 i，但要短：piso（公寓）/ˈpiso/。/o/ 在普通话里也没有完全相同的单元音：拼音 bo、po 里的 o 其实带一个 u 的过渡，ou 又会滑向 u；西语的 o 嘴唇稍圆、放松，从头到尾不变：todo（全部，一切）/ˈtoðo/（/ð/ 是 b、v、d 那一课讲的软 d）。/u/ 接近拼音 wu 的 u，但要短：luna（月亮）/ˈluna/。这就是全部：没有长短元音之分，元音也不会因为重音移动而改变音值。",
-        "中国学习者要注意两个习惯。第一是按拼音读字母。西语字母和拼音字母长得一样，读音却常常不同：e 不是“喝”的 e，o 不要读成“窝”或“欧”，se、no 的结尾不能滑出 i 或 u，mesa 不能读成“mei-sa”。舌头和嘴唇要一直保持不动，直到元音结束。si（如果）里的 i 就是 /i/，不是拼音 si、ci、zi 里那个舌尖元音；u 永远是 /u/，在 j、y 后面也不读成拼音的 ü。第二是弱化。普通话的轻声音节（如“桌子”的“子”、“妈妈”的第二个“妈”）会变短变弱，元音也会含糊；西语没有这种情况：chocolate 是 /t͡ʃokoˈlate/，四个元音都完整清楚；Barcelona 是 /baɾθeˈlona/，非重读的 a、e、a 和重读的 o 一样清楚。",
+        "中国学习者要注意两个习惯。第一是按拼音读字母。西语字母和拼音字母长得一样，读音却常常不同：e 不是“喝”的 e，o 不要读成“窝”或“欧”，se、no 的结尾不能滑出 i 或 u，mesa 不能读成“mei-sa”。舌头和嘴唇要一直保持不动，直到元音结束。si（如果）里的 i 就是 /i/，不是拼音 si、ci、zi 里那个舌尖元音；u 只要发音，就是 /u/，在 j、y 后面也不读成拼音的 ü。第二是弱化。普通话的轻声音节（如“桌子”的“子”、“妈妈”的第二个“妈”）会变短变弱，元音也会含糊；西语没有这种情况：chocolate 是 /t͡ʃokoˈlate/，四个元音都完整清楚；Barcelona 是 /baɾθeˈlona/，非重读的 a、e、a 和重读的 o 一样清楚。",
         "西语每个音节所占的时间大致相等，这使它的节奏均匀而快速；这一点和普通话一字一音节的节奏有相似之处，你可以利用。但重读元音也要保持短：piso 不是“piiso”。词尾的 e 同样是完整的 /e/，不能读弱或读成“喝”的 e：noche（夜晚）/ˈnot͡ʃe/，nombre（名字）/ˈnombɾe/。如果你会英语，还要防止英语的影响：英语 say、know 的元音会滑动，非重读元音常弱化成含糊的音（如 about 的 a），西语都没有。",
-        "有一条规则对所有学习者都适用：看到的每个元音都要读出来，词尾的也一样。西语词尾没有不发音的元音字母。nube（云）有两个音节 nu-be，calle（街道）也有两个音节。一个词看起来再长，也把每个元音快速、清楚地读出来，就对了。"
+        "有一条规则对所有学习者都适用：看到的每个元音都要读出来，词尾的也一样。例外是 que、qui、gue、gui 中不发音的 u。西语词尾没有不发音的元音字母。nube（云）有两个音节 nu-be，calle（街道）也有两个音节。一个词看起来再长，也把每个元音快速、清楚地读出来，就对了。"
       ],
       "examples": [
         {
@@ -139,10 +139,10 @@
         "书写重音符号标出不符合规则的重音：café、árbol、música、canción"
       ],
       "body": [
-        "西语中两个及以上音节的词都有一个重读音节，读得稍响、稍长。拼写会告诉你是哪一个。以元音、n 或 s 结尾的词，重音在倒数第二个音节：casa（房子）/ˈkasa/，hablan（他们说）/ˈaβlan/，libros（书，复数）/ˈliβɾos/。以其他辅音结尾的词，重音在最后一个音节：hotel /oˈtel/，Madrid /maˈðɾið/，hablar（说）/aˈβlaɾ/。注音中，符号 ˈ 紧挨在重读音节之前。",
+        "西语中两个及以上音节的词几乎都有一个重读音节，读得稍响、稍长。拼写会告诉你是哪一个。以元音、n 或 s 结尾的词，重音在倒数第二个音节：casa（房子）/ˈkasa/，hablan（他们说）/ˈaβlan/，libros（书，复数）/ˈliβɾos/。以其他辅音结尾的词，重音在最后一个音节：hotel /oˈtel/，Madrid /maˈðɾið/，hablar（说）/aˈβlaɾ/。注音中，符号 ˈ 紧挨在重读音节之前。",
         "不符合这两条规则的词，要在重读元音上写重音符号，即 tilde（´）。café（咖啡）/kaˈfe/ 和 canción（歌曲）/kanˈθjon/ 分别以元音和 n 结尾，重音却在最后一个音节；árbol（树）/ˈaɾβol/ 和 lápiz（铅笔）/ˈlapiθ/ 以其他辅音结尾，重音却在倒数第二个音节。重音在倒数第三个音节的词一律带 tilde：música /ˈmusika/，teléfono /teˈlefono/，sábado（星期六）/ˈsaβaðo/。因为规则看的是最后一个字母，复数可能失去或加上 tilde：canción 但 canciones，joven（年轻的）但 jóvenes。有了 tilde，任何词你第一次见到就能读对。",
-        "tilde 能改变词义。el papa（教皇）/ˈpapa/ 不是 papá（爸爸）/paˈpa/；hablo（我说）/ˈaβlo/ 不是 habló（他或她说了）/aˈβlo/；esta（这个）不是 está（在，是）。有几个短词靠 tilde 区分两个拼写相同的词：带 tilde 的是重读词，不带的不重读，依附在后面的词上。tú（你）和 tu（你的），él（他）和 el（定冠词），sí（是的）和 si（如果），más（更多）和 mas（但是，只见于文学语言）：tú tienes、tu coche；sí, quiero、si quieres。按现行正字法，solo（只）和 este（这个）不写 tilde。",
-        "中国学习者要特别注意两点。第一，tilde 的样子和拼音第二声的声调符号一样，意思却完全不同：它只表示这个音节重读，不表示声调上升。西语没有字调，café 的 fe 不是读成第二声，而是读得更响、更长。第二，不要给每个音节都配上声调，也不要把所有音节读得一样重：每个词只有一个重读音节。会英语的人还容易按英语习惯读，比如把 teléfono 读成像英语 telephone 那样的“TEléfono”。说话前先看有没有 tilde：它从来不是装饰，书写时漏掉就是拼写错误。"
+        "tilde 能改变词义。el papa（教皇）/ˈpapa/ 不是 papá（爸爸）/paˈpa/；hablo（我说）/ˈaβlo/ 不是 habló（他或她说了）/aˈβlo/；esta（这个）不是 está（在，是）。有几个短词靠 tilde 区分两个拼写相同的词：带 tilde 的是重读词，不带的不重读，依附在后面的词上。tú（你）和 tu（你的），él（他）和 el（定冠词），sí（是的）和 si（如果），más（更多）和 mas（但是，只见于文学语言）：tú tienes、tu coche；sí, quiero、si quieres。按现行正字法，solo（只）和 este（这个）通常不写 tilde。",
+        "中国学习者要特别注意两点。第一，tilde 的样子和拼音第二声的声调符号一样，意思却完全不同：它只表示这个音节重读，不表示声调上升。西语没有字调，café 的 fe 不是读成第二声，而是读得更响、更长。第二，不要给每个音节都配上声调，也不要把所有音节读得一样重：一个词通常只有一个重读音节。会英语的人还容易按英语习惯读，比如把 teléfono 读成像英语 telephone 那样的“TEléfono”。说话前先看有没有 tilde：它从来不是装饰，书写时漏掉就是拼写错误。"
       ],
       "examples": [
         {
@@ -370,7 +370,7 @@
       "summary": "在西班牙，z 以及 e、i 前的 c 读 /θ/，舌尖放在上下齿之间，普通话没有这个音；s 永远读 s。所以 casa 和 caza、coser 和 cocer 是不同的词。你还会学到 /k/ 的写法，以及 lápiz 为什么变成 lápices。",
       "pattern": [
         "z，以及 e、i 前的 c → /θ/（舌尖置于齿间）：zapato、cine、cerveza、gracias",
-        "s → 清音 /s/，从不浊化：casa、mesa、rosa；所以 casa ≠ caza，coser ≠ cocer",
+        "s → 清音 /s/，在元音前从不浊化：casa、mesa、rosa；所以 casa ≠ caza，coser ≠ cocer",
         "/k/ → ca、que、qui、co、cu：casa、queso、aquí、cosa、cuna；z 在 e 前变 c：lápiz、lápices"
       ],
       "body": [
@@ -723,12 +723,12 @@
       "title": "r 和 rr：闪音和颤音",
       "summary": "西语有两个 r 音：舌尖快速轻弹一下的闪音，如 pero、caro；以及舌尖连续颤动的颤音（俗称“大舌音”），如 perro、carro、rosa。两者区分词义，所以 pero（但是）和 perro（狗）不能读成一样。",
       "pattern": [
-        "元音间、同音节辅音后或词尾的单个 r → 闪音 /ɾ/：pero、caro、tres、hablar",
+        "元音间、同音节辅音后或音节末尾的单个 r → 闪音 /ɾ/：pero、caro、tres、carta、hablar",
         "rr，以及词首或 n、l、s 后的 r → 颤音 /r/：perro、rosa、Enrique、alrededor",
         "pero ≠ perro，caro ≠ carro，coro ≠ corro：闪音还是颤音决定词义"
       ],
       "body": [
-        "闪音写作 /ɾ/，是舌尖在上齿后面的齿龈上极快地碰一下。普通话没有这个音，但它很像一个读得又快又轻的 d：舌尖碰一下就离开。会美式英语的人可以想 butter 中间快读的 tt。元音之间、同一音节中辅音之后（tres、otro、libro）以及词尾的单个 r 都是闪音：pero（但是）/ˈpeɾo/，caro（贵的）/ˈkaɾo/，tres（三）/tɾes/，hablar（说）/aˈβlaɾ/。词尾的 r 一定要发出来。",
+        "闪音写作 /ɾ/，是舌尖在上齿后面的齿龈上极快地碰一下。普通话没有这个音，但它很像一个读得又快又轻的 d：舌尖碰一下就离开。会美式英语的人可以想 butter 中间快读的 tt。元音之间、同一音节中辅音之后（tres、otro、libro）以及音节末尾或词尾（carta、hablar）的单个 r 都是闪音：pero（但是）/ˈpeɾo/，caro（贵的）/ˈkaɾo/，tres（三）/tɾes/，hablar（说）/aˈβlaɾ/。词尾的 r 一定要发出来。",
         "颤音写作 /r/，是滚动的 r，也就是常说的“大舌音”或“弹舌”：舌尖在齿龈上颤动两三次或更多次。在元音之间写作 rr：perro（狗）/ˈpero/，carro（推车）/ˈkaro/。词首的单个 r，以及 n、l、s 后的 r，也是颤音：rosa（玫瑰）/ˈrosa/，la rosa /la ˈrosa/，Enrique /enˈrike/，alrededor（周围）/alreðeˈðoɾ/，Israel /israˈel/。双写的 rr 从不出现在辅音之后或词首。",
         "由于这两个音区分词义，最小对立词很值得练习：pero（但是）和 perro（狗），caro（贵的）和 carro（推车；在西班牙“汽车”说 el coche），coro（合唱团）和 corro（围成一圈的人）。用两个快速的闪音说 Es caro, pero me gusta（很贵，但我喜欢），用长长的颤音说 El perro come（狗在吃东西）。",
         "中国学习者最常见的错误是用拼音的 r（“日”“人”的声母）代替西语的 r：这个音舌尖卷起却不碰上腭，西语里不存在。另一个常见的替代是 l：pero 读成 pelo，就变成了另一个词（pelo 是头发）。发闪音时舌尖要真正碰一下齿龈，而且只碰一下。不少人还会吞掉词尾的 r，或在它后面多加一个元音，结果 hablar 听起来像 habla（他或她说）。找闪音的办法：快速轻读 d，把“pada”说得又轻又快，就成了 para（为了）。颤音需要练习；可以从 tr 或 dr 开始，如 tres，把 r 拉长。在学会之前，一个有力的闪音也比拼音的 r 或喉音 r 好。"
@@ -945,16 +945,16 @@
       "id": "sounds-diphthongs",
       "level": "sounds",
       "title": "双元音和元音分读（hiato）：一个音节还是两个",
-      "summary": "弱元音 i 和 u 与强元音合成一个音节，如 bueno、tiene、aire。两个强元音分属两个音节，如 leer；i 或 u 上的 tilde 也会把一对元音拆开：día、país、Raúl。",
+      "summary": "弱元音 i 和 u 与强元音合成一个音节，如 bueno、tiene、aire。两个强元音分属两个音节，如 leer；强元音旁边的 i 或 u 带 tilde 时，这一对元音也会拆开：día、país、Raúl。",
       "pattern": [
         "i 或 u 挨着 a、e、o，或 i 和 u 相连 → 一个音节：bueno、tiene、aire、ciudad、hoy",
         "两个强元音（a、e、o）→ 两个音节：le-er、ma-es-tro、pa-se-o",
-        "i 或 u 上的 tilde 把这一对拆开：dí-a、pa-ís、rí-o、ba-úl；Ra-úl，但 cau-sa"
+        "a、e、o 旁边的 i 或 u 带 tilde 时，这一对拆开：dí-a、pa-ís、rí-o、ba-úl；Ra-úl，但 cau-sa"
       ],
       "body": [
         "西语有三个强元音 a、e、o，两个弱元音 i、u。弱元音挨着强元音，或者 i 和 u 相连时，它们滑进同一个音节，成为双元音。弱元音变成短促的滑音，注音写作 /j/（像拼音 ya 的 y）和 /w/（像拼音 wa 的 w）：bueno（好）/ˈbweno/，tiene（他或她有）/ˈtjene/，aire（空气）/ˈajɾe/，ciudad（城市）/θjuˈðað/，causa（原因）/ˈkawsa/，seis（六）/sejs/，euro（欧元）/ˈewɾo/，hoy（今天）/oj/。在重音规则里，双元音算一个音节：bueno 有两个音节，bue-no。有些动词形式甚至把三个元音放进一个音节，如 estudiáis（你们学习）/estuˈðjajs/。",
         "在词的内部，在清晰规范的发音中，两个强元音不合并：各自保持自己的音节和完整的音（说得快时以及跨词时，它们可能滑到一起，见连读一课）。leer（读）是 le-er /leˈeɾ/，maestro（老师）是 ma-es-tro /maˈestɾo/，paseo（散步）是 pa-se-o /paˈseo/，teatro（剧院）是 te-a-tro。",
-        "弱元音上的 tilde 会打破双元音：i 或 u 成为完整的重读元音，独占一个音节。día（天）是 dí-a /ˈdia/，país（国家）是 pa-ís /paˈis/，río（河）/ˈrio/，frío（冷）/ˈfɾio/，baúl（箱子）/baˈul/，tenía（我那时有，他那时有）是 te-ní-a /teˈnia/。即使一般的重音规则不需要 tilde，这里也要写，因为它表示两个元音是分开的。比较 Raúl：两个音节，重音在 u 上 /raˈul/；而 causa 的 au 是一个音节 /ˈkawsa/。",
+        "强元音旁边的弱元音带 tilde 时，双元音会被打破：i 或 u 成为完整的重读元音，独占一个音节。día（天）是 dí-a /ˈdia/，país（国家）是 pa-ís /paˈis/，río（河）/ˈrio/，frío（冷）/ˈfɾio/，baúl（箱子）/baˈul/，tenía（我那时有，他那时有）是 te-ní-a /teˈnia/。即使一般的重音规则不需要 tilde，这里也要写，因为它表示两个元音是分开的。比较 Raúl：两个音节，重音在 u 上 /raˈul/；而 causa 的 au 是一个音节 /ˈkawsa/。",
         "普通话的复韵母能帮你不少：tiene 的 ie 接近拼音 ye、tie 里的 ie，aire 的 ai 接近拼音 ai，seis 的 ei 接近拼音 ei，bueno 的 ue 则是 w 滑向一个纯 e，一口气滑过去，不要拆成“布埃诺”三个音节，也不要压缩成“bono”。要小心的是普通话没有的组合：euro 是 e 滑向 u，不是“欧元”的“欧”，读成拼音 ou 就错了，开头一定是清楚的 e；causa 的 au 虽然接近拼音 ao，但结尾要滑到清楚的 u。"
       ],
       "examples": [
@@ -1724,14 +1724,14 @@
       "id": "a1-adjective-agreement",
       "level": "a1",
       "title": "形容词：性数一致和位置（un piso pequeño, una casa pequeña）",
-      "summary": "形容词要和它修饰的名词保持性和数的一致，而且通常放在名词后面：un piso pequeño, unas casas pequeñas。以 -e 或辅音结尾的形容词阴阳同形：grande, azul, joven。",
+      "summary": "形容词要和它修饰的名词保持性和数的一致，而且通常放在名词后面：un piso pequeño, unas casas pequeñas。以 -e 结尾的形容词和大多数以辅音结尾的形容词阴阳同形：grande, azul, joven。",
       "pattern": [
         "以 -o 结尾的形容词：pequeño, pequeña, pequeños, pequeñas",
-        "以 -e 或辅音结尾：grande, grandes；azul, azules；joven, jóvenes",
+        "以 -e 结尾及大多数以辅音结尾：grande, grandes；azul, azules；joven, jóvenes",
         "国籍：español, española；alemán, alemana；inglés, inglesa"
       ],
       "body": [
-        "西班牙语的形容词要和名词保持性和数的一致。以 -o 结尾的形容词有四种形式：un piso pequeño（一套小公寓），una casa pequeña, unos pisos pequeños, unas casas pequeñas。以 -e 或辅音结尾的形容词阳性和阴性同形，复数只加 -s 或 -es：un coche grande, una casa grande, unas casas grandes；un coche azul, unas camisetas azules；un chico joven, unas chicas jóvenes（jóvenes 需要书写重音符号，才能让重音保持在 jo- 上）。在大多数情况下，形容词放在名词后面：un coche rojo（一辆红色的车），una ciudad bonita（一座漂亮的城市），unos amigos simpáticos（几个友善的朋友）。汉语的形容词放在名词前面（“红色的车”），所以中国学习者容易说成 un rojo coche，这是错的。有些形容词也可以放在名词前，语气略有不同，但目前先一律放在后面。",
+        "西班牙语的形容词要和名词保持性和数的一致。以 -o 结尾的形容词有四种形式：un piso pequeño（一套小公寓），una casa pequeña, unos pisos pequeños, unas casas pequeñas。以 -e 结尾的形容词和大多数以辅音结尾的形容词阳性和阴性同形，复数只加 -s 或 -es：un coche grande, una casa grande, unas casas grandes；un coche azul, unas camisetas azules；un chico joven, unas chicas jóvenes（jóvenes 需要书写重音符号，才能让重音保持在 jo- 上）。在大多数情况下，形容词放在名词后面：un coche rojo（一辆红色的车），una ciudad bonita（一座漂亮的城市），unos amigos simpáticos（几个友善的朋友）。汉语的形容词放在名词前面（“红色的车”），所以中国学习者容易说成 un rojo coche，这是错的。有些形容词也可以放在名词前，语气略有不同，但目前先一律放在后面。",
         "即使在 ser 后面、离名词较远，形容词也仍然要一致：La casa es pequeña，不说 la casa es pequeño；Los pisos son caros。还要注意，汉语说“房子很小”，既不用“是”，又习惯加“很”；西班牙语必须用动词 ser，而 muy 真的表示“非常”，不想强调时就不用：La casa es pequeña 就是“房子很小”。颜色词和其他形容词一样变化：rojo, roja, rojos, rojas（红色）；blanco（白色）；negro（黑色）；amarillo（黄色）；但 azul（蓝色）、verde（绿色）和 gris（灰色）阴阳同形。描述人和地方的其他常用形容词有：alto 和 bajo（高、矮），simpático（友善、讨人喜欢），antiguo（古老，指建筑），moderno, bonito（漂亮），feo（丑），caro 和 barato（贵、便宜），grande, pequeño, nuevo 和 viejo（旧、老）。",
         "以辅音结尾的国籍形容词不一样：阴性要加 -a。español, española（西班牙的）；alemán, alemana（德国的）；inglés, inglesa（英国的）；francés, francesa（法国的）。alemán、inglés 和 francés 的书写重音符号在阴性和复数中消失，因为重音不再落在最后一个音节上：Emma es inglesa, los chicos son ingleses。在西班牙语里，国籍和语言名称都用小写字母书写。"
       ],
@@ -1834,16 +1834,16 @@
       "id": "a1-question-words",
       "level": "a1",
       "title": "问句和疑问词：qué, quién, dónde, cómo, cuál, cuánto",
-      "summary": "一般疑问句和陈述句用词相同，只是语调上扬。疑问词总带书写重音符号，动词紧跟在疑问词后面：¿De dónde eres? 和 ser 连用时要用 cuál，而不是 qué：¿Cuál es tu número?",
+      "summary": "一般疑问句和陈述句用词相同，只是语调上扬。疑问词总带书写重音符号，动词通常紧跟在疑问词后面：¿De dónde eres? 和 ser 连用时要用 cuál，而不是 qué：¿Cuál es tu número?",
       "pattern": [
         "一般疑问句：¿Eres de Madrid?（语调上扬）",
         "疑问词 + 动词：¿De dónde eres? ¿Quiénes son? ¿Cuántas personas sois?",
         "¿Cuál es tu número? 但 ¿Qué día es hoy? / ¿Por qué? Porque..."
       ],
       "body": [
-        "书面上，西班牙语问句以 ¿ 开头，以 ? 结尾。一般疑问句通常和陈述句用词相同，只是句末语调上扬：Eres de Madrid（你是马德里人）变成 ¿Eres de Madrid?（你是马德里人吗？）。汉语通常在句末加“吗”，西班牙语没有这样的疑问语气词，靠语调和问号就够了。疑问词有：qué（什么），quién 和 quiénes（谁），dónde（哪里），de dónde（从哪里），cómo（怎么样、如何），cuál 和 cuáles（哪个、什么），cuánto, cuánta, cuántos, cuántas（多少），cuándo（什么时候）和 por qué（为什么）。它们在问句中总带书写重音符号。汉语的疑问词留在原来的位置（“Lucía 是哪里人？”），西班牙语的疑问词则放在句首，动词紧跟其后，如果有主语，主语放在动词后面：¿De dónde es Lucía?（Lucía 是哪里人？）。介词放在疑问词前面，并且留在那里：¿De dónde eres?，绝不说 ¿Dónde eres de?。¿Cómo te llamas?（你叫什么名字？）是固定说法，整体记住即可。",
+        "书面上，西班牙语问句以 ¿ 开头，以 ? 结尾。一般疑问句通常和陈述句用词相同，只是句末语调上扬：Eres de Madrid（你是马德里人）变成 ¿Eres de Madrid?（你是马德里人吗？）。汉语通常在句末加“吗”，西班牙语没有这样的疑问语气词，靠语调和问号就够了。疑问词有：qué（什么），quién 和 quiénes（谁），dónde（哪里），de dónde（从哪里），cómo（怎么样、如何），cuál 和 cuáles（哪个、什么），cuánto, cuánta, cuántos, cuántas（多少），cuándo（什么时候）和 por qué（为什么）。它们在问句中总带书写重音符号。汉语的疑问词留在原来的位置（“Lucía 是哪里人？”），西班牙语的疑问词则放在句首，动词通常紧跟其后，或跟在疑问词所带的名词后面（¿Qué día es hoy?），如果有主语，主语放在动词后面：¿De dónde es Lucía?（Lucía 是哪里人？）。介词放在疑问词前面，并且留在那里：¿De dónde eres?，绝不说 ¿Dónde eres de?。¿Cómo te llamas?（你叫什么名字？）是固定说法，整体记住即可。",
         "cuánto 要和所问的名词一致：¿Cuántas personas sois?（你们一共几个人？），¿Cuántos años...?（多少年……？）。问不止一个人时，quién 变成 quiénes：¿Quiénes son Pedro y Lola? qué 和 cuál 都可以对应汉语的“什么”。名词前用 qué：¿Qué día es hoy?（今天星期几？），¿Qué número? 在拉丁美洲你可能会听到名词前用 cuál，但在西班牙用 qué。和 ser 连用、询问某一项具体信息时，用 cuál：¿Cuál es tu número de móvil?（你的手机号码是多少？），¿Cuál es la capital de Australia? 说 Qué es tu número 是错的；¿Qué es? 是问定义，例如 ¿Qué es un pincho?（pincho 是什么？）。汉语这里一律说“什么”或“多少”，所以要特别留意：问号码、名字、首都这类信息时，西班牙语用 cuál。",
-        "表示“为什么”的 por qué 和表示“因为”的 porque 发音相近，但写法不同。问句用 por qué，两个词，带重音符号：¿Por qué es tan caro?（为什么这么贵？）。回答用 porque，一个词，没有重音符号：Porque es nuevo（因为是新的）。口语中两者的重音不同：por qué 重读 qué，porque 重读 por。"
+        "表示“为什么”的 por qué 和表示“因为”的 porque 发音相近，但写法不同。问句用 por qué，两个词，带重音符号：¿Por qué es tan caro?（为什么这么贵？）。回答用 porque，一个词，没有重音符号：Porque es nuevo（因为是新的）。口语中两者的重音不同：por qué 重读 qué，porque 的 que 则从不重读。porque 通常自身不带重音，依附在后面的词上；说得慢而仔细时，重音在 por 上。"
       ],
       "examples": [
         {
@@ -1921,7 +1921,7 @@
         {
           "id": "a1-question-words-7",
           "text": "—¿Por qué es tan caro? —Porque es nuevo.",
-          "reading": "/poɾ ˈke es tan ˈkaɾo ˈpoɾke es ˈnweβo/",
+          "reading": "/poɾ ˈke es tan ˈkaɾo poɾke es ˈnweβo/",
           "translation": "“为什么这么贵？”“因为是新的。”",
           "focus": "Por qué",
           "distractors": [
@@ -2402,7 +2402,7 @@
         "状态：Estoy cansado. Elena está cansada. ¿Cómo estás? Estoy bien."
       ],
       "body": [
-        "estar 在 yo 的形式和重音上不规则：estoy（我在、我处于），estás（你在），está（他、她、它在；usted está），estamos（我们在），estáis（你们在，对几个朋友），están（他们在；ustedes están）。está、están 和 estás 在最后一个音节上带书写重音符号。没有重音符号时，esta 和 estas 是另外的词（这个、这些），所以重音符号一定要写。",
+        "estar 在 yo 的形式和重音上不规则：estoy（我在、我处于），estás（你在），está（他、她、它在；usted está），estamos（我们在），estáis（你们在，对几个朋友），están（他们在；ustedes están）。estás、está、estáis 和 están 在最后一个音节上带书写重音符号。没有重音符号时，esta 和 estas 是另外的词（这个、这些），所以重音符号一定要写。",
         "estar 的第一个用途是表示位置：人、东西或地方在哪里。Madrid está en el centro de España（马德里在西班牙中部），Mis padres están en Sevilla（我父母在塞维利亚），¿Dónde estás? Estoy en el trabajo（你在哪儿？我在上班）。这一点和汉语很一致：汉语说位置用“在”，不用“是”；西班牙语说位置也用 estar，不用 ser。所以不要说 es en la calle。",
         "第二个用途是表示状态和感受，即某人此刻怎么样：Estoy cansado（我累了），Elena está enfadada（Elena 生气了），Estamos contentos（我们很高兴）。问候语 ¿Cómo estás?（你好吗？）问的就是这个，回答是 Estoy bien, gracias，或者只说 Bien。形容词要和人一致：男人说 estoy cansado，女人说 estoy cansada，一群人说 estamos cansados。bien 和 mal 是副词，不变：estamos bien。描述人时什么时候用 ser、什么时候用 estar，很快会有专门的一课。"
       ],
@@ -3710,7 +3710,7 @@
       "body": [
         "Ir（去）的现在时完全不规则：voy, vas, va, vamos, vais, van。要去的地方放在 a 后面：Voy a Madrid。Vamos a la playa。Van a casa（回家，不加冠词）。中文说“去马德里”“去海边”，动词后面直接跟地点，西班牙语却一定要有 a，不能说 voy Madrid。问句是 ¿Adónde vas? 或 ¿A dónde vas? 从哪里来用 de：Vengo de Sevilla。¿De dónde venís?",
         "a 或 de 碰到冠词 el 时，无论口语还是书面语都一定要合在一起：a + el = al，de + el = del。Voy al cine, al médico, al trabajo；vengo del trabajo, del centro；la casa del vecino。只有 el 才合并，所以 a la、a los、a las、de la、de los、de las 都保持两个词：voy a la oficina, vengo de los Pirineos。代词 él 不合并（un regalo de él），地名里的 El 也不合并：Vamos a El Escorial。交通方式用 en：en coche, en metro, en tren, en autobús, en avión, en bici。例外是 a pie（步行）；日常口语里也常说 andando。中文说“坐地铁”“开车”“走路”，动词各不相同，西班牙语只要用 ir + en + 交通工具就行。",
-        "Vamos 还有“我们走吧”的意思：¡Vamos! 晚上快结束时有人问 ¿Vamos?（我们走吧？），在西班牙通常回答 Vale（好的）。¿Vamos al cine? Vale。常见的错误是 voy a el cine 和 voy en pie，第一个对比例句 Esta tarde voy al cine 纠正了这一点。还有人把目的地也用 en 来表示，说成 voy en Madrid；第二个对比例句 Mis padres van a Madrid en tren 里，目的地用 a，交通方式用 en。En 用于所在的地方，相当于中文的“在”：Estoy en Madrid。表示计划的 ir a + 动词原形，两课之后再讲。"
+        "Vamos 还有“我们走吧”的意思：¡Vamos! 晚上快结束时有人问 ¿Vamos?（我们走吧？），在西班牙通常回答 Vale（好的）。¿Vamos al cine? Vale。常见的错误是 voy a el cine，第一个对比例句 Esta tarde voy al cine 纠正了这一点。也有人把 voy a pie 误说成 voy en pie。还有人把目的地也用 en 来表示，说成 voy en Madrid；第二个对比例句 Mis padres van a Madrid en tren 里，目的地用 a，交通方式用 en。En 用于所在的地方，相当于中文的“在”：Estoy en Madrid。表示计划的 ir a + 动词原形，两课之后再讲。"
       ],
       "examples": [
         {
@@ -5154,7 +5154,7 @@
       "id": "a2-leismo-de-persona",
       "level": "a2",
       "title": "Leísmo：在西班牙用 le 指男性",
-      "summary": "在西班牙中部和北部，很多人用 le 代替 lo 作指男性的直接宾语：¿A Juan? No le conozco。西班牙皇家学院（RAE）接受用它指一个男性，lo 也同样正确，所以指男性时两者都可以用。指女性和物时永远用 la 和 lo。",
+      "summary": "在西班牙中部和北部，很多人用 le 代替 lo 作指男性的直接宾语：¿A Juan? No le conozco。西班牙皇家学院（RAE）接受用它指一个男性，lo 也同样正确，所以指男性时两者都可以用。指一个女性时永远用 la，指物时用 lo 或 la。",
       "pattern": [
         "男性：Le veo. = Lo veo.（在西班牙两者都正确）",
         "女性：La veo.（绝不用 le）/ 物：¿El libro? Lo tengo yo.（绝不用 le）",
@@ -6151,7 +6151,7 @@
       ],
       "body": [
         "在现在时中词根变化的 -ir 动词，在简单过去时中也会变化，但只发生在 él 和 ellos 形式中，而且变法不同：e 变 i，o 变 u。Pedir：pedí, pediste, pidió, pedimos, pedisteis, pidieron。sentir（sintió）、preferir（prefirió）、repetir（repitió）、servir（sirvió）、seguir（siguió）、dormir（durmió, durmieron）和 morir（murió, murieron）也是这样。在现在时中词根变化的 -ar 和 -er 动词，在这里是规则的：pensar → pensé, pensó；volver → volví, volvió；empezar → empezó；jugar → jugó。",
-        "当词根以元音结尾时，如 leer、creer、caer、oír 和 construir，-ió 和 -ieron 中的 i 要变成 y：leyó, leyeron, creyó, cayó, oyó, oyeron, construyó, construyeron。leer、creer 和 oír 的其他形式在 i 上带重音符号：leí, leíste, leímos, leísteis；oí, oíste。",
+        "当词根以元音结尾时，如 leer、creer、caer、oír 和 construir，-ió 和 -ieron 中的 i 要变成 y：leyó, leyeron, creyó, cayó, oyó, oyeron, construyó, construyeron。leer、creer、caer 和 oír 的其他形式在 i 上带重音符号：leí, leíste, leímos, leísteis；oí, oíste。",
         "有些动词在 yo 形式中改变拼写，以便在 é 前保持原来的读音：c 变 qu（buscar → busqué, sacar → saqué, tocar → toqué），g 变 gu（llegar → llegué, pagar → pagué, jugar → jugué），z 变 c（empezar → empecé, cruzar → crucé）。变的只是拼写，读音不变：busqué /busˈke/，llegué /ʝeˈɣe/。其他形式都是规则的：buscó, llegó, empezó。",
         "这些形式在人物生平中随处可见：Lorca nació en Fuente Vaqueros y murió en 1936。学习者常把现在时的词根变化带到过去时里（piensó, empiezó, vuelvió），或者忘记写 y（leió）；也有人在 -ir 动词需要变化的地方用了规则词根（pedió, dormió）。这一课不讲这个时态的新用法，只讲这些形式。"
       ],
@@ -7480,7 +7480,7 @@
       ],
       "body": [
         "汉语的否定命令只要在动词前加“别”或“不要”，动词不变；西班牙语的否定命令式却不是在肯定形式前加 no 那么简单。它对所有人称都用和 usted 形式一样的“相反”元音。-ar 动词：no hables（tú），no habléis（vosotros），no hable（usted），no hablen（ustedes）。-er 和 -ir 动词：no comas, no comáis, no coma, no coman；no escribas, no escribáis。所以你已经会一半了：拿 usted 的形式，tú 加 -s，vosotros 加 -is 并标重音符号：hable → no hables, no habléis。",
-        "词根和 usted 形式一样，来自现在时的 yo 形式：venir → no vengas, no vengáis；hacer → no hagas, no hagáis；decir → no digas；salir → no salgas；tener → no tengas；poner → no pongas。ir 和 ser 仍然不规则：no vayas, no vayáis；no seas, no seáis。-ar 和 -er 动词的词根变化在除 vosotros 以外的所有形式中保留（no vuelvas, no vuelva, no vuelvan；no cierres, no cierre, no cierren），vosotros 则没有（no volváis, no cerréis）；-ir 动词在 vosotros 中保留一个小变化：no pidáis, no durmáis。dar 去掉重音符号：no des, no deis。",
+        "词根和 usted 形式一样，来自现在时的 yo 形式：venir → no vengas, no vengáis；hacer → no hagas, no hagáis；decir → no digas；salir → no salgas；tener → no tengas；poner → no pongas。ir 和 ser 仍然不规则：no vayas, no vayáis；no seas, no seáis。-ar 和 -er 动词的词根变化在除 vosotros 以外的所有形式中保留（no vuelvas, no vuelva, no vuelvan；no cierres, no cierre, no cierren），vosotros 则没有（no volváis, no cerréis）；-ir 动词在 vosotros 中保留一个小变化：no pidáis, no durmáis。dar 在 tú 和 vosotros 的形式中没有重音符号：no des, no deis，usted 的形式则保留：no dé。",
         "肯定命令式中跟在动词后面的代词，在否定式中回到动词前面，分开写：dímelo → no me lo digas；siéntate → no te sientes；sentaos → no os sentéis；preocúpate → no te preocupes。不需要重音符号，因为词尾没有加东西。比较：Cómpralo / No lo compres；Levantaos / No os levantéis todavía。",
         "常见错误有三种：保留肯定式或现在时，说成 no habla 或 no hablas；代词仍然连在后面，说成 no dímelo；学过 vosotros 形式后说成 no hablad 或 no comed，而 -d 形式只用于肯定式。这些形式到 B1 级还会以另一种用法出现；现在先把它们当作否定命令式来记。"
       ],
@@ -8484,7 +8484,7 @@
     {
       "id": "b1-future-probability",
       "level": "b1",
-      "title": "Estará en el atasco：用将来时来推测",
+      "title": "Estará en un atasco：用将来时来推测",
       "summary": "西班牙语用将来时推测现在的情况（estará en un atasco，他大概在堵车），用将来完成时 habré + 过去分词推测刚刚发生的事，或者表示到将来某个时间已经完成的事。",
       "pattern": [
         "推测现在：Estará en un atasco. Tendrá unos cuarenta años.",
@@ -9483,7 +9483,7 @@
       ],
       "body": [
         "用 creer、pensar、parecer 或 estar seguro de 表达看法时，que 后面的动词用陈述式，因为你把它当作真的来说：Creo que Marta viene esta noche, Me parece que tienes razón, Estoy seguro de que vais a aprobar。把看法否定以后，你就不再把它当作真的，动词改用虚拟式：No creo que Marta venga esta noche, No pienso que sea tan difícil, No me parece que esta película sea para niños。",
-        "dudar（怀疑）总是用虚拟式：Dudo que sea verdad。上一课那些陈述事实的表达，否定以后也用虚拟式：No es verdad que..., No es cierto que los españoles cenen a las once。在 ¿Crees que vendrá? 这样的疑问句里，两种语式都可以，一般默认用陈述式。",
+        "dudar（怀疑）本身不被否定时，后面总是用虚拟式：Dudo que sea verdad。上一课那些陈述事实的表达，否定以后也用虚拟式：No es verdad que..., No es cierto que los españoles cenen a las once。在 ¿Crees que vendrá? 这样的疑问句里，两种语式都可以，一般默认用陈述式。",
         "表示“也许”，西班牙语有三种说法。quizás（也写作 quizá）和 tal vez 两种语式都可以用：虚拟式让这个想法显得更不确定，陈述式显得可能性更大（Quizás tengas razón, Quizás tienes razón）。quizás 和 tal vez 放在动词后面时用陈述式：Tienes razón, tal vez。a lo mejor 在西班牙非常常用，总是用陈述式：A lo mejor vamos al cine esta tarde，绝不说 “a lo mejor vayamos”。",
         "中文常说“我觉得她不会来”，把否定放在后面的从句里；照这个思路说 Creo que Marta no viene esta noche 也是对的，动词仍然用陈述式。只有当你否定的是 creo 本身时（no creo que...），后面才必须用虚拟式：“no creo que viene” 是错的。反过来，也不要刚学了虚拟式就在肯定的 creo que 后面用它（“creo que venga”）：肯定的看法用陈述式。"
       ],
@@ -9816,7 +9816,7 @@
       "body": [
         "由 que 引导的关系从句用来修饰名词，作用相当于汉语放在名词前面的“……的”。谈论真实存在、已知的事物时，从句动词用陈述式：Vivo en un piso que tiene terraza（这套房子存在，我就住在里面）。Trabajo en una empresa que está en Chamartín. 如果所说的事物还没有确定，也就是你在找、想要或需要、但还没找到，因此不知道是否存在的东西，从句动词就用虚拟式：Busco un piso que tenga terraza y que no sea muy caro. Necesitamos a alguien que hable inglés. Quiero un trabajo que me guste. 西班牙的租房广告和招聘启事里到处都是这种用法：Se busca camarero que tenga experiencia. Se alquila habitación a chica que no fume. 同一个句子两种说法都可能：Busco un piso que tiene terraza（更常说 busco el piso que tiene terraza）表示你已经见过那套房子，现在要再把它找到。",
         "谈论不存在的事物时也用虚拟式，即在 nadie、nada、ninguno 和 no hay 之后：No conozco a nadie que hable ruso. No hay nada que me guste en esta tienda. En mi barrio no hay ningún bar que abra los lunes. 询问这样的事物是否存在时也一样：¿Hay alguien que sepa arreglar la lavadora? ¿Conocéis algún restaurante que esté abierto ahora? 对比一下确实存在的情况：En mi clase hay un chico que habla ruso. 和 lo que 连用时，虚拟式表示随你选择，这在西班牙非常常用：Haz lo que quieras（你想做什么就做什么），Pide lo que te apetezca。用陈述式时，lo que 指的是已知的事物：Siempre hago lo que dice mi madre.",
-        "汉语说“有露台的房子”，不论房子找没找到，说法都一样，所以中国学习者往往处处用陈述式；在西班牙语里，还没找到的房子要用 tenga。还要注意人称前置词 a：指确定的、你知道存在的某个人时，用 a 和陈述式：Busco a una chica que vive aquí（某个特定的女孩，我知道她住在这里）。指还没确定的人时，一般不用 a，动词用虚拟式：Busco una chica que hable inglés para cuidar a los niños. 不过在 alguien 和 nadie 前面一定要有 a：Necesito a alguien que me ayude. No conozco a nadie que viva en Sevilla."
+        "汉语说“有露台的房子”，不论房子找没找到，说法都一样，所以中国学习者往往处处用陈述式；在西班牙语里，还没找到的房子要用 tenga。还要注意人称前置词 a：指确定的、你知道存在的某个人时，用 a 和陈述式：Busco a una chica que vive aquí（某个特定的女孩，我知道她住在这里）。指还没确定的人时，一般不用 a，动词用虚拟式：Busco una chica que hable inglés para cuidar a los niños. 不过 alguien 或 nadie 作宾语时，前面通常要有 a（hay 后面除外）：Necesito a alguien que me ayude. No conozco a nadie que viva en Sevilla."
       ],
       "examples": [
         {
@@ -10271,7 +10271,7 @@
       ],
       "body": [
         "真实条件指完全可能发生的情况。si 后面的动词用现在时，另一部分用现在时、将来时或命令式：Si llueve, nos quedamos en casa. Si tengo tiempo, te llamo（或 te llamaré）。Si vienes a Madrid, avísame. Si queréis, os llevo en coche. si 从句也可以放在后面：Avísame si vienes.",
-        "假设条件指现在或将来不太可能或不可能发生的情况。si 后面的动词用虚拟式未完成过去时，另一部分用条件式：Si tuviera dinero, me compraría un piso en Madrid（我没有钱）。Si viviera cerca de la playa, iría a nadar todos los días. Si yo fuera tú, no lo haría（在西班牙也很常说 yo que tú）。比较：Si tengo tiempo, voy（有可能）和 Si tuviera tiempo, iría（我没时间）。这个形式看起来是过去时，说的却是现在。Como si（好像，仿佛）后面总是用虚拟式未完成过去时，即使说的是现在：Habla como si fuera el jefe. Me tratas como si tuviera cinco años.",
+        "假设条件指现在或将来不太可能或不可能发生的情况。si 后面的动词用虚拟式未完成过去时，另一部分用条件式：Si tuviera dinero, me compraría un piso en Madrid（我没有钱）。Si viviera cerca de la playa, iría a nadar todos los días. Si yo fuera tú, no lo haría（在西班牙也很常说 yo que tú）。比较：Si tengo tiempo, voy（有可能）和 Si tuviera tiempo, iría（我没时间）。这个形式看起来是过去时，说的却是现在。Como si（好像，仿佛）在说现在的情况时，后面用虚拟式未完成过去时：Habla como si fuera el jefe. Me tratas como si tuviera cinco años.",
         "汉语的“如果”“要是”既可用于真实条件，也可用于假设条件，动词形式不变；西班牙语却必须分清：有可能就说 si tengo tiempo，不太可能就说 si tuviera tiempo。条件句中 si 后面绝不能用以下三种形式：条件式（si tendría ✗）、现在虚拟式（si tenga ✗）和将来时（si vendrás ✗）。要说 si tuviera 和 si vienes。在西班牙北部一些地区的口语里能听到 si tendría，但这不是标准用法。西班牙的日常口语里，主句也常用未完成过去时（Si tuviera dinero, me compraba un piso）；要能听懂，但自己用条件式。表示“是否”的 si 用在 saber、preguntar 等动词后面，是另一个词，可以接将来时：No sé si vendrá. 对过去的假设（si hubiera sabido...）在下一级别讲。"
       ],
       "examples": [
@@ -10600,7 +10600,7 @@
         "西班牙：ir a por = 去拿、去买：Voy a por pan."
       ],
       "body": [
-        "para 除了表示目的和目的地，还有别的用法。它可以表示与预期相比：Para ser extranjero, hablas muy bien español. Para enero, hace mucho calor. Para su edad, es muy alto. 这和汉语“作为外国人，你……”“就一月来说……”“以他的年纪来说……”很像。它可以表示期限：¿Para cuándo lo necesitas? — Para el viernes. estar para + 不定式表示即将（El tren está para salir；在西班牙更常说 a punto de），用于否定时表示没有心情做某事：No estoy para bromas.",
+        "para 除了表示目的和目的地，还有别的用法。它可以表示与预期相比：Para ser extranjero, hablas muy bien español. Para enero, hace mucho calor. Para su edad, es muy alto. 这和汉语“作为外国人，你……”“就一月来说……”“以他的年纪来说……”很像。它可以表示期限：¿Para cuándo lo necesitas? — Para el viernes. estar para + 不定式表示即将（El tren está para salir；在西班牙更常说 a punto de），no estar para（后面常接名词）则表示没有心情做某事：No estoy para bromas.",
         "por 引出被动句的施动者：El Quijote fue escrito por Cervantes. 它表示代表、代替某人或为了某人：Lo hago por ti. Hoy trabajo yo por Marta. 它表示大致的地点或时间：¿Hay una farmacia por aquí? Paseamos por el Retiro. Nos vemos por Navidad. 它表示频率和比率：dos veces por semana（dos veces a la semana 同样常用），cien euros por persona。estar por + 不定式表示还没做（La cocina está por limpiar）或很想做某事（Estoy por quedarme en casa）。",
         "在西班牙，ir a por 表示去拿、去取、去买：Voy a por pan. Ve a por el coche. 这完全是标准说法，人人都用；拉丁美洲则说 ir por 或 ir a buscar。有些搭配换了介词意思就变：Este regalo es para ti（你收到礼物）与 Lo hago por ti（为了你，或替你）；Compro flores para mi madre（花是给她的）与 Te cambio mi bocadillo por tu zumo（交换）。汉语的“为”既能对应 para，也能对应 por，所以要格外留心。表示感谢、交换和代替时用 por：gracias por，pagué diez euros por el libro，不能说 gracias para ✗、pagué diez euros para el libro ✗。"
       ],

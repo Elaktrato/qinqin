@@ -604,7 +604,7 @@
 				"summary": "형용사는 명사의 성과 수에 맞춰 바뀌고, 보통 명사 뒤에 와요: un piso pequeño, unas casas pequeñas. -e나 자음으로 끝나는 형용사는 보통 남성과 여성의 형태가 같아요: grande, azul, joven.",
 				"pattern": [
 					"-o로 끝나는 형용사: pequeño, pequeña, pequeños, pequeñas",
-					"-e나 자음으로 끝나는 형용사: grande, grandes; azul, azules; joven, jóvenes",
+					"-e로 끝나는 형용사와 자음으로 끝나는 형용사 대부분: grande, grandes; azul, azules; joven, jóvenes",
 					"국적: español, española; alemán, alemana; inglés, inglesa"
 				],
 				"body": [
@@ -762,7 +762,7 @@
 					"¿Cuál es tu número? 하지만 ¿Qué día es hoy? / ¿Por qué? Porque..."
 				],
 				"body": [
-					"글로 쓸 때 스페인어 의문문은 ¿로 시작해서 ?로 끝나요. ‘예/아니요’로 답하는 질문은 보통 평서문과 단어가 같고 끝만 올려 말해요: Eres de Madrid(너는 마드리드 출신이야)는 ¿Eres de Madrid?(너는 마드리드 출신이야?)가 돼요. 의문사로는 qué(무엇, 무슨), quién과 quiénes(누구), dónde(어디), de dónde(어디에서, 어디 출신), cómo(어떻게), cuál과 cuáles(어느 것, 무엇), cuánto, cuánta, cuántos, cuántas(얼마나, 몇), cuándo(언제), por qué(왜)가 있어요. 질문에서는 늘 강세 부호를 써요. 동사는 보통 의문사 바로 뒤에 오고, 주어가 있으면 동사 뒤에 와요: ¿De dónde es Lucía?(루시아는 어디 출신이에요?). 한국어로는 ‘루시아는 어디 출신이에요?’처럼 의문사가 문장 가운데에 올 수 있지만, 스페인어에서는 보통 맨 앞에 와요. 전치사는 의문사 앞에 와서 그 자리를 지켜요. ¿De dónde eres?(너는 어디 출신이야?)가 맞고, 영어 Where are you from?의 순서를 옮긴 ¿Dónde eres de?는 틀려요. ¿Cómo te llamas?(이름이 뭐야?)는 굳은 표현이니 통째로 외우세요.",
+					"글로 쓸 때 스페인어 의문문은 ¿로 시작해서 ?로 끝나요. ‘예/아니요’로 답하는 질문은 보통 평서문과 단어가 같고 끝만 올려 말해요: Eres de Madrid(너는 마드리드 출신이야)는 ¿Eres de Madrid?(너는 마드리드 출신이야?)가 돼요. 의문사로는 qué(무엇, 무슨), quién과 quiénes(누구), dónde(어디), de dónde(어디에서, 어디 출신), cómo(어떻게), cuál과 cuáles(어느 것, 무엇), cuánto, cuánta, cuántos, cuántas(얼마나, 몇), cuándo(언제), por qué(왜)가 있어요. 질문에서는 늘 강세 부호를 써요. 동사는 보통 의문사 바로 뒤나 의문사가 꾸미는 명사 뒤에 오고(¿Qué día es hoy? 오늘은 무슨 요일이에요?), 주어가 있으면 동사 뒤에 와요: ¿De dónde es Lucía?(루시아는 어디 출신이에요?). 한국어로는 ‘루시아는 어디 출신이에요?’처럼 의문사가 문장 가운데에 올 수 있지만, 스페인어에서는 보통 맨 앞에 와요. 전치사는 의문사 앞에 와서 그 자리를 지켜요. ¿De dónde eres?(너는 어디 출신이야?)가 맞고, 영어 Where are you from?의 순서를 옮긴 ¿Dónde eres de?는 틀려요. ¿Cómo te llamas?(이름이 뭐야?)는 굳은 표현이니 통째로 외우세요.",
 					"cuánto는 묻는 명사에 맞춰 바뀌어요: ¿Cuántas personas sois?(너희 몇 명이야?), ¿Cuántos años...?(몇 년, 몇 살...?). quién은 여러 사람을 물을 때 quiénes가 돼요: ¿Quiénes son Pedro y Lola?(페드로와 롤라는 누구예요?). qué와 cuál은 둘 다 ‘무엇’으로 옮길 수 있어요. 명사 앞에는 qué를 써요: ¿Qué día es hoy?(오늘이 무슨 요일이에요?), ¿Qué número?(무슨 번호?). 중남미에서는 명사 앞에서 cuál을 들을 수도 있지만 스페인에서는 qué예요. ser와 함께 한 가지 정보를 물을 때는 cuál을 써요: ¿Cuál es tu número de móvil?(네 휴대폰 번호가 뭐야?), ¿Cuál es la capital de Australia?(오스트레일리아의 수도는 어디예요?). 한국어로 ‘번호가 뭐예요?’라고 하니까 Qué es tu número라고 하기 쉽지만 어색하게 들려요. ¿Qué es?는 ¿Qué es un pincho?(핀초가 뭐예요?)처럼 뜻이나 정의를 묻는 말이에요.",
 					"‘왜’를 뜻하는 por qué와 ‘왜냐하면’을 뜻하는 porque는 소리가 비슷하지만 다르게 써요. 질문은 por qué로, 두 단어이고 강세 부호가 있어요: ¿Por qué es tan caro?(왜 이렇게 비싸요?). 대답은 porque로, 한 단어이고 강세 부호가 없어요: Porque es nuevo(새것이라서요). 말할 때는 강세가 달라요. por qué는 qué에 강세가 있고, porque는 que에 강세가 없어요. porque만 따로 읽으면 por 쪽이 세요."
 				],
@@ -872,7 +872,7 @@
 					{
 						"id": "a1-question-words-7",
 						"text": "—¿Por qué es tan caro? —Porque es nuevo.",
-						"reading": "/poɾ ˈke es tan ˈkaɾo ˈpoɾke es ˈnweβo/",
+						"reading": "/poɾ ˈke es tan ˈkaɾo poɾke es ˈnweβo/",
 						"translation": "“왜 이렇게 비싸요?” “새것이라서요.”",
 						"focus": "Por qué",
 						"distractors": [

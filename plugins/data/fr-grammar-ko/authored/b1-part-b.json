@@ -185,7 +185,7 @@
 				"body": [
 					"se laver(씻다)나 se lever(일어나다)처럼 동작이 주어 자신에게 돌아오는 재귀 동사는 이미 알고 있지요. 주어가 복수이면 같은 형태로 사람들이 서로에게 하는 동작도 나타낼 수 있어요: Ils se téléphonent tous les soirs(그들은 매일 저녁 서로 전화해요), Nous nous voyons le samedi(우리는 토요일마다 만나요), Marc et Julie s'aiment(마르크와 쥘리는 서로 사랑해요). 뜻이 분명하지 않을 수 있으면 l'un l'autre(서로)나 mutuellement(상호 간에)을 덧붙여요: Ils se regardent l'un l'autre(그들은 서로를 바라봐요). 한국어에서는 ‘서로’라는 말로 이 뜻을 나타낼 때가 많지만, 프랑스어는 대명사만으로 충분하고 이 대명사를 빼면 안 돼요. 사람을 목적어로 직접 취하거나 à와 함께 취하는 동사 가운데 많은 수를 이렇게 쓸 수 있어요: s'aider(서로 돕다), se comprendre(서로 이해하다), se quitter(헤어지다), se rencontrer(만나다), se téléphoner(서로 전화하다).",
 					"사물이 주어이면 대명동사는 흔히 행위자를 밝히지 않는 수동태처럼 쓰여서, 일반적으로 그렇게 하거나 그러하다는 것을 나타내요: Ce mot ne se dit plus(이 말은 이제 쓰지 않아요), Ce vin se boit frais(이 와인은 차게 마셔요), Les billets se vendent en ligne(표는 온라인에서 팔아요), Ça ne se fait pas(그런 짓은 하는 게 아니에요). 한국어로는 ‘이 와인은 차게 마셔요’처럼 사물을 ‘은/는’으로 내세우고 누가 하는지는 말하지 않는 문장이 잘 어울려요. 이런 수동적 용법은 사용법, 규칙, 습관을 설명할 때 매우 자주 나오고, être + 과거분사보다 자연스러울 때가 많아요(Ce vin est bu frais는 어색하게 들려요). 동사는 그 사물에 일치시켜요. les billets se vendent가 맞고 se vend은 틀려요.",
-					"복합 과거(passé composé)에서 대명동사는 모두 être를 써요: Nous nous sommes rencontrés à Lyon(우리는 리옹에서 만났어요). nous nous avons rencontrés라고는 절대 하지 않아요. ‘자신을’이나 ‘서로’를 뜻하는 se의 경우, 과거분사는 se가 직접 목적어일 때만 se에 일치해요. se rencontrer, se voir, s'aimer는 직접 목적어를 취하는 동사(rencontrer quelqu'un 누군가를 만나다)에서 왔으므로 elles se sont rencontrées(그녀들은 만났어요), ils se sont vus(그들은 서로 봤어요)예요. 그러나 écrire(쓰다), parler(말하다), téléphoner(전화하다), dire(말하다)는 ‘à + 사람’을 취하므로 se가 간접 목적어이고 일치하지 않아요: Elles se sont écrit(그녀들은 서로 편지를 썼어요), Ils se sont parlé(그들은 서로 이야기했어요), Nous nous sommes téléphoné(우리는 서로 전화했어요). 한편 수동적 의미의 ça ne se dit pas는 ‘그런 말은 안 써요’처럼 옮기면 자연스러워요."
+					"복합 과거(passé composé)에서 대명동사는 모두 être를 써요: Nous nous sommes rencontrés à Lyon(우리는 리옹에서 만났어요). nous nous avons rencontrés라고는 절대 하지 않아요. ‘자신을’이나 ‘서로’를 뜻하는 se의 경우, 과거분사는 se가 직접 목적어일 때만 se에 일치해요. se rencontrer, se voir, s'aimer는 직접 목적어를 취하는 동사(rencontrer quelqu'un 누군가를 만나다)에서 왔으므로 elles se sont rencontrées(그녀들은 만났어요), ils se sont vus(그들은 서로 봤어요)예요. 그러나 écrire(쓰다), parler(말하다), téléphoner(전화하다), dire(말하다)는 ‘à + 사람’을 취하므로 se가 간접 목적어이고 일치하지 않아요: Elles se sont écrit(그녀들은 서로 편지를 썼어요), Ils se sont parlé(그들은 서로 이야기했어요), Nous nous sommes téléphoné(우리는 서로 전화했어요). 수동적 의미로 쓸 때와 se souvenir(기억하다)처럼 se에 따로 뜻이 없는 동사에서는 과거분사가 주어에 일치해요: Les billets se sont bien vendus(표가 잘 팔렸어요), Elle s'est souvenue de moi(그녀는 나를 기억했어요). 한편 수동적 의미의 ça ne se dit pas는 ‘그런 말은 안 써요’처럼 옮기면 자연스러워요."
 				],
 				"examples": [
 					{
@@ -1013,7 +1013,7 @@
 				"pattern": [
 					"faire + 동사 원형: Je fais réparer ma voiture. Il fait lire les élèves.",
 					"se faire + 동사 원형: Elle s'est fait couper les cheveux.",
-					"대명사는 faire 앞: Je les fais entrer. Je leur ai fait visiter la ville."
+					"대명사는 보통 faire 앞: Je les fais entrer. Je leur ai fait visiter la ville."
 				],
 				"body": [
 					"일을 직접 하지 않고 다른 사람에게 맡길 때 프랑스어는 faire + 동사 원형을 써요: Je fais réparer ma voiture(차 수리를 맡겨요), Nous allons faire construire une maison(우리는 집을 지을 거예요. 업체에 맡겨서), Tu devrais faire vérifier tes freins(너 브레이크 점검을 받아 보는 게 좋겠어). 같은 구조가 ‘~하게 하다’라는 뜻도 나타내요: Ce film m'a fait pleurer(그 영화는 나를 울렸어요), Le professeur fait lire les élèves(선생님이 학생들에게 읽게 해요). faire와 동사 원형은 한 덩어리로 붙어 있고 명사는 둘 다 지나서 와요. je fais réparer ma voiture이지 je fais ma voiture réparer라고는 절대 하지 않아요. faire faire도 완전히 올바른 말이에요: Je fais faire une robe(드레스를 맞춰요).",

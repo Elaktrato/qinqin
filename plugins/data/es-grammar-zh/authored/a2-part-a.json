@@ -423,7 +423,7 @@
 				"id": "a2-leismo-de-persona",
 				"level": "a2",
 				"title": "Leísmo：在西班牙用 le 指男性",
-				"summary": "在西班牙中部和北部，很多人用 le 代替 lo 作指男性的直接宾语：¿A Juan? No le conozco。西班牙皇家学院（RAE）接受用它指一个男性，lo 也同样正确，所以指男性时两者都可以用。指女性和物时永远用 la 和 lo。",
+				"summary": "在西班牙中部和北部，很多人用 le 代替 lo 作指男性的直接宾语：¿A Juan? No le conozco。西班牙皇家学院（RAE）接受用它指一个男性，lo 也同样正确，所以指男性时两者都可以用。指一个女性时永远用 la，指物时用 lo 或 la。",
 				"pattern": [
 					"男性：Le veo. = Lo veo.（在西班牙两者都正确）",
 					"女性：La veo.（绝不用 le）/ 物：¿El libro? Lo tengo yo.（绝不用 le）",
@@ -1781,7 +1781,7 @@
 				],
 				"body": [
 					"在现在时中词根变化的 -ir 动词，在简单过去时中也会变化，但只发生在 él 和 ellos 形式中，而且变法不同：e 变 i，o 变 u。Pedir：pedí, pediste, pidió, pedimos, pedisteis, pidieron。sentir（sintió）、preferir（prefirió）、repetir（repitió）、servir（sirvió）、seguir（siguió）、dormir（durmió, durmieron）和 morir（murió, murieron）也是这样。在现在时中词根变化的 -ar 和 -er 动词，在这里是规则的：pensar → pensé, pensó；volver → volví, volvió；empezar → empezó；jugar → jugó。",
-					"当词根以元音结尾时，如 leer、creer、caer、oír 和 construir，-ió 和 -ieron 中的 i 要变成 y：leyó, leyeron, creyó, cayó, oyó, oyeron, construyó, construyeron。leer、creer 和 oír 的其他形式在 i 上带重音符号：leí, leíste, leímos, leísteis；oí, oíste。",
+					"当词根以元音结尾时，如 leer、creer、caer、oír 和 construir，-ió 和 -ieron 中的 i 要变成 y：leyó, leyeron, creyó, cayó, oyó, oyeron, construyó, construyeron。leer、creer、caer 和 oír 的其他形式在 i 上带重音符号：leí, leíste, leímos, leísteis；oí, oíste。",
 					"有些动词在 yo 形式中改变拼写，以便在 é 前保持原来的读音：c 变 qu（buscar → busqué, sacar → saqué, tocar → toqué），g 变 gu（llegar → llegué, pagar → pagué, jugar → jugué），z 变 c（empezar → empecé, cruzar → crucé）。变的只是拼写，读音不变：busqué /busˈke/，llegué /ʝeˈɣe/。其他形式都是规则的：buscó, llegó, empezó。",
 					"这些形式在人物生平中随处可见：Lorca nació en Fuente Vaqueros y murió en 1936。学习者常把现在时的词根变化带到过去时里（piensó, empiezó, vuelvió），或者忘记写 y（leió）；也有人在 -ir 动词需要变化的地方用了规则词根（pedió, dormió）。这一课不讲这个时态的新用法，只讲这些形式。"
 				],

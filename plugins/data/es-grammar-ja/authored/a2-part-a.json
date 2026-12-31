@@ -423,7 +423,7 @@
 				"id": "a2-leismo-de-persona",
 				"level": "a2",
 				"title": "レイスモ（leísmo）：スペインでは男性に le",
-				"summary": "スペイン中部・北部では、男性を指す直接目的語に lo の代わりに le を使う人が多くいます：¿A Juan? No le conozco。スペイン王立アカデミー（RAE）は男性一人の場合にこれを認めていて、lo も正しいので、男性にはどちらを使っても構いません。女性と物には常に la と lo です。",
+				"summary": "スペイン中部・北部では、男性を指す直接目的語に lo の代わりに le を使う人が多くいます：¿A Juan? No le conozco。スペイン王立アカデミー（RAE）は男性一人の場合にこれを認めていて、lo も正しいので、男性にはどちらを使っても構いません。女性一人には常に la、物には lo か la を使います。",
 				"pattern": [
 					"男性：Le veo. = Lo veo.（スペインではどちらも正しい）",
 					"女性：La veo.（le は不可）／物：¿El libro? Lo tengo yo.（le は不可）",
@@ -1781,7 +1781,7 @@
 				],
 				"body": [
 					"現在形で語幹母音が変わる -ir 動詞は点過去でも変わりますが、変わるのは él と ellos の形だけで、変わり方も違います。e は i に、o は u になります。pedir：pedí, pediste, pidió, pedimos, pedisteis, pidieron。同じことが sentir（sintió）、preferir（prefirió）、repetir（repitió）、servir（sirvió）、seguir（siguió）、dormir（durmió, durmieron）、morir（murió, murieron）で起こります。現在形で語幹母音が変わる -ar 動詞と -er 動詞は、点過去では規則的です：pensar → pensé, pensó; volver → volví, volvió; empezar → empezó; jugar → jugó。",
-					"leer, creer, caer, oír, construir のように語幹が母音で終わるときは、-ió と -ieron の i が y になります：leyó, leyeron, creyó, cayó, oyó, oyeron, construyó, construyeron。leer, creer, oír のそれ以外の形では、i にアクセント記号がつきます：leí, leíste, leímos, leísteis; oí, oíste。",
+					"leer, creer, caer, oír, construir のように語幹が母音で終わるときは、-ió と -ieron の i が y になります：leyó, leyeron, creyó, cayó, oyó, oyeron, construyó, construyeron。leer, creer, caer, oír のそれ以外の形では、i にアクセント記号がつきます：leí, leíste, leímos, leísteis; oí, oíste。",
 					"é の前で音を保つために、yo の形でつづりが変わる動詞があります。c は qu に（buscar → busqué, sacar → saqué, tocar → toqué）、g は gu に（llegar → llegué, pagar → pagué, jugar → jugué）、z は c に（empezar → empecé, cruzar → crucé）なります。変わるのはつづりだけで、音は変わりません：busqué /busˈke/, llegué /ʝeˈɣe/。それ以外の形は規則的です：buscó, llegó, empezó。",
 					"これらの形は伝記にしょっちゅう出てきます：Lorca nació en Fuente Vaqueros y murió en 1936。よくある間違いは、現在形の語幹の変化を過去に持ち込むこと（piensó, empiezó, vuelvió）、y を忘れること（leió）、逆に -ir 動詞で必要な変化をせずに規則的な語幹を使うこと（pedió, dormió）です。この課では時制の新しい使い方は出てこず、形だけを学びます。"
 				],

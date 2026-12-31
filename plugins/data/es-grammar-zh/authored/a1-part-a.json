@@ -601,14 +601,14 @@
 				"id": "a1-adjective-agreement",
 				"level": "a1",
 				"title": "形容词：性数一致和位置（un piso pequeño, una casa pequeña）",
-				"summary": "形容词要和它修饰的名词保持性和数的一致，而且通常放在名词后面：un piso pequeño, unas casas pequeñas。以 -e 或辅音结尾的形容词阴阳同形：grande, azul, joven。",
+				"summary": "形容词要和它修饰的名词保持性和数的一致，而且通常放在名词后面：un piso pequeño, unas casas pequeñas。以 -e 结尾的形容词和大多数以辅音结尾的形容词阴阳同形：grande, azul, joven。",
 				"pattern": [
 					"以 -o 结尾的形容词：pequeño, pequeña, pequeños, pequeñas",
-					"以 -e 或辅音结尾：grande, grandes；azul, azules；joven, jóvenes",
+					"以 -e 结尾及大多数以辅音结尾：grande, grandes；azul, azules；joven, jóvenes",
 					"国籍：español, española；alemán, alemana；inglés, inglesa"
 				],
 				"body": [
-					"西班牙语的形容词要和名词保持性和数的一致。以 -o 结尾的形容词有四种形式：un piso pequeño（一套小公寓），una casa pequeña, unos pisos pequeños, unas casas pequeñas。以 -e 或辅音结尾的形容词阳性和阴性同形，复数只加 -s 或 -es：un coche grande, una casa grande, unas casas grandes；un coche azul, unas camisetas azules；un chico joven, unas chicas jóvenes（jóvenes 需要书写重音符号，才能让重音保持在 jo- 上）。在大多数情况下，形容词放在名词后面：un coche rojo（一辆红色的车），una ciudad bonita（一座漂亮的城市），unos amigos simpáticos（几个友善的朋友）。汉语的形容词放在名词前面（“红色的车”），所以中国学习者容易说成 un rojo coche，这是错的。有些形容词也可以放在名词前，语气略有不同，但目前先一律放在后面。",
+					"西班牙语的形容词要和名词保持性和数的一致。以 -o 结尾的形容词有四种形式：un piso pequeño（一套小公寓），una casa pequeña, unos pisos pequeños, unas casas pequeñas。以 -e 结尾的形容词和大多数以辅音结尾的形容词阳性和阴性同形，复数只加 -s 或 -es：un coche grande, una casa grande, unas casas grandes；un coche azul, unas camisetas azules；un chico joven, unas chicas jóvenes（jóvenes 需要书写重音符号，才能让重音保持在 jo- 上）。在大多数情况下，形容词放在名词后面：un coche rojo（一辆红色的车），una ciudad bonita（一座漂亮的城市），unos amigos simpáticos（几个友善的朋友）。汉语的形容词放在名词前面（“红色的车”），所以中国学习者容易说成 un rojo coche，这是错的。有些形容词也可以放在名词前，语气略有不同，但目前先一律放在后面。",
 					"即使在 ser 后面、离名词较远，形容词也仍然要一致：La casa es pequeña，不说 la casa es pequeño；Los pisos son caros。还要注意，汉语说“房子很小”，既不用“是”，又习惯加“很”；西班牙语必须用动词 ser，而 muy 真的表示“非常”，不想强调时就不用：La casa es pequeña 就是“房子很小”。颜色词和其他形容词一样变化：rojo, roja, rojos, rojas（红色）；blanco（白色）；negro（黑色）；amarillo（黄色）；但 azul（蓝色）、verde（绿色）和 gris（灰色）阴阳同形。描述人和地方的其他常用形容词有：alto 和 bajo（高、矮），simpático（友善、讨人喜欢），antiguo（古老，指建筑），moderno, bonito（漂亮），feo（丑），caro 和 barato（贵、便宜），grande, pequeño, nuevo 和 viejo（旧、老）。",
 					"以辅音结尾的国籍形容词不一样：阴性要加 -a。español, española（西班牙的）；alemán, alemana（德国的）；inglés, inglesa（英国的）；francés, francesa（法国的）。alemán、inglés 和 francés 的书写重音符号在阴性和复数中消失，因为重音不再落在最后一个音节上：Emma es inglesa, los chicos son ingleses。在西班牙语里，国籍和语言名称都用小写字母书写。"
 				],
@@ -755,16 +755,16 @@
 				"id": "a1-question-words",
 				"level": "a1",
 				"title": "问句和疑问词：qué, quién, dónde, cómo, cuál, cuánto",
-				"summary": "一般疑问句和陈述句用词相同，只是语调上扬。疑问词总带书写重音符号，动词紧跟在疑问词后面：¿De dónde eres? 和 ser 连用时要用 cuál，而不是 qué：¿Cuál es tu número?",
+				"summary": "一般疑问句和陈述句用词相同，只是语调上扬。疑问词总带书写重音符号，动词通常紧跟在疑问词后面：¿De dónde eres? 和 ser 连用时要用 cuál，而不是 qué：¿Cuál es tu número?",
 				"pattern": [
 					"一般疑问句：¿Eres de Madrid?（语调上扬）",
 					"疑问词 + 动词：¿De dónde eres? ¿Quiénes son? ¿Cuántas personas sois?",
 					"¿Cuál es tu número? 但 ¿Qué día es hoy? / ¿Por qué? Porque..."
 				],
 				"body": [
-					"书面上，西班牙语问句以 ¿ 开头，以 ? 结尾。一般疑问句通常和陈述句用词相同，只是句末语调上扬：Eres de Madrid（你是马德里人）变成 ¿Eres de Madrid?（你是马德里人吗？）。汉语通常在句末加“吗”，西班牙语没有这样的疑问语气词，靠语调和问号就够了。疑问词有：qué（什么），quién 和 quiénes（谁），dónde（哪里），de dónde（从哪里），cómo（怎么样、如何），cuál 和 cuáles（哪个、什么），cuánto, cuánta, cuántos, cuántas（多少），cuándo（什么时候）和 por qué（为什么）。它们在问句中总带书写重音符号。汉语的疑问词留在原来的位置（“Lucía 是哪里人？”），西班牙语的疑问词则放在句首，动词紧跟其后，如果有主语，主语放在动词后面：¿De dónde es Lucía?（Lucía 是哪里人？）。介词放在疑问词前面，并且留在那里：¿De dónde eres?，绝不说 ¿Dónde eres de?。¿Cómo te llamas?（你叫什么名字？）是固定说法，整体记住即可。",
+					"书面上，西班牙语问句以 ¿ 开头，以 ? 结尾。一般疑问句通常和陈述句用词相同，只是句末语调上扬：Eres de Madrid（你是马德里人）变成 ¿Eres de Madrid?（你是马德里人吗？）。汉语通常在句末加“吗”，西班牙语没有这样的疑问语气词，靠语调和问号就够了。疑问词有：qué（什么），quién 和 quiénes（谁），dónde（哪里），de dónde（从哪里），cómo（怎么样、如何），cuál 和 cuáles（哪个、什么），cuánto, cuánta, cuántos, cuántas（多少），cuándo（什么时候）和 por qué（为什么）。它们在问句中总带书写重音符号。汉语的疑问词留在原来的位置（“Lucía 是哪里人？”），西班牙语的疑问词则放在句首，动词通常紧跟其后，或跟在疑问词所带的名词后面（¿Qué día es hoy?），如果有主语，主语放在动词后面：¿De dónde es Lucía?（Lucía 是哪里人？）。介词放在疑问词前面，并且留在那里：¿De dónde eres?，绝不说 ¿Dónde eres de?。¿Cómo te llamas?（你叫什么名字？）是固定说法，整体记住即可。",
 					"cuánto 要和所问的名词一致：¿Cuántas personas sois?（你们一共几个人？），¿Cuántos años...?（多少年……？）。问不止一个人时，quién 变成 quiénes：¿Quiénes son Pedro y Lola? qué 和 cuál 都可以对应汉语的“什么”。名词前用 qué：¿Qué día es hoy?（今天星期几？），¿Qué número? 在拉丁美洲你可能会听到名词前用 cuál，但在西班牙用 qué。和 ser 连用、询问某一项具体信息时，用 cuál：¿Cuál es tu número de móvil?（你的手机号码是多少？），¿Cuál es la capital de Australia? 说 Qué es tu número 是错的；¿Qué es? 是问定义，例如 ¿Qué es un pincho?（pincho 是什么？）。汉语这里一律说“什么”或“多少”，所以要特别留意：问号码、名字、首都这类信息时，西班牙语用 cuál。",
-					"表示“为什么”的 por qué 和表示“因为”的 porque 发音相近，但写法不同。问句用 por qué，两个词，带重音符号：¿Por qué es tan caro?（为什么这么贵？）。回答用 porque，一个词，没有重音符号：Porque es nuevo（因为是新的）。口语中两者的重音不同：por qué 重读 qué，porque 重读 por。"
+					"表示“为什么”的 por qué 和表示“因为”的 porque 发音相近，但写法不同。问句用 por qué，两个词，带重音符号：¿Por qué es tan caro?（为什么这么贵？）。回答用 porque，一个词，没有重音符号：Porque es nuevo（因为是新的）。口语中两者的重音不同：por qué 重读 qué，porque 的 que 则从不重读。porque 通常自身不带重音，依附在后面的词上；说得慢而仔细时，重音在 por 上。"
 				],
 				"examples": [
 					{
@@ -872,7 +872,7 @@
 					{
 						"id": "a1-question-words-7",
 						"text": "—¿Por qué es tan caro? —Porque es nuevo.",
-						"reading": "/poɾ ˈke es tan ˈkaɾo ˈpoɾke es ˈnweβo/",
+						"reading": "/poɾ ˈke es tan ˈkaɾo poɾke es ˈnweβo/",
 						"translation": "“为什么这么贵？”“因为是新的。”",
 						"focus": "Por qué",
 						"distractors": [
@@ -1538,7 +1538,7 @@
 					"状态：Estoy cansado. Elena está cansada. ¿Cómo estás? Estoy bien."
 				],
 				"body": [
-					"estar 在 yo 的形式和重音上不规则：estoy（我在、我处于），estás（你在），está（他、她、它在；usted está），estamos（我们在），estáis（你们在，对几个朋友），están（他们在；ustedes están）。está、están 和 estás 在最后一个音节上带书写重音符号。没有重音符号时，esta 和 estas 是另外的词（这个、这些），所以重音符号一定要写。",
+					"estar 在 yo 的形式和重音上不规则：estoy（我在、我处于），estás（你在），está（他、她、它在；usted está），estamos（我们在），estáis（你们在，对几个朋友），están（他们在；ustedes están）。estás、está、estáis 和 están 在最后一个音节上带书写重音符号。没有重音符号时，esta 和 estas 是另外的词（这个、这些），所以重音符号一定要写。",
 					"estar 的第一个用途是表示位置：人、东西或地方在哪里。Madrid está en el centro de España（马德里在西班牙中部），Mis padres están en Sevilla（我父母在塞维利亚），¿Dónde estás? Estoy en el trabajo（你在哪儿？我在上班）。这一点和汉语很一致：汉语说位置用“在”，不用“是”；西班牙语说位置也用 estar，不用 ser。所以不要说 es en la calle。",
 					"第二个用途是表示状态和感受，即某人此刻怎么样：Estoy cansado（我累了），Elena está enfadada（Elena 生气了），Estamos contentos（我们很高兴）。问候语 ¿Cómo estás?（你好吗？）问的就是这个，回答是 Estoy bien, gracias，或者只说 Bien。形容词要和人一致：男人说 estoy cansado，女人说 estoy cansada，一群人说 estamos cansados。bien 和 mal 是副词，不变：estamos bien。描述人时什么时候用 ser、什么时候用 estar，很快会有专门的一课。"
 				],

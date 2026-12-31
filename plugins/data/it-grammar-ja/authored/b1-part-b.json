@@ -168,7 +168,7 @@
 				"id": "b1-subjunctive-imperfect-uses",
 				"level": "b1",
 				"title": "時制の一致：pensavo che fosse, credevo che fosse partito",
-				"summary": "主節の動詞が現在なら、接続法も現在です（penso che sia）。主節の動詞が過去か条件法なら、同時のことは接続法半過去（pensavo che fosse）、それより前のことは接続法大過去（pensavo che fosse partito）になります。",
+				"summary": "主節の動詞が現在なら、同時のことは接続法現在（penso che sia）、それより前のことは接続法過去（sia partito）になります。主節の動詞が過去か条件法なら、同時のことは接続法半過去（pensavo che fosse）、それより前のことは接続法大過去（pensavo che fosse partito）になります。",
 				"pattern": [
 					"主節が現在：Penso che sia a casa. / Penso che sia già partito.",
 					"主節が過去：Pensavo che fosse a casa. / Pensavo che fosse già partito.",
@@ -966,7 +966,7 @@
 				"body": [
 					"伝達動詞が過去時制（ha detto, disse, aveva scritto, mi ha chiesto）のとき、元の言葉の時制は一段階過去にずれます。現在は直説法半過去になります：«Sono stanca» → Mi ha detto che quel giorno era stanca。近過去は大過去（trapassato prossimo）になります：«Ho perso le chiavi ieri» → Luca ha raccontato che aveva perso le chiavi il giorno prima。未来は「過去から見た未来」を表す条件法過去になります：«Verrò domani» → Ha detto che sarebbe venuto il giorno dopo. «Ti chiamerò» → Mi aveva promesso che mi avrebbe chiamato。直説法半過去と大過去はそのままです。",
 					"疑問文も同じ規則に従います：«Vuoi un caffè?» → Mi ha chiesto se volevo un caffè; «Dove hai parcheggiato?» → Gli ho chiesto dove aveva parcheggiato。やや改まったイタリア語では、間接疑問に接続法を使うのも正しい形です：Gli ho chiesto dove avesse parcheggiato。命令は di + 不定詞になります：«Non copiate!» → Il professore ci ha detto di non copiare。時や場所を表す語は、視点に合わせて変わります：oggi → quel giorno, domani → il giorno dopo, ieri → il giorno prima, adesso → allora, qui → lì, questo → quello。伝える時点でもまだ事実であることなら、現在形を残してもかまいません：Ha detto che è stanco（今も疲れている）。",
-					"日本語では「彼は来ると言った」「疲れていると言った」のように、主節が過去でも引用部分の時制は変わりません。そのまま訳すと ha detto che verrà や ha detto che è stanco になりがちです。イタリア語の「過去から見た未来」は条件法過去で、ha detto che sarebbe venuto と言います。まだ来ていなくてもこの形です（その出来事がまだ先なら ha detto che verrà も聞かれますが、sarebbe venuto なら常に正しい形です）。条件法現在を使った ha detto che verrebbe は誤りです。ha detto che è stanco が可能なのは今も事実である場合だけで、直説法半過去を使うのが安全です。平叙文を伝える dire, raccontare, annunciare, promettere のあとには接続法を使いません：ha detto che era stanca であり、che fosse stanca ではありません。"
+					"日本語では「彼は来ると言った」「疲れていると言った」のように、主節が過去でも引用部分の時制は変わりません。そのまま訳すと ha detto che verrà や ha detto che è stanco になりがちです。イタリア語の「過去から見た未来」は条件法過去で、ha detto che sarebbe venuto と言います。まだ来ていなくてもこの形です（その出来事がまだ先なら ha detto che verrà も聞かれますが、sarebbe venuto なら常に正しい形です）。条件法現在を使った ha detto che verrebbe は誤りです。ha detto che è stanco が可能なのは今も事実である場合だけで、直説法半過去を使うのが安全です。ふつうの肯定の平叙文では、dire, raccontare, annunciare, promettere のあとに接続法を使いません：ha detto che era stanca であり、che fosse stanca ではありません。"
 				],
 				"examples": [
 					{
@@ -1439,7 +1439,7 @@
 				],
 				"body": [
 					"fare のすぐあとに前置詞なしで不定詞を続けると、「ほかの人に〜してもらう」または「人に〜させる」という意味になります。日本語の「〜してもらう」や使役の「〜させる」にあたります：Domani faccio riparare la macchina（整備士にしてもらう）; Ho fatto venire l'idraulico; Il film mi ha fatto ridere。fare と不定詞はひとまとまりで、目的語は不定詞のあとに置き、二つの動詞の間には入れません（入るのは短い副詞だけです：mi fa sempre ridere）。代名詞は fare に付きます（farmi sapere）。不定詞の前では fare の語末の e がよく落ちます：far vedere, far sapere。自分のために何かをしてもらうときは再帰の farsi を使い、複合時制では essere を取ります：Mi faccio tagliare i capelli; Mi sono fatta tagliare i capelli; Si è fatto fare un vestito。",
-					"行為をする人は、不定詞に目的語がないときは直接目的語になり（L'ho fatto venire; Li faccio entrare）、目的語があるときは a を伴う間接目的語になります：Ho fatto vedere le foto a Maria → Le ho fatto vedere le foto。これは日本語の使役に少し似ています。「子どもを行かせる」のように目的語のない動詞では「を」がよく使われますが、「子どもに本を読ませる」のように目的語があると「に」になります。目的語代名詞は fare の前に置くか、不定詞や命令法の fare の後ろに付けます。二番目の動詞には決して付けません：Glielo faccio vedere subito; Puoi farmi sapere quando arrivi? Fammi vedere! lasciare + 不定詞は「〜させておく、許す」の意味で、何かを引き起こす意味ではありません：Non mi lasciano uscire la sera; Lasciami dormire!",
+					"行為をする人は、不定詞に目的語がないときは直接目的語になり（L'ho fatto venire; Li faccio entrare）、目的語があるときは a を伴う間接目的語になります：Ho fatto vedere le foto a Maria → Le ho fatto vedere le foto。これは日本語の使役に少し似ています。「子どもを行かせる」のように目的語のない動詞では「を」がよく使われますが、「子どもに本を読ませる」のように目的語があると「に」になります。目的語代名詞は fare の前に置くか、不定詞や、tu, noi, voi に対する肯定命令の fare の後ろに付けます。二番目の動詞には決して付けません：Glielo faccio vedere subito; Puoi farmi sapere quando arrivi? Fammi vedere! lasciare + 不定詞は「〜させておく、許す」の意味で、何かを引き起こす意味ではありません：Non mi lasciano uscire la sera; Lasciami dormire!",
 					"英語を知っている人は I had my hair cut につられて ho avuto i capelli tagliati と言うことがありますが、これはイタリア語ではありません。標準的な形は mi sono fatto（女性なら fatta）tagliare i capelli です。日常会話では、美容院に行ったことを mi sono tagliato（tagliata）i capelli と言うのも非常に一般的です。日本語の「〜させる」は強制にも許可にも使えますが（「宿題をさせる」「好きなだけ寝させてあげる」）、イタリア語では区別します：faccio riparare la macchina は引き起こすこと、lasciami dormire は許すことです。代名詞を不定詞に付ける誤り（faccio vederlo ✗）にも注意しましょう。代名詞は fare に付けて、lo faccio vedere と言います。"
 				],
 				"examples": [
@@ -1596,7 +1596,7 @@
 					"命令：Non toccare!（tu）· 指示：Tagliare le cipolle. · decidere di, cominciare a"
 				],
 				"body": [
-					"不定詞は文の主語になれます。日本語なら「〜すること」「〜するのは」と言うところです：Fumare fa male alla salute（タバコを吸うことは健康に悪い）; Viaggiare apre la mente。冠詞を付けると本当の名詞になります：il mangiare（食べ物、食べること）、il bere, il sapere（知識）、il dovere（義務）、il piacere（喜び）。このうちいくつかは辞書に載っている独立した語です。前置詞のあとでは、イタリア語は常に不定詞を使います：prima di uscire（出かける前に）、senza salutare nessuno, invece di lamentarti, per imparare。それより前に完了したことには、avere または essere + 過去分詞の不定詞過去を使います：dopo aver mangiato, dopo essere arrivati。avere は語末の e がよく落ちます：aver mangiato。",
+					"不定詞は文の主語になれます。日本語なら「〜すること」「〜するのは」と言うところです：Fumare fa male alla salute（タバコを吸うことは健康に悪い）; Viaggiare apre la mente。冠詞を付けると本当の名詞になります：il mangiare（食べ物、食べること）、il bere, il sapere（知識）、il dovere（義務）、il piacere（喜び）。このうちいくつかは辞書に載っている独立した語です。前置詞のあとに動詞が続くとき、イタリア語は常に不定詞を使います：prima di uscire（出かける前に）、senza salutare nessuno, invece di lamentarti, per imparare。それより前に完了したことには、avere または essere + 過去分詞の不定詞過去を使います：dopo aver mangiato, dopo essere arrivati。avere は語末の e がよく落ちます：aver mangiato。",
 					"tu に対する否定命令は non + 不定詞です：Non toccare, è caldo! Non preoccuparti!（または non ti preoccupare）。Lei と voi では、普通の命令法の前に non を置きます：non tocchi, non toccate。看板、レシピ、取扱説明書など、誰に対しても出す指示も不定詞で表します：Non fumare; Agitare prima dell'uso; Tagliare le cipolle e farle rosolare nell'olio。日本語の「よく振ってからお使いください」「玉ねぎを切る」のような書き方にあたります。多くの動詞は、di を伴う不定詞（decidere di, finire di, cercare di）、a を伴う不定詞（cominciare a, imparare a, riuscire a）、前置詞なしの不定詞（dovere, potere, volere, piacere）を取ります：Ho deciso di cambiare lavoro; Ho cominciato a studiare; Devo partire。",
 					"英語を知っている人は、-ing につられて主語や前置詞のあとにジェルンディオ（gerundio）を使うことがありますが（fumando fa male, prima di uscendo）、これらの位置には常に不定詞を使い、ジェルンディオは使いません。「触らないで！」のつもりで、肯定命令 tocca! の前に non を置いて non tocca! と言う誤りもよくあります。tu の否定命令は non toccare です。どの前置詞を使うかは動詞によって決まるので、decidere di, cominciare a, 前置詞なしの volere のように動詞ごとに覚えましょう。「タバコを吸うこと」のような名詞的な表現は、普通は冠詞なしの不定詞にします：Fumare fa male であり、Il fumare fa male は文語的に響きます。"
 				],
@@ -1912,7 +1912,7 @@
 					"別の語：il postino, il bottone, il mattone, la focaccia はそれぞれ独立した語"
 				],
 				"body": [
-					"イタリア語では、名詞に接尾辞を付けて、それが小さい、大きい、かわいい、悪いといったことを表せます。名詞の性と数はそのままで、語尾は普通どおり一致します：-ino, -ina, -ini, -ine。小さいもの・親しみ：-ino（gatto → gattino, ragazzo → ragazzino, sorella → sorellina）、-etto（casa → casetta, libro → libretto）、-ello（paese → paesello）。大きいもの：-one（libro → librone, naso → nasone）。悪いもの・醜いもの：-accio（tempo → tempaccio, parola → parolaccia「汚い言葉」）。-co, -go で終わる名詞は、h を入れて /k/, /ɡ/ の音を保ちます：amico → amichetto, lago → laghetto。-accia の複数は i のない -acce です：le parolacce, le ragazzacce。",
+					"イタリア語では、名詞に接尾辞を付けて、それが小さい、大きい、かわいい、悪いといったことを表せます。名詞の性と数はそのままで、語尾は普通どおり一致します：-ino, -ina, -ini, -ine。小さいもの・親しみ：-ino（gatto → gattino, ragazzo → ragazzino, sorella → sorellina）、-etto（casa → casetta, libro → libretto）、-ello（paese → paesello）。大きいもの：-one（libro → librone, naso → nasone）。悪いもの・醜いもの：-accio（tempo → tempaccio, parola → parolaccia「汚い言葉」）。-co, -go で終わる名詞は、e と i の前に h を入れて /k/, /ɡ/ の音を保ちます：amico → amichetto, lago → laghetto（ただし amicone）。-accia の複数は i のない -acce です：le parolacce, le ragazzacce。",
 					"-one を付けると、多くの女性名詞が男性名詞になります：la porta → il portone（建物の正面の大きな扉）、la donna → il donnone, la palla → il pallone（サッカーボール）。変意名詞の中には、新しい意味を持つ独立した語になったものもあります：il tavolino（ローテーブル）、il libretto（小冊子、オペラの台本）、il telefonino（携帯電話）。また、変意名詞に見えるだけで元の語とは関係のないものもあります：il postino（郵便配達員）は「小さな posto」ではなく、il bottone, il mattone, il burrone, la focaccia, il tacchino もそれぞれ単独の語です。どの名詞にもどの接尾辞でも付けられるわけではないので、聞いたことのある形を使い、辞書で確かめましょう。",
 					"日本語にも「小〜」「大〜」「〜ちゃん」などがありますが、使える範囲は限られているので、何でも piccolo や grande で言いたくなるかもしれません。それも正しいのですが、日常会話では変意名詞、特に -ino と -etto のほうがずっと自然に響きます。縮小辞を付けても性は変わりません（la casa → la casetta）。例外は -one による変化だけです。どの接尾辞が自然かは地域によっても違います。-ino と -etto はどこでも使われますが、-uccio（casuccia。優しさや少し哀れむ気持ちを込めて）は中部・南部イタリアでより典型的です。"
 				],

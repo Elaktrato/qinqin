@@ -965,9 +965,9 @@
 				"id": "a1-days-dates",
 				"level": "a1",
 				"title": "요일, 달, 날짜, 연도: lunedì, il 3 maggio, nel 2025",
-				"summary": "요일과 달은 소문자로 써요. lunedì만 쓰면 이번 월요일, il lunedì는 월요일마다예요. 날짜는 di 없이 il + 숫자 + 달이에요: il tre maggio. 그러나 1일은 il primo예요. 연도에는 관사를 써요: nel 1990, il 2025.",
+				"summary": "요일과 달은 소문자로 써요. lunedì만 쓰면 어느 한 월요일, il lunedì는 월요일마다예요. 날짜는 di 없이 il + 숫자 + 달이에요: il tre maggio. 그러나 1일은 il primo예요. 연도에는 관사를 써요: nel 1990, il 2025.",
 				"pattern": [
-					"lunedì, martedì, mercoledì, giovedì, venerdì, sabato, domenica; lunedì(이번 월요일에), il lunedì(월요일마다)",
+					"lunedì, martedì, mercoledì, giovedì, venerdì, sabato, domenica; lunedì(어느 한 월요일에), il lunedì(월요일마다)",
 					"il + 숫자 + 달: il tre maggio, l'otto marzo, l'undici settembre; il primo gennaio",
 					"in 또는 a + 달: in agosto, ad agosto; nel + 연도: nel 1990, nel duemilaventicinque"
 				],
@@ -1416,7 +1416,7 @@
 				],
 				"body": [
 					"‘항상’부터 ‘전혀’까지 주요 낱말은 sempre(항상), quasi sempre(거의 항상), di solito(보통), spesso(자주), a volte나 qualche volta(가끔), raramente(드물게), quasi mai(거의 ~ 않다), mai(한 번도, 전혀 ~ 않다)예요. 한 단어로 된 동사 형태와 쓸 때는 보통 동사 바로 뒤에 와요: Vado spesso in palestra(저는 헬스장에 자주 가요). Luca arriva sempre in ritardo(루카는 항상 늦게 와요). di solito, a volte, qualche volta는 문장 맨 앞에도 흔히 와요: Di solito prendo l'autobus(저는 보통 버스를 타요). A volte guardo un film la sera(저는 가끔 저녁에 영화를 봐요). spesso도 문장을 시작할 수 있어요. sempre를 맨 앞에 두면 강조하는 말이 되니, 처음에는 피하는 것이 좋아요.",
-					"mai는 niente(아무것도), nessuno(아무도) 같은 다른 부정어처럼 써요. 동사 앞에 non이 필요하고 mai는 동사 뒤에 와요: Non bevo mai il caffè(저는 커피를 전혀 안 마셔요). Mia nonna non usa quasi mai il telefono(저희 할머니는 전화를 거의 안 쓰세요). 한국어로 ‘전혀 안 마셔요’라고 할 때 ‘전혀’와 ‘안’이 함께 오는 것과 비슷해요. 이 뜻으로 쓰면서 non을 빼면 틀린 문장이에요. mai가 혼자 동사 앞에 오는 것은 강조하거나 문학적인 문체예요. 한마디로 대답할 때는 mai만 써요: Vai in discoteca? Mai!(너 클럽에 가? 전혀!) 영어 I never drink를 떠올려 non 없이 mai bevo나 bevo mai라고 하지 마세요. 대조 예문 Non bevo mai il caffè는 non + 동사 + mai라는 틀을 보여 줘요.",
+					"mai는 niente(아무것도), nessuno(아무도) 같은 다른 부정어처럼 써요. 평서문에서는 동사 앞에 non이 필요하고 mai는 동사 뒤에 와요: Non bevo mai il caffè(저는 커피를 전혀 안 마셔요). Mia nonna non usa quasi mai il telefono(저희 할머니는 전화를 거의 안 쓰세요). 한국어로 ‘전혀 안 마셔요’라고 할 때 ‘전혀’와 ‘안’이 함께 오는 것과 비슷해요. 이 뜻으로 쓰면서 non을 빼면 틀린 문장이에요. mai가 혼자 동사 앞에 오는 것은 강조하거나 문학적인 문체예요. 한마디로 대답할 때는 mai만 써요: Vai in discoteca? Mai!(너 클럽에 가? 전혀!) 영어 I never drink를 떠올려 non 없이 mai bevo나 bevo mai라고 하지 마세요. 대조 예문 Non bevo mai il caffè는 non + 동사 + mai라는 틀을 보여 줘요.",
 					"횟수를 셀 때는 volta(번)와 a를 써요. a는 관사와 합쳐지기도 해요: una volta alla settimana 또는 una volta a settimana(일주일에 한 번), due volte al mese(한 달에 두 번), tre volte all'anno(일 년에 세 번). 여기에 tempo는 쓰지 마세요. tempo는 양으로서의 시간이나 날씨를 뜻해요. ‘매일’은 ogni giorno나 tutti i giorni예요. tutto il giorno는 ‘하루 종일’이라는 뜻이니 조심하세요. 한국어에서는 ‘항상 늦게 와요’처럼 부사가 동사보다 앞에 오기 때문에 Luca sempre arriva in ritardo라고 하기 쉬워요. 두 번째 대조 예문은 이탈리아어의 보통 어순인 arriva sempre를 보여 줘요."
 				],
 				"examples": [
@@ -1732,7 +1732,7 @@
 				],
 				"body": [
 					"진행형은 stare의 현재형 + gerundio(제룬디오)예요. stare는 불규칙이에요: sto, stai, sta, stiamo, state, stanno. 제룬디오는 -are 동사에서 -ando로 끝나고(parlare 말하다, parlando; guidare 운전하다, guidando), -ere와 -ire 동사에서 -endo로 끝나요(leggere 읽다, leggendo; dormire 자다, dormendo; finire 끝내다, finendo). 자주 쓰는 세 동사는 옛 어간으로 만들어요: fare(하다)는 facendo, bere(마시다)는 bevendo, dire(말하다)는 dicendo예요. 제룬디오는 모양이 바뀌지 않아요: Mia sorella sta studiando(제 여동생은 공부하고 있어요), I bambini stanno dormendo(아이들이 자고 있어요). 대명사는 stare 앞에 오거나 제룬디오에 붙어요. Lo sto facendo와 Sto facendolo(저는 그것을 하고 있어요) 가운데 앞의 것이 더 흔해요.",
-					"이탈리아어의 단순 현재는 지금 하고 있는 일도 나타낼 수 있어요. Cosa fai?(너 뭐 해?) Leggo un libro(나 책 읽어)는 아주 자연스러워요. 한국어 ‘뭐 해?’, ‘책 읽어’와 같아요. stare + 제룬디오는 바로 이 순간 동작이 진행 중임을 강조하고, 이유를 설명할 때 자주 써요: Non posso parlare, sto guidando(통화 못 해요, 운전하고 있어요). essere로 만들지는 않아요. sono guidando는 영어 I am driving을 그대로 옮긴 실수예요. 이 형태를 배우고 나면 너무 많이 쓰기 쉬워요. 지금 진행 중인 동작에 쓰는 형태라는 것을 기억하세요.",
+					"이탈리아어의 단순 현재는 지금 하고 있는 일도 나타낼 수 있어요. Cosa fai?(너 뭐 해?) Leggo un libro(나 책 읽어)는 아주 자연스러워요. 한국어 ‘뭐 해?’, ‘책 읽어’와 같아요. stare + 제룬디오는 바로 이 순간 동작이 진행 중임을 강조하고, 이유를 설명할 때 자주 써요: Non posso parlare, sto guidando(통화 못 해요, 운전하고 있어요). essere로 만들지는 않아요. sono guidando는 영어 I am driving을 그대로 옮긴 실수예요. 이 형태를 배우고 나면 너무 많이 쓰기 쉬워요. 지금 이 순간이나 요즘 진행 중인 동작에 쓰는 형태라는 것을 기억하세요(In questi giorni sto leggendo un romanzo 요즘 저는 소설을 한 권 읽고 있어요).",
 					"한국어 ‘-고 있다’는 ‘로마에 살고 있어요’처럼 계속되는 상태에도 쓰지만, 이탈리아어에서는 상태와 습관에 단순 현재를 써요: Abito a Roma(저는 로마에 살고 있어요), Ogni giorno lavoro fino alle sei(저는 매일 여섯 시까지 일해요). 앞으로의 계획에도 이 형태를 쓰지 않아요. 영어 I'm leaving tomorrow를 떠올리지 말고, 한국어 ‘내일 떠나요’처럼 단순 현재를 쓰세요: Domani parto per Londra(저는 내일 런던으로 떠나요). Domani sto partendo는 이탈리아 사람에게 틀린 말로 들려요. 이탈리아 중부에서는 sto guidando 대신 sto a guidare, 또는 sto a mangià 같은 말도 들을 수 있는데, 지역적인 말이고 표준은 아니에요. 대조 예문 Non posso parlare, sto guidando와 Domani parto per Londra는 이 형태가 맞는 곳과 맞지 않는 곳을 보여 줘요."
 				],
 				"examples": [
@@ -2305,7 +2305,7 @@
 					"동사 앞, non 뒤: non ci vado, non ne ho; 동사 원형에 붙여서: devo andarci, vado a comprarne"
 				],
 				"body": [
-					"ci는 방금 말한 장소를 대신해요. 보통 a, in, da와 함께 나온 장소예요: Vai spesso in piscina? Sì, ci vado ogni martedì(수영장에 자주 가? 응, 화요일마다 가). Roma è bellissima, ci torno ogni anno(로마는 정말 아름다워서 저는 해마다 다시 가요). ci는 활용한 동사 앞, non 뒤에 와요: No, non ci vengo(아니, 난 안 가). 동사 원형과 쓸 때는 끝에 붙고, 이때 동사 원형 끝의 -e가 없어져요: Devo andarci domani 또는 Ci devo andare domani(저는 내일 거기에 가야 해요). c'è와 ci sono(~이/가 있다)에서 본 바로 그 ci예요. 한국어로는 ‘화요일마다 가’처럼 ‘거기’를 말하지 않아도 자연스럽지만, 이탈리아어에서는 이런 대답에 ci를 넣는 것이 보통이에요.",
+					"ci는 방금 말한 장소를 대신해요. 보통 a, in, da와 함께 나온 장소예요: Vai spesso in piscina? Sì, ci vado ogni martedì(수영장에 자주 가? 응, 화요일마다 가). Roma è bellissima, ci torno ogni anno(로마는 정말 아름다워서 저는 해마다 다시 가요). ci는 보통 활용한 동사 앞, non 뒤에 와요: No, non ci vengo(아니, 난 안 가). 동사 원형과 쓸 때는 끝에 붙고, 이때 동사 원형 끝의 -e가 없어져요: Devo andarci domani 또는 Ci devo andare domani(저는 내일 거기에 가야 해요). c'è와 ci sono(~이/가 있다)에서 본 바로 그 ci예요. 한국어로는 ‘화요일마다 가’처럼 ‘거기’를 말하지 않아도 자연스럽지만, 이탈리아어에서는 이런 대답에 ci를 넣는 것이 보통이에요.",
 					"ne는 숫자나 수량 표현과 함께 쓰는 명사를 대신해요. 명사는 없어지고 숫자는 남아요: Quanti fratelli hai? Ne ho due(형제자매가 몇 명이야? 두 명 있어). Vorrei delle mele. Ne prendo un chilo(사과를 사고 싶어요. 1킬로 살게요). Quante pizze ordiniamo? Ne ordiniamo tre(우리 피자 몇 판 시킬까? 세 판 시키자). 한국어는 ‘두 명 있어’라고만 해도 되지만, 이탈리아어에서 이 대답을 ho due라고만 하면 틀려요. ne가 꼭 필요해요. 하나도 없다고 할 때는 non ne ho예요: Hai delle sigarette? No, non ne ho(담배 있어? 아니, 하나도 없어). 여기에 lo, la, li, le를 쓰지 마세요. 이 말들은 이미 아는 것 전체를 가리켜요(Il caffè? Lo bevo amaro 커피요? 저는 설탕 없이 마셔요). ne는 그중 일부나 몇 개를 말할 때 써요.",
 					"ne의 자리는 ci와 같아요. 동사 앞, non 뒤에 오고, 동사 원형에는 뒤에 붙어요: Il pane è finito, vado a comprarne un po'(빵이 다 떨어졌어요. 제가 가서 조금 사 올게요). 입말에서는 ho 대신 c'ho라고 하는 것을 들을 수 있어요(c'ho fame 배고파). 아주 흔하지만 표준 이탈리아어에서는 그렇게 쓰지 않아요. ci와 ne에는 다른 쓰임도 많은데(ci penso, ne parliamo, ce l'ho), A2와 B1에서 배워요. 대조 예문 Ne ho due와 No, non ne ho는 한국어에 해당하는 말이 없어서 빠뜨리기 쉬운 ne를 보여 줘요."
 				],

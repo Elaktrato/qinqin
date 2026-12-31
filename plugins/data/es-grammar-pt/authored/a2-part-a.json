@@ -423,7 +423,7 @@
 				"id": "a2-leismo-de-persona",
 				"level": "a2",
 				"title": "Leísmo: le para um homem em Espanha",
-				"summary": "No centro e no norte de Espanha, muita gente usa le em vez de lo como complemento direto para um homem: ¿A Juan? No le conozco. A RAE aceita-o para uma só pessoa do sexo masculino, e lo também é correto. Para mulheres e coisas é sempre la e lo.",
+				"summary": "No centro e no norte de Espanha, muita gente usa le em vez de lo como complemento direto para um homem: ¿A Juan? No le conozco. A RAE aceita-o para uma só pessoa do sexo masculino, e lo também é correto. Para uma mulher é sempre la, e para coisas lo ou la.",
 				"pattern": [
 					"um homem: Le veo. = Lo veo. (ambos corretos em Espanha)",
 					"uma mulher: La veo. (nunca le) / uma coisa: ¿El libro? Lo tengo yo. (nunca le)",
@@ -1781,7 +1781,7 @@
 				],
 				"body": [
 					"Os verbos em -ir que mudam o radical no presente também o mudam no indefinido, mas só nas formas de él e de ellos, e de outra maneira: a vogal «e» passa a «i» e «o» passa a «u». Pedir: pedí, pediste, pidió, pedimos, pedisteis, pidieron. O mesmo acontece com sentir (sintió), preferir (prefirió), repetir (repitió), servir (sirvió), seguir (siguió), dormir (durmió, durmieron) e morir (murió, murieron). Os verbos em -ar e -er que mudam o radical no presente são regulares aqui: pensar → pensé, pensó; volver → volví, volvió; empezar → empezó; jugar → jugó.",
-					"Quando o radical termina em vogal, como em leer, creer, caer, oír e construir, o i de -ió e de -ieron passa a y: leyó, leyeron, creyó, cayó, oyó, oyeron, construyó, construyeron. As outras formas de leer, creer e oír levam acento gráfico no i: leí, leíste, leímos, leísteis; oí, oíste. As formas portuguesas (leu, leram, ouviu) não ajudam aqui: em espanhol o y é obrigatório.",
+					"Quando o radical termina em vogal, como em leer, creer, caer, oír e construir, o i de -ió e de -ieron passa a y: leyó, leyeron, creyó, cayó, oyó, oyeron, construyó, construyeron. As outras formas de leer, creer, caer e oír levam acento gráfico no i: leí, leíste, leímos, leísteis; oí, oíste. As formas portuguesas (leu, leram, ouviu) não ajudam aqui: em espanhol o y é obrigatório.",
 					"Alguns verbos mudam a grafia na forma de yo para manter o som antes da terminação -é: c passa a qu (buscar → busqué, sacar → saqué, tocar → toqué), g passa a gu (llegar → llegué, pagar → pagué, jugar → jugué) e z passa a c (empezar → empecé, cruzar → crucé). É a mesma lógica do português (fiquei, cheguei, paguei, comecei), por isso é fácil de reter. Só muda a grafia; o som mantém-se: busqué /busˈke/, llegué /ʝeˈɣe/. As outras formas são regulares: buscó, llegó, empezó.",
 					"Estas formas aparecem constantemente nas biografias: Lorca nació en Fuente Vaqueros y murió en 1936. Os erros típicos são levar a mudança do presente para o passado (piensó, empiezó, vuelvió), esquecer o y (leió) ou usar o radical regular onde os verbos em -ir precisam da mudança (pedió, dormió). Quem fala português é especialmente tentado por este último erro, por causa de pediu, dormiu, morreu: em espanhol é pidió, durmió, murió. Esta lição não traz usos novos do tempo, só estas formas."
 				],

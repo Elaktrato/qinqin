@@ -601,14 +601,14 @@
 				"id": "a1-adjective-agreement",
 				"level": "a1",
 				"title": "形容詞：一致と位置（un piso pequeño, una casa pequeña）",
-				"summary": "形容詞は名詞と性・数を一致させ、ふつう名詞の後に置きます：un piso pequeño, unas casas pequeñas。-e や子音で終わる形容詞は男女同形です：grande, azul, joven。",
+				"summary": "形容詞は名詞と性・数を一致させ、ふつう名詞の後に置きます：un piso pequeño, unas casas pequeñas。-e で終わる形容詞と、子音で終わる形容詞の多くは男女同形です：grande, azul, joven。",
 				"pattern": [
 					"-o の形容詞：pequeño, pequeña, pequeños, pequeñas",
-					"-e・子音で終わる形容詞：grande, grandes／azul, azules／joven, jóvenes",
+					"-e で終わる形容詞と、子音で終わる形容詞の多く：grande, grandes／azul, azules／joven, jóvenes",
 					"国籍：español, española／alemán, alemana／inglés, inglesa"
 				],
 				"body": [
-					"スペイン語の形容詞は名詞と性・数を一致させます。-o で終わる形容詞には4つの形があります：un piso pequeño（小さなマンション）、una casa pequeña、unos pisos pequeños、unas casas pequeñas。-e や子音で終わる形容詞は男性と女性が同じ形で、複数のときだけ -s か -es を付けます：un coche grande、una casa grande、unas casas grandes、un coche azul、unas camisetas azules、un chico joven、unas chicas jóvenes（jóvenes は強勢を jo- に保つためにアクセント記号が必要です）。ほとんどの場合、形容詞は名詞の後に来ます：un coche rojo（赤い車）、una ciudad bonita（きれいな街）、unos amigos simpáticos（感じのいい友人たち）。日本語では「赤い車」のように形容詞が名詞の前に来るので、un rojo coche と言ってしまいがちですが、これは誤りです。名詞の前に置いて少しニュアンスを変えられる形容詞もありますが、今は後に置きましょう。",
+					"スペイン語の形容詞は名詞と性・数を一致させます。-o で終わる形容詞には4つの形があります：un piso pequeño（小さなマンション）、una casa pequeña、unos pisos pequeños、unas casas pequeñas。-e で終わる形容詞と、子音で終わる形容詞の多くは男性と女性が同じ形で、複数のときだけ -s か -es を付けます：un coche grande、una casa grande、unas casas grandes、un coche azul、unas camisetas azules、un chico joven、unas chicas jóvenes（jóvenes は強勢を jo- に保つためにアクセント記号が必要です）。ほとんどの場合、形容詞は名詞の後に来ます：un coche rojo（赤い車）、una ciudad bonita（きれいな街）、unos amigos simpáticos（感じのいい友人たち）。日本語では「赤い車」のように形容詞が名詞の前に来るので、un rojo coche と言ってしまいがちですが、これは誤りです。名詞の前に置いて少しニュアンスを変えられる形容詞もありますが、今は後に置きましょう。",
 					"一致は ser の後、名詞から離れた位置でも起こります。La casa es pequeña が正しく、la casa es pequeño ではありません。Los pisos son caros も同様です。日本語の「小さい」は何について言っても形が変わらないので、ここは特に注意が必要です。色の形容詞もほかの形容詞と同じように変化します：rojo、roja、rojos、rojas（赤い）、blanco（白い）、negro（黒い）、amarillo（黄色い）。ただし azul（青い）、verde（緑の）、gris（灰色の）は男女同形です。人や場所についてよく使う形容詞には、alto と bajo（背が高い、低い）、simpático（感じがいい）、antiguo（古い、建物について）、moderno、bonito（きれいな）、feo（醜い）、caro と barato（高い、安い）、grande、pequeño、nuevo と viejo（新しい、古い・年取った）があります。",
 					"子音で終わる国籍の形容詞は特別で、女性形では -a を付けます：español、española（スペインの）、alemán、alemana（ドイツの）、inglés、inglesa（イギリスの）、francés、francesa（フランスの）。alemán、inglés、francés のアクセント記号は、強勢が最後の音節に来なくなるので、女性形と複数形では消えます：Emma es inglesa、los chicos son ingleses。スペイン語では国籍や言語名は小文字で書きます。"
 				],
@@ -755,16 +755,16 @@
 				"id": "a1-question-words",
 				"level": "a1",
 				"title": "疑問文と疑問詞：qué, quién, dónde, cómo, cuál, cuánto",
-				"summary": "はい・いいえで答える疑問文は、平叙文と同じ語順で文末を上げて言います。疑問詞には必ずアクセント記号が付き、そのすぐ後に動詞が来ます：¿De dónde eres? ser と一緒に使うときは qué でなく cuál：¿Cuál es tu número?",
+				"summary": "はい・いいえで答える疑問文は、平叙文と同じ語順で文末を上げて言います。疑問詞には必ずアクセント記号が付き、ふつうそのすぐ後に動詞が来ます：¿De dónde eres? ser と一緒に使うときは qué でなく cuál：¿Cuál es tu número?",
 				"pattern": [
 					"はい・いいえ：¿Eres de Madrid?（文末を上げる）",
 					"疑問詞 + 動詞：¿De dónde eres? ¿Quiénes son? ¿Cuántas personas sois?",
 					"¿Cuál es tu número? ただし ¿Qué día es hoy?／¿Por qué? Porque..."
 				],
 				"body": [
-					"書き言葉では、スペイン語の疑問文は ¿ で始まり ? で終わります。はい・いいえで答える疑問文はふつう平叙文と同じ語で、文末で声を上げます：Eres de Madrid（君はマドリード出身だ）が ¿Eres de Madrid?（君はマドリード出身？）になります。日本語のくだけた話し言葉で「マドリード出身？」と語尾を上げるのと同じ感覚です。疑問詞は qué（何）、quién と quiénes（誰）、dónde（どこ）、de dónde（どこから）、cómo（どのように）、cuál と cuáles（どれ、何）、cuánto、cuánta、cuántos、cuántas（どれだけ、いくつ）、cuándo（いつ）、por qué（なぜ）です。疑問文の中では必ずアクセント記号が付きます。動詞は疑問詞のすぐ後に来て、主語がある場合は動詞の後に置きます：¿De dónde es Lucía?（ルシアはどこの出身ですか）。日本語では疑問詞を文の途中に置けますが、スペイン語では疑問詞を文頭に出します。前置詞は疑問詞の前に置き、そこから動きません。日本語の「どこから」は「から」が後ろに来ますが、スペイン語では ¿De dónde eres? で、de を後ろに回すことはありません。¿Cómo te llamas?（名前は何？）は決まった言い方なので、まとめて覚えましょう。",
+					"書き言葉では、スペイン語の疑問文は ¿ で始まり ? で終わります。はい・いいえで答える疑問文はふつう平叙文と同じ語で、文末で声を上げます：Eres de Madrid（君はマドリード出身だ）が ¿Eres de Madrid?（君はマドリード出身？）になります。日本語のくだけた話し言葉で「マドリード出身？」と語尾を上げるのと同じ感覚です。疑問詞は qué（何）、quién と quiénes（誰）、dónde（どこ）、de dónde（どこから）、cómo（どのように）、cuál と cuáles（どれ、何）、cuánto、cuánta、cuántos、cuántas（どれだけ、いくつ）、cuándo（いつ）、por qué（なぜ）です。疑問文の中では必ずアクセント記号が付きます。動詞はふつう、疑問詞のすぐ後か、疑問詞が付いた名詞のすぐ後（¿Qué día es hoy?）に来て、主語がある場合は動詞の後に置きます：¿De dónde es Lucía?（ルシアはどこの出身ですか）。日本語では疑問詞を文の途中に置けますが、スペイン語では疑問詞を文頭に出します。前置詞は疑問詞の前に置き、そこから動きません。日本語の「どこから」は「から」が後ろに来ますが、スペイン語では ¿De dónde eres? で、de を後ろに回すことはありません。¿Cómo te llamas?（名前は何？）は決まった言い方なので、まとめて覚えましょう。",
 					"cuánto は尋ねる名詞に一致します：¿Cuántas personas sois?（君たちは何人？）、¿Cuántos años...?（何年…？）。quién は2人以上なら quiénes になります：¿Quiénes son Pedro y Lola? qué も cuál も日本語では「何」や「どれ」にあたることがあります。名詞の前では qué を使います：¿Qué día es hoy?（今日は何曜日？）、¿Qué número? 中南米では名詞の前で cuál を聞くこともありますが、スペインでは qué です。ser と一緒に、一つの情報を尋ねるときは cuál を使います：¿Cuál es tu número de móvil?（携帯の番号は何番？）、¿Cuál es la capital de Australia? Qué es tu número は誤りです。¿Qué es? は定義を尋ねる質問で、¿Qué es un pincho?（pincho って何？）のように使います。日本語では「番号は何？」と「何」を使うので、qué を選んでしまいやすい点に注意しましょう。",
-					"「なぜ」と「なぜなら」は音が似ていますが、書き方が違います。質問は por qué で、2語に分けアクセント記号を付けます：¿Por qué es tan caro?（どうしてそんなに高いの？）。答えは porque で、1語でアクセント記号なしです：Porque es nuevo（新しいからだよ）。話すときは強勢の位置が違い、por qué は qué に、porque は por に強勢があります。"
+					"「なぜ」と「なぜなら」は音が似ていますが、書き方が違います。質問は por qué で、2語に分けアクセント記号を付けます：¿Por qué es tan caro?（どうしてそんなに高いの？）。答えは porque で、1語でアクセント記号なしです：Porque es nuevo（新しいからだよ）。話すときは強勢の位置が違い、por qué は qué に強勢がありますが、porque はふつう強勢を持たず、次の語に続けて発音します。ゆっくり丁寧に言うときには por に強勢が付きます。"
 				],
 				"examples": [
 					{
@@ -872,7 +872,7 @@
 					{
 						"id": "a1-question-words-7",
 						"text": "—¿Por qué es tan caro? —Porque es nuevo.",
-						"reading": "/poɾ ˈke es tan ˈkaɾo ˈpoɾke es ˈnweβo/",
+						"reading": "/poɾ ˈke es tan ˈkaɾo poɾke es ˈnweβo/",
 						"translation": "「どうしてそんなに高いの？」「新しいからだよ。」",
 						"focus": "Por qué",
 						"distractors": [
@@ -1538,7 +1538,7 @@
 					"状態：Estoy cansado. Elena está cansada. ¿Cómo estás? Estoy bien."
 				],
 				"body": [
-					"estar（～にいる、～である）は、yo の形と強勢の位置が不規則です：estoy（私は～にいる）、estás（君は～にいる）、está（彼・彼女・それは～にある、usted está）、estamos（私たちは～にいる）、estáis（君たちは～にいる）、están（彼らは～にいる、ustedes están）。está、están、estás は最後の音節にアクセント記号が付きます。記号がないと esta、estas は別の語（この、これらの）になってしまうので、アクセント記号を書くことが大切です。",
+					"estar（～にいる、～である）は、yo の形と強勢の位置が不規則です：estoy（私は～にいる）、estás（君は～にいる）、está（彼・彼女・それは～にある、usted está）、estamos（私たちは～にいる）、estáis（君たちは～にいる）、están（彼らは～にいる、ustedes están）。estás、está、estáis、están は最後の音節にアクセント記号が付きます。記号がないと esta、estas は別の語（この、これらの）になってしまうので、アクセント記号を書くことが大切です。",
 					"estar の第一の用法は場所、つまり人や物や場所がどこにあるかです：Madrid está en el centro de España（マドリードはスペインの中央にあります）、Mis padres están en Sevilla（両親はセビーリャにいます）、¿Dónde estás? Estoy en el trabajo（どこにいるの？ 仕事場だよ）。日本語では「駅はどこですか」「トイレはあそこです」のように場所も「です」で言えるので、「です」＝ ser と考えて es en la calle のように言ってしまいがちです。日本語の「いる・ある」で考え、どこにあるかを言うときは estar を使いましょう。",
 					"第二の用法は状態や気持ち、つまり今その人がどんな状態かです：Estoy cansado（私は疲れています）、Elena está enfadada（エレナは怒っています）、Estamos contentos（私たちは満足しています）。あいさつの ¿Cómo estás?（元気？）はこの状態を尋ねていて、答えは Estoy bien, gracias、または単に Bien です。形容詞は人に一致します。男性なら estoy cansado、女性なら estoy cansada、グループなら estamos cansados です。bien と mal は副詞なので変化しません：estamos bien。人を描写するときに ser と estar のどちらを使うかは、もうすぐ別の課で学びます。"
 				],

@@ -423,7 +423,7 @@
 				"id": "a2-leismo-de-persona",
 				"level": "a2",
 				"title": "Leísmo: le о мужчине в Испании",
-				"summary": "В центральной и северной Испании многие говорят le вместо lo, когда прямое дополнение — мужчина: ¿A Juan? No le conozco. Королевская академия (RAE) допускает это для одного лица мужского пола, lo тоже правильно, так что о мужчинах можно говорить и так, и так. О женщинах и предметах — всегда la и lo.",
+				"summary": "В центральной и северной Испании многие говорят le вместо lo, когда прямое дополнение — мужчина: ¿A Juan? No le conozco. Королевская академия (RAE) допускает это для одного лица мужского пола, lo тоже правильно, так что о мужчинах можно говорить и так, и так. О женщине — la, о предметах — lo или la.",
 				"pattern": [
 					"мужчина: Le veo. = Lo veo. (в Испании правильно и то и другое)",
 					"женщина: La veo. (никогда le) / предмет: ¿El libro? Lo tengo yo. (никогда le)",
@@ -1781,7 +1781,7 @@
 				],
 				"body": [
 					"Глаголы на -ir, у которых меняется основа в настоящем времени, меняют её и в indefinido, но только в формах él и ellos, и по-другому: e становится i, а o становится u. Pedir: pedí, pediste, pidió, pedimos, pedisteis, pidieron. То же происходит с sentir (sintió), preferir (prefirió), repetir (repitió), servir (sirvió), seguir (siguió), dormir (durmió, durmieron) и morir (murió, murieron). Глаголы на -ar и -er, у которых основа меняется в настоящем времени, здесь правильные: pensar → pensé, pensó; volver → volví, volvió; empezar → empezó; jugar → jugó.",
-					"Когда основа оканчивается на гласную, как в leer, creer, caer, oír и construir, i в окончаниях -ió и -ieron превращается в y: leyó, leyeron, creyó, cayó, oyó, oyeron, construyó, construyeron. Остальные формы leer, creer и oír пишутся со знаком ударения на i: leí, leíste, leímos, leísteis; oí, oíste.",
+					"Когда основа оканчивается на гласную, как в leer, creer, caer, oír и construir, i в окончаниях -ió и -ieron превращается в y: leyó, leyeron, creyó, cayó, oyó, oyeron, construyó, construyeron. Остальные формы leer, creer, caer и oír пишутся со знаком ударения на i: leí, leíste, leímos, leísteis; oí, oíste.",
 					"Некоторые глаголы меняют написание в форме yo, чтобы сохранить звук перед é: c становится qu (buscar → busqué, sacar → saqué, tocar → toqué), g становится gu (llegar → llegué, pagar → pagué, jugar → jugué), а z становится c (empezar → empecé, cruzar → crucé). Меняется только написание, звук остаётся прежним: busqué /busˈke/, llegué /ʝeˈɣe/. Остальные формы правильные: buscó, llegó, empezó.",
 					"Эти формы постоянно встречаются в биографиях: Lorca nació en Fuente Vaqueros y murió en 1936. Учащиеся переносят чередование настоящего времени в прошедшее (piensó, empiezó, vuelvió) или забывают y (leió); другие, наоборот, оставляют неизменённую основу там, где глаголам на -ir нужно изменение (pedió, dormió). Новых случаев употребления времени здесь нет, только эти формы."
 				],

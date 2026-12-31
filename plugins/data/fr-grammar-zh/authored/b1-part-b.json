@@ -180,12 +180,12 @@
 				"pattern": [
 					"相互义：nous nous voyons, ils s'écrivent, elles se sont rencontrées",
 					"被动义：Ça se dit. Ce plat se mange chaud. Ça ne se fait pas.",
-					"复合过去时用 être；只有 se 是直接宾语时过去分词才配合"
+					"复合过去时用 être；se 是间接宾语时过去分词不配合"
 				],
 				"body": [
 					"你已经学过 se laver、se lever 这类自反动词，动作回到主语自身。主语为复数时，同样的形式可以表示人与人之间相互做的动作：Ils se téléphonent tous les soirs（他们每天晚上互相打电话），Nous nous voyons le samedi，Marc et Julie s'aiment。如果意思可能不清楚，法语会加上 l'un l'autre 或 mutuellement：Ils se regardent l'un l'autre。汉语一般要说“互相”“彼此”，法语单靠代词 se 就能表达。许多以人为宾语的动词（直接宾语或带 à 的间接宾语）都可以这样用：s'aider、se comprendre、se quitter、se rencontrer、se téléphoner。",
 					"主语是事物时，代词式常相当于没有施动者的被动句，表示一般的做法或普遍的情况：Ce mot ne se dit plus（这个词已经没人说了），Ce vin se boit frais，Les billets se vendent en ligne，Ça ne se fait pas（这种事不能做）。汉语在这里通常不用“被”，而是用意念被动句：“这种酒要冰着喝”“票在网上卖”。这种表被动的代词式在说明、规则和习惯描述中非常常见，往往比 être + 过去分词更自然（Ce vin est bu frais 听起来很别扭）。动词要和这个事物配合：les billets se vendent，而不是 se vend。",
-					"在复合过去时中，所有代词式动词都用 être 作助动词：Nous nous sommes rencontrés à Lyon，绝不能说 nous nous avons rencontrés。只有当 se 是直接宾语时，过去分词才与 se 配合。se rencontrer、se voir、s'aimer 的原动词带直接宾语（rencontrer quelqu'un），所以写成 elles se sont rencontrées、ils se sont vus。而 écrire、parler、téléphoner、dire 要用 à + 人，se 是间接宾语，分词不配合：Elles se sont écrit，Ils se sont parlé，Nous nous sommes téléphoné。拿不准时，先想想原动词是 rencontrer quelqu'un 那一类，还是 parler à quelqu'un 那一类。"
+					"在复合过去时中，所有代词式动词都用 être 作助动词：Nous nous sommes rencontrés à Lyon，绝不能说 nous nous avons rencontrés。se 作宾语时，只有当它是直接宾语，过去分词才与它配合。se rencontrer、se voir、s'aimer 的原动词带直接宾语（rencontrer quelqu'un），所以写成 elles se sont rencontrées、ils se sont vus。而 écrire、parler、téléphoner、dire 要用 à + 人，se 是间接宾语，分词不配合：Elles se sont écrit，Ils se sont parlé，Nous nous sommes téléphoné。拿不准时，先想想原动词是 rencontrer quelqu'un 那一类，还是 parler à quelqu'un 那一类。表示被动意义时，以及在 se souvenir 这类 se 本身没有意义的动词里，过去分词与主语配合：Les billets se sont bien vendus，Elle s'est souvenue de moi。"
 				],
 				"examples": [
 					{
@@ -843,7 +843,7 @@
 				"id": "b1-time-clauses",
 				"level": "b1",
 				"title": "时间从句：quand, dès que, avant que, après que",
-				"summary": "动作发生在将来时，quand、lorsque 和 dès que 后面用将来时（Quand tu arriveras, appelle-moi）。avant que 和 jusqu'à ce que 后接虚拟式，après que 后接直陈式。主语相同时用 avant de 和 après + 不定式。",
+				"summary": "动作发生在将来时，quand、lorsque 和 dès que 后面用将来时（Quand tu arriveras, appelle-moi）。avant que 和 jusqu'à ce que 后接虚拟式，après que 后接直陈式。主语相同时用 avant de + 不定式和 après + 过去不定式。",
 				"pattern": [
 					"quand / lorsque / dès que / aussitôt que + 简单将来时（指将来）",
 					"avant que, jusqu'à ce que, en attendant que + 虚拟式",
@@ -1013,12 +1013,12 @@
 				"pattern": [
 					"faire + 不定式：Je fais réparer ma voiture. Il fait lire les élèves.",
 					"se faire + 不定式：Elle s'est fait couper les cheveux.",
-					"代词放在 faire 前面：Je les fais entrer. Je leur ai fait visiter la ville."
+					"代词通常放在 faire 前面：Je les fais entrer. Je leur ai fait visiter la ville."
 				],
 				"body": [
 					"汉语用“让、叫、使、请人”来表达使役，法语则用 faire + 不定式：Je fais réparer ma voiture（我请人修车），Nous allons faire construire une maison，Tu devrais faire vérifier tes freins。同一结构也表示“使某人做某事”：Ce film m'a fait pleurer，Le professeur fait lire les élèves。和汉语“让学生读”的语序不同，法语中 faire 和不定式紧挨在一起，构成一个整体，名词放在两者之后：je fais réparer ma voiture，绝不能说 je fais ma voiture réparer。faire faire 完全正确：Je fais faire une robe（我请人做一条连衣裙）。",
-					"对自己身上做的事，用 se faire：Elle s'est fait couper les cheveux（她去剪了头发），Je me suis fait voler mon portable（我的手机被偷了）。后一句汉语常用“被”字句，法语却用 se faire + 不定式。宾语代词放在 faire 前面，而不是不定式前面：Je les fais entrer，Je l'ai fait réparer。如果不定式本身已有宾语，那么执行动作的人就变成间接宾语，用 à 或 lui、leur 这类代词表示：J'ai fait visiter la ville à mes parents → Je leur ai fait visiter la ville。",
-					"后面跟不定式的过去分词 fait 永远不配合：elle s'est fait couper、les fleurs que j'ai fait pousser、je les ai fait entrer。这一点连母语者也常写错（s'est faite couper）。laisser + 不定式的结构相同，表示“让、允许”：Laisse-moi parler，Je les ai laissé partir（与 fait 不同，这里的 laissé 也可以配合：laissés 是传统写法，laissé 是 1990 年起推荐的写法）。汉语的“让”既可以表示使役，也可以表示允许，法语则要区分：使人做或请人做用 faire（Ce film m'a fait pleurer：这部电影让我哭了；Je fais réparer ma voiture：我请人修车），允许别人做用 laisser（Laisse-moi parler：让我说）。"
+					"对自己身上做的事，用 se faire：Elle s'est fait couper les cheveux（她去剪了头发），Je me suis fait voler mon portable（我的手机被偷了）。后一句汉语常用“被”字句，法语却用 se faire + 不定式。宾语代词放在 faire 前面，而不是不定式前面：Je les fais entrer，Je l'ai fait réparer。只有在肯定命令式中，代词才放在 faire 后面：Fais-les entrer !如果不定式本身已有宾语，那么执行动作的人就变成间接宾语，用 à 或 lui、leur 这类代词表示：J'ai fait visiter la ville à mes parents → Je leur ai fait visiter la ville。",
+					"后面跟不定式的过去分词 fait 永远不配合：elle s'est fait couper、les fleurs que j'ai fait pousser、je les ai fait entrer。这一点连母语者也常写错（s'est faite couper）。laisser + 不定式的结构大致相同，表示“让、允许”，不过名词也可以放在不定式前面（laisser jouer les enfants 或 laisser les enfants jouer）：Laisse-moi parler，Je les ai laissé partir（与 fait 不同，这里的 laissé 也可以配合：laissés 是传统写法，laissé 是 1990 年起推荐的写法）。汉语的“让”既可以表示使役，也可以表示允许，法语则要区分：使人做或请人做用 faire（Ce film m'a fait pleurer：这部电影让我哭了；Je fais réparer ma voiture：我请人修车），允许别人做用 laisser（Laisse-moi parler：让我说）。"
 				],
 				"examples": [
 					{
@@ -1174,14 +1174,14 @@
 				"id": "b1-mise-en-relief",
 				"level": "b1",
 				"title": "强调：c'est moi qui..., moi, je...",
-				"summary": "法语强调某个词不是靠语音，而是靠句子结构：强调主语用 c'est... qui（C'est moi qui ai payé），强调其他成分用 c'est... que（C'est demain que je pars），或者把它移到句首或句末，再用代词复指（Ce film, je l'ai vu）。",
+				"summary": "法语强调某个词通常不是靠语音，而是靠句子结构：强调主语用 c'est... qui（C'est moi qui ai payé），强调其他成分用 c'est... que（C'est demain que je pars），或者把它移到句首或句末，再用代词复指（Ce film, je l'ai vu）。",
 				"pattern": [
 					"c'est + 主语 + qui + 与之配合的动词：C'est nous qui avons gagné.",
 					"c'est + 其他成分 + que：C'est à Paris qu'ils se sont rencontrés.",
 					"移位：Moi, je... · Ce film, je l'ai déjà vu. · Je l'ai vu, ce film."
 				],
 				"body": [
-					"汉语可以靠重读来强调某个词，也可以用“是……的”句式：“是我付的钱”。法语的重音固定落在词组末尾，不能随意重读某个词，所以要改变句子结构。分裂句 c'est... qui 用来突出主语：C'est moi qui ai payé（是我付的钱）。它和汉语的“是……的”很接近，可以借此理解。qui 后面的动词与被突出的人称配合，而不是与 c'est 配合：c'est moi qui ai、c'est toi qui as、c'est nous qui avons、c'est vous qui êtes。突出 eux 和 elles 时，规范法语用 ce sont：Ce sont eux qui ont raison（口语中说 c'est eux 很正常）。",
+					"汉语可以靠重读来强调某个词，也可以用“是……的”句式：“是我付的钱”。法语的重音一般落在词组末尾，所以通常要改变句子结构。分裂句 c'est... qui 用来突出主语：C'est moi qui ai payé（是我付的钱）。它和汉语的“是……的”很接近，可以借此理解。qui 后面的动词与被突出的人称配合，而不是与 c'est 配合：c'est moi qui ai、c'est toi qui as、c'est nous qui avons、c'est vous qui êtes。突出 eux 和 elles 时，规范法语用 ce sont：Ce sont eux qui ont raison（口语中说 c'est eux 很正常）。",
 					"主语以外的成分都用 c'est... que 来突出：宾语（C'est ce livre que je veux）、时间（C'est demain que je pars）、地点（C'est à Paris qu'ils se sont rencontrés）、原因（C'est pour toi que je le fais）。被突出的部分要保留介词。地点或时间之后用 où（c'est demain où...）在口语中能听到，但不规范，应写 que。句首的 ce qui 和 ce que 起类似作用：Ce qui me plaît, c'est le calme。",
 					"移位是另一个重要手段，在口语中尤其常见：把某个成分放到句首或句末，再在句子里用代词复指它。Moi, je préfère le thé. Lui, il ne dit jamais rien. Ce film, je l'ai déjà vu. Je l'ai déjà vu, ce film. 重读人称代词是 moi、toi、lui、elle、nous、vous、eux、elles；je、il 和 le 不能单独使用。移位并不是不规范的法语，它在对话和非正式书面语中都很自然。汉语也常把话题放在句首（“那部电影我已经看过了”），但不需要再用代词复指；法语则必须加上代词 l'，不能说 Ce film, j'ai déjà vu。"
 				],
@@ -1674,7 +1674,7 @@
 				"body": [
 					"aucun 是语气更强的“没有、一个也没有”，通常用单数，并与所修饰的名词配合：Je n'ai aucune idée，Il n'y a aucun problème。和 personne、rien 一样，它要求动词前有 ne，并取代 pas：绝不能说 ne... pas aucun。作主语时放在句首，仍然要有 ne：Aucun élève n'a répondu（没有一个学生回答）。不带名词时，它可以单独作代词：Aucun de mes amis n'est venu. – Tu as des questions ? – Aucune. 复数 aucuns 只用于少数只有复数形式的名词（aucuns frais），你几乎用不到。",
 					"nul 和 aucun 意思相同，但属于正式或文学语言：nul ne sait（谁也不知道）、sans nul doute。在日常口语中，nul 是形容词，意思是“没用、很差劲”：Ce film est nul，Je suis nul en maths。nulle part 表示“哪儿都不、任何地方都没有”，也需要 ne：Je ne l'ai vu nulle part。口语中 ne 常被省掉（J'ai aucune idée），但书面上必须保留，考试作文里漏掉会算错。",
-					"n'importe + 疑问词表示“随便哪个、无论哪个都行”：n'importe qui（随便谁）、n'importe quoi（随便什么）、n'importe où（随便哪儿）、n'importe quand（随时）、n'importe comment（随随便便地）、n'importe lequel（随便哪一个）。它们常带有评价意味：Il dit n'importe quoi（他胡说八道），Ne parle pas à n'importe qui（别随便跟什么人都说话），C'est fait n'importe comment（做得马马虎虎）。这些词不和 ne 连用，它们不是否定词。"
+					"n'importe + 疑问词表示“随便哪个、无论哪个都行”：n'importe qui（随便谁）、n'importe quoi（随便什么）、n'importe où（随便哪儿）、n'importe quand（随时）、n'importe comment（随随便便地）、n'importe lequel（随便哪一个）。它们常带有评价意味：Il dit n'importe quoi（他胡说八道），Ne parle pas à n'importe qui（别随便跟什么人都说话），C'est fait n'importe comment（做得马马虎虎）。这些词不是否定词，不需要另加 ne：Ne parle pas à n'importe qui 里的 ne 是和 pas 搭配的。"
 				],
 				"examples": [
 					{
