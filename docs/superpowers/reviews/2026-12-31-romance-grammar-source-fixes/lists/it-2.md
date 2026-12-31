@@ -1,0 +1,14 @@
+- it b1-subjunctive-conjunctions summary, pattern: "anche se takes the indicative": only real or possible events (anche se piovesse)
+- it b1-relative-extended: il quale as subject only in clauses set off by a comma; "only quello che and ciò che" (quel che, quanto)
+- it b1-subjunctive-impersonal: "a particular person" does not fit È possibile che stasera nevichi
+- it a2-direct-object-pronouns body 4: "after the verb only lui, lei, loro" contradicts body 2 (chiamarlo, eccolo)
+- it a2-direct-object-pronouns, a2-indirect-object-pronouns, a2-combined-pronouns: "before a conjugated verb" ignores the imperative (chiamalo, dammelo)
+- it a2-indirect-object-pronouns body 4: "le is only to her" (direct plural le); a2-combined-pronouns body 2: "nobody finds this ambiguous"
+- it a2-reflexive-reciprocal body 2: conoscersi "in the past": passato prossimo only; body 4: sposare + object "as a priest does" (ho sposato Anna)
+- it a2-ci-ne-more body 3: avere with lo, la "almost always takes ci": only avere = possess
+- it a2-adverbs-mente body 4: ho mangiato già is marked, not wrong
+- it b1-suffixes body 1: "-co, -go keep the hard sound with an h": only before e, i (amicone)
+- it b1-reported-speech-past body 3: "do not use a subjunctive after dire": possible after a negated main verb
+- it a2-avere-or-essere body 1: "a verb with a direct object always takes avere" contradicts body 2 (mi sono lavato le mani)
+- it b1-infinitive-uses body 1: "after prepositions, Italian always uses the infinitive": verbs only (minor)
+- it b1-subjunctive-imperfect-uses summary: "main verb in the present, subjunctive is present": same time only (Penso che sia già partito) (minor)

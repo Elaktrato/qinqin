@@ -1,0 +1,21 @@
+- es b1-future-probability title: "en el atasco" vs "en un atasco" everywhere else (all twins too)
+- es b1-subjunctive-doubt body 2: "Dudar always takes the subjunctive" too absolute (no dudo (de) que + indicative)
+- es a2-imperative-negative body 2: "Dar loses its accent: no des, no deis" holds for tú/vosotros only (usted: no dé)
+- es sounds-stress-accent body 3: "Today's spelling writes solo and este without a tilde" slightly absolute (RAE 2023: optional where the writer sees ambiguity; verify first)
+- es a2-leismo-de-persona summary: "For women and things it is always la and lo" hides that feminine things take la
+- es a1-question-words last body paragraph + example 7 reading /ˈpoɾke/: porque is unstressed in connected speech (verify the pack's IPA convention first)
+- es a1-estar body 1: list of accented forms está, están, estás leaves out estáis
+- es a1-ir-contractions body 3: says the first contrast example corrects "voy en pie" too, but it only shows al
+- es a2-indefinido-stem-spelling body 1: accented i list names leer, creer, oír, not caer (incomplete)
+- es b1-subjunctive-time body 1: question word "Cuando" without accent (cuándo)
+- es b1-relative-subjunctive body 3: "After alguien and nadie ... the a is always there" (a stands before them, and only as object)
+- es b1-si-clauses body 2: "Como si is always followed by the imperfect subjunctive" (pluperfect for earlier events)
+- es a1-telling-time body 2: "you always count from the hour that has passed" contradicts menos cuarto / menos diez
+- es sounds-vowels body 4: "every vowel you see is pronounced", but u is silent in que/qui/gue/gui
+- es sounds-r-rr pattern 1, body 1: names word-final r only, not r before a consonant (árbol, carta)
+- es sounds-diphthongs summary, pattern 3, body 3: "a tilde on i or u splits the pair" does not hold for i + u (cuídate, lingüística)
+- es b1-por-para-extended body 1: "estar para + infinitive" said to cover "not in the mood for", but No estoy para bromas has a noun
+- es a1-question-words summary, body 1: "the verb comes straight after them" (¿Cuántas personas sois?, ¿Qué día es hoy?)
+- es a1-adjective-agreement summary, body 1: "adjectives in a consonant have one form for both genders" (española, inglesa, trabajadora)
+- es sounds-stress-accent body 1: "every word of two or more syllables has one stressed syllable" (-mente adverbs, unstressed para)
+- es sounds-c-z-s pattern 2: s "never a buzzing z" (often voiced before a voiced consonant: mismo, desde; body 4 limits it correctly)
